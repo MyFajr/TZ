@@ -1,8 +1,8 @@
 # Background & Effects Constraints
 
-## Four-layer model (see ADR-004)
+## Background layer model (see ADR-004)
 
-- Ordered layers 1–4.
+- Ordered layers, length 1–4 inclusive. Exactly four is not required.
 - Types limited to solid, linear-gradient, radial-gradient, soft-spot.
 - Each layer has opacity and type-specific parameters.
 - Mandatory solid (or simple gradient) fallback.

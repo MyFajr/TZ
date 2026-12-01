@@ -42,7 +42,7 @@ All colors are normalized to one of:
 
 Arbitrary CSS color functions or `var(--obsidian-*)` are rejected.
 
-## 3. Background (four layers)
+## 3. Background (1–4 layers)
 
 ```json
 "background": {
@@ -115,7 +115,7 @@ No semantic ID is invented for them.
 
 - Required fields present.
 - Colors parseable and within allowed formats.
-- Layer count ≤ 4.
+- Layer count between 1 and 4 inclusive (0 and >4 rejected).
 - All 30 semantic IDs present or explicitly inherit.
 - Contrast pairs (defined in accessibility section) meet WCAG 2.2 AA or documented exception.
 - No raw CSS strings that could inject selectors or properties outside the token model.
@@ -123,9 +123,8 @@ No semantic ID is invented for them.
 ## 10. Fixtures
 
 See `fixtures/palettes/`:
-- `valid-minimal.json`
-- `valid-four-layer.json`
-- `invalid-missing-required.json`
-- `invalid-too-many-layers.json`
+- `valid-minimal.json` (1 layer)
+- `valid-four-layers.json` (4 layers)
+- `invalid-zero-layers.json` (0 layers — rejected)
+- `invalid-too-many-layers.json` (>4 layers — rejected)
 - `invalid-bad-color.json`
-- `invalid-unknown-major-schema.json`

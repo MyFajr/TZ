@@ -25,7 +25,7 @@
 - Exactly 30 semantic classes; IDs and groups immutable.
 - Semantics strictly separated from visual model.
 - Fixed palette appearance independent of Obsidian/OS theme.
-- Four color layers for background.
+- Background layers: 1 to 4 inclusive (exactly four not mandatory).
 - 32 decorative user Callouts excluded.
 - Tables: no cell/row/column background fills.
 - No new semantic IDs for structural elements.
@@ -90,12 +90,12 @@
 
 ## Open items / Assumptions
 - ASSUMPTION-001: CSS custom properties under `--esds-*` namespace are the primary delivery vehicle for Stage 4.
-- ASSUMPTION-002: Four background layers are expressed as ordered list of layer descriptors (type + params); renderer composites them.
+- ASSUMPTION-002: Background layers (1–4 inclusive) are expressed as ordered list of layer descriptors (type + params); renderer composites them.
 - ASSUMPTION-003: Syntax token roles are language-agnostic; actual token availability is platform-dependent and documented as best-effort.
 - DECISION-001: No production code changes in 2esds during Stage 3.
 - LIMITATION-001: Full interactive Obsidian Desktop/Android POC execution is constrained in this execution environment; documented as PARTIAL / NOT VERIFIED where applicable. Specs remain complete.
 
 ## Final status (Stage 3)
-**Documentation Definition of Done: COMPLETE**  
-**Runtime evidence on real devices: PARTIAL (environment limitation)**  
-Ready for owner review and Stage 4 start.
+**Documentation Definition of Done: COMPLETE (pending owner review)**  
+**Runtime evidence on real devices: NOT VERIFIED (real Obsidian Desktop/Android checks not performed)**  
+Stage 3 is not finally accepted until owner review. Do not start Stage 4 yet.

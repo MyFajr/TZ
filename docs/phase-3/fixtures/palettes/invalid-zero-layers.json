@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0",
+  "id": "esds-invalid-zero-layers",
+  "name": "Invalid - zero layers",
+  "paletteVersion": "1.0.0",
+  "background": {
+    "layers": [],
+    "fallback": {
+      "type": "solid",
+      "color": "#000000"
+    }
+  }
+}

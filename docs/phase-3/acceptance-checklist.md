@@ -15,7 +15,7 @@
 | 8 | Mermaid contract (built-in renderer only) | PASS | mermaid-styling-contract.md |
 | 9 | Standard Callouts only | PASS | callout-mapping.md |
 | 10 | Contrast / accessibility (WCAG 2.2 AA baseline) | PASS | accessibility-contrast-specification.md |
-| 11 | Four-layer background + Android fallback | PASS | ADR-004, background-and-effects-constraints.md |
+| 11 | Background layers 1–4 inclusive + Android fallback | PASS | ADR-004, background-and-effects-constraints.md |
 | 12 | Theme invariance | PASS | ADR-003 |
 | 13 | CSS namespace & scoping | PASS | ADR-005 |
 | 14 | Stage 4 adapter contract + lifecycle + backlog | PASS | stage-4-adapter-contract.md |
@@ -24,7 +24,8 @@
 | 17 | WORKLOG complete | PASS | WORKLOG.md |
 | 18 | No production code changes in 2esds | PASS | read-only |
 | 19 | No new semantic IDs / no 32 decorative Callouts | PASS | mapping & callout docs |
-| 20 | Real-device Android & full Obsidian runtime POCs | PARTIAL / NOT VERIFIED | Environment limitation; specs ready for verification |
+| 20 | Real-device Android & full Obsidian runtime POCs | NOT VERIFIED | Real Obsidian Desktop and Android checks have not been performed |
 
-**Overall Stage 3 documentation readiness:** READY FOR OWNER ACCEPTANCE  
-**Runtime evidence:** PARTIAL (to be completed on real Obsidian Desktop + Android)
+**Overall Stage 3 documentation readiness:** COMPLETE — awaiting owner review  
+**Runtime evidence:** NOT VERIFIED  
+Stage 3 is not finally accepted. Do not start Stage 4 until owner approval.

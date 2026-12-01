@@ -5,11 +5,11 @@
 
 ## Context
 
-Product requirement: palette identity must be visible primarily through the note background. Single flat color is insufficient; four color layers are mandated for expressive, distinguishable compositions. Android performance and fallback are mandatory.
+Product requirement: palette identity must be visible primarily through the note background. A single flat color is often insufficient for distinguishable, expressive compositions. The model therefore supports one to four background layers (inclusive). Exactly four layers are not mandatory. Android performance and a reliable fallback are mandatory.
 
 ## Decision
 
-Palette schema exposes an ordered array `background.layers` of length 1–4.  
+Palette schema exposes an ordered array `background.layers` of length 1–4 inclusive.  
 Each layer:
 
 ```json
