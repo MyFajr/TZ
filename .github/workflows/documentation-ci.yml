@@ -47,7 +47,7 @@ jobs:
 
           # Check the five approved semantic groups and their exact counts.
           group_pattern = re.compile(
-              r"^### Группа ([A-E])\..*?—\s*(\d+)\s+класс(?:а|ов)?\s*\n\s*\n(`[^`\n]+`)",
+              r"^### Группа ([A-E])\..*?—\s*(\d+)\s+класс(?:а|ов)?\s*\n\s*\n(.+)",
               re.MULTILINE,
           )
           groups = group_pattern.findall(text)
@@ -75,7 +75,7 @@ jobs:
 
           # Check the exact 12-family palette contract.
           family_match = re.search(
-              r"Для палитры утверждены ровно 12 визуальных семейств:[ \t]*\n[ \t]*\n`([^`]+)`",
+              r"Для палитры утверждены ровно 12 визуальных семейств:[ \t]*\n[ \t]*\n(.+)",
               text,
           )
           expected_families = [
@@ -85,7 +85,7 @@ jobs:
           if not family_match:
               errors.append("Could not locate the approved 12-family Callout list")
           else:
-              families = [item.strip() for item in family_match.group(1).split(",")]
+              families = re.findall(r"`([^`]+)`", family_match.group(1))
               if families != expected_families:
                   errors.append(f"Callout families differ from approved list: {families}")
 
