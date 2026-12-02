@@ -40,7 +40,7 @@ CI:
 
 ## 4. Синхронизация Stage 2 → Stage 4
 
-<badge>DONE</badge> 3 декабря 2026 выполнен обычный merge Stage 2 в Stage 4.
+**Статус: DONE** 3 декабря 2026 выполнен обычный merge Stage 2 в Stage 4.
 
 - Перед операцией проверены HEAD обеих веток и GitHub Compare.
 - Создана резервная ветка `backup/phase-4-before-stage-2-sync-2026-12-03`, указывающая на исходный Stage 4 HEAD `0a0135ecc862b82cacbd17955ec58b1d4b479c6e`.
