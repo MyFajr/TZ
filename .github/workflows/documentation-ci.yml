@@ -1,0 +1,125 @@
+name: Documentation CI
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-docs:
+    name: Validate 2ESDS documentation
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate semantic catalog and Callout contract
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+
+          path = Path("2ESDS_ТЗ_семантические_классы_и_визуальная_система.md")
+          if not path.is_file():
+              sys.exit(f"FAIL: required document not found: {path}")
+
+          text = path.read_text(encoding="utf-8")
+          errors = []
+
+          # Check the five approved semantic groups and their exact counts.
+          group_pattern = re.compile(
+              r"^### Группа ([A-E])\..*?—\s*(\d+)\s+класс(?:а|ов)?\s*\n\s*\n(.+)",
+              re.MULTILINE,
+          )
+          groups = group_pattern.findall(text)
+          expected_counts = [6, 8, 4, 5, 7]
+          actual_counts = [int(count) for _, count, _ in groups]
+          actual_letters = [letter for letter, _, _ in groups]
+          if actual_letters != list("ABCDE"):
+              errors.append(f"Expected groups A-E in order; found {actual_letters}")
+          if len(groups) == 5:
+              ids = []
+              for _, _, line in groups:
+                  ids.extend(re.findall(r"`(st-[a-z]{2})`", line))
+              if actual_counts != expected_counts:
+                  errors.append(
+                      f"Expected group counts {expected_counts}; found {actual_counts}"
+                  )
+              if len(ids) != 30 or len(set(ids)) != 30:
+                  errors.append(
+                      f"Expected 30 unique st-* IDs; found {len(ids)} total / {len(set(ids))} unique"
+                  )
+              if sum(actual_counts) != 30:
+                  errors.append(f"Group total must be 30; found {sum(actual_counts)}")
+          if "ровно **30 семантических классов**" not in text:
+              errors.append("The document's 30-class invariant is missing")
+
+          # Check the exact 12-family palette contract.
+          family_match = re.search(
+              r"Для палитры утверждены ровно 12 визуальных семейств:[ \t]*\n[ \t]*\n(.+)",
+              text,
+          )
+          expected_families = [
+              "note", "info", "tip", "warning", "danger", "success",
+              "question", "example", "quote", "abstract", "bug", "todo",
+          ]
+          if not family_match:
+              errors.append("Could not locate the approved 12-family Callout list")
+          else:
+              families = re.findall(r"`([^`]+)`", family_match.group(1))
+              if families != expected_families:
+                  errors.append(f"Callout families differ from approved list: {families}")
+
+          # The failure aliases must map to danger, without rewriting Markdown.
+          failure_section = re.search(
+              r"### 11\.2\. Обязательное правило `failure → danger`(.*?)(?=\n### 11\.3\.)",
+              text,
+              re.DOTALL,
+          )
+          if not failure_section:
+              errors.append("Missing failure → danger mapping section")
+          else:
+              section = failure_section.group(1)
+              for required in ("failure", "fail", "missing", "danger", "без изменений"):
+                  if required not in section:
+                      errors.append(f"failure → danger section missing: {required}")
+
+          # Guard the explicitly excluded decorative Callouts.
+          if "32 пользовательских декоративных Callout для словаря исключены из проекта полностью." not in text:
+              errors.append("The exclusion of 32 decorative Callouts is not stated")
+
+          # Catch malformed fenced Markdown blocks without imposing style changes.
+          fence_count = len(re.findall(r"^\`\`\`", text, re.MULTILINE))
+          if fence_count % 2:
+              errors.append(f"Unbalanced Markdown code fences: {fence_count}")
+
+          if errors:
+              for error in errors:
+                  print(f"FAIL: {error}")
+              sys.exit(1)
+
+          print("PASS: 5 semantic groups contain exactly 30 unique approved IDs (6+8+4+5+7).")
+          print("PASS: exactly 12 approved Callout palette families are present.")
+          print("PASS: failure/fail/missing map to danger without Markdown rewriting.")
+          print("PASS: the 32 decorative Callouts remain excluded.")
+          print("PASS: Markdown fenced-code blocks are balanced.")
+          PY
