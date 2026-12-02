@@ -10,9 +10,9 @@
 
 ## 1. Краткое состояние
 
-2ESDS — Obsidian-плагин English Study Design Studio. Основные текущие ветки разработки — Stage 2 (семантические классы) и Stage 4 (rendering engine). PR не слиты. Stage 4 требует синхронизации с актуальной Stage 2, runtime QA на Obsidian Desktop/Android и реальных performance measurements.
+2ESDS — Obsidian-плагин English Study Design Studio. Основные текущие ветки разработки — Stage 2 (семантические классы) и Stage 4 (rendering engine). Stage 2 синхронизирован в Stage 4 обычным двухродительским merge-коммитом `ca156a79a0dc54c341814a851a4b5641eb9d5b93`. PR #10 и PR #14 остаются открытыми; PR #14 — Draft. Stage 4 всё ещё требует runtime QA на Obsidian Desktop/Android и реальных performance measurements.
 
-Параллельно начат документальный Этап 0 системы автосохранения контекста ИИ: опубликована спецификация и создан этот канонический файл. MCP-сервис пока не реализован.
+Параллельно начат документальный Этап 0 системы автосохранения контекста ИИ: спецификация опубликована, ChatGPT Project создан владельцем, `CURRENT_CONTEXT.md` и инструкции добавлены в проект. MCP-сервис пока не реализован.
 
 ## 2. Репозитории
 
@@ -27,32 +27,32 @@
 | Поток | Ветка / PR | HEAD | Статус PR | CI |
 |---|---|---|---|---|
 | Stage 2 | feature/phase-2-semantic-classes / [PR #10](https://github.com/MyFajr/2esds/pull/10) | b3692a2f1bc6355f914b684a9bf21c7f53d4dba7 | OPEN, не merged, mergeable=true | #97 SUCCESS |
-| Stage 4 | feature/phase-4-rendering-engine / [PR #14](https://github.com/MyFajr/2esds/pull/14) | 0a0135ecc862b82cacbd17955ec58b1d4b479c6e | OPEN, DRAFT, не merged, mergeable=true | #100 SUCCESS |
+| Stage 4 | feature/phase-4-rendering-engine / [PR #14](https://github.com/MyFajr/2esds/pull/14) | ca156a79a0dc54c341814a851a4b5641eb9d5b93 | OPEN, DRAFT, не merged, mergeable=true | #104 SUCCESS |
 
 CI:
 - Stage 2: https://github.com/MyFajr/2esds/actions/runs/46940815619
-- Stage 4: https://github.com/MyFajr/2esds/actions/runs/46941000952
+- Stage 4 before sync: https://github.com/MyFajr/2esds/actions/runs/46941000952
+- Stage 4 after sync: https://github.com/MyFajr/2esds/actions/runs/46995276526
 
 **Важно:** CI SUCCESS подтверждает автоматические проверки соответствующих коммитов, но не реальную работу плагина в Obsidian Desktop/Android.
 
-Сравнение веток, зафиксированное в предыдущей проверке 2 декабря: Stage 4 была ahead by 36 / behind by 1; merge-base a9eccfadc0e4dedd0361b2e01149a24dd2bc6a0f. Это значение сейчас помечается **REPORTED** до повторного compare непосредственно перед синхронизацией.
+После синхронизации compare `feature/phase-2-semantic-classes...feature/phase-4-rendering-engine`: Stage 4 ahead by 37 / behind by 0; merge-base — `b3692a2f1bc6355f914b684a9bf21c7f53d4dba7` (текущий HEAD Stage 2).
 
-## 4. Следующее действие по разработке 2ESDS
+## 4. Синхронизация Stage 2 → Stage 4
 
-**Приоритет:** безопасно синхронизировать Stage 4 с последним коммитом Stage 2 по уже выданному владельцем разрешению.
+<badge>DONE</badge> 3 декабря 2026 выполнен обычный merge Stage 2 в Stage 4.
 
-Разрешённый план:
-- обычный merge Stage 2 в Stage 4;
-- не делать rebase и force-push;
-- не сливать PR #10 или #14;
-- не менять main/default branch;
-- перед изменениями перепроверить актуальные HEAD и сравнение веток;
-- создать резервную ветку Stage 4, если GitHub-инструменты позволяют;
-- сохранить все изменения Stage 4;
-- при конфликте с риском потери/неоднозначного изменения остановиться;
-- после операции проверить историю, ADR-002, сохранность Stage 4, CI и статусы PR.
+- Перед операцией проверены HEAD обеих веток и GitHub Compare.
+- Создана резервная ветка `backup/phase-4-before-stage-2-sync-2026-12-03`, указывающая на исходный Stage 4 HEAD `0a0135ecc862b82cacbd17955ec58b1d4b479c6e`.
+- До merge Stage 4 имела 36 уникальных коммитов, Stage 2 — 1 уникальный коммит после общего предка.
+- Единственное отличие Stage 2 от общего предка — обновление `docs/architecture/decisions/002-semantic-markup-format.md`. Файл Stage 2 перенесён в дерево Stage 4; остальные файлы Stage 4 сохранены.
+- Создан двухродительский merge-коммит: `ca156a79a0dc54c341814a851a4b5641eb9d5b93`. Первый родитель — прежний Stage 4 HEAD; второй — Stage 2 HEAD `b3692a2f1bc6355f914b684a9bf21c7f53d4dba7`.
+- Ref Stage 4 обновлён без force; проверено, что Stage 4 теперь содержит Stage 2: compare показывает ahead 37 / behind 0.
+- PR #10 не изменён и остаётся OPEN. PR #14 остаётся OPEN/DRAFT, его head обновлён до merge-коммита. Ни один PR не сливался; main/default branch не менялись.
+- ADR-002 в Stage 4 теперь совпадает с актуальной Stage 2 версией и остаётся PROPOSED. Inline-кандидат не утверждён; production parser не создавался.
+- CI #104 на merge-коммите завершился SUCCESS: https://github.com/MyFajr/2esds/actions/runs/46995276526.
 
-**Статус:** NOT DONE. Синхронизация не выполнялась в рамках последней проверки 3 декабря. Не объявлять её завершённой до фактического выполнения и проверки.
+**Ограничение проверки:** выполнены GitHub metadata/tree/content/compare проверки и CI. Runtime QA в Obsidian Desktop/Android и реальные performance measurements не выполнялись.
 
 ## 5. Stage 2 — подтверждённое состояние
 
@@ -64,7 +64,7 @@ CI:
 
 ## 6. Stage 4 — состояние и оставшиеся проверки
 
-Реализованы основные модули: validators, Render Plan, Palette Engine, Background Engine, Effect Runtime, Reading View integration, Live Preview adapter scaffold, lifecycle/cleanup, automated tests и документация.
+Реализованы основные модули: validators, Render Plan, Palette Engine, Background Engine, Effect Runtime, Reading View integration, Live Preview adapter scaffold, lifecycle/cleanup, automated tests и документация. Stage 4 синхронизирован со Stage 2; merge-коммит и CI #104 SUCCESS зафиксированы в разделе 4.
 
 Остаётся:
 - синхронизация с Stage 2;
@@ -123,7 +123,7 @@ CI:
 
 Ограничение платформы: обычное подключаемое приложение ChatGPT не получает автоматически всю стенограмму каждого чата и не видит точный процент заполнения внутреннего контекстного окна. MCP-инструмент может сохранять данные по вызову ИИ, но сам по себе не перехватывает каждое сообщение. Не обещать автоматическое срабатывание непосредственно перед лимитом.
 
-Следующая задача по этой подсистеме: создать ChatGPT Project, добавить этот файл и инструкции из раздела 10 ТЗ. После этого можно отдельно проектировать минимальный MCP-сервис. Автосохранение контекста не даёт разрешения менять исходники, PR, ветки разработки или пользовательские данные.
+ChatGPT Project создан владельцем; `CURRENT_CONTEXT.md` и инструкции добавлены в проект. Следующая задача по этой подсистеме: отдельно спроектировать минимальный MCP-сервис для чтения/записи checkpoint и журнала. Автосохранение контекста не даёт разрешения менять исходники, PR, ветки разработки или пользовательские данные.
 
 ## 10. Источники и документы
 
