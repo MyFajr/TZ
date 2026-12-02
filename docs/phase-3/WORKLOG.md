@@ -93,7 +93,7 @@
 
 - Exact numeric default budgets for Android vs Desktop left as implementation parameters for Stage 4 (policy is fixed).
 - Real Obsidian Desktop/Android runtime measurements remain NOT VERIFIED.
-- Full 30-role semanticRoles objects in every fixture are abbreviated for brevity; the contract requires all 30 IDs.
+- `valid-palette-v2-minimal.json` contains all 30 `st-xx` semanticRoles required by the contract. Other fixtures may omit full role maps only when they test a different concern (e.g. migration shape or background-only data); the Palette Schema v2 contract itself still requires all 30 IDs.
 
 ## Acceptance evidence (PBE-01 … PBE-25)
 
