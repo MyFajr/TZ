@@ -30,9 +30,10 @@
 | stage-4-handoff.md | Original handoff summary |
 | acceptance-checklist.md | Original gate checklist |
 | **acceptance-checklist-extension.md** | PBE-01…PBE-25 acceptance evidence for the extension |
-| fixtures/palettes/ | Palette fixtures (legacy + v2) |
-| fixtures/backgrounds/ | Independent background fixtures |
-| fixtures/migration/ | Legacy → migrated fixtures |
+| fixtures/palettes/ | Palette Schema v2 fixtures (exactly 30 `st-xx` roles) |
+| fixtures/backgrounds/ | Independent background fixtures + budget simplification notes |
+| fixtures/effects/ | Effect Registry fixtures (extension provider + unknown providerId) |
+| fixtures/migration/ | Legacy Schema v1 fixtures and migration samples (not current layer-limit tests) |
 | adr/ | Architecture Decision Records |
 
 ## ADRs (extension)

@@ -51,3 +51,8 @@ Adding a new provider or a new preset that uses existing providers MUST NOT requ
 - params containing raw CSS (`"background: url(...)"`)
 - executable fields
 - colour values outside allowed formats
+
+## 8. Related fixtures
+
+- `fixtures/effects/valid-third-party-provider-mesh.json` — valid composition using extension provider `esds.mesh` with core fallback on the layer.
+- `fixtures/effects/invalid-unknown-provider.json` — unknown `providerId`; must not be executed; host rejects or marks unsupported.

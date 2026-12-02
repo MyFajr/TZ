@@ -1,0 +1,256 @@
+{
+  "schemaVersion": "1.0",
+  "id": "esds-test-minimal",
+  "name": "Minimal Test Palette",
+  "paletteVersion": "1.0.0",
+  "background": {
+    "layers": [
+      {
+        "type": "solid",
+        "color": "#1a1b26",
+        "opacity": 1.0
+      }
+    ],
+    "fallback": {
+      "type": "solid",
+      "color": "#1a1b26"
+    }
+  },
+  "typography": {
+    "text": {
+      "primary": {
+        "color": "#c0caf5",
+        "size": "16px",
+        "lineHeight": 1.6
+      },
+      "secondary": {
+        "color": "#a9b1d6",
+        "size": "15px",
+        "lineHeight": 1.5
+      },
+      "muted": {
+        "color": "#565f89"
+      }
+    },
+    "heading": {
+      "h1": {
+        "size": "2rem",
+        "weight": 700,
+        "color": "#c0caf5"
+      },
+      "h2": {
+        "size": "1.5rem",
+        "weight": 600,
+        "color": "#c0caf5"
+      },
+      "h3": {
+        "size": "1.25rem",
+        "weight": 600,
+        "color": "#c0caf5"
+      },
+      "h4": {
+        "size": "1.1rem",
+        "weight": 600,
+        "color": "#c0caf5"
+      },
+      "h5": {
+        "size": "1rem",
+        "weight": 600,
+        "color": "#c0caf5"
+      },
+      "h6": {
+        "size": "0.95rem",
+        "weight": 600,
+        "color": "#c0caf5"
+      }
+    }
+  },
+  "surfaces": {
+    "block": {
+      "background": "#24283b"
+    },
+    "code": {
+      "background": "#1f2335"
+    },
+    "callout": {
+      "background": "#24283b"
+    },
+    "table": {
+      "background": "transparent"
+    }
+  },
+  "semanticRoles": {
+    "st-pr": {
+      "textColor": "#7aa2f7"
+    },
+    "st-wa": {
+      "textColor": "#e0af68",
+      "surface": "#3d2e1a"
+    },
+    "st-fo": {
+      "textColor": "#bb9af7"
+    },
+    "st-tr": {
+      "textColor": "#9ece6a"
+    },
+    "st-le": {
+      "textColor": "#7dcfff"
+    },
+    "st-lt": {
+      "textColor": "#c0caf5"
+    },
+    "st-so": {
+      "textColor": "#ff9e64"
+    },
+    "st-mi": {
+      "textColor": "#f7768e"
+    },
+    "st-de": {
+      "textColor": "#a9b1d6"
+    },
+    "st-fa": {
+      "textColor": "#e0af68"
+    },
+    "st-ri": {
+      "textColor": "#9ece6a"
+    },
+    "st-im": {
+      "textColor": "#7aa2f7"
+    },
+    "st-no": {
+      "textColor": "#c0caf5"
+    },
+    "st-qu": {
+      "textColor": "#bb9af7"
+    },
+    "st-td": {
+      "textColor": "#7dcfff"
+    },
+    "st-rs": {
+      "textColor": "#9ece6a"
+    },
+    "st-ev": {
+      "textColor": "#ff9e64"
+    },
+    "st-su": {
+      "textColor": "#9ece6a"
+    },
+    "st-co": {
+      "textColor": "#7aa2f7"
+    },
+    "st-ca": {
+      "textColor": "#bb9af7"
+    },
+    "st-sc": {
+      "textColor": "#c0caf5"
+    },
+    "st-nu": {
+      "textColor": "#ff9e64"
+    },
+    "st-da": {
+      "textColor": "#f7768e"
+    },
+    "st-qt": {
+      "textColor": "#a9b1d6"
+    },
+    "st-ex": {
+      "textColor": "#9ece6a"
+    },
+    "st-df": {
+      "textColor": "#7dcfff"
+    },
+    "st-sy": {
+      "textColor": "#bb9af7"
+    },
+    "st-ph": {
+      "textColor": "#e0af68"
+    },
+    "st-gr": {
+      "textColor": "#7aa2f7"
+    },
+    "st-an": {
+      "textColor": "#c0caf5"
+    }
+  },
+  "code": {
+    "inline": {
+      "text": "#c0caf5",
+      "background": "#292e42",
+      "radius": "4px"
+    },
+    "block": {
+      "text": "#c0caf5",
+      "background": "#1f2335",
+      "radius": "6px",
+      "padding": "12px"
+    },
+    "syntax": {
+      "default": "#c0caf5",
+      "comment": "#565f89",
+      "keyword": "#bb9af7",
+      "string": "#9ece6a",
+      "number": "#ff9e64",
+      "function": "#7aa2f7",
+      "type": "#7dcfff",
+      "operator": "#89ddff",
+      "punctuation": "#a9b1d6",
+      "invalid": "#f7768e"
+    }
+  },
+  "callouts": {
+    "note": {
+      "background": "#24283b",
+      "titleColor": "#7aa2f7"
+    },
+    "warning": {
+      "background": "#3d2e1a",
+      "titleColor": "#e0af68"
+    },
+    "tip": {
+      "background": "#1a2e1a",
+      "titleColor": "#9ece6a"
+    },
+    "info": {
+      "background": "#1a2a3d",
+      "titleColor": "#7dcfff"
+    },
+    "success": {
+      "background": "#1a2e1a",
+      "titleColor": "#9ece6a"
+    },
+    "failure": {
+      "background": "#3d1a1a",
+      "titleColor": "#f7768e"
+    },
+    "question": {
+      "background": "#2a1a3d",
+      "titleColor": "#bb9af7"
+    },
+    "example": {
+      "background": "#24283b",
+      "titleColor": "#c0caf5"
+    },
+    "quote": {
+      "background": "#24283b",
+      "titleColor": "#a9b1d6"
+    },
+    "bug": {
+      "background": "#3d1a1a",
+      "titleColor": "#f7768e"
+    },
+    "todo": {
+      "background": "#24283b",
+      "titleColor": "#e0af68"
+    },
+    "abstract": {
+      "background": "#1a2a3d",
+      "titleColor": "#7dcfff"
+    }
+  },
+  "accessibility": {
+    "minContrastNormal": 4.5,
+    "minContrastLarge": 3.0
+  },
+  "_fixtureKind": "legacy-palette-schema-v1",
+  "_note": "LEGACY Palette Schema v1.0 fixture (may contain embedded background). Not a Palette Schema v2.0 test."
+}

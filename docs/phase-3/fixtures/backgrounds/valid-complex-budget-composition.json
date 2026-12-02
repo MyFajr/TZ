@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "1.0",
+  "type": "esds-background",
+  "id": "bg-complex-budget-demo",
+  "name": "Complex Budget Demo",
+  "description": "High-complexity Background composition for ADR-009 runtime budget tests. Contains more layers than a typical low-end Android budget would allow; priorities are set so simplification order is deterministic.",
+  "backgroundVersion": "1.0.0",
+  "metadata": {
+    "fixtureKind": "valid-complex-budget"
+  },
+  "baseColor": "#050810",
+  "composition": {
+    "layers": [
+      {
+        "id": "base",
+        "providerId": "esds.core",
+        "effectType": "solid",
+        "params": { "color": "#050810" },
+        "opacity": 1.0,
+        "blendMode": "normal",
+        "order": 0,
+        "priority": 1000
+      },
+      {
+        "id": "radial-a",
+        "providerId": "esds.core",
+        "effectType": "radial",
+        "params": {
+          "shape": "ellipse",
+          "position": { "x": 0.15, "y": 0.2 },
+          "stops": [
+            { "color": "#1A4A8A", "position": 0 },
+            { "color": "#1A4A8A00", "position": 0.65 }
+          ]
+        },
+        "opacity": 0.9,
+        "blendMode": "screen",
+        "order": 10,
+        "priority": 400
+      },
+      {
+        "id": "radial-b",
+        "providerId": "esds.core",
+        "effectType": "radial",
+        "params": {
+          "shape": "ellipse",
+          "position": { "x": 0.85, "y": 0.75 },
+          "stops": [
+            { "color": "#6A2A7A", "position": 0 },
+            { "color": "#6A2A7A00", "position": 0.6 }
+          ]
+        },
+        "opacity": 0.8,
+        "blendMode": "screen",
+        "order": 20,
+        "priority": 350
+      },
+      {
+        "id": "linear-beam",
+        "providerId": "esds.core",
+        "effectType": "linear",
+        "params": {
+          "angleDeg": 118,
+          "stops": [
+            { "color": "#FFFFFF00", "position": 0.3 },
+            { "color": "#FFFFFF44", "position": 0.48 },
+            { "color": "#FFFFFFAA", "position": 0.5 },
+            { "color": "#FFFFFF44", "position": 0.52 },
+            { "color": "#FFFFFF00", "position": 0.7 }
+          ]
+        },
+        "opacity": 0.4,
+        "blendMode": "overlay",
+        "order": 30,
+        "priority": 80
+      },
+      {
+        "id": "conic-accent",
+        "providerId": "esds.core",
+        "effectType": "conic",
+        "params": {
+          "fromAngleDeg": 45,
+          "position": { "x": 0.5, "y": 0.5 },
+          "stops": [
+            { "color": "#2A8A6A55", "position": 0 },
+            { "color": "#2A8A6A00", "position": 0.25 },
+            { "color": "#8A4A2A55", "position": 0.5 },
+            { "color": "#8A4A2A00", "position": 0.75 },
+            { "color": "#2A8A6A55", "position": 1 }
+          ]
+        },
+        "opacity": 0.35,
+        "blendMode": "soft-light",
+        "order": 40,
+        "priority": 60
+      },
+      {
+        "id": "decorative-ribbon",
+        "providerId": "esds.core",
+        "effectType": "linear",
+        "params": {
+          "angleDeg": 30,
+          "stops": [
+            { "color": "#FFFFFF00", "position": 0.1 },
+            { "color": "#A0C0FF33", "position": 0.45 },
+            { "color": "#FFFFFF00", "position": 0.8 }
+          ]
+        },
+        "opacity": 0.25,
+        "blendMode": "screen",
+        "order": 50,
+        "priority": 40
+      }
+    ]
+  },
+  "fallback": {
+    "type": "solid",
+    "color": "#050810"
+  },
+  "capabilities": ["solid", "linear", "radial", "conic", "blend-screen", "blend-overlay", "blend-soft-light"],
+  "accessibilityProfile": {
+    "intendedTextColor": "#F0F4FF",
+    "minContrastHint": 4.5
+  }
+}

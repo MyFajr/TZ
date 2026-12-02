@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0",
+  "id": "esds-invalid-layers",
+  "name": "Invalid - too many layers",
+  "paletteVersion": "1.0.0",
+  "background": {
+    "layers": [
+      {
+        "type": "solid",
+        "color": "#000000",
+        "opacity": 1
+      },
+      {
+        "type": "solid",
+        "color": "#111111",
+        "opacity": 1
+      },
+      {
+        "type": "solid",
+        "color": "#222222",
+        "opacity": 1
+      },
+      {
+        "type": "solid",
+        "color": "#333333",
+        "opacity": 1
+      },
+      {
+        "type": "solid",
+        "color": "#444444",
+        "opacity": 1
+      }
+    ],
+    "fallback": {
+      "type": "solid",
+      "color": "#000000"
+    }
+  },
+  "_fixtureKind": "legacy-palette-schema-v1",
+  "_note": "LEGACY only. Tests historical Palette Schema v1.0 embedded background layer-count rules. NOT a test of Palette Schema v2.0 and NOT evidence of any current 1-4 layer limit (superseded by ADR-007/ADR-009). Use only for migration path tests."
+}

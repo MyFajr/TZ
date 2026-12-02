@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0",
+  "id": "esds-invalid-color",
+  "name": "Invalid color",
+  "paletteVersion": "1.0.0",
+  "background": {
+    "layers": [
+      {
+        "type": "solid",
+        "color": "var(--background-primary)",
+        "opacity": 1.0
+      }
+    ],
+    "fallback": {
+      "type": "solid",
+      "color": "#000000"
+    }
+  },
+  "_fixtureKind": "legacy-palette-schema-v1",
+  "_note": "LEGACY Palette Schema v1.0 fixture (may contain embedded background). Not a Palette Schema v2.0 test."
+}

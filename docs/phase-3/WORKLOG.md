@@ -107,3 +107,14 @@ See `acceptance-checklist-extension.md` (PBE-01…PBE-25) published on this bran
 - Fixed README description of architecture-visual-system.md.
 - Corrected PBE-24 evidence text and Delivery note in acceptance-checklist-extension.md.
 - No architectural decisions changed; only consistency of existing accepted decisions.
+
+### Fixtures completeness fix
+
+- `valid-palette-v2-minimal.json`: replaced 11 legacy role keys with exactly 30 `st-xx` IDs from semantic-visual-mapping-v1.md; no background field.
+- Legacy Schema v1 layer-count fixtures (`valid-four-layers`, `invalid-too-many-layers`, `invalid-zero-layers`, plus other v1 samples) moved under `fixtures/migration/` and marked `_fixtureKind: legacy-palette-schema-v1`. They are not tests of Palette v2 or of any current layer-count limit.
+- ADR-008 fixtures added:
+  - `fixtures/effects/valid-third-party-provider-mesh.json` (extension provider `esds.mesh`)
+  - `fixtures/effects/invalid-unknown-provider.json` (unknown providerId negative)
+- ADR-009 fixtures added:
+  - `fixtures/backgrounds/valid-complex-budget-composition.json`
+  - `fixtures/backgrounds/expected-budget-simplification-low.md` (documented progressive simplification order)
