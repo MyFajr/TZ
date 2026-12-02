@@ -47,17 +47,18 @@ jobs:
 
           # Check the five approved semantic groups and their exact counts.
           group_pattern = re.compile(
-              r"^### Группа [A-E].*?—\s*(\d+)\s+классов\s*\n\n(`[^`\n]+`)",
+              r"^### Группа ([A-E])\..*?—\s*(\d+)\s+класс(?:а|ов)?\s*\n\s*\n(`[^`\n]+`)",
               re.MULTILINE,
           )
           groups = group_pattern.findall(text)
           expected_counts = [6, 8, 4, 5, 7]
-          if len(groups) != 5:
-              errors.append(f"Expected 5 semantic groups; found {len(groups)}")
-          else:
-              actual_counts = [int(count) for count, _ in groups]
+          actual_counts = [int(count) for _, count, _ in groups]
+          actual_letters = [letter for letter, _, _ in groups]
+          if actual_letters != list("ABCDE"):
+              errors.append(f"Expected groups A-E in order; found {actual_letters}")
+          if len(groups) == 5:
               ids = []
-              for _, line in groups:
+              for _, _, line in groups:
                   ids.extend(re.findall(r"`(st-[a-z]{2})`", line))
               if actual_counts != expected_counts:
                   errors.append(
@@ -74,7 +75,7 @@ jobs:
 
           # Check the exact 12-family palette contract.
           family_match = re.search(
-              r"Для палитры утверждены ровно 12 визуальных семейств:\s*\n\n`([^`]+)`",
+              r"Для палитры утверждены ровно 12 визуальных семейств:[ \t]*\n[ \t]*\n`([^`]+)`",
               text,
           )
           expected_families = [
@@ -103,7 +104,7 @@ jobs:
                       errors.append(f"failure → danger section missing: {required}")
 
           # Guard the explicitly excluded decorative Callouts.
-          if "32 исключённых пользовательских декоративных Callout" not in text:
+          if "32 пользовательских декоративных Callout для словаря исключены из проекта полностью." not in text:
               errors.append("The exclusion of 32 decorative Callouts is not stated")
 
           # Catch malformed fenced Markdown blocks without imposing style changes.
