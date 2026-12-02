@@ -10,7 +10,7 @@
 | WORKLOG.md | Execution log, decisions, limitations (updated for 3.10–3.18) |
 | baseline-report.md | 3.0 baseline |
 | traceability-matrix.md | Requirement → artifact mapping |
-| architecture-visual-system.md | Visual architecture; update to the independent-system model |
+| architecture-visual-system.md | Visual architecture (updated for independent Palette / Background systems) |
 | **palette-background-effects-builder-spec.md** | **Authoritative extension** — independent systems, Effect Registry, budgets, migration, security |
 | **schemas/palette-schema-v2.md** | Palette Schema v2.0 (no embedded background) |
 | **schemas/background-schema-v1.md** | Independent Background Schema v1.0 |

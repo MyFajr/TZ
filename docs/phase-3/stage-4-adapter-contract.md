@@ -50,9 +50,9 @@ This document is the binding interface between the Phase 3 visual model and the 
 4. Live Preview adapter.
 5. Mermaid & Callout post-style hooks (within safe CSS).
 6. Theme-invariance automated or manual test suite.
-7. Android performance pass with layer fallback.
+7. Android performance pass with runtime-budget simplification and mandatory fallback (ADR-009).
 8. Integration tests against the visual fixtures produced in Stage 3.
 
 ## Acceptance for Stage 4 start
 
-Stage 4 may begin when this contract + all Phase 3 artifacts are accepted by the owner. No further invention of token names, layer model, or semantic mapping is required.
+Stage 4 may begin when this contract + all Phase 3 artifacts are accepted by the owner. No further invention of token names, independent system boundaries, Effect Registry contract, or semantic mapping is required.

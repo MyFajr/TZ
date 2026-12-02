@@ -82,7 +82,7 @@
 - ADR-004 marked Superseded.
 - New ADRs 007–009 added.
 - Schemas, fixtures and this WORKLOG aligned.
-- Stage 4 handoff must reference two independent systems + shared Effect Engine.
+- Stage 4 handoff documents updated to reference two independent systems + shared Effect Engine.
 
 ### 3.18 — Independent self-review
 - All 25 PBE criteria mapped to evidence (see acceptance section below).
@@ -97,4 +97,13 @@
 
 ## Acceptance evidence (PBE-01 … PBE-25)
 
-See `acceptance-checklist-extension.md` and the final evidence table in the delivery package.
+See `acceptance-checklist-extension.md` (PBE-01…PBE-25) published on this branch.
+
+### Consistency fix (post 3.18)
+
+- Updated `architecture-visual-system.md` to the independent Palette / Background model (ADR-007/008/009).
+- Updated `background-and-effects-constraints.md` (removed 1–4 hard limit language).
+- Updated `stage-4-handoff.md` to describe Schema v2 / Background Schema v1 / Effect Engine.
+- Fixed README description of architecture-visual-system.md.
+- Corrected PBE-24 evidence text and Delivery note in acceptance-checklist-extension.md.
+- No architectural decisions changed; only consistency of existing accepted decisions.

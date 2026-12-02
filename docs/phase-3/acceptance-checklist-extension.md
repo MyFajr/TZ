@@ -29,9 +29,9 @@
 | PBE-21 | No new semantic IDs and no 32 decorative Callouts | PASS | palette-schema-v2.md §§4–5; search of new documents |
 | PBE-22 | Tables still without cell/row/column background fills | PASS | palette-schema-v2.md §6; background-schema-v1.md §6 |
 | PBE-23 | README, WORKLOG, ADR, schema, fixtures, handoff consistent | PASS | Cross-document review performed in 3.17–3.18 |
-| PBE-24 | Stage 4 handoff uses two independent systems + shared Effect Engine | PASS | WORKLOG 3.17; ADR-007/008; stage-4-handoff must be updated on merge |
-| PBE-25 | No production files of 2ESDS modified | PASS | Explicit scope; all work under docs/ only; local package contains no 2esds source |
+| PBE-24 | Stage 4 handoff uses two independent systems + shared Effect Engine | PASS | stage-4-handoff.md (updated); stage-4-handoff-extension.md; ADR-007/008 |
+| PBE-25 | No production files of 2ESDS modified | PASS | Explicit scope; all work under docs/ only; no 2esds source in commits |
 
-**Summary:** 25 / 25 criteria addressed with documentation evidence. Real device measurements remain NOT VERIFIED (expected for Stage 3).
+**Summary:** 25 / 25 criteria addressed with documentation evidence. Real device measurements remain NOT VERIFIED (expected for Stage 3). Consistency of related Stage 3 documents re-checked after integration.
 
-**Delivery note:** Full package is available under `artifacts/TZ-phase-3-effects-builder/`. Files are ready to be committed into the target branch `docs/phase-3-effects-builder-spec`.
+**Delivery note:** Extension documents, schemas, ADRs, fixtures and this checklist are published on branch `docs/phase-3-effects-builder-spec`. Real Desktop/Android runtime measurements remain NOT VERIFIED.

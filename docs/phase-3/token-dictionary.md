@@ -9,7 +9,7 @@ Raw values defined inside a palette (colors, sizes, radii, opacities).
 - `color.text.primary`
 - `color.text.secondary`
 - `color.text.muted`
-- `color.bg.note` (resolved from background layers)
+- `color.bg.note` (resolved from the active independent Background object; not from the palette)
 - `color.surface.block`
 - `color.surface.code`
 - `color.surface.callout`

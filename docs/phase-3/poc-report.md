@@ -17,7 +17,7 @@
 |---------|---------|---------|-------|
 | Theme invariance | Spec complete | Spec complete | Runtime NOT VERIFIED here |
 | Narrow viewport / overflow | Spec complete | Spec complete | Tables, code, Mermaid |
-| Four-layer background | Spec complete | Fallback required | Performance budget |
+| Four-layer background (superseded by ADR-007/009) | Historical | Replaced by independent Background + runtime budget | See ADR-009 |
 | CodeMirror decorations | Spec complete | Spec complete | |
 | Mermaid SVG styling | Spec complete | Spec complete | Possible specificity limits |
 
