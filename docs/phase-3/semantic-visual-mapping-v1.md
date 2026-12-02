@@ -1,51 +1,50 @@
 # Semantic → Visual Mapping v1 (30/30)
 
-**Source of truth for IDs:** Stage 2 approved catalog v1.1  
+**Source of truth for IDs and meanings:** Stage 2 approved catalog v1.1  
 **Date:** 2026-12-02  
-**Coverage:** 30/30
+**Coverage:** exactly 30/30
 
-All visual parameters live exclusively in the palette. Semantic registry contains zero color/size/font fields.
+All visual parameters live exclusively in the palette. The Stage-2 semantic registry contains no color, size, or font values. The IDs and meanings below match the approved catalog; do not substitute legacy IDs.
 
-## Mapping table (abbreviated; full details in palette semanticRoles)
+| ID | Group | Approved semantic role | Visual intent / typical token direction |
+|---|---|---|---|
+| st-le | A — Language, lexicon, phonetics | Studied lexical unit | Distinct vocabulary accent; strong text emphasis |
+| st-fo | A — Language, lexicon, phonetics | Foreign-language fragment | Distinct language-material text color |
+| st-lt | A — Language, lexicon, phonetics | Letter, grapheme, or letter combination | High-visibility orthographic accent |
+| st-so | A — Language, lexicon, phonetics | Sound or phonetic phenomenon | Phonetic/articulation accent |
+| st-pr | A — Language, lexicon, phonetics | Pronunciation and phonetic transcription | IPA/pronunciation accent |
+| st-tr | A — Language, lexicon, phonetics | Translation | Translation text accent |
+| st-te | B — Terms, meaning, emphasis | Term | Terminology accent |
+| st-mi | B — Terms, meaning, emphasis | Meaning and nuance | Meaning/interpretation accent |
+| st-de | B — Terms, meaning, emphasis | Definition | Clear definition styling |
+| st-fa | B — Terms, meaning, emphasis | Factual statement | Factual emphasis |
+| st-im | B — Terms, meaning, emphasis | Critical information | Strong attention emphasis, not an error warning |
+| st-no | B — Terms, meaning, emphasis | Note | Secondary/muted note styling |
+| st-ac | B — Terms, meaning, emphasis | Semantic emphasis | High-visibility accent for a key fragment |
+| st-qt | B — Terms, meaning, emphasis | Quoted fragment | Quote-specific accent |
+| st-ar | C — Grammar and language forms | Article and related form | Article-specific grammar accent |
+| st-ct | C — Grammar and language forms | Grammatical category | Grammar-category accent |
+| st-pe | C — Grammar and language forms | Personal pronoun and its form | Pronoun-specific accent |
+| st-ri | C — Grammar and language forms | Rule or regularity | Rule/grammar principle accent |
+| st-co | D — Structure, relations, data | Comparison and contrast | Comparison accent |
+| st-sc | D — Structure, relations, data | Schema or structural model | Structural/model accent |
+| st-ca | D — Structure, relations, data | Classification of objects | Classification/category accent |
+| st-nu | D — Structure, relations, data | Numeric value or data | Numeric accent |
+| st-da | D — Structure, relations, data | Date and time | Temporal accent |
+| st-ex | E — Learning, practice, feedback | Example | Example accent |
+| st-wa | E — Learning, practice, feedback | Warning and typical mistake | Warning/error-prevention accent |
+| st-qu | E — Learning, practice, feedback | Question | Question/prompt accent |
+| st-td | E — Learning, practice, feedback | Task or learning action | Task/action accent |
+| st-rs | E — Learning, practice, feedback | Result or answer | Result/answer accent |
+| st-ev | E — Learning, practice, feedback | Evaluation or checking criterion | Evaluation/feedback accent |
+| st-su | E — Learning, practice, feedback | Final conclusion and summary | Summary/conclusion accent |
 
-| ID | Group | Visual role intent | Typical tokens |
-|----|-------|--------------------|----------------|
-| st-pr | Pronunciation | Transcription / IPA | text accent, subtle surface |
-| st-wa | Warning | Error / common mistake | warning accent + surface |
-| st-fo | Foreign | Foreign word/expression | distinct text color |
-| st-tr | Translation | Translation | success/secondary accent |
-| st-le | Letter | Single letter focus | high-visibility text |
-| st-lt | Letter group | Letter combination | related to st-le |
-| st-so | Sound | Sound description | warm accent |
-| st-mi | Mistake | Explicit mistake | danger accent |
-| st-de | Definition | Definition text | primary / secondary |
-| st-fa | Fact | Factual statement | neutral emphasis |
-| st-ri | Rule | Grammar/rule | strong accent |
-| st-im | Important | High priority | strong surface + text |
-| st-no | Note | Side note | muted surface |
-| st-qu | Question | Question prompt | question accent |
-| st-td | Todo / task | Task item | todo accent |
-| st-rs | Result | Result / answer | success |
-| st-ev | Example | Example | example accent |
-| st-su | Summary | Summary block | surface + heading |
-| st-co | Context | Contextual info | secondary |
-| st-ca | Category | Category label | accent |
-| st-sc | Source | Source citation | muted |
-| st-nu | Number | Numeric emphasis | number accent |
-| st-da | Date | Date/time | date accent |
-| st-qt | Quote (semantic) | Quoted material (not Markdown blockquote) | quote style |
-| st-ex | Exercise | Exercise prompt | exercise accent |
-| st-df | Difficulty | Difficulty marker | level accent |
-| st-sy | Synonym | Synonym | related accent |
-| st-ph | Phrase | Multi-word phrase | phrase accent |
-| st-gr | Grammar | Grammar point | grammar accent |
-| st-an | Answer | Answer key | success / result |
+## Rules
 
-**Notes:**
-- Exact color values are palette-specific.
-- Allowed combinations follow Stage 2 matrix; visual merge rules (e.g. nested surfaces) are defined in palette inheritance.
-- Unknown ID → safe fallback to primary text + neutral surface; never crash or hide content.
-
-## Coverage statement
-
-All 30 IDs from the approved catalog are present. No additional IDs introduced. Groups preserved.
+- Use the approved Stage-2 definitions and exclusions when deciding whether a fragment receives an ID.
+- Prefer the most specific role; do not assign multiple IDs merely to intensify appearance.
+- st-qt is a semantic quoted fragment; Markdown blockquote is a structural element.
+- Headings, code, tables, lists, links, and standard Obsidian Callouts are structural slots, not additional semantic IDs.
+- The old IDs st-df, st-sy, st-ph, st-gr, and st-an are not part of the current catalog and must not appear in valid palettes or implementation contracts.
+- Exact colors remain palette-specific. Contrast is checked against the paired independent Background object.
+- Unknown IDs must be rejected by palette validation; they must never be silently remapped.
