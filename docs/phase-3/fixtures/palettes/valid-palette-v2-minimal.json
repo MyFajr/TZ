@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "2.0",
+  "type": "esds-palette",
+  "id": "palette-minimal-v2",
+  "name": "Minimal Content Palette",
+  "paletteVersion": "1.0.0",
+  "metadata": {},
+  "typography": {
+    "bodyWeight": 500,
+    "headingWeight": 650,
+    "bodySize": 16.2,
+    "titleSize": 15.5
+  },
+  "semanticRoles": {
+    "en": { "color": "#F5F5F8" },
+    "letter": { "color": "#F0F0F5" },
+    "ipa": { "color": "#F8F5F0" },
+    "translation": { "color": "#F5F0F5" },
+    "term": { "color": "#F0F5F8" },
+    "definition": { "color": "#F5F5F0" },
+    "focus": { "color": "#F8F0F5" },
+    "secondary": { "color": "#F0F5F0" },
+    "soft": { "color": "#F5F0F0" },
+    "heading": { "color": "#FAFAFF" },
+    "ink": { "color": "#FFFFFF" }
+  },
+  "callouts": {},
+  "accessibility": {
+    "minContrastBody": 4.5
+  }
+}

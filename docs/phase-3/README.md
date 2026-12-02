@@ -1,18 +1,21 @@
 # 2ESDS Phase 3 — Architecture of Palettes, Backgrounds and Visual Effects
 
-**Status:** Original visual specification is under owner review; the independent palette/background and extensible-effects extension is now required before Stage 3 can be accepted.  
-**Next gate:** Integrate and verify the Stage 3 Extension → owner review → explicit acceptance. Stage 4 must not start before acceptance.
+**Status:** Stage 3 Extension (independent Palette / Background systems + extensible Effect Registry) integrated.  
+**Next gate:** Owner review → explicit acceptance. Stage 4 must not start before acceptance.
 
 ## Contents
 
 | Path | Purpose |
 |------|---------|
-| WORKLOG.md | Execution log, decisions, limitations |
+| WORKLOG.md | Execution log, decisions, limitations (updated for 3.10–3.18) |
 | baseline-report.md | 3.0 baseline |
 | traceability-matrix.md | Requirement → artifact mapping |
 | architecture-visual-system.md | Visual architecture; update to the independent-system model |
-| palette-schema-v1.md | Legacy schema; background is embedded and this format is superseded by the extension |
-| palette-background-effects-builder-spec.md | **New authoritative extension:** independent palette/background systems, extensible effect constructor, schemas, migration, compatibility, security, Stage 4 contract and Grok execution instructions |
+| **palette-background-effects-builder-spec.md** | **Authoritative extension** — independent systems, Effect Registry, budgets, migration, security |
+| **schemas/palette-schema-v2.md** | Palette Schema v2.0 (no embedded background) |
+| **schemas/background-schema-v1.md** | Independent Background Schema v1.0 |
+| **schemas/effect-registry-contract.md** | Extensible Effect Provider / Registry contract |
+| palette-schema-v1.md | Legacy schema (superseded; background was embedded) |
 | token-dictionary.md | Token naming & meaning |
 | semantic-visual-mapping-v1.md | 30/30 class → visual roles |
 | structural-slots-specification.md | Headings, tables, lists, … |
@@ -20,20 +23,37 @@
 | mermaid-styling-contract.md | Built-in Mermaid only |
 | callout-mapping.md | Standard Obsidian Callouts |
 | accessibility-contrast-specification.md | WCAG pairs & rules |
-| background-and-effects-constraints.md | Background composition, effects, capabilities and performance; update per extension |
+| background-and-effects-constraints.md | Background composition, effects, capabilities and performance |
 | poc-report.md | POC results and compatibility |
-| stage-4-adapter-contract.md | Binding interface for Stage 4; update for separate renderers |
-| stage-4-handoff.md | Handoff summary; update after extension integration |
-| acceptance-checklist.md | Gate 3.9 plus new extension acceptance criteria |
-| fixtures/palettes/ | Legacy and new palette fixtures; separate from background fixtures |
-| fixtures/backgrounds/ | Independent background and effects fixtures; to be added during extension integration |
+| stage-4-adapter-contract.md | Binding interface for Stage 4 |
+| **stage-4-handoff-extension.md** | Handoff notes for the extension (two systems + Effect Engine) |
+| stage-4-handoff.md | Original handoff summary |
+| acceptance-checklist.md | Original gate checklist |
+| **acceptance-checklist-extension.md** | PBE-01…PBE-25 acceptance evidence for the extension |
+| fixtures/palettes/ | Palette fixtures (legacy + v2) |
+| fixtures/backgrounds/ | Independent background fixtures |
+| fixtures/migration/ | Legacy → migrated fixtures |
+| adr/ | Architecture Decision Records |
+
+## ADRs (extension)
+
+| ADR | Status | Summary |
+|-----|--------|---------|
+| ADR-003 | Accepted | Theme invariance |
+| ADR-004 | **Superseded** | Old 1–4 layer model |
+| ADR-005 | Accepted | CSS namespace |
+| ADR-006 | Accepted | Reading vs Live Preview |
+| **ADR-007** | Accepted | Independent Palette System and Background System |
+| **ADR-008** | Accepted | Extensible Effect Registry |
+| **ADR-009** | Accepted | Runtime Budget and Progressive Enhancement |
 
 ## Required reading order
 
 1. Read this README and WORKLOG for the latest branch/status.
 2. Read **palette-background-effects-builder-spec.md** first. Its explicit decisions supersede conflicting Stage 3 statements about an embedded palette background and a fixed 1–4 layer maximum.
-3. Read the updated architecture, ADRs, schemas, fixtures and Stage 4 adapter contract after the extension is integrated.
-4. Use Stage 2 as the source of truth for the exact 30 semantic classes; do not redesign Stage 2.
+3. Read ADR-007, ADR-008, ADR-009 and the new schemas.
+4. Review fixtures (valid / invalid / migration) and `acceptance-checklist-extension.md`.
+5. Use Stage 2 as the source of truth for the exact 30 semantic classes; do not redesign Stage 2.
 
 ## Execution boundary
 
@@ -41,4 +61,4 @@ Stage 3 remains documentation, schemas, fixtures, architectural decisions, compa
 
 ## Acceptance
 
-The original Stage 3 documentation is not sufficient by itself after the owner's new decision. The independent systems, extensibility contract, migration path, adaptive runtime budgets, security requirements and new acceptance checklist must be integrated and reviewed. Real Obsidian Desktop/Android runtime checks remain NOT VERIFIED until actually performed.
+Extension integrated (sub-stages 3.10–3.18). All 25 criteria PBE-01…PBE-25 have documentary evidence. Real Obsidian Desktop/Android runtime checks remain NOT VERIFIED until actually performed.
