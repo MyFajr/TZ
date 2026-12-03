@@ -1,8 +1,8 @@
 # 2ESDS — CURRENT_CONTEXT
 
 **Версия формата:** 1.4  
-**Обновлено:** 3 декабря 2026  
-**Последняя проверка GitHub:** 3 декабря 2026  
+**Обновлено:** 4 декабря 2026  
+**Последняя проверка GitHub:** 4 декабря 2026  
 **Назначение:** единственная краткая точка входа для нового чата по проекту 2ESDS.  
 **Подробная спецификация автосохранения:** [ТЗ_АВТОСОХРАНЕНИЕ_КОНТЕКСТА_ИИ.md](./ТЗ_АВТОСОХРАНЕНИЕ_КОНТЕКСТА_ИИ.md)
 
@@ -812,3 +812,21 @@ No further work beyond this authorized scope is to be started until the owner re
 - Stage 7 не начат; ADR-002 PROPOSED; production parser/CM6 semantic decorations запрещены до принятия ADR-002.
 
 **Текущий статус:** Wave 1 IN PROGRESS; 6.1 UI Foundation PARTIAL. Следующий шаг — завершить и проверить оставшиеся responsive/accessibility primitives и UI shell contracts в рамках 6.1, затем перейти к следующему разрешённому work package по dependency ledger.
+
+
+## 9.27. Автономное задание на завершение Stage 6.1 — 4 декабря 2026
+
+**Статус:** задание опубликовано; выполнение Grok ещё не подтверждено.
+
+- Единое dependency-aware задание опубликовано: [Stage 6.1 autonomous completion task](STAGE_6/WAVE_1/01_6_1_AUTONOMOUS_COMPLETION_TASK.md).
+- Задание использует уже выданное владельцем разрешение Wave 1 и ограничивает реализацию веткой `feature/stage-6-ui-foundation`.
+- Grok должен последовательно закрывать все готовые и разрешённые задачи Stage 6.1, автоматически переходить к разблокированным зависимостям и останавливаться только на конкретном owner gate, блокере, лимите или необходимости выйти за scope.
+- Stage 6.2 navigation/product wiring явно исключён до приёмки 6.1. Stage 7, PR/merge, другие ветки, пользовательские данные, `data.json`, настройки Obsidian, новые зависимости без разрешения и parser/CM6 до ADR-002 запрещены.
+- Предыдущий аудит Grok является исходным набором findings, а не текущим доказательством: задание требует проверить актуальный HEAD и перепроверить каждый finding.
+- Итоговый отчёт Grok должен быть опубликован и прочитан обратно в `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_1_COMPLETION_REPORT.md`. В чате Grok должен вернуть только ссылку и полный commit SHA.
+- Задание создано commit `e3fcf1e42336ad6e2ff53f1ba12dc3dabcafc81d`; readback task file VERIFIED, blob `6ca59dac99fa3c459e9d075877186b5ea4812385`.
+- Changelog event commit: `a11152a3dd61d783cbd92cbaf69fe2583fd3b40a`.
+
+**Не выполнялось в рамках публикации задания:** изменения кода, ветки разработки, PR, сборка, тесты, Obsidian runtime/device QA. Grok ещё не подтвердил начало исполнения.
+
+**Следующий шаг:** передать Grok ссылку на опубликованное задание. После его ответа проверить GitHub report, commit SHA, code branch diff и CI; только затем принимать Stage 6.1 или определять оставшиеся блокеры.
