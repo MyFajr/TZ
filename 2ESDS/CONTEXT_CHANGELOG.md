@@ -206,3 +206,16 @@ Repository: [MyFajr/2esds](https://github.com/MyFajr/2esds). Default branch repo
 
 **Отчёт Grok commit:** `2466c26046e0dffbd347c95253c6b6c711c5c377` (создание отчётного файла).  
 **Следующее действие:** запросить у владельца точное разрешение на документальное завершение Wave 0 и ограниченный G-04 spike; до разрешения ничего из этого не начинать.
+
+### Publication receipts — Stage 6 preparation checkpoint
+
+Структурированная запись отчёта Grok (не дословная стенограмма):
+- [GROK_PREPARATION_REPORT_2026-12-03.md](STAGE_6/EXTERNAL_AUDIT/GROK_PREPARATION_REPORT_2026-12-03.md)
+- Последняя редакция файла commit: `8dd58fcdb358cf7b37f61df3c553e6e7a11a389c`; blob SHA: `642323212617b871471a06e3e9bdd07d0a63f3ce`.
+
+Последние публикации после уточнения формата отчёта:
+- `STAGE_6/README.md`: commit `a9d71ec5497e531703e717b21c4d5c7f633a2e50`; blob `b12f298a4b0819ca8113b30925d242e1818f2684`.
+- `STAGE_6/SPECIFICATION/README.md`: commit `90722f7e845c3b2c9b735ee0ec1f62382cfe5e91`; blob `8ce2d9d19cf9f92a39873bd3047f653569cc7ccf`.
+- `CURRENT_CONTEXT.md`: commit `1f23354e6c3dfb910144cdc87cfdb15c95929797`; blob `4b91d79f1a6d9127cdd9c1d35fd1be9be68fc16f`.
+
+GitHub readback после последних публикаций выполнен для всех перечисленных файлов. Подтверждены наличие checkpoint-записей и актуальные blob SHA. Кодовый репозиторий не изменялся.
