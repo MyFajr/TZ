@@ -242,7 +242,7 @@ P0/P1/P2 were traced to Stage 5 §29.1 only. No competing priority system was cr
 - Temporary branch: feature/experiment-g04-vanilla-obsidian-ui-spike in MyFajr/2esds.
 - Base: exact Stage 4 HEAD ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec.
 - Latest branch commit at this checkpoint: 6499acb2cf647f6dd97faafb48db7ba63766602b.
-- GitHub compare reports 6 commits ahead / 0 behind and exactly four changed paths, all under src/spikes/g04/ and tests/spikes/g04/.
+- GitHub compare reports 8 commits ahead / 0 behind and exactly four changed paths, all under src/spikes/g04/ and tests/spikes/g04/.
 - No production module, existing branch/PR, manifest, package.json, lockfile, build config or dependency was changed. No user data, data.json or Obsidian settings were accessed or changed.
 
 ### Automated evidence and correction history
@@ -271,3 +271,10 @@ PR #14 metadata reports Stage 4 HEAD ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec, w
 - CURRENT_CONTEXT update commit: d422e058f49ab18ff70a501394b54ed03923874c; blob SHA 5634846f7dcf66f9bd50470034244c08fa501e94.
 
 **Next step:** stop for owner review. Do not start Wave 1 or production Stage 6 implementation.
+
+
+### Final context readback receipt — Wave 0 / G-04
+
+- CURRENT_CONTEXT latest commit: 26edf065f5fc5b0450cb4a6189fd675165590824; blob SHA: 40bae3a64f27a26f616a4feceacc09f800605b56.
+- Context update includes the final GitHub compare result: 8 commits ahead / 0 behind, four isolated spike paths.
+- No further implementation was performed after the G-04 post-lint-fix source change and owner-facing documentation checkpoint.
