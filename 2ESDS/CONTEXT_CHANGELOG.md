@@ -143,3 +143,20 @@ Repository: [MyFajr/2esds](https://github.com/MyFajr/2esds). Default branch repo
 - Commit: `5e2e811d37f68417b86395bf5b97f78a6232ebda`
 - Blob SHA: `674cc88e9e6dcce8a15e2492766f0d60c7e0cea1`
 - GitHub readback was performed after publication; the current-state override (section 9.20), Stage 5 owner decisions and all four Stage 5 canonical documents were confirmed present.
+
+
+---
+
+## 3 декабря 2026 — Stage 6 design plan опубликован
+
+- По прямому запросу владельца выполнена документальная проработка Stage 6 по всем подэтапам 6.1–6.7.
+- Создан [STAGE_6/README.md](STAGE_6/README.md): sub-subtasks, архитектурные границы, deliverables/gates, P0/P1/P2, зависимости и execution waves, риски, traceability к Stage 5 и §36 acceptance, современные технические источники.
+- Использованы существующие Stage 5 исследования (включая Appendix D Samsung Gallery / Google Photos); повторный поиск тех же UX-паттернов не выполнялся. Дополнительно проверены официальные материалы Obsidian Workspace/ItemView/lifecycle, TypeScript Project References, WCAG 2.2, WAI-ARIA APG и MDN performance.
+- Важные решения Stage 5 сохранены: G-01, G-09, G-10, G-11, 121 Action IDs, 13 feedback profiles, pageSize 50 и P0/P1/P2. ADR-002 не изменён.
+- Владелец разрешил именно исследование/проектирование Stage 6. Кодовая реализация не разрешена этим запросом и остаётся отдельным gate.
+- Не изменялись plugin source, development branches, PR, build config, tests, data.json, пользовательские файлы или Obsidian settings. Build/test/device QA не выполнялись.
+- Stage 7 остаётся NOT STARTED; production parser/CM6 semantic decorations остаются blocked до принятия ADR-002.
+- **Следующий шаг:** review владельцем Stage 6 plan; только после принятия плана и отдельного разрешения — Wave 0 и G-04 UI spike.
+
+**Stage 6 plan commit:** `3a8a8daa8a329d0001299316b0cbd5cfcff26a18`  
+**CURRENT_CONTEXT update commit:** `615a4665d92b38c7bb129103cacfb825dfef1d38`
