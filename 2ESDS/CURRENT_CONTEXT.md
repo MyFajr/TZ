@@ -12,7 +12,7 @@
 
 2ESDS — Obsidian-плагин English Study Design Studio.
 
-**Текущая организация внешней работы:** вместо множества мелких поручений принят пакетный подход по протоколу #52: единый backlog, execution waves, параллельная работа только при независимых областях и безопасной изоляции, последовательное выполнение зависимых задач, рекурсивное продолжение после каждого результата. Grok должен выполнить одноразовую read-only консолидацию backlog и опубликовать один проверенный сводный GitHub-отчёт. На момент этой записи ответ Grok на #52 и сам отчёт ещё не получены; не считать консолидацию выполненной.
+**Текущее состояние внешней работы (3 декабря 2026):** одноразовая read-only консолидация по #52 §7 выполнена и опубликована Grok в отчёте #53; readback файла и commit metadata проверены. Отчёт фиксирует отсутствие READY-задач сейчас, WP-A…WP-E BLOCKED до owner/device/permission triggers; WP-F — только условный delta-check при материальном дрейфе. Затем опубликовано задание #54: сохранить #53 как единственный ledger, не перестраивать план и возобновлять только trigger-driven работу; каждый следующий содержательный результат должен сопровождаться проверенным GitHub-отчётом со ссылкой и полным SHA. #54 опубликован и readback VERIFIED. Ответ Grok на #54 и дальнейшее выполнение пока не получены/не проверены; не считать, что Grok уже принял handoff или начал новую работу.
 
 **Stage 4 принят владельцем** (явное решение владельца от 3 декабря 2026). Это статус продуктовой приёмки владельцем, а не утверждение о прохождении всех технических проверок. Desktop Runtime QA, Android Runtime QA и device performance в сохранённых доказательствах не подтверждены; Live Preview остаётся scaffold, ADR-002 имеет статус PROPOSED. Не заявлять, что эти проверки выполнены или что runtime получил PASS. Статус: **OWNER ACCEPTED / TECHNICAL RUNTIME QA NOT VERIFIED**.
 
@@ -522,3 +522,47 @@ CI: https://github.com/MyFajr/2esds/actions/runs/47042065304
 **Не выполнялось в рамках протоколов #51/#52:** изменения исходников, development branches, PR, merges, сборки, тесты, Obsidian runtime QA, device QA, performance measurements, пользовательские файлы, data.json и настройки Obsidian.
 
 **Следующее действие:** получить от Grok одноразовый сводный backlog report по #52; проверить его фактические статусы, зависимости, разрешения, параллельные/последовательные волны и доказательства. Не создавать повторную консолидацию, если отчёт уже опубликован и подтверждён.
+
+
+### 9.18. Одноразовый wave ledger #53 и trigger-driven handoff #54 — 3 декабря 2026
+
+**Статус:** #52 §7 consolidation выполнена Grok; #53 readback VERIFIED. Handoff #54 опубликован и readback VERIFIED. Это организационные документы, не продуктовая приёмка и не расширение разрешений.
+
+**Отчёт #53 — одноразовая консолидация:**
+- Файл: [53_WAVE_LEDGER_ONE_TIME.md](https://github.com/MyFajr/TZ/blob/audit/grok-stage-5-deep-verification/2ESDS/EXTERNAL_AUDIT/GROK/STAGE_5/53_WAVE_LEDGER_ONE_TIME.md).
+- Commit: `2a4c9913bedef2b6ad39e658e94938ec0ada824a`; blob SHA: `9967e149b7ad0fb82e34e2fe81f85fbb6e88d4f4`.
+- GitHub readback подтвердил содержимое ledger; commit metadata проверены.
+- Консолидация помечена как planning-only/read-only. Закрытые Stage 2/Stage 4 проверки не повторялись; CI повторно не запускался.
+- Ledger фиксирует: **READY сейчас — none**; WP-A (D1) и WP-B (D2) BLOCKED; WP-C (D3 + отдельное разрешение на точные документальные изменения) BLOCKED; WP-D (реальные Desktop/Android device QA evidence) BLOCKED; WP-E (применимые gates + отдельная Stage 6 authorization) BLOCKED. WP-F — не активна сейчас и допускается только при материальном HEAD/CI/context drift.
+- Wave map: Wave 1 owner decision capture (A/B); Wave 2 разрешённые документальные изменения (C, строго после разрешения); Wave 3 device evidence (D); Wave 4 Stage 6 brief только после gates и explicit authorization (E); Wave 5 bounded drift hygiene (F).
+- #53 прямо запрещает повторно пересобирать ledger без материальной причины.
+
+**Задание #54 — продолжение только по триггерам:**
+- Файл: [54_TRIGGER_DRIVEN_EXECUTION_HANDOFF.md](https://github.com/MyFajr/TZ/blob/audit/grok-stage-5-deep-verification/2ESDS/EXTERNAL_AUDIT/GROK/STAGE_5/54_TRIGGER_DRIVEN_EXECUTION_HANDOFF.md).
+- Commit: `8e1ef1a553c0c481fdde6dff67ef51e804d0c4fd`; blob SHA: `bb4f816a5294de0995a13a4ba0a92a08646cddad`.
+- GitHub readback подтвердил baseline #53, триггеры D1/D2/D3/device QA/Stage 6 authorization/material drift, правило не повторять закрытые проверки и обязательный report→readback→full SHA перед каждым следующим содержательным ответом владельцу.
+- #54 не даёт новых прав на код, development branches, PR, merge, пользовательские файлы, `data.json` или настройки Obsidian. Не является D1/D2/D3 и не разблокирует WP-A…E.
+- Если поступает только acknowledgement без содержательной работы, пустой отчёт не создавать. Для следующей содержательной волны — один консолидированный GitHub report, readback и полный SHA.
+
+**Текущее состояние чатов и коммуникации:**
+- В текущем чате владелец передал результат #53, затем запросил подготовить задание для Grok. #54 создано и опубликовано; владельцу дана ссылка с кнопкой копирования.
+- Владелец теперь запросил сохранение текущего состояния в CURRENT_CONTEXT. Это обновление — документальный checkpoint.
+- Ответ Grok на #54, acknowledgement и фактическое выполнение после #54: **NOT VERIFIED / NOT RECEIVED** на момент этой записи. Не утверждать, что handoff уже принят исполнителем.
+- Другие параллельные чаты не просматривались; этот checkpoint отражает только доступную текущую переписку и проверенные GitHub-источники, а не все чаты аккаунта.
+
+**Owner/device/permission gates — без изменения:**
+- D1 — Stage 5 ACCEPT / ACCEPT WITH CONDITIONS / REJECT / DEFER: не получено; Stage 5 OWNER ACCEPTED: NO.
+- D2 — G-11: решение владельца не получено.
+- D3 — выбор patches A–D и отдельное разрешение на конкретные канонические файлы: не предоставлены.
+- WP-D — Desktop/Android QA artifacts: не предоставлены; Runtime QA NOT VERIFIED.
+- WP-E — Stage 6 authorization: не предоставлена; Stage 6/7 не начинать.
+- ADR-002: PROPOSED; production parser и полноценные CM6 semantic decorations не начинать до принятия ADR.
+- Stage 4 owner acceptance не равна Runtime QA PASS; performance остаётся NOT VERIFIED / NOT MEASURED согласно существующим записям.
+
+**Что реально сделано и проверено при этом checkpoint:**
+- Прочитаны загруженные владельцем спецификация автосохранения и локальная старая копия CURRENT_CONTEXT; старая копия 1.0 не использовалась для перезаписи канонического файла.
+- Перед обновлением перечитан актуальный CURRENT_CONTEXT с GitHub main (предыдущий blob SHA `fe29ec5fe6dd082e1c7b985b26aa92103c0c15ff`) и актуальный CONTEXT_CHANGELOG.
+- Перечитаны #53 и #54 с audit branch; проверены blob SHA, commit #53 и commit #54 metadata. HEAD audit branch на момент проверки — #54 commit `8e1ef1a553c0c481fdde6dff67ef51e804d0c4fd`.
+- Не выполнялись plugin build/tests, code audit, CI rerun, PR review, Desktop/Android runtime QA, device QA или performance measurements. Не изменялись исходники, development branches, PR, merges, пользовательские файлы, `data.json` или Obsidian settings.
+
+**Следующий шаг:** ждать реального триггера из #54: D1/D2/D3, фактические device QA evidence, явная Stage 6 authorization после необходимых gates либо материальный drift. До этого — пауза; не создавать #55 ради повторного планирования и не повторять Stage 2/4/CI.
