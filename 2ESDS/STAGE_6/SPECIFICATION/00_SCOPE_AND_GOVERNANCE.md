@@ -8,18 +8,18 @@ Stage 6 реализует пользовательский UI и интегра
 
 ## 2. Нормативные внутренние источники
 
-- CURRENT_CONTEXT: ../CURRENT_CONTEXT.md.
-- Основная продуктовая спецификация: ../STAGE_5_7_UX_UI_PRODUCT_SPEC.md, особенно §§3, 8–13, 24–25.1, 29.1–29.2, 32 и 36.
-- Stage 5: ../STAGE_5/README.md.
-- 5.1 Product Inventory: ../STAGE_5/01_PRODUCT_INVENTORY.md.
-- 5.2 Information Architecture: ../STAGE_5/02_INFORMATION_ARCHITECTURE.md.
-- 5.3 User Flows: ../STAGE_5/03_USER_FLOWS.md.
-- 5.4 Visual System: ../STAGE_5/04_VISUAL_SYSTEM.md.
-- 5.5 Wireframes: ../STAGE_5/05_WIREFRAMES.md.
-- 5.6 Components & Commands: ../STAGE_5/06_COMPONENTS_COMMANDS.md.
-- 5.6A Action Records: ../STAGE_5/06_ACTION_RECORDS.md.
-- 5.7 Interaction & Data Contracts: ../STAGE_5/07_INTERACTION_DATA_CONTRACTS.md.
-- 5.8 Completeness Audit: ../STAGE_5/08_COMPLETENESS_AUDIT.md.
+- CURRENT_CONTEXT: ../../CURRENT_CONTEXT.md.
+- Основная продуктовая спецификация: ../../STAGE_5_7_UX_UI_PRODUCT_SPEC.md, особенно §§3, 8–13, 24–25.1, 29.1–29.2, 32 и 36.
+- Stage 5: ../../STAGE_5/README.md.
+- 5.1 Product Inventory: ../../STAGE_5/01_PRODUCT_INVENTORY.md.
+- 5.2 Information Architecture: ../../STAGE_5/02_INFORMATION_ARCHITECTURE.md.
+- 5.3 User Flows: ../../STAGE_5/03_USER_FLOWS.md.
+- 5.4 Visual System: ../../STAGE_5/04_VISUAL_SYSTEM.md.
+- 5.5 Wireframes: ../../STAGE_5/05_WIREFRAMES.md.
+- 5.6 Components & Commands: ../../STAGE_5/06_COMPONENTS_COMMANDS.md.
+- 5.6A Action Records: ../../STAGE_5/06_ACTION_RECORDS.md.
+- 5.7 Interaction & Data Contracts: ../../STAGE_5/07_INTERACTION_DATA_CONTRACTS.md.
+- 5.8 Completeness Audit: ../../STAGE_5/08_COMPLETENESS_AUDIT.md.
 - Overview plan: ../PLAN_V1.md.
 
 Ссылки на нормативные документы должны оставаться относительными и проверяться после перемещения/переименования файлов.
