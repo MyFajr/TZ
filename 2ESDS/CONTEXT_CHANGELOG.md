@@ -362,3 +362,13 @@ The final GitHub compare after the spike README evidence note and final document
 
 **No plugin source, development branch, PR, build, test, user file, `data.json` or Obsidian setting was changed by this documentation publication.** No claim is made that Grok has started or completed the task.
 
+
+## 2026-12-04 — Stage 6.1 UI Foundation CODE-COMPLETE (owner acceptance required)
+
+**Scope:** MyFajr/2esds `feature/stage-6-ui-foundation`; report on MyFajr/TZ main.
+
+- Start HEAD `ae40d7421073118a7aa5487ba9c13e420c658292` → final HEAD `884faf14fede3b23e827ec6748ce0c0f15ab7395`.
+- Prettier clean shared-ui; blocking format CI step; dialog focuses close control after showModal; DOM/lifecycle tests (98 total unit tests); acceptance record `docs/phase-6/ui-foundation-acceptance.md`.
+- Local `npm run check` PASS; CI #137 SUCCESS: https://github.com/MyFajr/2esds/actions/runs/47215024235
+- Completion report: [GROK_STAGE_6_1_COMPLETION_REPORT.md](STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_1_COMPLETION_REPORT.md)
+- Runtime/device QA and performance still NOT VERIFIED / NOT MEASURED. Stage 6.2 not started. No PR merge. Stage 7 not started. ADR-002 remains PROPOSED.
