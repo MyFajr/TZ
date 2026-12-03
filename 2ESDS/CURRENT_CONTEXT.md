@@ -378,3 +378,13 @@ CI: https://github.com/MyFajr/2esds/actions/runs/47042065304
 **G-10 — ACCEPTED:** UI/use cases зависят от typed repository ports. Composition root выбирает адаптер и capability profile явно. Fixture-backed in-memory adapter — только dev/test, с тем же contract suite, что production adapter; production fallback на память запрещён. До Stage 7 acceptance production write capabilities выключены. Storage errors типизированы, silent fallback запрещён. Stage 7 добавляет durable adapter за теми же ports; physical storage/migrations/recovery остаются в Stage 7 ADR. Никаких записей в пользовательские данные на Stage 5/6.
 
 **Stage gates не изменены:** это решения по дизайну, не приёмка Stage 5 и не разрешение начинать Stage 6/7. ADR-002 и запрет production parser сохраняются.
+
+### 9.14. Финальная синхронизация G-01/G-09/G-10 — 3 декабря 2026
+
+- G-01: снят прежний BLOCKED-текст в контракте 5.7 и аудите 5.8; отмечено решение владельца об independent Palette/Background apply/unapply.
+- G-09: спецификация, command placement и per-action records согласованы: canonical `action.trash.open`, deprecated alias `action.library.open.trash`, один handler.
+- G-10: спецификация и контракты согласованы на typed repository ports, composition-root adapter selection, shared contract suite, test-only in-memory adapter и production write gate до Stage 7.
+- В 5.7 исправлена оставшаяся устаревшая строка с per-payload cap 15 MiB; отдельный cap не действует.
+- Контрольное чтение GitHub подтвердило изменения в 5.7, 5.8, 5.6, action records, root spec и README.
+- Архитектурные решения приняты; Stage 5 всё ещё не принят целиком. Stage 6/7 не начинались. Исходники, ветки разработки, PR, пользовательские файлы, `data.json` и настройки Obsidian не изменялись.
+
