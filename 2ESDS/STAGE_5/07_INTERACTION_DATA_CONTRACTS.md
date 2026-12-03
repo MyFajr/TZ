@@ -394,3 +394,74 @@ Specific message keys are UX-layer identifiers; never surface only raw code. Err
 | Storage adapter physical design | Stage7 ADR based on mobile-safe Obsidian API and rollback needs | OPEN |
 | Runtime capability limit mismatch 8 vs 6 | reconcile adapter-specific vs shared limits | OPEN / source mismatch verified |
 
+
+
+## 15. Современные Obsidian / TypeScript implementation notes
+
+Эти правила подготовлены для последующих implementation stages; они не являются разрешением писать Stage6/7 код сейчас.
+
+### 15.1. Obsidian lifecycle ownership
+
+- Main app view should be a plugin-owned ItemView (or an equivalent Obsidian-native view) with explicit open/close lifecycle.
+- A view owns child UI components, render subscriptions, event listeners and preview resources. Close/unload must dispose all owned resources.
+- Register plugin/workspace/DOM listeners through Obsidian Component lifecycle helpers (registerEvent, registerDomEvent, registerInterval) or explicitly dispose them on close.
+- A Modal/Popover owns its temporary listeners and must not leave global keydown/resize handlers attached after close.
+- Expensive UI initialization or indexing does not belong in plugin onload; defer noncritical setup until layout is ready and make it incremental.
+- Keep main.ts thin; register views/commands in composition root; feature-specific UI belongs in features; reusable shared UI belongs in ui only when it is genuinely shared.
+- Use Obsidian's native DOM and component APIs first. A framework is not a requirement. A React or other framework spike is justified only by measured complexity and must include mount/unmount cleanup, bundle size, mobile compatibility and style isolation.
+
+### 15.2. Android / cross-platform safety
+
+The manifest has isDesktopOnly=false. Future runtime dependencies must therefore work in Obsidian mobile:
+- no unconditional Node.js, Electron, fs or path imports in common plugin/UI paths;
+- no assumptions about FileSystemAdapter or hardcoded .obsidian paths;
+- use Obsidian Platform and Vault APIs when platform-specific handling is needed;
+- gate any desktop-only capability and expose a clear reason if unavailable;
+- check installed Obsidian minimum version before adopting newer APIs;
+- all gestures have an equivalent accessible action path;
+- test width of the plugin pane rather than assuming a full-screen Android window.
+
+### 15.3. CodeMirror boundary — only after ADR-002
+
+ADR-002 remains PROPOSED. Do not write a semantic parser, StateField, decorations or Live Preview semantic UI as part of Stage5.
+
+If ADR-002 is accepted later:
+- use CodeMirror 6's extension system; keep editor state immutable;
+- update state through transactions, not manual mutation of editor DOM;
+- store persistent extension state in StateField and derive view output from it;
+- use ViewPlugin for truly view-specific DOM/lifecycle work and implement update/destroy;
+- represent text styling with Decorations over ranges rather than wrapping/mutating content DOM;
+- keep extension factories deterministic and deduplicate stable extension values;
+- make parsing incremental/error tolerant and protect code spans/blocks and existing Markdown structures as defined by the accepted ADR;
+- test round-trip on Desktop and Android before production enablement.
+
+### 15.4. Search, lists and performance
+
+- Build the list from repository query/page results, not from repeated scans of the whole Vault.
+- Debounce keystrokes, but also use requestRevision/cancellation so stale asynchronous results cannot overwrite current ones.
+- Virtualization is presentation-only; selection/query semantics operate over the full result snapshot.
+- Keep visible cards keyed by stable object ID; update only the affected item after toggle/save.
+- Do not eagerly render every image/sample preview in a large library.
+- Use measured batch sizes and time/memory budgets on target Android devices; never invent performance thresholds.
+- Clear caches on view close or data invalidation; cap caches and expose no unbounded global singleton state.
+
+### 15.5. Storage and reliability design gate
+
+- ADR-001 and AGENTS.md require one storage adapter boundary; UI components never call Plugin.loadData/saveData directly.
+- Stage7 should evaluate the accepted Obsidian plugin-data API and its limits against expected library size, single-file write costs, crash recovery, migration and atomic replacement requirements before choosing physical representation.
+- No new storage dependency, IndexedDB scheme, filesystem path or data.json layout should be selected by Stage5 assumptions.
+- Any proposed new persisted field must be in a schema with version, safe defaults, migration plan, backups and recovery tests.
+- No modification to existing data.json or user data is part of this design task.
+
+### 15.6. Official technical references
+
+- [Obsidian mobile development](https://docs.obsidian.md/Plugins/Getting%20started/Mobile%20development)
+- [Obsidian plugin self-critique checklist](https://docs.obsidian.md/oo/plugin)
+- [Obsidian lifecycle management](https://docs.obsidian.md/plugins/guides/lifecycle-management)
+- [Obsidian Editor extensions](https://docs.obsidian.md/Plugins/Editor/Editor%20extensions)
+- [CodeMirror 6 System Guide](https://codemirror.net/docs/guide/)
+- [CodeMirror 6 Reference](https://codemirror.net/docs/ref/)
+- [Android adaptive layout and window size classes](https://developer.android.com/develop/ui/views/layout/use-window-size-classes)
+- [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
+
+These references guide design and future verification. They do not prove that the corresponding code has been implemented or tested in 2ESDS.
