@@ -42,7 +42,7 @@
 5. Расчёт исходных UI HEX показал, что #777782 недостаточно контрастен как normal text на части поверхностей, а исходные outline tokens слишком слабые как единственная граница контрола. Предложены #8A8A94 для muted text и #7A7A86 для non-text boundaries; owner approval требуется.
 6. 121 строковый Action ID присутствует в canonical registry и per-action records; найдено дублирование семантики Trash между двумя разными ID (G-09), поэтому предложен alias, не отдельный handler.
 7. Отдельный 15 MiB payload cap снят из действующей ZIP policy; сохранены лимиты 50 MiB на ZIP, 150 MiB распакованного бюджета, 10 000 entries и глубина 3.
-8. Stage 6 до Stage 7 persistence ограничен test-only in-memory adapter; production writes disabled until Stage 7 (G-10).
+8. G-09/G-10 решения владельца приняты: Trash alias разрешается до dispatch; typed repository ports и composition-root adapters, in-memory только dev/test, production writes gated до Stage 7.
 9. ZIP library и реальные CPU/time/memory budgets не выбраны без device measurements.
 
 ## Принципы и ограничения
@@ -67,7 +67,7 @@
 ## Что реально проверено
 
 - Readback of canonical context/spec and all 9 Stage 5 Markdown substage files.
-- 121 unique Action ID strings in the canonical registry and 121 unique per-action records; component placement table now contains all 121 rows. Duplicate Trash semantics remain an owner decision (G-09).
+- 121 unique Action ID strings in canonical/per-action/component records. Duplicate Trash semantics resolved by canonical ID + deprecated alias (G-09); no IDs renamed or removed.
 - 35 checklist IDs A1–F5 are present exactly once.
 - 21 screen/state entries and five SVG references are present.
 - WCAG relative-luminance contrast calculations were independently repeated for the initial surface/text tokens.
@@ -76,4 +76,4 @@
 
 ## Следующий шаг
 
-Owner review: resolve G-01 (independent Apply/Unapply), G-09 (one Trash command ID + alias policy), G-10 (test-only adapter and persistence gate), then review AMOLED tokens, Medium layout, global search scope and per-action records. Stage 5 acceptance remains exclusively an owner decision.
+Owner review: G-01 (independent Palette/Background Apply/Unapply), G-09 (canonical Trash ID + compatibility alias) and G-10 (typed repository ports + adapter boundary) are resolved. Review remaining visual/UX proposals and per-action records. Stage 5 acceptance remains exclusively an owner decision.
