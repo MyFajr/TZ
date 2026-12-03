@@ -462,3 +462,29 @@ CI: https://github.com/MyFajr/2esds/actions/runs/47042065304
 - Контрольное чтение GitHub подтвердило изменения в 5.7, 5.8, 5.6, action records, root spec и README.
 - Архитектурные решения приняты; Stage 5 всё ещё не принят целиком. Stage 6/7 не начинались. Исходники, ветки разработки, PR, пользовательские файлы, `data.json` и настройки Obsidian не изменялись.
 
+
+
+### 9.16. Автономное продолжение Grok после closeout Stage 5 — 3 декабря 2026
+
+**Статус:** протокол автономного продолжения опубликован; Grok подготовил decision packet и остановил содержательную работу на owner/device/permission gate. Stage 5 по-прежнему **OWNER ACCEPTED: NO**. Stage 6/7 не начинались.
+
+**Подтверждённые материалы на audit branch `audit/grok-stage-5-deep-verification`:**
+- [31 — Autonomous continuation protocol](https://github.com/MyFajr/TZ/blob/audit/grok-stage-5-deep-verification/2ESDS/EXTERNAL_AUDIT/GROK/STAGE_5/31_AUTONOMOUS_CONTINUATION_PROTOCOL.md) — commit `52fc0cdcba2c37f8dcf4c36fd2a5086750f85bf2`; readback проверен. Требует после любого нового результата самостоятельно проверить источник, классифицировать открытые gates, выполнить полезные разрешённые шаги, опубликовать отчёт, перечитать его с GitHub и продолжить без ожидания следующего номера задания. Не обещает фонового выполнения вне активной сессии.
+- [32 — Owner decision packet](https://github.com/MyFajr/TZ/blob/audit/grok-stage-5-deep-verification/2ESDS/EXTERNAL_AUDIT/GROK/STAGE_5/32_OWNER_DECISION_PACKET.md) — компактный шаблон D1 Stage 5, D2 G-11, D3 patches A–D и отдельной авторизации Stage 6.
+- [33 — Protocol 31 checkpoint](https://github.com/MyFajr/TZ/blob/audit/grok-stage-5-deep-verification/2ESDS/EXTERNAL_AUDIT/GROK/STAGE_5/33_PROTOCOL31_CHECKPOINT.md) — фиксирует, что независимой существенной работы без новых решений/доказательств/разрешений не осталось.
+- Публикация отчётов 32 и 33 подтверждена commit `5e06e46d04768393b17dd9ed5ef271188d62fb7e`; commit metadata и оба файла прочитаны с GitHub.
+- [34 — Resume-on-result instruction and GitHub report delivery](https://github.com/MyFajr/TZ/blob/audit/grok-stage-5-deep-verification/2ESDS/EXTERNAL_AUDIT/GROK/STAGE_5/34_RESUME_ON_RESULT_AND_REPORT_DELIVERY.md) — дополнительное уточнение: при любом новом D1/D2/D3, permission, ADR-002 решении, device evidence или другой релевантной информации Grok немедленно продолжает разрешённую работу; каждый существенный результат публикует отдельным отчётом и возвращает владельцу ссылку + полный commit SHA. Commit `4f9af73085898d763feeca2b3d629800061d70d8`; readback файла и commit metadata проверены.
+
+**Текущие gates — без изменения:**
+- D1 — Stage 5 ACCEPT / ACCEPT WITH CONDITIONS / REJECT / DEFER: решение владельца ещё не получено.
+- D2 — G-11: решение владельца ещё не получено.
+- D3 — выбор patches A–D и отдельное разрешение на изменение канонических документов: не предоставлены.
+- Desktop/Android Runtime QA: нужны реальные устройства и проверяемые доказательства; статус NOT VERIFIED.
+- ADR-002 остаётся PROPOSED.
+- Stage 6/7, production parser, изменения кода, PR и merge не разрешены этим протоколом.
+
+**Следующее действие владельца:** ответить по D1/D2/D3 из отчёта 32 либо предоставить новые QA-доказательства/точечное разрешение. При поступлении любого такого результата Grok обязан продолжить по протоколам 31 и 34, не требуя нового задания с номером.
+
+**Предел рекурсии:** это автономное продолжение в активной сессии/при поступлении нового материала, а не постоянно работающий фоновый агент. Если все дальнейшие шаги требуют решения владельца, устройства или разрешения, Grok должен оставаться на паузе и не создавать повторные пустые отчёты.
+
+**Что проверено при этой записи:** свежий readback `CURRENT_CONTEXT.md` и `CONTEXT_CHANGELOG.md` с `main`; readback task #34 и его commit metadata; commit metadata для публикации отчётов 32–33. Не запускались build/tests, plugin runtime, Desktop/Android QA или performance measurements. Код, development branches, PR, `data.json`, пользовательские файлы и Obsidian settings не менялись.
