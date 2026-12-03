@@ -156,7 +156,7 @@ No heavy DI container, separate service microservices, or plugin-within-plugin e
 | Action ID | Label | Placement | Availability |
 |---|---|---|---|
 | action.trash.open | Корзина | Menu | Stage 7, hidden |
-| action.library.open.trash | Открыть Trash (alias candidate → action.trash.open; not a separate handler until G-09 owner decision) | Menu / Trash | Stage 7, hidden / alias pending resolution |
+| action.library.open.trash | Deprecated compatibility alias → action.trash.open; resolved before dispatch | Compatibility metadata only; no separate UI placement | Stage 7, hidden; one canonical handler |
 | action.trash.restore | Восстановить | Trash row | Stage 7 |
 | action.trash.delete-permanently | Удалить навсегда | Trash row overflow | Stage 7, destructive |
 | action.trash.empty | Очистить корзину | Trash toolbar | Stage 7, destructive |
@@ -273,7 +273,7 @@ The 121 row-level icon, label, placement, feedback profile, message outcome mapp
 ## 9. Completeness and audit notes
 
 - Verified normative registry: 121 unique stable Action IDs.
-- **G-09:** `action.trash.open` and `action.library.open.trash` describe the same «Открыть Trash» operation. The second row is recorded for traceability only; proposed canonical ID is `action.trash.open`, while `action.library.open.trash` remains an alias candidate. Do not register two independent handlers until the owner confirms the mapping.
+- **G-09 RESOLVED:** `action.trash.open` is canonical; `action.library.open.trash` is a deprecated compatibility alias resolved before dispatch. One command registration/handler only; no separate alias placement, telemetry or capability. Both IDs remain traceable; neither is renamed/deleted.
 - The full icon, accessible name, exact placement, per-state availability reason, and message-key record is a proposed Stage 5 deliverable above. Existing 25.1 registry defines ID and shared profile but does not yet contain complete per-action visual fields.
 - This document supplies surface mappings and record contract; owner should specifically review the proposed icon and message-key convention before coding.
 - No Action ID has been renamed, deleted, repurposed or merged.
