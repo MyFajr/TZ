@@ -160,3 +160,18 @@ Repository: [MyFajr/2esds](https://github.com/MyFajr/2esds). Default branch repo
 
 **Stage 6 plan commit:** `3a8a8daa8a329d0001299316b0cbd5cfcff26a18`  
 **CURRENT_CONTEXT update commit:** `615a4665d92b38c7bb129103cacfb825dfef1d38`
+
+
+## 2026-12-03 — Подробное ТЗ Stage 6 опубликовано
+
+**Scope:** documentation-only update in MyFajr/TZ, branch main.
+
+- Подготовлен подробный комплект Stage 6 в `2ESDS/STAGE_6/SPECIFICATION/`: governance, architecture, shared contracts, 6.1–6.7, AI execution protocol and research register.
+- `STAGE_6/README.md` обновлён как единая навигационная точка.
+- Исходный обзорный план 1.0 сохранён без изменений как `STAGE_6/PLAN_V1.md`.
+- Сохранены нормативные Stage 5 решения, seven substage structure, P0/P1/P2 and §36 acceptance mapping. Stage 7 boundaries and ADR-002 gate remain intact.
+- Внешние источники включены в research register; prompt execution recommendations отделены от гарантий платформы.
+- Stage 6 implementation remains NOT AUTHORIZED. Stage 7 NOT STARTED.
+- No plugin source, development branches, PR, merge, build config, tests, data.json, user files or Obsidian settings changed. No build/test/device QA was run.
+
+**Files:** 13 detailed specification documents + updated Stage 6 index + archived PLAN_V1 + updated CURRENT_CONTEXT and this changelog.
