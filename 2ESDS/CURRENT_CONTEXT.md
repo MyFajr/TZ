@@ -19,7 +19,7 @@
 - **Stage 5:** владелец принял пакет **ACCEPT WITH CONDITIONS** (3 декабря 2026). Условия и решения внесены в четыре канонических Stage 5 документа на `main`; см. раздел 9.19 и CONTEXT_CHANGELOG.
 - **G-11:** принято G11-C — раздельные surface-specific capabilities, полный исходный Background plan, отдельные Render Plans и диагностика исключённых слоёв.
 - **Device QA:** отложен на финальный QA, NOT VERIFIED; это не блокирует независимую разработку и не может объявляться PASS без фактических проверок.
-- **Stage 6:** подробная спецификация и Wave 0 опубликованы. Ограниченный G-04 spike прошёл CI #116 (typecheck/lint/format/tests/build SUCCESS); техническая рекомендация — ACCEPT WITH CONDITIONS для Vanilla TypeScript + native Obsidian API, ожидается решение владельца. Production UI/Wave 1 не разрешены до отдельного решения. Stage 7 не начат. ADR-002 остаётся PROPOSED.
+- **Stage 6:** подробная спецификация и Wave 0 опубликованы. G-04 OWNER ACCEPTED WITH CONDITIONS: Vanilla TypeScript + native Obsidian API — базовый UI-подход. CI #116 SUCCESS (typecheck/lint/format/tests/build); Android/Desktop runtime QA NOT RUN, accessibility NOT VERIFIED, performance NOT MEASURED. Wave 1 и production UI по-прежнему требуют отдельного явного разрешения. Stage 7 не начат. ADR-002 остаётся PROPOSED.
 - **Автосохранение контекста:** документальный Этап 0. MCP-сервис и полноценный оркестратор ещё не реализованы.
 
 **Правило актуальности:** разделы 9.6–9.18 и датированные append-only дополнения — исторические снимки на дату создания. Для текущего состояния использовать последнюю запись 9.24 и свежие GitHub readback; раздел 9.24 supersedes 9.23 там, где они расходятся. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
@@ -768,3 +768,18 @@ PR #14 metadata reports current Stage 4 HEAD ebe4123ec8003caf8aea5d7c176b6c1a9c9
 - Wave 1 and production Stage 6: NOT STARTED; wait for separate owner decision.
 
 No further work beyond this authorized scope is to be started until the owner reviews the results.
+
+
+## 9.25. Решение владельца по G-04 — 3 декабря 2026
+
+**Статус:** ACCEPTED WITH CONDITIONS.
+
+- Владелец принял рекомендацию G-04: базовый UI-подход Stage 6 — Vanilla TypeScript + native Obsidian API.
+- Архитектурный принцип: минимальные зависимости; модульная, расширяемая структура; UI отделён от application/domain logic и platform adapters; Obsidian API используется через ограниченный platform boundary; чистые TypeScript-модели/use cases остаются тестируемыми без Obsidian runtime.
+- Не добавлять React/Vue или state/DI framework без конкретного измеренного требования, которое нельзя разумно закрыть Vanilla TypeScript + native API.
+- Это решение закрывает owner decision gate G-04, но не объявляет runtime/accessibility/performance проверенными.
+- G-04 spike остаётся изолированным; его нельзя подключать к production entry point на основании этого решения.
+- **Wave 1 и production Stage 6 implementation:** отдельное явное разрешение всё ещё требуется. Stage 7 не начат. ADR-002 остаётся PROPOSED; production parser/CM6 semantic decorations запрещены до принятия ADR.
+- **Проверено в этом чате:** актуальный CURRENT_CONTEXT прочитан из GitHub main; Wave 0 README, G-04 results, Stage 6 README и changelog прочитаны из GitHub main. G-04 CI #116 был подтверждён в предыдущем checkpoint, не перезапускался.
+
+**Следующий шаг:** получить отдельное разрешение на Wave 1; до него разрешены только документальные/проверочные действия, не нарушающие действующие gates.
