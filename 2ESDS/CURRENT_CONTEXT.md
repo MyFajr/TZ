@@ -236,7 +236,9 @@ PR #10 и #14 не слиты. Ничего не сливать без отде�
 - [03_USER_FLOWS.md](STAGE_5/03_USER_FLOWS.md) — commit `6e12f4935e7b8406ff9963e0f49d737e00f8bd18`, blob `a465491fc19b3ea2d49709416950bdaf1dfdcdba`.
 - [07_INTERACTION_DATA_CONTRACTS.md](STAGE_5/07_INTERACTION_DATA_CONTRACTS.md) — commit `d6b056c7b1f8d430c99be3db0f8ac5b11fa80bb4`, blob `e4f1555c274b0f8b47b2b6431256cb59c21e2e62`.
 
-Подготовительная ветка `docs/stage-5-owner-decisions-2026-12-03` сохранена как отдельная история: 6 commits ahead / 0 behind от прежнего main snapshot; её четыре файла теперь совпадают с canonical main. PR не создавался и не сливался.
+Подготовительная ветка `docs/stage-5-owner-decisions-2026-12-03` сохранена как отдельная история. После переноса тех же четырёх содержимых файлов на canonical `main` истории веток разошлись (по 6 commits от общей точки), но blob SHA всех четырёх файлов совпадают. PR не создавался и не сливался.
+
+**Запись события:** [CONTEXT_CHANGELOG.md](CONTEXT_CHANGELOG.md), commit `44692f8a62a0fd6fbaf4e451c9a6d536e067b722`, blob `95264bbef45e157ca4bfd0cddd2d4d9226e9551c`.
 
 #### Свежая проверка plugin repository
 
