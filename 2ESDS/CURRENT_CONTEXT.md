@@ -10,7 +10,7 @@
 
 ## 1. Краткое состояние
 
-2ESDS — Obsidian-плагин English Study Design Studio. Основные текущие ветки разработки — Stage 2 (семантические классы) и Stage 4 (rendering engine). Stage 2 синхронизирован в Stage 4 обычным двухродительским merge-коммитом `ca156a79a0dc54c341814a851a4b5641eb9d5b93`. PR #10 и PR #14 остаются открытыми; PR #14 — Draft. Stage 4 всё ещё требует runtime QA на Obsidian Desktop/Android и реальных performance measurements.
+2ESDS — Obsidian-плагин English Study Design Studio. Stage 2 синхронизирован в Stage 4 обычным двухродительским merge-коммитом `ca156a79a0dc54c341814a851a4b5641eb9d5b93`. PR #10 и PR #14 остаются открытыми; PR #14 — Draft. Stage 4 **не принята**: основные автоматические проверки сборки выполняются, но npm run check сейчас FAIL из-за Prettier drift в 44 файлах. По отчёту Grok, typecheck, lint, 80 тестов и build проходят; подробности и ограничения проверки указаны в разделе 6. Runtime QA (Reading View, Live Preview, Android) владелец отложил до завершения согласованных этапов сборки; сейчас не запускать.
 
 Параллельно начат документальный Этап 0 системы автосохранения контекста ИИ: спецификация опубликована, ChatGPT Project создан владельцем, `CURRENT_CONTEXT.md` и инструкции добавлены в проект. MCP-сервис пока не реализован.
 
@@ -66,13 +66,40 @@ CI:
 
 Реализованы основные модули: validators, Render Plan, Palette Engine, Background Engine, Effect Runtime, Reading View integration, Live Preview adapter scaffold, lifecycle/cleanup, automated tests и документация. Stage 4 синхронизирован со Stage 2; merge-коммит и CI #104 SUCCESS зафиксированы в разделе 4.
 
-Остаётся:
-- синхронизация с Stage 2;
-- целевые интеграционные проверки;
-- завершение Reading View / Live Preview в рамках утверждённого контракта;
-- runtime QA на Obsidian Desktop и Android;
-- реальные performance measurements (до измерений статус NOT MEASURED);
-- доказательный acceptance report.
+### 6.1. Сборка и качество — отчёт Grok от 3 декабря 2026 (REPORTED)
+
+Проверенная Grok среда: чистый clone ветки feature/phase-4-rendering-engine, HEAD ca156a79a0dc54c341814a851a4b5641eb9d5b93; рабочая копия, по его отчёту, чистая.
+
+| Проверка | Результат по отчёту Grok |
+|---|---|
+| Typecheck (tsc --noEmit) | PASS |
+| Lint | PASS, 0 errors, 2 warnings (obsidianmd/prefer-instanceof) |
+| Format check | **FAIL — 44 файла** |
+| Tests | PASS — 9 файлов, 80 тестов |
+| Build | PASS |
+| Полный npm run check | **FAIL** из-за format:check |
+
+Причина format failure по анализу Grok: накопленный formatting drift относительно текущей конфигурации Prettier (useTabs: true, tabWidth: 4, printWidth: 100): JSON fixtures с пробелами, переносы import/export в TS/JS и форматирование Markdown-таблиц. Grok сообщает, что конфигурация Prettier и команда format:check корректны, а синхронизация Stage 2 → Stage 4 не создала этот drift. Однако его ответ не содержит отдельной доказательной атрибуции причины и истории для каждого из 44 файлов; это остаётся предметом следующей проверки.
+
+**Список файлов, на которых Grok сообщил о провале (44):**
+
+- Документация (14): docs/architecture/decisions/002-semantic-markup-format.md; docs/phase-2/baseline.md; docs/phase-2/combination-matrix.md; docs/phase-2/semantic-catalog.md; docs/phase-2/WORKLOG.md; docs/phase-4/acceptance-report.md; docs/phase-4/background-scope-spike.md; docs/phase-4/baseline.md; docs/phase-4/contract-traceability.md; docs/phase-4/owner-decisions.md; docs/phase-4/performance.md; docs/phase-4/testing.md; docs/phase-4/WORKLOG.md; docs/testing/strategy.md.
+- Scripts (1): scripts/eslint-annotations.mjs.
+- Исходники (16): src/core/background/engine.ts; src/core/background/validate.ts; src/core/effects/index.ts; src/core/effects/runtime.ts; src/core/palette/engine.ts; src/core/palette/index.ts; src/core/palette/validate.ts; src/core/semantic-classes/registry.ts; src/core/semantic-classes/rules.ts; src/core/visualization/apply.ts; src/core/visualization/build-render-plan.ts; src/core/visualization/index.ts; src/core/visualization/stylesheet.ts; src/core/visualization/types.ts; src/platform/obsidian/live-preview/live-preview-adapter.ts; src/platform/obsidian/reading-view/reading-view-adapter.ts.
+- Тесты и fixtures (13): tests/contrast-structural.test.ts; tests/engines-and-session.test.ts; tests/render-plan.test.ts; tests/unit/semantic-classes/combination-rules.test.ts; tests/unit/semantic-classes/validation.test.ts; tests/fixtures/backgrounds/invalid-raw-css.json; tests/fixtures/backgrounds/valid-background-multi-layer.json; tests/fixtures/effects/invalid-unknown-provider.json; tests/fixtures/effects/valid-third-party-provider-mesh.json; tests/fixtures/palettes/legacy-palette-v1-with-background.json; tests/fixtures/palettes/migrated-palette-v2.json; tests/fixtures/palettes/valid-palette-v2-minimal.json; tests/fixtures/palettes/valid-palette-v2-stage2-ids.json.
+
+A1 performance: Grok предоставил отчёт о двух независимых прогонах (warmup 50, 200 измерений) на Ubuntu 24.04.4, Node 24.15.0, 2 vCPU / 1.2 GiB RAM, на Stage 4 HEAD выше. Во втором прогоне p50/p95, ms: validatePaletteV2 0.0147/0.0230; validateBackgroundV1 0.0076/0.0137; buildRenderPlan 0.0109/0.0247; buildScopedStylesheet 0.0295/0.0730. Использованы fixtures с 30 semantic roles и background из 4 layers. **Статус: REPORTED, не воспроизведено ассистентом и не измерено на устройстве пользователя.** Не выдавать эти числа за Android/Desktop runtime performance.
+
+Build output по отчёту Grok: main.js 124237 bytes; manifest version 0.1.0, minAppVersion 1.5.0, isDesktopOnly false; отдельный styles.css не создаётся, CSS инжектируется runtime.
+
+**Известные ограничения реализации:** Live Preview adapter пока scaffold; createLivePreviewExtensions() возвращает пустой массив. StylingController создаётся при загрузке, но по аудиту не найден завершённый пользовательский механизм выбора/активации реальных Palette и Background; UI и storage не реализованы в Stage 4. Следовательно, успешная сборка не равна готовому end-to-end пользовательскому сценарию.
+
+### 6.2. Следующий шаг и ограничения
+
+- Не запускать Reading View, Live Preview или Android Runtime QA сейчас. Владелец прямо отложил эти проверки до завершения согласованных этапов сборки.
+- Не начинать Stage 5–7 до приёмки текущих этапов.
+- Следующая задача Grok: дополнить анализ format:check точной пофайловой атрибуцией всех 44 файлов и доказать в изолированной временной копии, что предложенный Prettier diff является только форматированием. Не изменять рабочую ветку, файлы, конфигурацию, lockfile, PR или коммиты.
+- После получения этого отчёта владелец решает, разрешать ли отдельный formatting-only commit. До такого разрешения не запускать prettier --write с записью в рабочую ветку.
 
 Не повторять полный аудит уже реализованных модулей без нового основания.
 
