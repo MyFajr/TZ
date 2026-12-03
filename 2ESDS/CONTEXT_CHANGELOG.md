@@ -175,3 +175,18 @@ Repository: [MyFajr/2esds](https://github.com/MyFajr/2esds). Default branch repo
 - No plugin source, development branches, PR, merge, build config, tests, data.json, user files or Obsidian settings changed. No build/test/device QA was run.
 
 **Files:** 13 detailed specification documents + updated Stage 6 index + archived PLAN_V1 + updated CURRENT_CONTEXT and this changelog.
+
+
+### Publication receipts and verification
+
+- Stage 6 detailed specification index: `SPECIFICATION/README.md` — commit `367e96c69e9556fe2da2bb2ff0963e24e12f70b6`.
+- Governance: `00_SCOPE_AND_GOVERNANCE.md` — initial commit `6fadd7c4ae839f5f306c10c7d56cb79c2ae73c8f`; relative-source-link correction commit `0acd99f5a9d45c2231d1b82c2e4c968d09da9271`.
+- Architecture: `01_ARCHITECTURE_AND_BOUNDARIES.md` — `05078490b7daaa17fbd6868f80bc26d8187e3f6a`.
+- Shared contracts: `02_SHARED_CONTRACTS_AND_CAPABILITIES.md` — `4e4fa58142a07a1bcdb1a27c57f8ae53e8783f06`.
+- Substages: 6.1 `8ce9bc956173cc898fe1aca5e343bcf9d38d6dba`; 6.2 `8647f541e428ff37df861cea68ed8e03e79c535e`; 6.3 `b2009feb622fd5e6a98e000630d4d27506d7c69f`; 6.4 `33fbad03a089368b547a249c66627ade1023668d`; 6.5 `c26ebd8297d3a453102b0690d358cf25078d5618`; 6.6 `c04e4812220c9a88777c3c8894f8bd5f0d7a0a94`; 6.7 `504b88aa56c09c752caef43855e023c2d85b4e53`.
+- AI execution protocol: `09_AI_EXECUTION_PROTOCOL.md` — `d1ddff82734b5fdf7203d63231747dcb8206a490`.
+- Research register: `10_RESEARCH_AND_DECISIONS.md` — `40766c304a526986cd9ebb8a5088069ea6caf15c`.
+- Original plan preserved as `PLAN_V1.md` without content changes — commit `11567cbb5106ec24075491787e26ed58b0923149`.
+- Stage 6 root README converted to index — commit `b9691015347611fd4520955f924471f44530c40f`.
+- CURRENT_CONTEXT version 1.4 update — commit `eaae8e6ac5b55f1cd14ad7406e4a3819af26742c`; blob SHA `3970764bf35e97eff5eceef79415020bb73a7336`.
+- Readback: all 13 files in SPECIFICATION directory listed on GitHub; root index, spec index, governance links, CURRENT_CONTEXT and this changelog fetched back. Stage 5 source directory and root specification paths confirmed present. Relative links corrected and re-read. No source code or runtime tests were touched.
