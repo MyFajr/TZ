@@ -690,7 +690,7 @@ PR #10 и #14 не слиты. Ничего не сливать без отде�
 
 ### Полученный отчёт Grok
 
-- Полный сохранённый отчёт: [Grok preparation report — 2026-12-03](https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_6/EXTERNAL_AUDIT/GROK_PREPARATION_REPORT_2026-12-03.md).
+- Структурированная запись по содержанию отчёта (не дословная стенограмма): [Grok preparation report — 2026-12-03](https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_6/EXTERNAL_AUDIT/GROK_PREPARATION_REPORT_2026-12-03.md).
 - Отчёт заявляет read-only аудит ветки `feature/phase-4-rendering-engine`, карту `src/main.ts → app/lifecycle → core → features/styling → platform`, gap-анализ, перечень отсутствующих UI/application компонентов и пять execution waves.
 - По словам Grok, исходники, ветки, PR, зависимости, тесты, `data.json` и пользовательские файлы не менялись; Wave 0 и G-04 spike не запускались.
 - Эти сведения сохранены как REPORTED, поскольку полный независимый аудит кода/PR/веток в рамках этого checkpoint не выполнялся. Текущий GitHub readback в этой сессии относился к документации репозитория TZ.
