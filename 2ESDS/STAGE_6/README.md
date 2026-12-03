@@ -67,5 +67,17 @@ README — входная карта, а не место для дублиров
 - Wave 0 documentation is complete: §36 traceability, dependency-aware ledger, G-04 plan/results, architecture-check design and risk register are published in WAVE_0/.
 - G-04 disposable branch was created from Stage 4 HEAD ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec. Source diff is limited to four files under src/spikes/g04 and tests/spikes/g04. CI #116 on the tested source state completed SUCCESS: typecheck, lint, format, tests and build all passed. A later branch commit only updated the spike README evidence note. Owner decision: ACCEPT WITH CONDITIONS for Vanilla TypeScript + native Obsidian API.
 - Android/Desktop runtime QA was not performed. Accessibility runtime is NOT VERIFIED; performance is NOT MEASURED.
-- Wave 1 and production Stage 6 implementation have not started and require a separate owner decision. Stage 7 remains NOT STARTED; ADR-002 remains PROPOSED.
+- Wave 1 is IN PROGRESS. Initial 6.1 UI Foundation package is on feature/stage-6-ui-foundation; CI #136 SUCCESS. Runtime/device QA remains NOT VERIFIED; performance NOT MEASURED. Stage 7 remains NOT STARTED; ADR-002 remains PROPOSED.
 - Следующий шаг: Wave 1 remains gated; begin only after a separate explicit owner authorization. Do not infer this authorization solely from G-04 technology acceptance.
+
+
+## Wave 1 execution checkpoint — 2026-12-03
+
+- Owner accepted G-04 and separately authorized Wave 1 with the instruction to proceed.
+- Branch: https://github.com/MyFajr/2esds/tree/feature/stage-6-ui-foundation, based on Stage 4 HEAD ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec.
+- Current branch head: ae40d7421073118a7aa5487ba9c13e420c658292; compare 17 ahead / 0 behind; six new files.
+- 6.1 foundation package: tokens, scoped styles, native UI primitives, accessible-name/description contracts and lifecycle cleanup tests.
+- CI #136 SUCCESS: typecheck, lint, format, unit tests, build.
+- No icons (G-07 still open), no production entry wiring, no dependency/build config changes, no PR, no merge.
+- Runtime/device QA NOT VERIFIED; performance NOT MEASURED.
+- Next: complete remaining 6.1 accessibility/responsive shell contracts and tests, then continue dependency-ordered Stage 6 work.
