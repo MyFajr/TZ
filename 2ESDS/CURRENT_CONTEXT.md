@@ -1,6 +1,6 @@
 # 2ESDS — CURRENT_CONTEXT
 
-**Версия формата:** 1.3  
+**Версия формата:** 1.4  
 **Обновлено:** 3 декабря 2026  
 **Последняя проверка GitHub:** 3 декабря 2026  
 **Назначение:** единственная краткая точка входа для нового чата по проекту 2ESDS.  
@@ -650,3 +650,23 @@ PR #10 и #14 не слиты. Ничего не сливать без отде�
 - Не изменялись исходники плагина, development branches, PR, сборки, tests, data.json, пользовательские файлы или настройки Obsidian. Build/test/device QA не выполнялись.
 - Stage 7 остаётся NOT STARTED. ADR-002 остаётся PROPOSED; parser/CM6 semantic decorations не входят в Stage 6.
 - **Следующий шаг:** review владельцем Stage 6 plan. После принятия плана и отдельного разрешения на реализацию — Wave 0, инвентаризация реального plugin tree и ограниченный G-04 UI spike. До этого код не менять.
+
+
+## 9.22. Подробное техническое задание Stage 6 опубликовано — 3 декабря 2026
+
+**Статус:** подробная спецификация Stage 6 опубликована в GitHub; OWNER REVIEW. Кодовая реализация НЕ РАЗРЕШЕНА этим документальным запросом.
+
+- Создан комплект `2ESDS/STAGE_6/SPECIFICATION/`: общий scope/governance, architecture boundaries, shared contracts/capabilities, подробные требования для 6.1–6.7, AI execution protocol и research/decision register.
+- `STAGE_6/README.md` теперь является входной картой и ссылками на подробное ТЗ. Предыдущий план 1.0 сохранён без изменений в `STAGE_6/PLAN_V1.md`.
+- Сохранены семь подэтапов 6.1–6.7 и все нормативные Stage 5 decisions: ADR-001, G-01, G-09, G-10, G-11, 121 Action IDs, 13 feedback profiles, pageSize 50, P0/P1/P2 и §36 acceptance.
+- Добавлены требования к architecture/import-boundary checks, Capability Map, reusable repository contract suite, stale async response protection, cache invalidation, G-11 conformance, evidence ledger, focus/keyboard/screen-reader testing и измерению реальной интерактивной производительности.
+- Добавлен протокол ИИ-исполнителя: dependency-aware waves, параллелизм только независимых операций, точечное чтение источников, единый task ledger, checkpoint/readback, продолжение всех разрешённых задач и стоп только на конкретных owner gates/блокерах. Он не обещает бесконечное выполнение, обход лимитов контекста или фоновые действия.
+- Stage 7 остаётся отдельным этапом. Storage engine, ZIP library, UI framework, state library и performance budgets не выбраны без измерений и отдельного решения.
+- Внешнее исследование использовало официальные материалы OpenAI prompting, Anthropic prompting/long-horizon workflows, Google prompt design, Obsidian lifecycle, TypeScript Project References, WCAG 2.2, WAI-ARIA APG, MDN INP и OWASP File Upload guidance. Выводы и применимость указаны в SPECIFICATION/10.
+- Все 13 новых файлов спецификации созданы; исходный план сохранён; README обновлён. GitHub readback и link/heading consistency checks выполняются в рамках текущей публикации и фиксируются в итоговом сообщении.
+- Не изменялись plugin source, development branches, PR, build config, tests, data.json, пользовательские файлы или настройки Obsidian. Build/test/device QA не выполнялись.
+- G-04 остаётся OPEN до ограниченного spike; G-07 требует review icon/action records; G-08 runtime/accessibility/performance остаются NOT VERIFIED / NOT MEASURED. ADR-002 остаётся PROPOSED.
+- **Следующий шаг:** review владельцем подробного Stage 6 ТЗ. Реализация начнётся только после отдельного явного разрешения.
+
+**Stage 6 detailed specification:** [STAGE_6/SPECIFICATION/README.md](STAGE_6/SPECIFICATION/README.md)  
+**Stage 6 index:** [STAGE_6/README.md](STAGE_6/README.md)
