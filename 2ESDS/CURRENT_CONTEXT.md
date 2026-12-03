@@ -238,7 +238,7 @@ PR #10 и #14 не слиты. Ничего не сливать без отде�
 
 Подготовительная ветка `docs/stage-5-owner-decisions-2026-12-03` сохранена как отдельная история. После переноса тех же четырёх содержимых файлов на canonical `main` истории веток разошлись (по 6 commits от общей точки), но blob SHA всех четырёх файлов совпадают. PR не создавался и не сливался.
 
-**Запись события:** [CONTEXT_CHANGELOG.md](CONTEXT_CHANGELOG.md), commit `44692f8a62a0fd6fbaf4e451c9a6d536e067b722`, blob `95264bbef45e157ca4bfd0cddd2d4d9226e9551c`.
+**Запись события:** [CONTEXT_CHANGELOG.md](CONTEXT_CHANGELOG.md), последняя запись от 3 декабря 2026.
 
 #### Свежая проверка plugin repository
 
