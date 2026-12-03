@@ -221,6 +221,42 @@ Preview:
 - does not mutate notes or current applied state unless Apply is explicitly invoked;
 - uses a snapshot of draft and selected context to avoid racing changes.
 
+### 6.1. G-11 — per-surface Background render capabilities (owner decision: G11-C)
+
+**Accepted design:** retain one complete Background layer plan in the session/domain state; do not destructively truncate the stored object to satisfy a particular surface. Each rendering adapter resolves its own `AdapterCapabilities` and produces its own deterministic `RenderPlan`.
+
+Illustrative contract (not an implementation or a change to the Background schema):
+
+~~~ts
+type RenderSurface = "reading-view" | "live-preview";
+
+type AdapterCapabilities = {
+  surface: RenderSurface;
+  maxBackgroundLayers: number;
+  supportedEffects: readonly string[];
+};
+
+type OmittedLayerDiagnostic = {
+  layerId: string;
+  reason: "layer-limit" | "unsupported-effect";
+};
+
+type RenderPlan = {
+  surface: RenderSurface;
+  renderedLayerIds: readonly string[];
+  omittedLayers: readonly OmittedLayerDiagnostic[];
+};
+~~~
+
+- Capability values are supplied by the adapter/capability profile, not hardcoded in shared UI or inferred from the active theme.
+- Current source evidence is Reading View/controller = 8 and Live Preview = 6. Keep these as distinct surface-specific values unless measured evidence and an explicit later decision justify changing them; they are not universal performance guarantees.
+- The complete source plan remains available for another surface. Clipping is deterministic and occurs in the adapter's Render Plan only.
+- Every omitted layer is diagnosable by stable layer ID and reason; never silently drop a layer.
+- Do not claim identical visual output when surface capabilities differ. Do not raise a cap above schema/engine constraints.
+- Conformance tests must cover the same fixture on both surfaces, expected rendered layer IDs, omitted-layer diagnostics and preservation of the full source plan.
+
+This decision resolves the design mismatch (G-02/G-11) without forcing a single global cap. Runtime behavior and performance remain unverified until implementation and final QA.
+
 ## 7. Category / Favorite / Recent contracts
 
 Category:
@@ -262,6 +298,9 @@ Recent/activity:
 - Filters combine conjunctively unless a future version explicitly defines otherwise.
 - Filter chips mirror applied filters; resetting filters does not clear query.
 - Cursor pagination has deterministic tie-break ordering.
+- Default page size is **50** records for the library grid/list.
+- The initial request size and subsequent page size are governed by a centralized pagination policy/capability profile for the active use case and surface; UI controls cannot bypass the policy or request arbitrary unbounded pages.
+- Candidate profiles of 100 (Compact/Android) and 200 (Expanded/Desktop) are **unmeasured proposals only**, not fixed maxima or accepted performance limits. Confirm or revise them only after target-device measurements; until then the policy owns the safe cap.
 - Selection stores a query snapshot (scope, filters, query revision, sort/snapshot policy) rather than only rendered row IDs.
 - Select-all-results selects all records in that snapshot; when query/snapshot changes, UI asks whether to update scope.
 - Invert is unavailable if the full result scope cannot be established.
@@ -407,8 +446,9 @@ Specific message keys are UX-layer identifiers; never surface only raw code. Err
 | Stage6 framework | defer; small vanilla Obsidian API spike before choosing any framework | PROPOSED |
 | ZIP library | evaluate in Stage7 spike; no package chosen yet | PROPOSED |
 | Storage adapter physical design | Stage7 ADR based on mobile-safe Obsidian API and rollback needs | OPEN |
-| Runtime capability limit mismatch 8 vs 6 | reconcile adapter-specific vs shared limits | OPEN / source mismatch verified |
+| Runtime capability limit mismatch 8 vs 6 | per-surface AdapterCapabilities, complete source plan, adapter-specific Render Plan and diagnostics | ACCEPTED — G11-C (2026-12-03); implementation pending |
 | Stage 6/7 repository architecture | typed ports + explicit composition-root adapter selection; shared contract suite; in-memory only dev/test; production writes gated until Stage 7 acceptance; no silent fallback | ACCEPTED by owner (2026-12-03) |
+| Pagination policy | default page size 50; centralized policy controls surface/use-case limits; 100/200 are unmeasured candidate profiles only | ACCEPTED WITH REVISION by owner (2026-12-03) |
 
 
 
