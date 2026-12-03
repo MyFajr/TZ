@@ -796,7 +796,7 @@ No further work beyond this authorized scope is to be started until the owner re
 
 ### Wave 1 / 6.1 UI Foundation
 - Новая изолированная ветка: https://github.com/MyFajr/2esds/tree/feature/stage-6-ui-foundation.
-- База: Stage 4 HEAD ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec; compare с feature/phase-4-rendering-engine подтверждает 17 commits ahead / 0 behind.
+- База: Stage 4 HEAD ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec; compare с feature/phase-4-rendering-engine подтверждает 18 commits ahead / 0 behind.
 - Изменены только шесть новых файлов: src/features/shared-ui/tokens.ts, stylesheet.ts, contracts.ts, components.ts, tests/shared-ui-tokens.test.ts, tests/shared-ui-contracts.test.ts.
 - Реализованы фиксированные AMOLED UI tokens, namespaced scoped CSS, container-query responsive grid, reduced-motion support, native button/card/input/select/checkbox/message/dialog primitives, accessible-name/description helpers и lifecycle-owned DOM listener cleanup.
 - Palette/Background note styling не смешивались с UI tokens. Глобальные selectors не добавлялись. Не добавлялись icon keys, поэтому G-07 остаётся открытым. Нет production entry wiring или доступа к пользовательским данным.
