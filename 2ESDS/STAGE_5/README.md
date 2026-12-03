@@ -19,11 +19,11 @@
 | 5.2 | [Информационная архитектура](02_INFORMATION_ARCHITECTURE.md) | Сущности, type scopes, 21 экран, навигация и responsive rules |
 | 5.3 | [Пользовательские сценарии](03_USER_FLOWS.md) | Основные и альтернативные потоки, ошибки, отмена, unknown outcome |
 | 5.4 | [Визуальная система](04_VISUAL_SYSTEM.md) | AMOLED tokens, контраст, gradient, accessibility, responsive/performance |
-| 5.5 | [Wireframes](05_WIREFRAMES.md) | Все 21 обязательный экран/состояние + четыре статических SVG |
-| 5.6 | [Компоненты и команды](06_COMPONENTS_COMMANDS.md) | Компоненты, placement всех команд, 13 feedback profiles |
+| 5.5 | [Wireframes](05_WIREFRAMES.md) | Все 21 обязательный экран/состояние + пять статических SVG |
+| 5.6 | [Компоненты и команды](06_COMPONENTS_COMMANDS.md) | Компоненты, placement 121 ID, 13 feedback profiles; Trash alias отмечен G-09 |
 | 5.6A | [Поэлементные записи Action ID](06_ACTION_RECORDS.md) | 121 стабильный ID с label, icon candidate, placement, feedback, message outcomes |
-| 5.7 | [Контракты](07_INTERACTION_DATA_CONTRACTS.md) | Typed UI/application contracts, operation lifecycle, repository ports |
-| 5.8 | [Сквозной аудит](08_COMPLETENESS_AUDIT.md) | 35 пунктов owner checklist, traceability, gap register, owner decisions |
+| 5.7 | [Контракты](07_INTERACTION_DATA_CONTRACTS.md) | Typed UI/application contracts, operation lifecycle, repository ports, Stage 6 test-only adapter boundary |
+| 5.8 | [Сквозной аудит](08_COMPLETENESS_AUDIT.md) | 35 пунктов owner checklist, traceability, 10 gaps, owner decisions |
 
 ## Статические макеты
 
@@ -40,8 +40,10 @@
 3. В plugin composition задан maxBackgroundLayers=8, а Live Preview capability заявляет 6, при общей session. Это source-level mismatch, runtime defect не доказан; требуется reconciliation and QA.
 4. ADR-002 остаётся PROPOSED. Parser and CM6 semantic decorations не проектируются как готовые функции.
 5. Расчёт исходных UI HEX показал, что #777782 недостаточно контрастен как normal text на части поверхностей, а исходные outline tokens слишком слабые как единственная граница контрола. Предложены #8A8A94 для muted text и #7A7A86 для non-text boundaries; owner approval требуется.
-6. 121 Action ID проверены на уникальность; ID не изменялись. Per-action visual records дополняют canonical registry.
-7. Stage 7 archive limits и atomicity rules сохранены; ZIP library и реальные CPU/time/memory budgets не выбраны без device measurements.
+6. 121 строковый Action ID присутствует в canonical registry и per-action records; найдено дублирование семантики Trash между двумя разными ID (G-09), поэтому предложен alias, не отдельный handler.
+7. Отдельный 15 MiB payload cap снят из действующей ZIP policy; сохранены лимиты 50 MiB на ZIP, 150 MiB распакованного бюджета, 10 000 entries и глубина 3.
+8. Stage 6 до Stage 7 persistence ограничен test-only in-memory adapter; production writes disabled until Stage 7 (G-10).
+9. ZIP library и реальные CPU/time/memory budgets не выбраны без device measurements.
 
 ## Принципы и ограничения
 
@@ -64,13 +66,14 @@
 
 ## Что реально проверено
 
-- Readback of canonical context/spec/brief and source files from GitHub.
-- Recursive tree of code branch and specific source files.
-- 121 unique action IDs.
-- WCAG contrast math for initial base colors.
-- Static SVG files were created as source artifacts. They are not runtime-tested.
-- No build, tests, device QA or plugin runtime executed as part of this design task.
+- Readback of canonical context/spec and all 9 Stage 5 Markdown substage files.
+- 121 unique Action ID strings in the canonical registry and 121 unique per-action records; component placement table now contains all 121 rows. Duplicate Trash semantics remain an owner decision (G-09).
+- 35 checklist IDs A1–F5 are present exactly once.
+- 21 screen/state entries and five SVG references are present.
+- WCAG relative-luminance contrast calculations were independently repeated for the initial surface/text tokens.
+- SVGs are static source artifacts, not running UI; no device rendering claim is made.
+- No plugin build, tests, device QA or runtime verification was performed as part of Stage 5 design.
 
 ## Следующий шаг
 
-Owner review: focus first on independent apply/unapply contract, AMOLED token adjustments, responsive medium layout, global search scope and action visual registry. After owner comments, update this same package; Stage 5 acceptance remains exclusively an owner decision.
+Owner review: resolve G-01 (independent Apply/Unapply), G-09 (one Trash command ID + alias policy), G-10 (test-only adapter and persistence gate), then review AMOLED tokens, Medium layout, global search scope and per-action records. Stage 5 acceptance remains exclusively an owner decision.
