@@ -143,3 +143,14 @@ Mistral/Grok: один канонический результат; второй
 - Исследовательские источники перечислены в разделе B17 спецификации.
 - Commit обновлённой спецификации: `19782367b89c4f97bfeaa20ec8149329cb09e481`.
 
+### Дополнение 3 декабря 2026 — Gallery browsing, preview navigation и ZIP
+- Спецификация расширена по исследованию официальных Samsung Gallery / Google Photos help и документации JSZip/ZIP security.
+- Добавлены отдельные представления библиотеки: все элементы с группировкой по датам, категории, недавние, избранное, корзина, история; сетка/список, сортировка, фильтры, сохранение позиции.
+- Зафиксировано быстрое применение из каталога без обязательного предпросмотра (один выбранный объект соответствующего типа) и раздельное применение Palette/Background.
+- Для предпросмотра добавлены Previous/Next, Apply, Close/Back, Edit, Favorite, Details, overflow и позиционный индикатор; свайп — только дополнительная навигация.
+- Добавлен ZIP workflow: просмотр дерева архива, выбор отдельных объектов и вложенных ZIP, ограниченная рекурсивная навигация, preview/validation, выбор категории назначения, conflict resolution, отчёт, экспорт одного/многих/категории/библиотеки.
+- Добавлены ZIP security требования: Zip Slip/path traversal, ZIP bombs, nested depth/global budgets, duplicate entries, CRC/manifest/schema validation, cancel/progress/rollback, encrypted/multi-volume compatibility checks.
+- JSZip не выбран как обязательная библиотека; требуется сравнить совместимость Android/Obsidian, память, streaming, безопасность и лицензию.
+- Stage 4 не принят; дополнение имеет статус proposal, не разрешает программную реализацию.
+- Commit спецификации: c1a40c387e0eb062cef9824930a8bb4fd4a3ddff.
+
