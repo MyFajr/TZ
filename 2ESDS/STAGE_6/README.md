@@ -65,7 +65,7 @@ README — входная карта, а не место для дублиров
 - Android/Desktop device/runtime QA отложены; NOT VERIFIED. Performance NOT MEASURED. Доступные автоматизированные проверки не отменены.
 - Отчёт Grok сохранён со статусом REPORTED, не независимо подтверждённый аудит.
 - Wave 0 documentation is complete: §36 traceability, dependency-aware ledger, G-04 plan/results, architecture-check design and risk register are published in WAVE_0/.
-- G-04 disposable branch was created from Stage 4 HEAD ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec. Source diff is limited to four files under src/spikes/g04 and tests/spikes/g04. CI #114 passed typecheck but failed lint; the reported API/promise issues were corrected in a later commit, but no post-correction CI run is available. G-04 remains OPEN.
+- G-04 disposable branch was created from Stage 4 HEAD ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec. Source diff is limited to four files under src/spikes/g04 and tests/spikes/g04. CI #116 on the tested source state completed SUCCESS: typecheck, lint, format, tests and build all passed. A later branch commit only updated the spike README evidence note. Technical recommendation: ACCEPT WITH CONDITIONS for Vanilla TypeScript + native Obsidian API; owner decision remains pending.
 - Android/Desktop runtime QA was not performed. Accessibility runtime is NOT VERIFIED; performance is NOT MEASURED.
 - Wave 1 and production Stage 6 implementation have not started and require a separate owner decision. Stage 7 remains NOT STARTED; ADR-002 remains PROPOSED.
-- Следующий шаг: owner review of the G-04 evidence and decision whether to accept the Vanilla TypeScript + Obsidian API direction or request additional automated evidence.
+- Следующий шаг: owner review and decision on the G-04 recommendation. Do not start Wave 1 or production Stage 6 before explicit approval.
