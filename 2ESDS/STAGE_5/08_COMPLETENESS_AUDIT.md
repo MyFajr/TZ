@@ -99,7 +99,10 @@ Status meanings:
 **BLOCKED by ADR.** No production parser, no new syntax, no source editor semantic UI, no CM6 decorations. Stage5 library UI may be designed independently of semantic markup editing.
 
 ### 4.5. UI / storage boundary
-**PASS at design-contract level.** Components send typed actions to application use cases; repositories remain future ports; storage details belong Stage7.
+**PARTIAL.** Typed UI/application/repository boundaries are defined. The pre-Stage7 persistence transition was underspecified; the proposed test-only in-memory adapter and production write gate are now explicit in 07 §10.1. Owner approval remains required; no storage engine or user-data write is authorized.
+
+### 4.11. Stage 6 до появления постоянного хранилища
+**PROPOSED / OWNER REVIEW.** Stage6 UI and interaction tests use a fixture-backed in-memory adapter only in dev/test harness. Production durable-write commands remain unavailable until Stage7 storage is implemented and accepted. No silent fallback from storage failure to volatile state; no access to user data or `data.json` through the interim adapter. See 07 §10.1 and root spec §32.
 
 ### 4.6. Category / preferences / history model
 **PASS at conceptual level.** Metadata is separate from visual payloads. Category type scope strict; preferences separated per library; Recent events distinguish open vs apply.
@@ -128,6 +131,8 @@ Status meanings:
 | G-06 | ZIP library not selected; CPU/memory/time limits unknown | P0 Stage7 | bounded prototype on target Android/Desktop; security and license review | Stage7.5 |
 | G-07 | Owner approval of 121 per-action visual records | P1 | review proposed icons, labels, accessibility-name convention and message-key policy; verify actual icon package in later UI spike | Owner review / Stage6 validation |
 | G-08 | Runtime accessibility/layout/performance lack proof | P1 | explicit verification protocol on device; no PASS until executed | Stage8 / QA |
+| G-09 | Two Action IDs describe the same «Open Trash» operation; 5.6 command table previously omitted one ID | P1 | retain both identifiers for traceability; propose `action.trash.open` as canonical and `action.library.open.trash` as deprecated alias to the same handler; never register both independently before owner decision | Stage5 owner review / before Stage6 registry |
+| G-10 | Stage6 UI behavior before Stage7 persistence was not explicit | P0 | approve test-only fixture-backed in-memory adapter; durable production writes hidden/disabled until Stage7; prohibit silent volatile fallback and user-data writes | Stage5 owner review / before Stage6 implementation |
 
 ## 6. Проверка границ этапов
 
@@ -156,6 +161,8 @@ No repository, storage adapter, persistence, CRUD, import/export, Trash, operati
 6. Confirm proposed 48 dp target and focus treatment.
 7. Review final per-action registry visual records and message keys before Stage5 sign-off.
 8. Confirm technical defaults F2–F5 or propose alternatives.
+9. Resolve G-09: choose the canonical Trash command ID and alias/deprecation policy.
+10. Approve or revise G-10: test-only in-memory adapter and Stage7 production persistence gate.
 
 ## 8. READY FOR OWNER REVIEW criteria
 
@@ -164,12 +171,14 @@ This package is prepared for review as a coherent design proposal. Before final 
 - owner reviews the per-action record proposals in 06_ACTION_RECORDS.md (G-07);
 - check all visual examples and responsive rules against owner's expectations;
 - resolve/explicitly accept G-01 as a dependency to Stage6 (not silently deferred);
+- resolve G-09 without registering duplicate Trash handlers;
+- approve or revise G-10 storage-transition rules;
 - verify all files and mockup assets on GitHub.
 
-**Recommended current status:** READY FOR OWNER REVIEW — DESIGN PROPOSAL, with G-01 dependency and pending owner decisions/device QA limits explicitly visible. This does not mean Stage5 accepted.
+**Recommended current status:** READY FOR OWNER REVIEW — DESIGN PROPOSAL, with G-01/G-09/G-10 dependencies, pending owner decisions and unverified device QA limits explicitly visible. This does not mean Stage5 accepted.
 
 ## 9. Next gates
 
 - Stage5: owner review and explicit acceptance only.
-- Stage6: do not begin until Stage5 is accepted, prerequisite work is satisfied and G-01/core contracts are resolved.
+- Stage6: do not begin until Stage5 is accepted, prerequisite work is satisfied and G-01/G-09/G-10 and other core contracts are resolved.
 - Stage7: do not begin until Stage5 is accepted, Stage6 interfaces are stable and Stage7.1 storage/schema ADR is approved.
