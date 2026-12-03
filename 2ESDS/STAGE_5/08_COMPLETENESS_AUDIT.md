@@ -1,7 +1,7 @@
 # 5.8 — Проверка полноты и подготовка к приёмке
 
-**Статус:** DESIGN PACKAGE READY FOR OWNER REVIEW — с явно перечисленными блокерами и открытыми решениями  
-**Не является:** OWNER ACCEPTED, Stage 6 разрешением, runtime PASS или подтверждением реализации.
+**Статус:** OWNER ACCEPTED WITH CONDITIONS — 2026-12-03 (documentation conditions recorded; implementation and runtime evidence remain separate)  
+**Не является:** Stage 6 authorization, runtime PASS или подтверждением реализации.
 
 ## 1. Объём фактической проверки
 
@@ -21,7 +21,7 @@
 - accessibility tree/screen-reader/keyboard focus;
 - actual memory/frame timing for large libraries;
 - behavior of proposed contracts as code;
-- final owner approval.
+- separate Stage 6 start authorization and implementation/runtime evidence.
 
 ## 2. Аудит по 35 пунктам owner review checklist
 
@@ -92,17 +92,17 @@ Status meanings:
 ### 4.2. Independent application
 **RESOLVED — owner decision 2026-12-03.** Palette and Background apply/unapply independently. The session/application model uses optional branches, no placeholder objects; applying/removing one preserves the other. Keep schemas, repositories and commands separate. Stage6 implementation must conform to 07 §10/§14 and the accepted decision; do not merge the two types.
 
-### 4.3. Reading View / Live Preview capability parity
-**OPEN.** Source shows plugin composition with maxBackgroundLayers=8 and Live Preview capability reports 6 while one session is shared. Reconcile contract per adapter before claiming parity. This is a source-level config discrepancy, not proof of a runtime defect.
+### 4.3. Reading View / Live Preview capability parity — G-11
+**OWNER DECISION RECORDED: G11-C (2026-12-03).** Keep surface-specific limits. Preserve the complete Background layer plan in the session; resolve `AdapterCapabilities` for each surface; build a separate deterministic Render Plan per adapter; report every omitted layer by stable layer ID and reason. The currently observed source values (Reading View/controller 8; Live Preview 6) are surface-specific starting values, not a promise of identical output and not measured performance limits. Do not silently raise either cap. This resolves the design decision; implementation and adapter conformance tests remain future work.
 
 ### 4.4. ADR-002
-**BLOCKED by ADR.** No production parser, no new syntax, no source editor semantic UI, no CM6 decorations. Stage5 library UI may be designed independently of semantic markup editing.
+**SEPARATE DEPENDENCY — not a blocker for independent library work.** ADR-002 remains PROPOSED. No production parser, new syntax, source-editor semantic UI or CM6 decorations until ADR-002 is accepted. Library UI and other independent Stage 6 work may be planned without semantic-markup editing.
 
 ### 4.5. UI / storage boundary
-**PARTIAL.** Typed UI/application/repository boundaries are defined. The pre-Stage7 persistence transition was underspecified; the proposed test-only in-memory adapter and production write gate are now explicit in 07 §10.1. Owner approval remains required; no storage engine or user-data write is authorized.
+**OWNER DECISION RECORDED — G-10.** Typed UI/application/repository boundaries, explicit composition-root adapter selection, shared contract suite, dev/test-only in-memory adapter and production write gate are accepted in 07 §10.1. Physical storage remains a Stage 7 ADR/spike. No user-data write is authorized by this design decision.
 
 ### 4.11. Stage 6 до появления постоянного хранилища
-**PROPOSED / OWNER REVIEW.** Stage6 UI and interaction tests use a fixture-backed in-memory adapter only in dev/test harness. Production durable-write commands remain unavailable until Stage7 storage is implemented and accepted. No silent fallback from storage failure to volatile state; no access to user data or `data.json` through the interim adapter. See 07 §10.1 and root spec §32.
+**ACCEPTED DESIGN — G-10.** Stage 6 UI and interaction tests use a fixture-backed in-memory adapter only in dev/test harness. Production durable-write commands remain unavailable until Stage 7 storage is implemented and accepted. No silent fallback from storage failure to volatile state; no access to user data or `data.json` through the interim adapter. See 07 §10.1 and root spec §32.
 
 ### 4.6. Category / preferences / history model
 **PASS at conceptual level.** Metadata is separate from visual payloads. Category type scope strict; preferences separated per library; Recent events distinguish open vs apply.
@@ -124,15 +124,16 @@ Status meanings:
 | Gap ID | Problem | Severity | Proposed resolution | Gate |
 |---|---|---|---|---|
 | G-01 | Independent apply/unapply contract | RESOLVED — owner decision | optional Palette/Background branches; separate commands/use cases; no placeholders; one branch operation preserves the other | Stage6 implementation conformance tests |
-| G-02 | ReadingView 8-layer vs LivePreview 6-layer config | P1 | reconcile adapter-specific render policies and add parity tests | before Stage6 integration |
+| G-02 | ReadingView 8-layer vs LivePreview 6-layer config (G-11) | RESOLVED AT DESIGN LEVEL — G11-C | keep per-surface AdapterCapabilities; preserve full plan; adapter-specific clipping/Render Plan; diagnostics for omitted layer IDs and reasons | Stage6 adapter implementation and conformance tests |
 | G-03 | Stage4 acceptance report stale vs CURRENT_CONTEXT owner state | P2 docs | canonical CURRENT_CONTEXT is source of current owner decision; reconcile docs when authorized | documentation hygiene |
 | G-04 | UI framework not selected | P1 | run minimal vanilla/Obsidian API spike; only compare frameworks if measurable need | Stage6.1 |
 | G-05 | Storage adapter physical design not pinned | P0 Stage7 | ADR/spike for mobile-safe persistence, transaction/recovery, migrations and data compatibility | Stage7.1 |
 | G-06 | ZIP library not selected; CPU/memory/time limits unknown | P0 Stage7 | bounded prototype on target Android/Desktop; security and license review | Stage7.5 |
 | G-07 | Owner approval of 121 per-action visual records | P1 | review proposed icons, labels, accessibility-name convention and message-key policy; verify actual icon package in later UI spike | Owner review / Stage6 validation |
-| G-08 | Runtime accessibility/layout/performance lack proof | P1 | explicit verification protocol on device; no PASS until executed | Stage8 / QA |
+| G-08 | Runtime accessibility/layout/performance lack proof | FINAL QA — NOT VERIFIED | retain verification protocol; do not claim PASS before actual Desktop/Android evidence | Stage8 / final QA; not a blocker for independent work |
 | G-09 | Duplicate Trash semantics across two stable IDs | RESOLVED — owner decision | `action.trash.open` canonical; `action.library.open.trash` deprecated compatibility alias resolved before dispatch; one handler/registration; retain both IDs, no rename/delete | Stage6 registry implementation; verify alias resolver tests |
 | G-10 | Stage6 UI before Stage7 persistence | RESOLVED — owner decision | typed repository ports + composition-root adapter selection; shared contract suite; memory adapter test-only; production write capability gated until Stage7 acceptance; typed storage errors, no silent fallback | Stage6/7 implementation; physical storage via Stage7 ADR |
+| G-11 | Surface-specific Background layer caps and omitted-layer transparency | RESOLVED AT DESIGN LEVEL — G11-C | per-surface AdapterCapabilities; full session plan; adapter-specific Render Plan; deterministic clipping and diagnostics by layer ID/reason; retain observed 8/6 until measured evidence justifies change | Stage6 adapter implementation and conformance tests |
 
 ## 6. Проверка границ этапов
 
@@ -151,34 +152,33 @@ No plugin UI, command handler, view, editor, navigation, component, application 
 ### Stage 7 — не начат
 No repository, storage adapter, persistence, CRUD, import/export, Trash, operation journal, backup/restore or migration code has been written. Stage7 flows exist only as future UX/contract examples inside Stage5.
 
-## 7. Открытые решения владельца
+## 7. Non-blocking follow-up backlog
 
-1. Verify the accepted independent Palette/Background apply/unapply contract in Stage6 implementation and conformance tests.
-2. Approve visual tokens or request color changes, especially muted text #8A8A94 and interactive outline #7A7A86.
-3. Accept the fixed AMOLED UI namespace proposal --esds-ui-* separate from note styling --esds-*.
-4. Choose medium-width navigation behavior (rail only vs rail + conditional details pane).
-5. Confirm whether global search across both types is included in first UI version or deferred.
-6. Confirm proposed 48 dp target and focus treatment.
-7. Review final per-action registry visual records and message keys before Stage5 sign-off.
-8. Confirm technical defaults F2–F5 or propose alternatives.
-9. Verify the approved G-09 alias mapping in Stage6 registry implementation and single-dispatch tests.
-10. Verify the approved G-10 repository-port contract, capability gating and adapter conformance in Stage6/7; select physical persistence only through Stage7 ADR.
+The owner has directed that non-critical visual, interaction-polish and default-selection details must not repeatedly stop independent development. Carry these items forward and review them once in the consolidated integration pass:
 
-## 8. READY FOR OWNER REVIEW criteria
+1. Verify the accepted independent Palette/Background apply/unapply contract in implementation and conformance tests.
+2. Review visual tokens (including muted text and outline) against actual UI rendering.
+3. Finalize the fixed UI token namespace and medium-width navigation details.
+4. Decide first-release global-search scope if it affects the implementation plan.
+5. Verify touch-target and focus treatment during final device QA.
+6. Review per-action visual records and message keys during integration; preserve all stable Action IDs.
+7. Confirm F2–F5 operational defaults when implementing those workflows.
+8. Verify G-09 alias mapping and G-10 repository-port/capability-gating conformance in implementation.
+9. Implement and verify G-11 per-surface adapter capability behavior.
 
-This package is prepared for review as a coherent design proposal. Before final Stage5 acceptance:
-- owner reviews open decisions in section 7;
-- owner reviews the per-action record proposals in 06_ACTION_RECORDS.md (G-07);
-- check all visual examples and responsive rules against owner's expectations;
-- preserve the accepted G-01 independent Palette/Background contract in Stage6; do not introduce implicit coupling;
-- preserve the approved G-09 alias/canonical mapping without duplicate handlers;
-- preserve the G-10 port/adapter boundary and production persistence gate;
-- verify all files and mockup assets on GitHub.
+These are not blanket waivers: a concrete safety, data-integrity, semantic-ID, type-boundary, API-contract or compatibility defect remains a blocker for the affected workstream only. Unrelated work should continue.
 
-**Recommended current status:** READY FOR OWNER REVIEW — DESIGN PROPOSAL. G-01/G-09/G-10 owner decisions are resolved; remaining design review and unverified device QA limits remain. This does not mean Stage5 accepted.
+## 8. Stage 5 owner decision and conditions
+
+**Owner decision (2026-12-03): ACCEPT WITH CONDITIONS.** The accepted conditions are recorded in this documentation update: Action ID source-of-truth clarification (A), G-11 decision and contract (B), Preview non-mutation invariant (C), and revised policy-driven pagination defaults (D). The conditions are documentation/contract clarifications; they do not authorize plugin-code changes or Stage 6.
+
+The following remain explicitly NOT VERIFIED and are deferred to final QA: Desktop/Android rendering and interaction, accessibility behavior, real memory/frame timing and large-library performance. They are not blockers for independent design/implementation work, but no PASS may be claimed without evidence.
+
+Preserve G-01 independent Palette/Background behavior, G-09 canonical Trash ID + deprecated alias, G-10 typed repository ports and production write gate, and G-11 per-surface render capabilities. Verify these in the relevant implementation stages. Check all files and mockup assets on GitHub as part of this documentation delivery.
 
 ## 9. Next gates
 
-- Stage5: owner review and explicit acceptance only.
-- Stage6: do not begin until Stage5 is accepted and prerequisite work is satisfied; implement the approved G-09/G-10 contracts without changing their semantics.
-- Stage7: do not begin until Stage5 is accepted, Stage6 interfaces are stable and Stage7.1 storage/schema ADR is approved.
+- Stage 5 owner decision is recorded as **ACCEPT WITH CONDITIONS**; documentation conditions are captured in this branch.
+- Stage 6 remains **NOT STARTED / NOT AUTHORIZED**. It requires separate explicit owner authorization; when authorized, proceed with independent ready work and do not let final device QA or non-critical polish stall unrelated tasks.
+- Stage 7 remains **NOT STARTED**; it depends on stable Stage 6 interfaces and an approved Stage7.1 storage/schema ADR.
+- ADR-002 remains PROPOSED; production parser and new note syntax remain prohibited.
