@@ -22,7 +22,7 @@
 - **Stage 6:** подробная спецификация опубликована. Владелец 3 декабря 2026 отдельно разрешил Wave 0 и ограниченный G-04 spike; Wave 0 завершена, spike находится в отдельной временной ветке. Production UI/Wave 1 не разрешены до отдельного решения. Stage 7 не начат. ADR-002 остаётся PROPOSED; production parser запрещён до принятия ADR.
 - **Автосохранение контекста:** документальный Этап 0. MCP-сервис и полноценный оркестратор ещё не реализованы.
 
-**Правило актуальности:** разделы 9.6–9.18 и все датированные append-only дополнения, расположенные после прежнего правила для нового чата, — исторические снимки на дату создания. Если они противоречат текущему состоянию, использовать разделы 9.19–9.20 и свежие GitHub readback. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
+**Правило актуальности:** разделы 9.6–9.18 и датированные append-only дополнения — исторические снимки на дату создания. Для текущего состояния использовать последнюю запись 9.24 и свежие GitHub readback; раздел 9.24 supersedes 9.23 там, где они расходятся. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
 
 ## 2. Репозитории
 
@@ -736,7 +736,7 @@ PR #10 и #14 не слиты. Ничего не сливать без отде�
 - Base: exact Stage 4 HEAD from PR #14: ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec.
 - Temporary branch: feature/experiment-g04-vanilla-obsidian-ui-spike.
 - Latest branch commit at checkpoint: 6499acb2cf647f6dd97faafb48db7ba63766602b.
-- Compare: 6 commits ahead / 0 behind; exactly four changed paths, all under src/spikes/g04/ and tests/spikes/g04/.
+- Compare: 8 commits ahead / 0 behind; exactly four changed paths, all under src/spikes/g04/ and tests/spikes/g04/.
 - src/main.ts blob on the spike branch matched the Stage 4 base blob 38c63549bf5b8b7526b40c2f9a81591305dd8a80 before adding spike files.
 - No production module, existing branch, existing PR, manifest, package.json, lockfile, build config or dependency was changed. No data.json, user file or Obsidian setting was accessed or changed.
 
