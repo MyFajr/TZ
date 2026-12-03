@@ -736,7 +736,7 @@ PR #10 и #14 не слиты. Ничего не сливать без отде�
 - Base: exact Stage 4 HEAD from PR #14: ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec.
 - Temporary branch: feature/experiment-g04-vanilla-obsidian-ui-spike.
 - Latest branch commit at checkpoint: 29c7bfde796046efcf3b9c339585bc5206189a13.
-- Compare: 8 commits ahead / 0 behind; exactly four changed paths, all under src/spikes/g04/ and tests/spikes/g04/.
+- Compare: 9 commits ahead / 0 behind; exactly four changed paths, all under src/spikes/g04/ and tests/spikes/g04/.
 - src/main.ts blob on the spike branch matched the Stage 4 base blob 38c63549bf5b8b7526b40c2f9a81591305dd8a80 before adding spike files.
 - No production module, existing branch, existing PR, manifest, package.json, lockfile, build config or dependency was changed. No data.json, user file or Obsidian setting was accessed or changed.
 
