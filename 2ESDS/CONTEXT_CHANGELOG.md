@@ -315,3 +315,18 @@ The final GitHub compare after the spike README evidence note and final document
 - CURRENT_CONTEXT latest blob SHA: e62fa77e90f9168ce6a428227493d11d80dfc118.
 - G-04 results document latest commit: 241c1fce9a1e7877cab51070eb51b6b8f1594759.
 - The final branch compare remains 9 commits ahead / 0 behind, four isolated spike paths.
+
+
+## 2026-12-03 — Owner accepts G-04 UI technology baseline
+
+**Scope:** documentation-only decision record in MyFajr/TZ, branch main.
+
+- Owner accepted G-04 with conditions: Vanilla TypeScript + native Obsidian API is the Stage 6 UI baseline.
+- Keep dependencies minimal; preserve modular boundaries between UI, application/domain logic and Obsidian platform adapters; keep pure TypeScript models/use cases independently testable.
+- Do not add React/Vue or a state/DI framework without a demonstrated requirement that the selected baseline cannot meet.
+- G-04 spike remains isolated and is not wired into the production entry point.
+- Acceptance closes the G-04 owner-decision gate only. Wave 1 / production Stage 6 still requires separate explicit authorization. Stage 7 remains not started; ADR-002 remains proposed.
+- Runtime/accessibility QA remains NOT VERIFIED; performance remains NOT MEASURED. CI #116 was not rerun in this checkpoint.
+- No plugin source, development branch, PR, dependency, build config, user data, data.json or Obsidian settings were changed.
+
+**Canonical CURRENT_CONTEXT:** updated in the same documentation checkpoint; GitHub readback required before claiming publication.
