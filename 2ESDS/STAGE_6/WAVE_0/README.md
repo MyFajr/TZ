@@ -1,6 +1,6 @@
 # Stage 6 — Wave 0 completion record
 
-**Status:** DOCUMENTARY PREPARATION COMPLETE; G-04 SPIKE SOURCE CREATED; AUTOMATED EXECUTION EVIDENCE PENDING  
+**Status:** WAVE 0 COMPLETE; G-04 OWNER ACCEPTED WITH CONDITIONS  
 **Date:** 2026-12-03
 
 ## Scope actually completed
@@ -40,4 +40,4 @@
 - Stage 7: NOT STARTED.
 - ADR-002: PROPOSED; production parser/CM6 semantic decorations remain blocked.
 
-The next decision belongs to the owner. No further implementation will be started from this checkpoint.
+G-04 owner decision: ACCEPT WITH CONDITIONS — Vanilla TypeScript + native Obsidian API. Wave 1 and production Stage 6 implementation remain gated by a separate explicit owner authorization. Android/Desktop runtime QA remains NOT RUN; accessibility NOT VERIFIED; performance NOT MEASURED.
