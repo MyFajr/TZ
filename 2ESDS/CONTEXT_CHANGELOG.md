@@ -28,3 +28,10 @@
 - Canonical context updated and read back: [2ESDS/CURRENT_CONTEXT.md](CURRENT_CONTEXT.md)
 - CURRENT_CONTEXT commit: `a6411f273535ac85a6432ce07cf36c6fd8d8f288`
 - CURRENT_CONTEXT blob SHA: `01b238f85fbb0cb0ca75d8113193a2704a9f8f9f`
+
+## 2026-12-03 — Owner decisions G-01/G-09/G-10
+
+- G-01 accepted: Palette and Background apply/unapply independently; one layer never implicitly applies/removes the other.
+- G-09 accepted: `action.trash.open` canonical; `action.library.open.trash` deprecated compatibility alias resolved before dispatch. Single registration/handler; keep both IDs, no rename/delete.
+- G-10 accepted: typed repository ports, explicit composition-root adapter selection, shared adapter contract suite; in-memory only dev/test; production write capability gated until Stage 7 acceptance; typed errors and no silent memory fallback. Physical persistence remains Stage 7 ADR.
+- No code, development branches, PRs, user files, `data.json`, or Obsidian settings were changed. Stage 5 is not accepted; Stage 6/7 have not started.
