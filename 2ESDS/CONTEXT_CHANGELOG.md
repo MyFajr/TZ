@@ -1,0 +1,24 @@
+# 2ESDS — Context changelog
+
+## 2026-12-03 — Stage 5 follow-up audit
+
+**Scope:** documentation-only updates in `MyFajr/TZ`, branch `main`.
+
+- Reconciled the effective ZIP policy with the latest CURRENT_CONTEXT decision: the separate 15 MiB per-Palette/Background-payload cap is removed. Historical record retained and marked superseded. Active limits: 50 MiB per ZIP, 150 MiB total decompressed data, 10,000 file entries, maximum nested-archive depth 3 including the root.
+- Added G-09: `action.trash.open` and `action.library.open.trash` have duplicate semantics. Proposed mapping: first ID canonical, second alias/tombstone; no duplicate runtime handler. Owner decision remains pending.
+- Added G-10: Stage 6 may use a fixture-backed in-memory repository adapter only in dev/test; production durable writes remain unavailable until Stage 7. No silent fallback to memory and no access to user data/`data.json`.
+- Reconciled the Stage 5 command-placement table to include all 121 identifier rows; clarified the Trash alias candidate.
+- Corrected the package index from four to five static SVG mockups.
+- Repeated the 35-item A1–F5 checklist and 21-screen inventory checks.
+
+**Documentation commits:**
+- Root specification: `a59f3a2a29cc831e2d8cedc852fe5e2255a9e957`
+- 5.7 contracts: `a9fae2c970343f8267d56e85951a255b72708624`
+- 5.6 command placement: `b9f9221de136d51df7af4548d68ba29fa96a787e`
+- 5.6A action records: `f0804cce7a71fb9e2ee0ca9df8c15f625d3cd90f`
+- 5.8 completeness audit: `f84467ae1bc0f102121a0aec908dde036eda5c79`
+- Stage 5 index: `5670affbd49944ad575ba22a945e788449ffc6c9`
+
+**Not performed:** no plugin source changes, development branch changes, PR changes, builds, tests, Obsidian runtime checks, device QA, or writes to user data/`data.json`.
+
+**Stage status:** Stage 5 remains READY FOR OWNER REVIEW — DESIGN PROPOSAL, not accepted. Stage 6/7 remain not started.
