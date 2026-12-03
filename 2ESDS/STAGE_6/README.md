@@ -3,7 +3,7 @@
 **Статус:** DETAILED DESIGN SPECIFICATION PUBLISHED / TECHNICAL REVIEW ACCEPT WITH CONDITIONS  
 **Версия комплекта:** 1.0  
 **Дата:** 3 декабря 2026  
-**Production Stage 6 implementation:** NOT AUTHORIZED. Wave 0 documentation and the isolated G-04 spike were explicitly authorized by the owner on 3 December 2026; Wave 1 still requires a separate decision.
+**G-04:** OWNER ACCEPTED WITH CONDITIONS — Vanilla TypeScript + native Obsidian API. **Production Stage 6 implementation:** NOT AUTHORIZED by this decision; Wave 1 still requires a separate explicit authorization.
 
 ## Главная точка входа
 
@@ -65,7 +65,7 @@ README — входная карта, а не место для дублиров
 - Android/Desktop device/runtime QA отложены; NOT VERIFIED. Performance NOT MEASURED. Доступные автоматизированные проверки не отменены.
 - Отчёт Grok сохранён со статусом REPORTED, не независимо подтверждённый аудит.
 - Wave 0 documentation is complete: §36 traceability, dependency-aware ledger, G-04 plan/results, architecture-check design and risk register are published in WAVE_0/.
-- G-04 disposable branch was created from Stage 4 HEAD ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec. Source diff is limited to four files under src/spikes/g04 and tests/spikes/g04. CI #116 on the tested source state completed SUCCESS: typecheck, lint, format, tests and build all passed. A later branch commit only updated the spike README evidence note. Technical recommendation: ACCEPT WITH CONDITIONS for Vanilla TypeScript + native Obsidian API; owner decision remains pending.
+- G-04 disposable branch was created from Stage 4 HEAD ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec. Source diff is limited to four files under src/spikes/g04 and tests/spikes/g04. CI #116 on the tested source state completed SUCCESS: typecheck, lint, format, tests and build all passed. A later branch commit only updated the spike README evidence note. Owner decision: ACCEPT WITH CONDITIONS for Vanilla TypeScript + native Obsidian API.
 - Android/Desktop runtime QA was not performed. Accessibility runtime is NOT VERIFIED; performance is NOT MEASURED.
 - Wave 1 and production Stage 6 implementation have not started and require a separate owner decision. Stage 7 remains NOT STARTED; ADR-002 remains PROPOSED.
-- Следующий шаг: owner review and decision on the G-04 recommendation. Do not start Wave 1 or production Stage 6 before explicit approval.
+- Следующий шаг: Wave 1 remains gated; begin only after a separate explicit owner authorization. Do not infer this authorization solely from G-04 technology acceptance.
