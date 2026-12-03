@@ -280,3 +280,56 @@ CI: https://github.com/MyFajr/2esds/actions/runs/47042065304
 
 **Gate остаётся неизменным:** Stage 6 и Stage 7 не начинать до завершения и явной приёмки Stage 5, выполнения зависимостей предыдущих этапов и разрешения блокирующих ADR. Эта запись фиксирует будущие требования к качеству и полноте, но не разрешает реализацию.
 
+### 9.11. Полная проработка Stage 5 (5.1–5.8) — 3 декабря 2026
+
+**Статус комплекта:** READY FOR OWNER REVIEW — DESIGN PROPOSAL.  
+**Stage 5 OWNER ACCEPTED:** NO.  
+**Каноническая спецификация Stage 5–7:** остаётся DRAFT / PROPOSED.  
+**Stage 6/7:** не начинались.
+
+По прямой инструкции владельца выполнена проработка всех подэтапов Stage 5 в одном последовательном цикле. В отличие от прежнего approval-gate задания Grok, эта работа была выполнена как проектная проработка и набор предложений для owner review; это не является молчаливым утверждением всей канонической спецификации Stage 5–7.
+
+**Сначала создан полный каркас всех результатов**, отдельным commit 382b057875c0e579522ffa47490ca36998ca80f8, затем последовательно заполнены 5.1–5.8. Основной комплект и все последующие исправления/дополнения опубликованы в MyFajr/TZ, branch main. Последний commit Stage 5 package: 373b0d83a6cfcbed3bbe60abd6f454a9741edca8.
+
+Индекс комплекта: [2ESDS/STAGE_5/README.md](./STAGE_5/README.md)
+
+Состав:
+- 5.1 — инвентаризация фактического Stage 4 source tree, adapters, schemas, ADRs и отсутствующих UI/storage возможностей;
+- 5.2 — информационная архитектура, typed Palette/Background scopes, карта 21 экрана и responsive navigation;
+- 5.3 — пользовательские потоки, альтернативные ветки, отмена, ошибки и Outcome unknown;
+- 5.4 — fixed AMOLED UI visual system, цветовые токены, WCAG contrast math, focus, touch targets, responsive and performance requirements;
+- 5.5 — спецификация всех 21 экранов/состояний и пять SVG: Compact, Medium, Expanded, Editor/Preview и Atlas всех 21 экранов;
+- 5.6 — перечень общих компонентов, размещение и доступность команд, 13 канонических feedback profiles;
+- 5.6A — поэлементные визуальные records всех 121 Action ID;
+- 5.7 — typed UI/application contracts, query/selection/editor/apply/operation/repository interfaces, ошибки, versioning и mobile-safe implementation notes;
+- 5.8 — аудит по всем 35 пунктам A1–F5, traceability, архитектурные gaps, owner decisions и этапные gates.
+
+**Фактически перепроверено после публикации:**
+- GitHub readback всех 16 файлов комплекта (11 Markdown + 5 SVG);
+- 121 Action ID из канонической спецификации сравнены с поэлементной таблицей: 121 unique source IDs, 121 mapped IDs, missing=0, extra=0;
+- owner checklist A1–F5 представлен всеми 35 пунктами;
+- пять SVG имеют открывающий и закрывающий root element; это структурная проверка содержимого, не полноценное визуальное/device rendering QA;
+- цветовые пары исходных AMOLED tokens пересчитаны по WCAG relative luminance formula;
+- использованы официальные технические ориентиры Obsidian mobile/lifecycle, CodeMirror 6, Android adaptive layout и WCAG 2.2.
+
+**Выявленные зависимости и gaps:**
+1. **G-01 P0:** требование независимого первого применения/снятия Palette и Background конфликтует с текущим Stage 4 core contract: createStyleSession требует оба payload, StyleSession имеет оба обязательных ID, StylingController не позволяет setPalette без Background и setBackground без Palette. Предложен independent optional composition contract без synthetic placeholders. Это нужно решить до Stage 6 apply/unapply implementation.
+2. **G-02 P1:** plugin composition передаёт maxBackgroundLayers=8, а Live Preview capabilities сообщают 6, при общей session. Это подтверждённое расхождение исходников, но не доказанный runtime-дефект; требуется согласовать adapter capability policy и проверить на устройствах.
+3. **G-03 P2:** исторический docs/phase-4/acceptance-report.md имеет устаревший Stage 4 status в сравнении с более свежим CURRENT_CONTEXT. Для актуального owner decision главным остаётся CURRENT_CONTEXT; исторический отчёт не переписывался.
+4. **G-04 P1:** UI framework не выбран; рекомендация — сначала минимальный Obsidian-native/vanilla UI spike, сравнивать framework только при доказанной необходимости.
+5. **G-05 P0 Stage 7:** физический storage contract требует отдельного Stage 7 ADR/spike; единый adapter boundary и mobile-safe Obsidian APIs обязательны.
+6. **G-06 P0 Stage 7:** ZIP library и реальные CPU/time/memory budgets не выбраны без Android/Desktop measurements; canonical ZIP hard limits сохранены.
+7. **G-07 P1:** предложенные per-action icons/message-key conventions опубликованы; icon runtime availability и финальная визуальная апробация остаются для будущего UI spike и owner review.
+
+**Важные ограничения и не выполненные проверки:**
+- Не менялись source code, ветки разработки, PR, data.json, настройки Obsidian или пользовательские файлы.
+- Не запускались build, tests или Obsidian runtime в рамках Stage 5 design work.
+- Не выполнены Android/Desktop layout, accessibility, performance или device QA; эти статусы остаются NOT VERIFIED.
+- ADR-002 остаётся PROPOSED; production parser и CM6 semantic decorations не создавались.
+- Ни одна функция Stage 6 или Stage 7 не реализовывалась. Их будущие сценарии приведены только как UX/contract examples Stage 5.
+- Не утверждались новые Semantic IDs, не менялись 30 действующих IDs/5 групп, не добавлялись Light/Dark, table cell backgrounds, 32 decorative Callouts или синтаксис :::.
+
+**Открытые решения владельца:** independent apply/unapply contract; proposed UI token corrections (#8A8A94 muted text, #7A7A86 UI boundary); --esds-ui-* namespace; Medium navigation/pane behavior; global search scope; icon proposals and message-key policy; technical defaults F2–F5.
+
+**Следующий шаг:** owner review Stage 5 package, решение по G-01 и визуальным/командным предложениям. Только после явной приёмки Stage 5 и проверки зависимостей можно планировать Stage 6. Stage 7 остаётся отдельным будущим этапом после стабилизации Stage 6 interfaces. Требование владельца к глубине будущего Stage 6/7 и отдельным аудитам сохранено в разделе 9.10.
+
