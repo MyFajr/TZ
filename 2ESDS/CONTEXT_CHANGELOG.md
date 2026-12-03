@@ -42,3 +42,17 @@
 - CURRENT_CONTEXT blob SHA: `4f330a35da3db4f13c0c89a5280fe22d85e1989d`
 - Final contract/audit corrections: 5.7 `455985e5b2e2748958bcf0215f2549fc903d1c25`; 5.8 `0b694933a73d320a0acc8c6ec1a6475c4da930b9`.
 - Verified owner decisions are reflected in 5.6, 5.6A, 5.7, 5.8, root specification, README and CURRENT_CONTEXT.
+
+
+## 2026-12-03 — Grok autonomous continuation protocol and decision packet
+
+**Scope:** documentation-only records in `MyFajr/TZ`; audit artifacts on `audit/grok-stage-5-deep-verification`, canonical context on `main`.
+
+- Verified Grok reports #32 (owner decision packet) and #33 (protocol checkpoint) from audit branch; commit `5e06e46d04768393b17dd9ed5ef271188d62fb7e`.
+- Published protocol #34, requiring Grok to resume immediately on any relevant owner decision, permission, correction, ADR decision, or device evidence; perform only authorized next steps; publish each meaningful result to GitHub; read it back; and return report URL plus full commit SHA. Commit `4f9af73085898d763feeca2b3d629800061d70d8`. File readback and commit metadata verified.
+- Updated canonical `2ESDS/CURRENT_CONTEXT.md` with section 9.16: protocol #31, reports #32–33, task #34, current owner/device/permission gates, next owner input, and explicit limits on background execution.
+- CURRENT_CONTEXT commit: `1abd21014d2a83a4f20bc8366516d4b862f53da3`; blob SHA: `059b28a58648f02a42bcb816d7f4d4598f71a166`.
+
+**Current state:** Stage 4 OWNER ACCEPTED / TECHNICAL RUNTIME QA NOT VERIFIED. Stage 5 READY FOR OWNER REVIEW / OWNER ACCEPTED: NO. D1, D2, D3 remain unanswered; Desktop/Android QA remains NOT VERIFIED; ADR-002 remains PROPOSED. Stage 6/7 remain blocked pending Stage 5 acceptance and separate authorization.
+
+**Not performed:** no source-code changes, development branch or PR changes, merges, builds/tests, plugin runtime checks, device QA, performance measurements, writes to user files, `data.json`, or Obsidian settings.
