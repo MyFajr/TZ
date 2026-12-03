@@ -90,7 +90,7 @@ Status meanings:
 **PASS at design-contract level.** Separate entity, scope, editors, validators, details views, preview semantics and command IDs. Shared UI components are generic presentation only.
 
 ### 4.2. Independent application
-**BLOCKED.** The product requirement and current Stage4 core input/session contract conflict. Stage6 should not implement Apply/Unapply as if this were solved. Required owner/architecture decision: approve nullable independent composition contract or explicitly change user requirement. Proposed design is in 01 and 07.
+**RESOLVED — owner decision 2026-12-03.** Palette and Background apply/unapply independently. The session/application model uses optional branches, no placeholder objects; applying/removing one preserves the other. Keep schemas, repositories and commands separate. Stage6 implementation must conform to 07 §10/§14 and the accepted decision; do not merge the two types.
 
 ### 4.3. Reading View / Live Preview capability parity
 **OPEN.** Source shows plugin composition with maxBackgroundLayers=8 and Live Preview capability reports 6 while one session is shared. Reconcile contract per adapter before claiming parity. This is a source-level config discrepancy, not proof of a runtime defect.
@@ -123,7 +123,7 @@ Status meanings:
 
 | Gap ID | Problem | Severity | Proposed resolution | Gate |
 |---|---|---|---|---|
-| G-01 | Independent apply/unapply conflicts with current core API | P0 | approve optional composition branches and separate operations; no placeholders | before Stage6 apply implementation |
+| G-01 | Independent apply/unapply contract | RESOLVED — owner decision | optional Palette/Background branches; separate commands/use cases; no placeholders; one branch operation preserves the other | Stage6 implementation conformance tests |
 | G-02 | ReadingView 8-layer vs LivePreview 6-layer config | P1 | reconcile adapter-specific render policies and add parity tests | before Stage6 integration |
 | G-03 | Stage4 acceptance report stale vs CURRENT_CONTEXT owner state | P2 docs | canonical CURRENT_CONTEXT is source of current owner decision; reconcile docs when authorized | documentation hygiene |
 | G-04 | UI framework not selected | P1 | run minimal vanilla/Obsidian API spike; only compare frameworks if measurable need | Stage6.1 |
@@ -153,7 +153,7 @@ No repository, storage adapter, persistence, CRUD, import/export, Trash, operati
 
 ## 7. Открытые решения владельца
 
-1. Confirm or change the independent Palette/Background apply/unapply contract before Stage6.
+1. Verify the accepted independent Palette/Background apply/unapply contract in Stage6 implementation and conformance tests.
 2. Approve visual tokens or request color changes, especially muted text #8A8A94 and interactive outline #7A7A86.
 3. Accept the fixed AMOLED UI namespace proposal --esds-ui-* separate from note styling --esds-*.
 4. Choose medium-width navigation behavior (rail only vs rail + conditional details pane).
@@ -170,7 +170,7 @@ This package is prepared for review as a coherent design proposal. Before final 
 - owner reviews open decisions in section 7;
 - owner reviews the per-action record proposals in 06_ACTION_RECORDS.md (G-07);
 - check all visual examples and responsive rules against owner's expectations;
-- resolve/explicitly accept G-01 as a dependency to Stage6 (not silently deferred);
+- preserve the accepted G-01 independent Palette/Background contract in Stage6; do not introduce implicit coupling;
 - preserve the approved G-09 alias/canonical mapping without duplicate handlers;
 - preserve the G-10 port/adapter boundary and production persistence gate;
 - verify all files and mockup assets on GitHub.
