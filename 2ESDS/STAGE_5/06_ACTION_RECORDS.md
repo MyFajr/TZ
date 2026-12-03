@@ -151,3 +151,9 @@
 - Some Lucide icon names may not be present in a given Obsidian runtime build. This is verified in Stage6's UI foundation spike; if unavailable, choose an equivalent supported icon without changing Action ID.
 - The icon choices and presentation remain PROPOSED until owner review.
 - The full fields listed in 5.6 (typed inputs, handler, capability predicate, confirmation/undo/retry/cancel contract, result type, diagnostics policy) are bound to the shared contract in 06_COMPONENTS_COMMANDS.md and 07_INTERACTION_DATA_CONTRACTS.md.
+
+## G-09 — дублирующее назначение Trash
+
+В каноническом реестре встречаются два уникальных строковых ID с одной семантикой: `action.trash.open` и `action.library.open.trash` («Открыть Trash»). Обе записи сохранены для трассировки исходного предложения; это не означает, что должны существовать две независимые команды или два обработчика.
+
+**Предложение для owner review:** `action.trash.open` — единственный canonical runtime ID; `action.library.open.trash` — deprecated alias/tombstone, направленный на тот же handler и не регистрируемый отдельно. До решения владельца второй ID остаётся alias candidate; переименование/удаление ID не выполняется.
