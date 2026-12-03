@@ -310,6 +310,50 @@ CI: https://github.com/MyFajr/2esds/actions/runs/47042065304
 
 **Gate остаётся неизменным:** Stage 6 и Stage 7 не начинать до завершения и явной приёмки Stage 5, выполнения зависимостей предыдущих этапов и разрешения блокирующих ADR. Эта запись фиксирует будущие требования к качеству и полноте, но не разрешает реализацию.
 
+### 9.15. Внешний аудит Stage 5 — цикл 20–25 и следующее задание (3 декабря 2026)
+
+**Важно:** Stage 5 полностью проработан как дизайн-пакет, но владельцем ещё НЕ принят. Завершение аудита не означает завершение/приёмку этапа.
+
+**Состояние структуры и наполнения (по разделу 9.11 выше):**
+- Сначала создан полный каркас deliverables, затем последовательно наполнены подэтапы 5.1–5.8.
+- Комплект содержит 16 файлов: 11 Markdown и 5 SVG.
+- Включает инвентаризацию, IA, пользовательские потоки, визуальную систему, 21 экран/состояние, wireframes, компоненты и команды, 121 per-action record, typed contracts и аудит полноты A1–F5 (35 пунктов).
+- Статус: READY FOR OWNER REVIEW — DESIGN PROPOSAL; Stage 5 OWNER ACCEPTED: NO.
+- Это проектная документация и статические артефакты, а не реализация UI Stage 6 и не runtime QA.
+
+**Новый внешний аудит Grok, отчёты 20–25:**
+- Ветка: `audit/grok-stage-5-deep-verification`.
+- Коммит отчётов 20–25: `0137c1979c3c27a21c3bd76697f668296eda05bf` ([commit](https://github.com/MyFajr/TZ/commit/0137c1979c3c27a21c3bd76697f668296eda05bf)).
+- [20 — feedback profile alignment](https://github.com/MyFajr/TZ/blob/audit/grok-stage-5-deep-verification/2ESDS/EXTERNAL_AUDIT/GROK/STAGE_5/20_FEEDBACK_PROFILE_ALIGNMENT.md)
+- [21 — flow action reference audit](https://github.com/MyFajr/TZ/blob/audit/grok-stage-5-deep-verification/2ESDS/EXTERNAL_AUDIT/GROK/STAGE_5/21_FLOW_ACTION_REFERENCE_AUDIT.md)
+- [22 — wireframe SVG inventory](https://github.com/MyFajr/TZ/blob/audit/grok-stage-5-deep-verification/2ESDS/EXTERNAL_AUDIT/GROK/STAGE_5/22_WIREFRAME_SVG_INVENTORY.md)
+- [23 — semantic ID freeze cross-check](https://github.com/MyFajr/TZ/blob/audit/grok-stage-5-deep-verification/2ESDS/EXTERNAL_AUDIT/GROK/STAGE_5/23_SEMANTIC_ID_FREEZE_CROSSCHECK.md)
+- [24 — Stage 6/7 action split](https://github.com/MyFajr/TZ/blob/audit/grok-stage-5-deep-verification/2ESDS/EXTERNAL_AUDIT/GROK/STAGE_5/24_STAGE6_VS_STAGE7_ACTION_SPLIT.md)
+- [25 — autonomous checkpoint](https://github.com/MyFajr/TZ/blob/audit/grok-stage-5-deep-verification/2ESDS/EXTERNAL_AUDIT/GROK/STAGE_5/25_AUTONOMOUS_CHECKPOINT.md)
+
+Результаты, заявленные в checkpoint 25 и сверенные readback отчётов:
+- Профили обратной связи совпадают между SPEC и records (121 action, 13 профилей).
+- Неизвестных атомарных Action ID в flows не найдено; slash shorthand отмечен как P3.
+- Пять SVG присутствуют; проверены структурно и размеры, но не полноценное визуальное/device rendering QA.
+- 30 Semantic IDs Stage 4 кода соответствуют ограничениям редактора Stage 5.
+- Разделение Stage 6/7 actions согласуется с G-10 по эвристической классификации.
+- Audit checkpoint 25 оценил дальнейшую независимую работу как diminishing returns и поставил цикл на паузу, чтобы не плодить дубли.
+
+**Блокеры по checkpoint 25 (перепроверить перед решением):**
+- G-11 — решение владельца.
+- Патчи A–D в канонические Stage 5 документы — решение/разрешение владельца.
+- Stage 5 acceptance — решение владельца.
+- Desktop/Android Runtime QA — требуется устройство и фактические тесты.
+- Stage 6/7 реализацию не начинать до Stage 5 acceptance и отдельного разрешения.
+
+**Новое задание Grok №26:** [финальная карта готовности к приёмке и рекурсивное закрытие](https://github.com/MyFajr/TZ/blob/audit/grok-stage-5-deep-verification/2ESDS/EXTERNAL_AUDIT/GROK/STAGE_5/26_FINAL_ACCEPTANCE_READINESS_AND_RECURSIVE_CLOSEOUT.md). Оно требует:
+1. Составить точную карту: каркас, фактическое наполнение 5.1–5.8, полнота deliverables, покрытие аудитом и остаточные проверки.
+2. Сверить все оставшиеся owner decisions и их актуальные статусы с каноническими документами.
+3. Выполнить каждую оставшуюся независимую полезную проверку, публиковать каждый результат отдельным отчётом и сразу переходить к следующей независимой задаче без ожидания нового запроса.
+4. После исчерпания независимых задач опубликовать финальный closeout и остановиться на owner/device/permission gate; не объявлять Stage 5 принятым.
+
+Коммит задания №26: `442d5fa9bfa2694510c89155e24431daebc59a4b`. Задание было перечитано с GitHub; blob SHA: `513cfb294be77f6a053f2e0d4c8b3ae8b0f2394d`.
+
 ### 9.11. Полная проработка Stage 5 (5.1–5.8) — 3 декабря 2026
 
 **Статус комплекта:** READY FOR OWNER REVIEW — DESIGN PROPOSAL.  
