@@ -135,6 +135,36 @@ CI: https://github.com/MyFajr/2esds/actions/runs/47042065304
 - ZIP-пакеты используют manifest и версионирование, сохраняют структуру категорий и разделение Palette/Background. Предусмотрены preview импорта, проверка, выбор назначения, дубликаты и явное разрешение конфликтов.
 - Запрещены молчаливые перезаписи; экспорт не включает `data.json`, настройки Obsidian, заметки и приватные данные пользователя.
 
+### 9.6. Stage 5 — внешний аудит и автономное продолжение (3 декабря 2026)
+
+**Статус:** Stage 5 НЕ принят владельцем. Реализация Stage 6 заблокирована до явной приёмки Stage 5 и отдельного разрешения.
+
+Ветка внешнего аудита: `audit/grok-stage-5-deep-verification`.
+
+Подтверждённая публикация Grok:
+- Отчёты 12–18 опубликованы коммитом `db7458d6136a011237a922e1ce9f638672bea4ca`: [commit](https://github.com/MyFajr/TZ/commit/db7458d6136a011237a922e1ce9f638672bea4ca).
+- [12 — review патчей A–D](https://github.com/MyFajr/TZ/blob/audit/grok-stage-5-deep-verification/2ESDS/EXTERNAL_AUDIT/GROK/STAGE_5/12_PATCH_REVIEW.md)
+- [13 — Android readiness (только design gaps)](https://github.com/MyFajr/TZ/blob/audit/grok-stage-5-deep-verification/2ESDS/EXTERNAL_AUDIT/GROK/STAGE_5/13_ANDROID_READINESS.md)
+- [14 — матрица контрактных тестов для будущего Stage 6](https://github.com/MyFajr/TZ/blob/audit/grok-stage-5-deep-verification/2ESDS/EXTERNAL_AUDIT/GROK/STAGE_5/14_CONTRACT_TEST_MATRIX.md)
+- [15 — sample traceability Screen→Action→Contract](https://github.com/MyFajr/TZ/blob/audit/grok-stage-5-deep-verification/2ESDS/EXTERNAL_AUDIT/GROK/STAGE_5/15_TRACEABILITY_MATRIX.md)
+- [16 — G-11 technical deep dive](https://github.com/MyFajr/TZ/blob/audit/grok-stage-5-deep-verification/2ESDS/EXTERNAL_AUDIT/GROK/STAGE_5/16_G11_TECHNICAL_DEEP_DIVE.md)
+- [17 — остаточные риски](https://github.com/MyFajr/TZ/blob/audit/grok-stage-5-deep-verification/2ESDS/EXTERNAL_AUDIT/GROK/STAGE_5/17_REMAINING_RISKS.md)
+- [18 — checkpoint и условия остановки](https://github.com/MyFajr/TZ/blob/audit/grok-stage-5-deep-verification/2ESDS/EXTERNAL_AUDIT/GROK/STAGE_5/18_AUTONOMOUS_CHECKPOINT.md)
+
+Итоги по опубликованному checkpoint:
+- 121 Action ID в трёх источниках совпадают; расхождение закрыто.
+- G-01/G-09/G-10 повторно открывать не требуется без новых противоречивых доказательств.
+- G-11 (Reading View 8 vs Live Preview 6) — решение владельца.
+- Внесение патчей A–D в канонические Stage 5 документы — решение/разрешение владельца.
+- Приёмка Stage 5 — решение владельца.
+- Stage 4 Desktop/Android Runtime QA — не выполнено в рамках этого аудита, требуется устройство.
+- Stage 6 — заблокирован до приёмки Stage 5 и отдельного разрешения.
+- Отчёты не меняли канонические документы Stage 5 и код.
+
+Создано следующее техническое задание для Grok: [19 — рекурсивное автономное продолжение](https://github.com/MyFajr/TZ/blob/audit/grok-stage-5-deep-verification/2ESDS/EXTERNAL_AUDIT/GROK/STAGE_5/19_AUTONOMOUS_CONTINUATION_AFTER_18.md). Оно требует после каждого результата публиковать отдельный отчёт, перечитывать его с GitHub и немедленно переходить к следующей независимой полезной задаче без ожидания нового сообщения владельца. Продолжение разрешено только в пределах read-only аудита и изолированной audit-ветки; при отсутствии независимой работы Grok должен опубликовать checkpoint и остановиться, а не создавать повторы.
+
+Последний известный commit ветки после публикации задания 19: `f389b025dc818759d85615eaf7d142df5fa7db6e`. Проверять HEAD заново перед следующими действиями.
+
 ### 9.5. Дополнения A–D
 
 - **A — точная адаптация паттернов Samsung Gallery:** карта экранов и элементов, сортировка/фильтры/вид, режим выделения, каталог команд, контекстное меню, корзина, даты, расположение кнопок, Desktop/Obsidian panel и исключения — что не копировать.
