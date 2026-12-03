@@ -88,4 +88,4 @@ These waves are sequencing recommendations only. They are not authorization to s
 
 **CI #136:** SUCCESS on ae40d7421073118a7aa5487ba9c13e420c658292; TypeScript, ESLint, Prettier, unit tests and build passed. CI #135 failure was a type-only footer mismatch and was corrected before #136.
 
-**Branch comparison:** 17 ahead / 0 behind relative to feature/phase-4-rendering-engine; six added files. No production entry wiring, dependencies, build config, PR, merge, default branch, user data or Obsidian settings changed.
+**Branch comparison:** 18 ahead / 0 behind relative to feature/phase-4-rendering-engine; six added files. No production entry wiring, dependencies, build config, PR, merge, default branch, user data or Obsidian settings changed.
