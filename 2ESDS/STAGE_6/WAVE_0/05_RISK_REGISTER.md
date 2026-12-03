@@ -2,7 +2,7 @@
 
 | ID | Risk | Likelihood / impact | Mitigation | Evidence / status |
 |---|---|---|---|---|
-| RSK-01 | UI framework introduced without a measured need, increasing bundle and maintenance cost | Medium / Medium | Keep Vanilla TypeScript + Obsidian API as the primary G-04 candidate; require measured limitation before comparing a framework | G-04 spike source created; automated checks not yet run |
+| RSK-01 | UI framework introduced without a measured need, increasing bundle and maintenance cost | Medium / Medium | Keep Vanilla TypeScript + Obsidian API as the primary G-04 candidate; require measured limitation before comparing a framework | G-04 spike source and CI #116 verified; owner decision pending |
 | RSK-02 | ItemView/DOM listeners outlive the view or duplicate after reopen | Medium / High | Component-owned event registration; explicit view close cleanup; repeated open/close lifecycle tests in Stage 6 | Source pattern present in spike; runtime lifecycle not verified |
 | RSK-03 | Stage 6 UI bypasses typed contracts and reaches storage/adapters directly | Medium / High | Composition Root, typed ports, Capability Map and architecture checks | Architecture-check design complete; not implemented |
 | RSK-04 | Palette and Background become coupled in catalogs, editors, actions or persistence | Medium / High | Separate typed IDs, repositories, use cases, editor state and Apply/Unapply; shared contracts only at explicit boundaries | Stage 4 controller and Stage 6 specification preserve separation |
@@ -18,7 +18,7 @@
 
 ## Open gates
 
-- G-04 automated typecheck/lint/format/test/build evidence and owner decision.
+- Owner decision on the G-04 recommendation; runtime/accessibility remain separately deferred.
 - G-07 Action icon/visual record review.
 - G-08 runtime/accessibility NOT VERIFIED and performance NOT MEASURED.
 - ADR-002 PROPOSED.
