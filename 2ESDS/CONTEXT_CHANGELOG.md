@@ -219,3 +219,55 @@ Repository: [MyFajr/2esds](https://github.com/MyFajr/2esds). Default branch repo
 - `CURRENT_CONTEXT.md`: commit `1f23354e6c3dfb910144cdc87cfdb15c95929797`; blob `4b91d79f1a6d9127cdd9c1d35fd1be9be68fc16f`.
 
 GitHub readback после последних публикаций выполнен для всех перечисленных файлов. Подтверждены наличие checkpoint-записей и актуальные blob SHA. Кодовый репозиторий не изменялся.
+
+
+## 2026-12-03 — Wave 0 completed; G-04 spike executed within isolated scope
+
+**Authorization:** owner explicitly authorized Wave 0 documentation and a limited disposable G-04 UI spike. Wave 1 and production Stage 6 implementation remain gated.
+
+### Wave 0 documentation
+
+Published the Wave 0 package under STAGE_6/WAVE_0/:
+- README.md — scope and completion status;
+- 01_SECTION_36_TRACEABILITY.md — all 14 Stage 5 §36 criteria mapped to Stage 6 design, dependencies and evidence;
+- 02_DEPENDENCY_AWARE_TASK_LEDGER.md — W0 task closure and dependency-aware future waves;
+- 03_G04_SPIKE_RESULTS.md — G-04 experiment scope, actual CI evidence and provisional recommendation;
+- 04_ARCHITECTURE_CHECK_DESIGN.md — import-boundary and architecture check design only;
+- 05_RISK_REGISTER.md — risks, mitigations and open gates.
+
+P0/P1/P2 were traced to Stage 5 §29.1 only. No competing priority system was created. Android/Desktop runtime QA was not performed.
+
+### G-04 spike
+
+- Temporary branch: feature/experiment-g04-vanilla-obsidian-ui-spike in MyFajr/2esds.
+- Base: exact Stage 4 HEAD ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec.
+- Latest branch commit at this checkpoint: 6499acb2cf647f6dd97faafb48db7ba63766602b.
+- GitHub compare reports 6 commits ahead / 0 behind and exactly four changed paths, all under src/spikes/g04/ and tests/spikes/g04/.
+- No production module, existing branch/PR, manifest, package.json, lockfile, build config or dependency was changed. No user data, data.json or Obsidian settings were accessed or changed.
+
+### Automated evidence and correction history
+
+- CI run #113 failed TypeScript typecheck (TS1361: Plugin imported as a type while used as a runtime base class). Fixed in commit 3fad5d515d2a6dc2866ac2bca4a819de7dec6586.
+- CI run #114 passed TypeScript typecheck but failed lint on no-floating-promises and Workspace.revealLeaf API compatibility with minAppVersion 1.5.0. The spike removed revealLeaf and corrected sentence case in commit 6a688f9d563f6840fbdf39d5c467f5abbf3a758a.
+- No post-fix CI run was returned. Prettier, tests and build were skipped after the lint failure. No PASS is claimed for those checks.
+- Run #113: https://github.com/MyFajr/2esds/actions/runs/47164481012
+- Run #114: https://github.com/MyFajr/2esds/actions/runs/47165106758
+- Local git clone was attempted for direct checks but failed because the environment could not resolve github.com.
+
+**G-04 recommendation:** provisionally favor Vanilla TypeScript + native Obsidian API; leave G-04 OPEN until a post-fix CI run completes and the owner accepts the decision record. Android/Desktop runtime QA remains NOT RUN; accessibility runtime NOT VERIFIED; performance NOT MEASURED.
+
+### Additional risk
+
+PR #14 metadata reports Stage 4 HEAD ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec, while docs/phase-4/acceptance-report.md still states a279c641ad41103ac36ae388f06d90f87683bcd0 as current HEAD. Recorded as a documentation discrepancy; Stage 4 files were not changed.
+
+### Publication receipts
+
+- Wave 0 README latest commit: 54d6058ef90c0212909501ec746e73104ea9adb0.
+- §36 traceability initial commit: 9a0796074446d4a7dae7230a9d3e8dc1d8b46eb4.
+- Dependency-aware ledger commit: 642d61813d5e127e7db2765efc8480c9c87ea573.
+- G-04 results latest commit: 0e879808bb0fd094f58a557292021bf1bfadfae2.
+- Risk register latest commit: 987fc9e5015f055d16079aecd5f32122763a45ca.
+- Stage 6 index update commit: db79866e2049c3f4a1eddffe8d5aaaa56a9a5d7b.
+- CURRENT_CONTEXT update commit: d422e058f49ab18ff70a501394b54ed03923874c; blob SHA 5634846f7dcf66f9bd50470034244c08fa501e94.
+
+**Next step:** stop for owner review. Do not start Wave 1 or production Stage 6 implementation.
