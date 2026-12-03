@@ -1,17 +1,396 @@
 # 5.7 — Контракты взаимодействия и данных
 
-**Статус:** SKELETON / IN PROGRESS
+**Статус:** COMPLETED — проектные contracts описаны; реализация и окончательная физическая схема принадлежат Stage 6/7  
+**Цель:** связать UI и приложение безопасным, версионируемым интерфейсом без прямого обращения компонентов к storage.
 
 ## 1. Архитектурные границы
+
+Соблюдать accepted ADR-001: feature-oriented modular monolith, pure core, composition root in app, Obsidian adapters in platform, storage adapters in infrastructure. Не создавать microservices, heavy DI, отдельную UI platform или глобальный service locator.
+
+Предлагаемые границы:
+- UI: представление, локальный фокус, открытые панели, draft input, visual states.
+- Application/use cases: проверка preconditions, orchestration, typed commands, transaction scope and result.
+- Core: domain types, validators, invariants, pure query/sort logic where appropriate.
+- Repository ports: интерфейсы чтения/изменения библиотечных данных.
+- Infrastructure: единый storage adapter and serialization/migrations.
+- Obsidian platform: ItemView, Modal/menus, workspace/command/lifecycle integrations.
+
+Поток:
+~~~text
+UI control
+  -> typed Action Dispatcher
+  -> application use case
+  -> domain validator / policy
+  -> repository port
+  -> storage adapter
+  -> typed OperationResult
+  -> UI state + feedback presenter
+~~~
+
+UI никогда не читает и не пишет низкоуровневое хранилище напрямую. Core не импортирует Obsidian, DOM, UI или storage API.
+
 ## 2. UI view state vs persisted library preferences
+
+### Ephemeral view state
+- current destination;
+- current category;
+- query text and query revision;
+- current sort and filters;
+- scroll anchor;
+- selected IDs and selection query snapshot;
+- expanded/collapsed panels;
+- current preview index;
+- editor draft and local undo history;
+- current dialog/sheet and focus return target.
+
+Это временное состояние текущего view/navigation session. Его сохранение между перезапусками не обязательно и не должно незаметно порождать постоянные пользовательские записи.
+
+### Persistent preferences (Stage 7)
+- separate density for Palette and Background;
+- default view mode;
+- selected sort;
+- category sort;
+- default search scope;
+- optional restoration of last library destination, only if useful.
+
+Preferences are distinct from Palette/Background payload and global Obsidian settings. Changing density does not clear query/filter/sort/scroll state.
+
 ## 3. Сущности и typed scopes
-## 4. Use-case request / response
-## 5. Query, sort, filter, pagination и selection contracts
-## 6. Editor draft, validation и save contract
-## 7. Preview и apply contract
-## 8. Category / Favorite / Recent contracts
-## 9. Operation lifecycle и feedback
-## 10. Repository interfaces (только будущие Stage 6/7 контракты)
+
+Ниже — proposed conceptual contracts. They don't alter actual Palette Schema v2 or Background Schema v1.
+
+~~~ts
+type PaletteId = string & { readonly __brand: "PaletteId" };
+type BackgroundId = string & { readonly __brand: "BackgroundId" };
+type PaletteCategoryId = string & { readonly __brand: "PaletteCategoryId" };
+type BackgroundCategoryId = string & { readonly __brand: "BackgroundCategoryId" };
+
+type LibraryScope =
+  | { kind: "palette"; categoryId?: PaletteCategoryId | null }
+  | { kind: "background"; categoryId?: BackgroundCategoryId | null }
+  | { kind: "all"; includePalette: true; includeBackground: true };
+
+type ObjectRef =
+  | { kind: "palette"; id: PaletteId }
+  | { kind: "background"; id: BackgroundId };
+
+type CategoryRef =
+  | { kind: "palette"; id: PaletteCategoryId }
+  | { kind: "background"; id: BackgroundCategoryId };
+
+type Timestamp = string; // ISO 8601 UTC; display in device locale
+~~~
+
+Правила:
+- PaletteCategoryId cannot be passed to Background repository and vice versa.
+- Global Favorites/Recents may be a typed union for display, but mutation command must receive a typed ObjectRef.
+- A Category belongs to exactly one scope.
+- Unknown date remains null/unknown. Never substitute now() as lastApplied or updatedAt.
+- Category/item IDs are stable and never reused for a different object.
+
+## 4. Use-case request / response contracts
+
+### Query library
+
+~~~ts
+type LibraryQuery = {
+  scope: LibraryScope;
+  text: string;
+  sort: SortSpec;
+  filters: readonly LibraryFilter[];
+  page: { cursor?: string; limit: number };
+  requestRevision: number;
+};
+
+type LibraryPage<T> = {
+  items: readonly T[];
+  nextCursor?: string;
+  totalCount?: number;
+  appliedRevision: number;
+  isStale: boolean;
+};
+~~~
+
+requestRevision prevents late search response overwriting a newer query. Limit is a page/window chunk, not an artificial total library cap. Sorting and ranking happen on the full query result before pagination; select-all must not be restricted to currently rendered DOM items.
+
+### Search ranking
+
+Exact match rank, in order:
+1. exact object name;
+2. exact category name;
+3. exact tag/keyword;
+4. prefix or beginning-of-word;
+5. partial name;
+6. description match.
+
+Default tie-break with no user sort: updatedAt descending, normalized name A–Я, stable ID. A user's chosen sort is applied as the relevance tie-break according to canonical spec. Search without query uses saved/default catalog order, not relevance.
+
+### Favorite / Recent
+
+~~~ts
+type FavoriteMutation = {
+  target: ObjectRef;
+  desiredState: boolean;
+  expectedRevision?: string;
+};
+
+type ActivityEvent = {
+  id: string;
+  operationId: string;
+  target: ObjectRef;
+  kind: "opened" | "applied" | "created" | "edited" | "imported" | "restored";
+  occurredAt: Timestamp;
+};
+~~~
+
+Opening does not change lastAppliedAt. Applying does not imply lastOpenedAt. Favorites are a relation/flag associated with object metadata or library record, not a visual schema field.
+
+## 5. Editor draft, validation and save contract
+
+~~~ts
+type EditorDraft<T> = {
+  target: ObjectRef | { kind: "new"; objectType: "palette" | "background" };
+  baseRevision?: string;
+  original: T | null;
+  draft: T;
+  dirty: boolean;
+};
+
+type ValidationSummary = {
+  valid: boolean;
+  issues: readonly {
+    code: string;
+    fieldPath: string;
+    severity: "error" | "warning";
+    messageKey: string;
+  }[];
+};
+
+type SaveRequest<T> = {
+  operationId: string;
+  target: EditorDraft<T>["target"];
+  value: T;
+  expectedRevision?: string;
+  validation: ValidationSummary;
+};
+
+type SaveResult<T> =
+  | { kind: "saved"; value: T; revision: string; updatedAt: Timestamp }
+  | { kind: "conflict"; currentRevision: string; currentValue: T }
+  | { kind: "rejected"; issues: readonly ValidationSummary["issues"][number][] }
+  | { kind: "failed"; error: AppError }
+  | { kind: "outcome-unknown"; operationId: string };
+~~~
+
+Rules:
+- Palette editor calls only Palette Validator.
+- Background editor calls only Background Validator.
+- Save rejects invalid data; draft remains accessible.
+- Existing object save uses expectedRevision to prevent silent overwrites.
+- New object or Save as copy uses a new stable ID.
+- updatedAt changes only after confirmed content mutation.
+- No success notice before repository/operation confirms write.
+- Preview reads a draft snapshot but does not commit it.
+- Unsaved exit: Save / Discard / Stay, default Stay.
+- No raw CSS or unapproved schema fields in either editor.
+
+## 6. Preview and apply contract
+
+~~~ts
+type ApplyRequest =
+  | { kind: "palette"; id: PaletteId; operationId: string }
+  | { kind: "background"; id: BackgroundId; operationId: string };
+
+type UnapplyRequest =
+  | { kind: "palette"; operationId: string }
+  | { kind: "background"; operationId: string };
+
+type AppliedComposition = {
+  paletteId: PaletteId | null;
+  backgroundId: BackgroundId | null;
+  revision: string;
+};
+~~~
+
+**Blocking dependency from 5.1:** current Stage4 core session requires both payloads. Stage6 implementation cannot promise independent initial apply/unapply until this contract mismatch is resolved. Proposed core/application design: optional Palette and Background branches, with no synthetic empty object; independent use cases and explicit removal of one branch while preserving the other. The owner must approve the dependency resolution (or adjust product expectation) before coding. Do not solve it by merging Palette and Background schemas.
+
+Preview:
+- uses deterministic neutral sample content, not a real user note;
+- displays current companion component if used and labels it clearly;
+- lets the user disable the companion component in the sample;
+- does not mutate notes or current applied state unless Apply is explicitly invoked;
+- uses a snapshot of draft and selected context to avoid racing changes.
+
+## 7. Category / Favorite / Recent contracts
+
+Category:
+~~~ts
+type CategoryRecord<T extends "palette" | "background"> = {
+  id: string;
+  type: T;
+  name: string;
+  createdAt: Timestamp;
+  updatedAt: Timestamp;
+  order: number;
+  isPinned: boolean;
+  pinOrder?: number;
+  isHiddenFromQuickBar: boolean;
+  coverItemId?: string | null;
+  coverMode: "automatic" | "user-selected";
+  revision: string;
+};
+~~~
+
+- Cover item must belong to same library type and category.
+- Counts are derived or transactionally maintained with integrity check.
+- Hiding from quick bar never removes from the full list.
+- Category deletion requires a disposition plan for contained items and revalidates the affected set before commit.
+
+Favorites:
+- mutation is target typed and idempotent by desiredState;
+- records survive restart once Stage7 persistence exists;
+- no type conversion.
+
+Recent/activity:
+- event record is append-only conceptually; history retention policy separate;
+- don't duplicate full object payload in each event;
+- displayed labels distinguish «Открывали» and «Применяли».
+
+## 8. Query, sort, filter, pagination and selection contracts
+
+- Filter operators are explicit, typed and validated against fields that exist.
+- Filters combine conjunctively unless a future version explicitly defines otherwise.
+- Filter chips mirror applied filters; resetting filters does not clear query.
+- Cursor pagination has deterministic tie-break ordering.
+- Selection stores a query snapshot (scope, filters, query revision, sort/snapshot policy) rather than only rendered row IDs.
+- Select-all-results selects all records in that snapshot; when query/snapshot changes, UI asks whether to update scope.
+- Invert is unavailable if the full result scope cannot be established.
+- Bulk result contains attempted/succeeded/unchanged/skipped/failed/cancelled and per-item reason.
+- Sorting by unavailable metadata is not exposed.
+
+## 9. Operation lifecycle and feedback
+
+~~~ts
+type OperationStatus =
+  | "queued" | "running" | "cancelling"
+  | "succeeded" | "partial" | "failed" | "cancelled"
+  | "outcome-unknown";
+
+type OperationResult<T> = {
+  operationId: string;
+  status: OperationStatus;
+  value?: T;
+  counts?: {
+    attempted: number; succeeded: number; unchanged: number;
+    skipped: number; failed: number; cancelled: number;
+  };
+  issues: readonly AppError[];
+};
+
+type AppError = {
+  code: string;
+  stage: string;
+  target?: ObjectRef | CategoryRef;
+  messageKey: string;
+  retryable: boolean;
+  safeDetails?: Readonly<Record<string, string | number | boolean>>;
+};
+~~~
+
+Rules:
+- every mutating command receives an operationId/idempotency token;
+- reactivating a running command does not create a duplicate operation;
+- cancelled means operation confirms cancellation at a safe boundary;
+- after a write crash/timeout, use outcome-unknown until reconciliation;
+- do not expose raw stack trace or private note content in error UI;
+- Retry and Undo are different actions;
+- Undo only when checkpoint and revision checks prove reversibility;
+- bulk/partial work returns one summary plus per-item results, not hundreds of toasts.
+
+## 10. Repository interfaces (future Stage 6/7 contract only)
+
+~~~ts
+interface PaletteRepository {
+  get(id: PaletteId): Promise<PaletteRecord | null>;
+  query(input: LibraryQuery): Promise<LibraryPage<PaletteRecord>>;
+  create(input: NewPaletteRecord): Promise<PaletteRecord>;
+  update(input: UpdatePaletteRecord): Promise<PaletteRecord>;
+  move(input: MovePaletteRequest<"palette">): Promise<OperationResult<void>>;
+}
+
+interface BackgroundRepository {
+  get(id: BackgroundId): Promise<BackgroundRecord | null>;
+  query(input: LibraryQuery): Promise<LibraryPage<BackgroundRecord>>;
+  create(input: NewBackgroundRecord): Promise<BackgroundRecord>;
+  update(input: UpdateBackgroundRecord): Promise<BackgroundRecord>;
+  move(input: MoveBackgroundRequest): Promise<OperationResult<void>>;
+}
+
+interface CategoryRepository {
+  query(scope: "palette" | "background"): Promise<readonly CategorySummary[]>;
+  create(input: NewCategoryRequest): Promise<CategoryRecord<"palette" | "background">>;
+  rename(input: RenameCategoryRequest): Promise<CategoryRecord<"palette" | "background">>;
+  delete(input: CategoryDispositionPlan): Promise<OperationResult<void>>;
+}
+~~~
+
+Illustrative port signatures only. Stage7 must reconcile exact types with existing schemas and choose the storage adapter. Stage5 does not decide a final storage engine or implement repositories.
+
 ## 11. Import / export / backup boundaries
-## 12. Error taxonomy, idempotency и unknown outcome
-## 13. Versioning и backward compatibility
+
+- Package manifest is its own versioned schema. It does not extend Palette/Background.
+- The package declares type for every entry; payload is routed to its own Validator.
+- Import uses preflight and dry-run before writes.
+- Import operation is best-effort with atomicity per object; malformed manifest/central directory blocks the package because entries cannot be trusted.
+- Partial object failure must not corrupt other successfully imported objects.
+- Every import has operation ID, content hashes, result and provenance metadata separate from payload.
+- Export builds a complete temporary package, validates it and only then exposes the completed output.
+- Backup restore is atomic for the whole library generation, unlike ordinary partial import.
+- Hard limits follow canonical spec: 50 MiB per archive, 150 MiB aggregate expanded budget, 10,000 file entries, 15 MiB per decoded object payload, nested depth maximum 3 including original archive.
+- CPU/time/memory budgets need measured target-device values; do not invent numeric runtime budgets now.
+- ZIP implementation choice is a Stage7 ADR/spike: evaluate Android compatibility, streaming/memory, security handling, cancellation, licensing and maintenance.
+
+## 12. Error taxonomy, idempotency and unknown outcome
+
+Minimum semantic error categories:
+- VALIDATION_FAILED
+- NOT_FOUND
+- REVISION_CONFLICT
+- PERMISSION_OR_CAPABILITY_UNAVAILABLE
+- STORAGE_READ_FAILED
+- STORAGE_WRITE_FAILED
+- OPERATION_CANCELLED
+- RESOURCE_LIMIT_EXCEEDED
+- ARCHIVE_STRUCTURE_INVALID
+- ARCHIVE_ENTRY_INVALID
+- HASH_OR_CRC_MISMATCH
+- UNSUPPORTED_SCHEMA_OR_CAPABILITY
+- PARTIAL_OPERATION
+- OUTCOME_UNKNOWN
+- RECOVERY_REQUIRED
+
+Specific message keys are UX-layer identifiers; never surface only raw code. Error category and operation status remain machine-readable.
+
+## 13. Versioning and backward compatibility
+
+- Stable object IDs remain stable across edits and migrations.
+- Schema versions and package manifest versions are independent.
+- Optional new fields require backward-compatible defaults.
+- Unknown required capability blocks affected object/package with explicit reason; unknown optional fields should be preserved or safely handled as contract permits, never silently dropped during read-modify-write.
+- Migrations must have preflight, backup/recovery path, deterministic transforms and tests from each supported prior version.
+- History events do not become source-of-truth data.
+- No storage design may overwrite existing user data or alter data.json as part of this Stage5 documentation work.
+- No new note markup parser, syntax or production parser is described as ready; ADR-002 stays PROPOSED.
+
+## 14. Decisions still requiring owner review
+
+| Decision | Recommendation | Status |
+|---|---|---|
+| Independent first application/unapply | nullable composition branches; no placeholder objects | PROPOSED / blocking contract gap |
+| UI tokens namespace | --esds-ui-* inside dedicated owned UI root | PROPOSED |
+| Medium layout | navigation rail + conditional details pane | PROPOSED |
+| Stage6 framework | defer; small vanilla Obsidian API spike before choosing any framework | PROPOSED |
+| ZIP library | evaluate in Stage7 spike; no package chosen yet | PROPOSED |
+| Storage adapter physical design | Stage7 ADR based on mobile-safe Obsidian API and rollback needs | OPEN |
+| Runtime capability limit mismatch 8 vs 6 | reconcile adapter-specific vs shared limits | OPEN / source mismatch verified |
+
