@@ -30,7 +30,7 @@ Only these paths were added/edited on the temporary branch:
 The implementation uses:
 - native Obsidian ItemView;
 - Plugin.registerView and Plugin.addCommand;
-- workspace leaf setViewState / revealLeaf;
+- workspace leaf setViewState;
 - native DOM creation methods;
 - view-owned registerDomEvent listeners;
 - a pure TypeScript interaction reducer with unit tests.
