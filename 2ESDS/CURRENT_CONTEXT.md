@@ -19,7 +19,7 @@
 - **Stage 5:** владелец принял пакет **ACCEPT WITH CONDITIONS** (3 декабря 2026). Условия и решения внесены в четыре канонических Stage 5 документа на `main`; см. раздел 9.19 и CONTEXT_CHANGELOG.
 - **G-11:** принято G11-C — раздельные surface-specific capabilities, полный исходный Background plan, отдельные Render Plans и диагностика исключённых слоёв.
 - **Device QA:** отложен на финальный QA, NOT VERIFIED; это не блокирует независимую разработку и не может объявляться PASS без фактических проверок.
-- **Stage 6:** документальное исследование и планирование явно запрошены владельцем 3 декабря 2026; план опубликован в `STAGE_6/README.md`. Реализация кода, изменения веток/PR и сборки этим разрешением не охвачены и требуют отдельного подтверждения. Stage 7 не начат. ADR-002 остаётся PROPOSED; production parser запрещён до принятия ADR.
+- **Stage 6:** подробная спецификация опубликована. Владелец 3 декабря 2026 отдельно разрешил Wave 0 и ограниченный G-04 spike; Wave 0 завершена, spike находится в отдельной временной ветке. Production UI/Wave 1 не разрешены до отдельного решения. Stage 7 не начат. ADR-002 остаётся PROPOSED; production parser запрещён до принятия ADR.
 - **Автосохранение контекста:** документальный Этап 0. MCP-сервис и полноценный оркестратор ещё не реализованы.
 
 **Правило актуальности:** разделы 9.6–9.18 и все датированные append-only дополнения, расположенные после прежнего правила для нового чата, — исторические снимки на дату создания. Если они противоречат текущему состоянию, использовать разделы 9.19–9.20 и свежие GitHub readback. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
@@ -713,3 +713,57 @@ PR #10 и #14 не слиты. Ничего не сливать без отде�
 
 Получить явное решение владельца: разрешить ли завершить Wave 0 (документальная/ read-only подготовка) и отдельно ограниченный disposable G-04 spike. До такого решения не начинать эти работы и тем более не начинать production UI implementation. При разрешении зафиксировать точный scope, отдельную ветку эксперимента, разрешённые файлы/команды, запрет на production wiring и критерии удаления/архивирования spike.
 
+
+
+## 9.24. Wave 0 завершена; G-04 spike и автоматические проверки — 3 декабря 2026
+
+**Разрешение владельца:** Wave 0 и ограниченный G-04 UI spike разрешены в текущем чате с точными ограничениями. Wave 1 и production Stage 6 implementation не разрешены.
+
+### Wave 0 — DONE
+
+Опубликован пакет документов в [STAGE_6/WAVE_0/README.md](STAGE_6/WAVE_0/README.md):
+- полная трассировка всех 14 критериев Stage 5 §36;
+- dependency-aware task ledger;
+- G-04 spike plan/results/recommendation;
+- architecture/import-boundary check design;
+- risk register.
+
+Приоритеты P0/P1/P2 сверены с §29.1 первичного Stage 5–7 документа; новые приоритеты не вводились. W0-01/W0-02 дополнительно сверены по реальным Stage 4 source files; отсутствие Stage 6 UI-компонентов сформулировано только в пределах проверенного инвентаря.
+
+### G-04 disposable spike
+
+- Repo: MyFajr/2esds.
+- Base: exact Stage 4 HEAD from PR #14: ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec.
+- Temporary branch: feature/experiment-g04-vanilla-obsidian-ui-spike.
+- Latest branch commit at checkpoint: 6499acb2cf647f6dd97faafb48db7ba63766602b.
+- Compare: 6 commits ahead / 0 behind; exactly four changed paths, all under src/spikes/g04/ and tests/spikes/g04/.
+- src/main.ts blob on the spike branch matched the Stage 4 base blob 38c63549bf5b8b7526b40c2f9a81591305dd8a80 before adding spike files.
+- No production module, existing branch, existing PR, manifest, package.json, lockfile, build config or dependency was changed. No data.json, user file or Obsidian setting was accessed or changed.
+
+### G-04 automated evidence
+
+- CI run #113 failed TypeScript typecheck with TS1361 because Plugin was imported as a type while used as a runtime base class. Corrected in commit 3fad5d515d2a6dc2866ac2bca4a819de7dec6586.
+- CI run #114 on that corrected commit passed TypeScript typecheck but failed lint: no-floating-promises and Workspace.revealLeaf requires Obsidian 1.7.2 while manifest minAppVersion is 1.5.0. The spike removed revealLeaf and normalized UI labels in commit 6a688f9d563f6840fbdf39d5c467f5abbf3a758a.
+- Latest branch commit includes a README evidence note. No CI run has been returned for the post-lint-fix commit. Prettier, unit tests and build were skipped in run #114.
+- Run #113: https://github.com/MyFajr/2esds/actions/runs/47164481012
+- Run #114: https://github.com/MyFajr/2esds/actions/runs/47165106758
+- A local clone attempt failed because the execution environment could not resolve github.com; no local tests were run.
+
+**G-04 recommendation:** provisionally favor Vanilla TypeScript + native Obsidian API; keep G-04 OPEN until a post-fix CI run covers typecheck, lint, formatting, tests and build, and the owner accepts the decision record. No actual Obsidian view, Android/Desktop runtime, accessibility or performance test was performed. These statuses remain NOT VERIFIED / NOT MEASURED.
+
+### Additional source-state discrepancy
+
+PR #14 metadata reports current Stage 4 HEAD ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec, while docs/phase-4/acceptance-report.md still states a279c641ad41103ac36ae388f06d90f87683bcd0 as current HEAD. This documentation discrepancy was recorded as a risk; the Stage 4 document was not changed.
+
+### Gates and next action
+
+- Wave 0: COMPLETE.
+- G-04: OPEN; provisional Vanilla TS + Obsidian API recommendation, post-fix automated evidence pending.
+- G-07: REVIEW REQUIRED.
+- G-08: runtime/accessibility NOT VERIFIED; performance NOT MEASURED.
+- Android/Desktop QA: NOT RUN per owner instruction.
+- ADR-002: PROPOSED; no production parser/CM6 semantic decorations.
+- Stage 7: NOT STARTED.
+- Wave 1 and production Stage 6: NOT STARTED; wait for separate owner decision.
+
+No further work beyond this authorized scope is to be started until the owner reviews the results.
