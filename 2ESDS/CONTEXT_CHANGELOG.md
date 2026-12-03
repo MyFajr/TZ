@@ -56,3 +56,19 @@
 **Current state:** Stage 4 OWNER ACCEPTED / TECHNICAL RUNTIME QA NOT VERIFIED. Stage 5 READY FOR OWNER REVIEW / OWNER ACCEPTED: NO. D1, D2, D3 remain unanswered; Desktop/Android QA remains NOT VERIFIED; ADR-002 remains PROPOSED. Stage 6/7 remain blocked pending Stage 5 acceptance and separate authorization.
 
 **Not performed:** no source-code changes, development branch or PR changes, merges, builds/tests, plugin runtime checks, device QA, performance measurements, writes to user files, `data.json`, or Obsidian settings.
+
+## 2026-12-03 — Grok protocols #51/#52 and dependency-aware batch execution
+
+**Scope:** documentation-only context checkpoint in MyFajr/TZ. Canonical context updated on main; Grok execution instructions remain on audit/grok-stage-5-deep-verification.
+
+- Recorded protocol #51: do not repeat completed checks; resume recursively only on real triggers; perform the comprehensive final audit once after the owner declares implementation and assembly complete. Audit task commit: 6756e0af78ef5e89950cfe9c3fb596fdf1bb24a9.
+- Recorded protocol #52: consolidate unfinished work into dependency-aware execution waves; run independent tasks in parallel only with safe isolation; serialize dependent/shared-write tasks; after each result, start all newly enabled authorized work recursively; publish one consolidated GitHub report per meaningful wave.
+- Protocol #52 file was read back from the audit branch. Commit: f804534fc2fb422e362096d4b19cdc4134ecbbf0; blob SHA: 926aeee0dc2224abadfc0506ed55c877e5829b64.
+- The one-time read-only backlog consolidation requested by #52 is still awaiting Grok. No report or response confirming execution had been received at this checkpoint. Do not mark the consolidation complete.
+- Existing gates remain unchanged: Stage 5 OWNER ACCEPTED: NO; D1/D2/D3 pending; Desktop/Android Runtime QA NOT VERIFIED; ADR-002 PROPOSED; Stage 6/7 remain blocked pending required acceptance and explicit authorization.
+- No source code, development branches, PRs, merges, builds, tests, runtime/device QA, performance measurements, user files, data.json, or Obsidian settings were changed.
+
+**Canonical context checkpoint:**
+- CURRENT_CONTEXT commit: 64b8c032369240af78d9129879f45d0da2922883
+- CURRENT_CONTEXT blob SHA: fe29ec5fe6dd082e1c7b985b26aa92103c0c15ff
+- [CURRENT_CONTEXT.md](CURRENT_CONTEXT.md)
