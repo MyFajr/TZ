@@ -89,3 +89,50 @@
 **CURRENT_CONTEXT commit:** `c8470dfd5c7a241305fd6535e9c673d45e30bfde`  
 **CURRENT_CONTEXT blob SHA:** `372193c034933a226de9fbc112af202bb5e11290`  
 **Readback:** VERIFIED.
+
+## 2026-12-03 — Owner decisions, Stage 5 acceptance and canonical documentation sync
+
+**Scope:** documentation-only checkpoint in `MyFajr/TZ`, canonical branch `main`; repository status checked against GitHub.
+
+### Owner decisions recorded from the current conversation
+
+- **Stage 5: ACCEPT WITH CONDITIONS** (owner decision, 2026-12-03). This is product/design acceptance of the Stage 5 package with the documentary conditions below; it is not implementation QA and does not authorize Stage 6.
+- **G-11: G11-C accepted.** Keep surface-specific Background layer caps. Preserve the complete layer plan in session/domain state; resolve `AdapterCapabilities` per rendering surface; build deterministic adapter-specific Render Plans; provide diagnostics for every omitted layer by stable layer ID and reason. Existing source values Reading View/controller=8 and Live Preview=6 remain surface-specific until measured evidence justifies a change.
+- **Patch A accepted:** `STAGE_5_7_UX_UI_PRODUCT_SPEC.md` §25.1.3 is normative source of truth for Action IDs; Stage 5 tables are review projections; no Action ID may be minted, renamed or deleted. Snapshot: 121 unique IDs aligned across spec, records and placement rows. 5.6A is identified as the second artifact of substage 5.6.
+- **Patch B accepted:** record G-11 and its chosen contract in the completeness audit.
+- **Patch C accepted:** Preview uses a neutral sandbox model and must not mutate user Markdown/frontmatter or applied state; Apply/Unapply use the approved styling engine path.
+- **Patch D accepted with revision:** default page size 50; maximums are controlled by a centralized use-case/surface capability policy, not hardcoded in UI. 100 (Compact/Android) and 200 (Expanded/Desktop) remain unmeasured candidate profiles, not fixed limits.
+- **Device QA:** Desktop/Android runtime, accessibility, rendering and performance checks are deferred to final QA. They remain **NOT VERIFIED / NOT MEASURED** and are not blockers for independent development work. Do not claim PASS without evidence.
+- **Execution principle:** non-critical visual polish, UX details and unmeasured defaults go to one consolidated integration backlog; they must not repeatedly stop unrelated work. Actual safety, data-integrity, stable-ID, Palette/Background separation, API-contract or compatibility defects remain blockers for the affected workstream only.
+- **Stage 6:** NOT STARTED / NOT AUTHORIZED. Separate explicit authorization is still required. Stage 7 also remains NOT STARTED. ADR-002 remains PROPOSED; no production parser or new syntax is authorized.
+
+### Canonical Stage 5 document updates
+
+The four accepted Stage 5 documents were first prepared on `docs/stage-5-owner-decisions-2026-12-03` (six commits, latest `6124aff5dbf1a83fedb8cbcc292f8a8fc1eee569`), then synchronized to canonical `main` after the owner's instruction to record the latest state in all relevant places.
+
+- `2ESDS/STAGE_5/README.md` — commit `628dc5c330d56a9bd31fc036d2a035acf021437b`; blob `e35062cf37137041dabbcc87eb480393c3a7ade4`.
+- `2ESDS/STAGE_5/08_COMPLETENESS_AUDIT.md` — commit `b9b7e514aafd5effd8e38fb2882bd3757193ab06`; blob `380d19eaa4b58b11a2d43caac27e3a3d46618dd8`.
+- `2ESDS/STAGE_5/03_USER_FLOWS.md` — commit `6e12f4935e7b8406ff9963e0f49d737e00f8bd18`; blob `a465491fc19b3ea2d49709416950bdaf1dfdcdba`.
+- `2ESDS/STAGE_5/07_INTERACTION_DATA_CONTRACTS.md` — commit `d6b056c7b1f8d430c99be3db0f8ac5b11fa80bb4`; blob `e4f1555c274b0f8b47b2b6431256cb59c21e2e62`.
+
+The preparation branch remains as a record; its four file contents now match the canonical main versions. No PR was created or merged.
+
+### Freshly checked plugin repository state
+
+Repository: [MyFajr/2esds](https://github.com/MyFajr/2esds). Default branch reported by GitHub: `foundation/phase-1-project-foundation`.
+
+- PR #10: OPEN, not merged, mergeable=true; branch `feature/phase-2-semantic-classes`; HEAD `b3692a2f1bc6355f914b684a9bf21c7f53d4dba7`; latest checked CI run #97 SUCCESS ([run](https://github.com/MyFajr/2esds/actions/runs/46940815619)).
+- PR #14: OPEN, DRAFT, not merged, mergeable=true; branch `feature/phase-4-rendering-engine`; HEAD `ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec`; latest checked CI run #107 SUCCESS ([run](https://github.com/MyFajr/2esds/actions/runs/47042072889)).
+- Compare `feature/phase-2-semantic-classes...feature/phase-4-rendering-engine`: Stage 4 is 38 commits ahead and 0 behind; merge base is the current Stage 2 HEAD. The Stage 2→Stage 4 merge commit `ca156a79a0dc54c341814a851a4b5641eb9d5b93` was fetched and verified.
+- Compare `backup/phase-4-before-stage-2-sync-2026-12-03...feature/phase-4-rendering-engine`: Stage 4 is 3 commits ahead and 0 behind the backup.
+- CI SUCCESS does not establish Obsidian runtime/device QA or performance. Desktop/Android QA remains NOT VERIFIED; performance remains NOT MEASURED.
+- No plugin source, development branch, PR, merge, `data.json`, user file or Obsidian setting was changed in this checkpoint.
+
+### Readback and limits
+
+- All four canonical Stage 5 files were read back from `main` and matched the accepted content blobs listed above.
+- The plugin PR metadata, branch comparisons, merge commit and CI workflow runs were queried from GitHub.
+- No build/test rerun, plugin runtime QA, device QA or performance measurement was performed.
+- The historical wave ledger #53 and handoff #54 remain historical snapshots; their owner/device/permission gates were true at their recording time and are superseded for current owner decisions by this checkpoint. Do not rewrite those historical audit reports.
+
+**Canonical context:** [2ESDS/CURRENT_CONTEXT.md](CURRENT_CONTEXT.md). This changelog entry is the supporting event record for the CURRENT_CONTEXT update published immediately after it.
