@@ -136,3 +136,10 @@ Repository: [MyFajr/2esds](https://github.com/MyFajr/2esds). Default branch repo
 - The historical wave ledger #53 and handoff #54 remain historical snapshots; their owner/device/permission gates were true at their recording time and are superseded for current owner decisions by this checkpoint. Do not rewrite those historical audit reports.
 
 **Canonical context:** [2ESDS/CURRENT_CONTEXT.md](CURRENT_CONTEXT.md). This changelog entry is the supporting event record for the CURRENT_CONTEXT update published immediately after it.
+
+### Final CURRENT_CONTEXT publication receipt
+
+- Canonical file: [CURRENT_CONTEXT.md](CURRENT_CONTEXT.md)
+- Commit: `5e2e811d37f68417b86395bf5b97f78a6232ebda`
+- Blob SHA: `674cc88e9e6dcce8a15e2492766f0d60c7e0cea1`
+- GitHub readback was performed after publication; the current-state override (section 9.20), Stage 5 owner decisions and all four Stage 5 canonical documents were confirmed present.
