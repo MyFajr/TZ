@@ -33,7 +33,7 @@
 
 - Wave 0 documentation: COMPLETE.
 - G-04 source experiment: CREATED / READ BACK.
-- G-04 typecheck, lint, test and build evidence: NOT OBTAINED. GitHub returned no workflow run/status for the spike commits; a local clone attempt failed because the execution environment could not resolve github.com. No PASS is claimed.
+- G-04 CI: first run #113 failed at TypeScript typecheck with TS1361 (Plugin imported as a type while used as a base class). The import was corrected in commit 3fad5d5; a post-fix run is not yet available. Lint, format, tests and build were skipped in the failed run. A local clone attempt also failed because the execution environment could not resolve github.com. No PASS is claimed.
 - Android/Desktop runtime QA: NOT RUN, as instructed.
 - Accessibility runtime and performance measurements: NOT VERIFIED / NOT MEASURED.
 - Wave 1 and production Stage 6 implementation: NOT STARTED.
