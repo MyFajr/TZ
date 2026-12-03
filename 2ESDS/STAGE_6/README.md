@@ -59,7 +59,7 @@ README — входная карта, а не место для дублиров
 - [Stage 5 completeness audit 5.8](../STAGE_5/08_COMPLETENESS_AUDIT.md)
 - [Основная спецификация Stage 5–7](../STAGE_5_7_UX_UI_PRODUCT_SPEC.md)
 
-## Последний checkpoint — Grok preparation / Stage 6
+## Последний checkpoint — Wave 0 / G-04
 
 - Техническое направление Stage 6: **ACCEPT WITH CONDITIONS** по делегированному review; подробности и границы — в [отчёте Grok](EXTERNAL_AUDIT/GROK_PREPARATION_REPORT_2026-12-03.md) и [CURRENT_CONTEXT](../CURRENT_CONTEXT.md#923-техническое-согласование-stage-6-и-отчёт-grok--3-декабря-2026).
 - Android/Desktop device/runtime QA отложены; NOT VERIFIED. Performance NOT MEASURED. Доступные автоматизированные проверки не отменены.
