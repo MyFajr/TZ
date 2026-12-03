@@ -670,3 +670,46 @@ PR #10 и #14 не слиты. Ничего не сливать без отде�
 
 **Stage 6 detailed specification:** [STAGE_6/SPECIFICATION/README.md](STAGE_6/SPECIFICATION/README.md)  
 **Stage 6 index:** [STAGE_6/README.md](STAGE_6/README.md)
+
+## 9.23. Техническое согласование Stage 6 и отчёт Grok — 3 декабря 2026
+
+**Статус:** техническое направление Stage 6 принято с условиями по делегированному владельцем review. Отчёт Grok сохранён как REPORTED. Wave 0 и G-04 spike ещё не начаты; разрешение на их выполнение отдельно не выдано.
+
+### Решения по архитектуре
+
+- Базовое направление: feature-oriented modular monolith, один Obsidian plugin package/build, ясные границы feature/application/core/platform.
+- Сохранить typed contracts/repository ports, явный Composition Root, Capability Map и единый Action Dispatcher.
+- Palette и Background остаются отдельными типами, каталогами, редакторами, validators, repository scopes и независимыми Apply/Unapply.
+- Приоритет — минимальные зависимости, тестируемые контракты, lifecycle ownership, управляемая асинхронность и масштабирование больших библиотек без полного DOM.
+- Vanilla TypeScript + Obsidian API — основной кандидат для G-04. Окончательный выбор UI-технологии не сделан до результатов ограниченного spike. Альтернативы рассматривать только при доказанном ограничении базового варианта.
+- Не вводить тяжёлый DI, service locator, внутреннюю plugin platform или фреймворки ради популярности.
+
+### Решение по проверкам устройств
+
+По указанию владельца реальные Android и Desktop device/runtime проверки временно отложены. Их статусы остаются NOT VERIFIED; performance — NOT MEASURED. Это не отменяет доступные статические, архитектурные, unit, contract, integration, lifecycle и автоматизируемые accessibility проверки на последующих разрешённых этапах. Ни один результат нельзя объявлять PASS без доказательства.
+
+### Полученный отчёт Grok
+
+- Полный сохранённый отчёт: [Grok preparation report — 2026-12-03](https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_6/EXTERNAL_AUDIT/GROK_PREPARATION_REPORT_2026-12-03.md).
+- Отчёт заявляет read-only аудит ветки `feature/phase-4-rendering-engine`, карту `src/main.ts → app/lifecycle → core → features/styling → platform`, gap-анализ, перечень отсутствующих UI/application компонентов и пять execution waves.
+- По словам Grok, исходники, ветки, PR, зависимости, тесты, `data.json` и пользовательские файлы не менялись; Wave 0 и G-04 spike не запускались.
+- Эти сведения сохранены как REPORTED, поскольку полный независимый аудит кода/PR/веток в рамках этого checkpoint не выполнялся. Текущий GitHub readback в этой сессии относился к документации репозитория TZ.
+- В отчёте W0-01, W0-02 и W0-06 помечены DONE; W0-03 (матрица §36), W0-04 (dependency/parallel ledger), W0-05 (G-04 plan) и W0-07 (architecture checks) — OPEN. Следовательно, Wave 0 не завершена.
+- Grok написал, что для W0-03 нужен полный текст §36. Канонический §36 присутствует в `STAGE_5_7_UX_UI_PRODUCT_SPEC.md` (раздел 36); это замечание не должно блокировать трассировку — необходимо читать источник напрямую.
+- Предложенные Grok execution waves являются рабочим планом, а не новым утверждением P0/P1/P2. Приоритеты по-прежнему определяются только §29.1 Stage 5.
+
+### Gates и ограничения
+
+- G-04 остаётся OPEN до выполнения ограниченного disposable spike и принятия decision record.
+- G-07 остаётся REVIEW REQUIRED; не придумывать icon keys/records.
+- G-08 остаётся NOT VERIFIED / NOT MEASURED для реального runtime, device accessibility и performance.
+- ADR-002 остаётся PROPOSED; production parser/CM6 semantic decorations запрещены до принятия ADR.
+- Production durable writes остаются выключенными до Stage 7 acceptance.
+- Stage 7 не начат.
+- Wave 0, G-04 spike, Wave 1 и production UI implementation не запускались и требуют соответствующего отдельного разрешения.
+- Никаких изменений в репозитории кода, исходниках, development branches, PR, dependencies, tests, build config, `data.json`, пользовательских файлах или настройках Obsidian этим checkpoint не выполнялось.
+
+### Следующее действие
+
+Получить явное решение владельца: разрешить ли завершить Wave 0 (документальная/ read-only подготовка) и отдельно ограниченный disposable G-04 spike. До такого решения не начинать эти работы и тем более не начинать production UI implementation. При разрешении зафиксировать точный scope, отдельную ветку эксперимента, разрешённые файлы/команды, запрет на production wiring и критерии удаления/архивирования spike.
+
