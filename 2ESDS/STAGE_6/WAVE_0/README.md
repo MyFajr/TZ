@@ -33,7 +33,7 @@
 
 - Wave 0 documentation: COMPLETE.
 - G-04 source experiment: CREATED / READ BACK.
-- G-04 CI: run #113 failed typecheck (TS1361); corrected in commit 3fad5d5. Run #114 passed typecheck but failed lint on no-floating-promises and Workspace.revealLeaf requiring Obsidian 1.7.2 while minAppVersion is 1.5.0. The revealLeaf call and sentence-case labels were corrected in commit 6a688f9; no later CI run is available. Format, tests and build were skipped in run #114. A local clone attempt also failed because the environment could not resolve github.com. No overall PASS is claimed.
+- G-04 CI run #116 completed SUCCESS on commit 6499acb2cf647f6dd97faafb48db7ba63766602b: typecheck, lint, format check, unit tests and build all passed. Earlier runs #113/#114 exposed issues that were corrected before #116. The branch later received a README-only evidence note in commit 29c7bfde796046efcf3b9c339585bc5206189a13; the tested source/test blobs are unchanged. This is automated CI evidence, not Obsidian runtime/device QA.
 - Android/Desktop runtime QA: NOT RUN, as instructed.
 - Accessibility runtime and performance measurements: NOT VERIFIED / NOT MEASURED.
 - Wave 1 and production Stage 6 implementation: NOT STARTED.
