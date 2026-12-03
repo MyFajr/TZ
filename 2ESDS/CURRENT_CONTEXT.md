@@ -1,93 +1,190 @@
 # 2ESDS — CURRENT_CONTEXT
 
-**Версия формата:** 1.0  
+**Версия формата:** 1.1  
 **Обновлено:** 3 декабря 2026  
-**Последняя проверка GitHub:** 3 декабря 2026  
+**Последняя проверка канонического контекста GitHub:** 3 декабря 2026  
 **Назначение:** единственная краткая точка входа для нового чата по проекту 2ESDS.  
 **Подробная спецификация автосохранения:** [ТЗ_АВТОСОХРАНЕНИЕ_КОНТЕКСТА_ИИ.md](./ТЗ_АВТОСОХРАНЕНИЕ_КОНТЕКСТА_ИИ.md)
 
-> Этот файл — рабочая карта, а не замена первичных ТЗ и ADR. Факты ниже разделены по статусам. Старые сводки использовать как историю, а не как гарантию текущего состояния.
+> Этот файл — рабочая карта, а не замена первичных ТЗ и ADR. Факты разделены по статусам. Предлагаемая дорожная карта Stage 5–8 не является разрешением начинать разработку.
 
 ## 1. Краткое состояние
 
-2ESDS — Obsidian-плагин English Study Design Studio. Stage 4 HEAD: `ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec` (formatting-only поверх merge Stage 2 `ca156a79…`). CI #106/#107 SUCCESS (включая Format check). Автоматические quality gates зелёные; **80/80** unit tests PASS. Stage 4 **не принята**: Runtime QA (Reading View / Live Preview / Android) **NOT VERIFIED**. ADR-002 остаётся **PROPOSED**. PR #10 и #14 открыты; #14 — Draft.
+2ESDS — Obsidian-плагин English Study Design Studio.
+
+**Stage 4 НЕ завершён и НЕ принят.** Основные core-модули прошли автоматические проверки; 80/80 unit tests PASS, CI #106/#107 SUCCESS на HEAD `ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec`. Но этого недостаточно для полной приёмки: Desktop Runtime QA не выполнен, Android Runtime QA и device performance не проверены, Live Preview остаётся scaffold (CM6 extensions пустые), ADR-002 имеет статус PROPOSED. Поэтому статус этапа: **IMPLEMENTATION CORE VERIFIED / RUNTIME ACCEPTANCE BLOCKED**.
+
+Stage 2 → Stage 4 sync выполнен merge-коммитом `ca156a79…`. PR #10 и #14 остаются открытыми; PR #14 — Draft. Ничего не сливать без отдельного разрешения.
 
 ## 2. Репозитории
 
 - Код: https://github.com/MyFajr/2esds
 - ТЗ/контекст: https://github.com/MyFajr/TZ
+- Канонический контекст: https://github.com/MyFajr/TZ/blob/main/2ESDS/CURRENT_CONTEXT.md
 
-## 3. Ветки, PR, CI (VERIFIED)
+## 3. Ветки, PR, CI (по последней зафиксированной проверке)
 
 | Поток | Ветка / PR | HEAD | PR | CI |
 |---|---|---|---|---|
 | Stage 2 | feature/phase-2-semantic-classes / #10 | b3692a2… | OPEN | #97 SUCCESS |
-| Stage 4 | feature/phase-4-rendering-engine / #14 | **ebe4123…** | OPEN DRAFT | **#106/#107 SUCCESS** |
+| Stage 4 | feature/phase-4-rendering-engine / #14 | ebe4123… | OPEN DRAFT | #106/#107 SUCCESS |
 
 CI: https://github.com/MyFajr/2esds/actions/runs/47042065304
 
+Эти статусы нужно перепроверить в GitHub перед следующими операциями. CI SUCCESS не заменяет runtime-проверки.
+
 ## 4. Stage 2 → Stage 4 sync
 
-**DONE.** Merge `ca156a79…`. Backup: `backup/phase-4-before-stage-2-sync-2026-12-03`. ADR-002 PROPOSED, production parser не создавался.
+**DONE.** Merge `ca156a79…`. Backup: `backup/phase-4-before-stage-2-sync-2026-12-03`. ADR-002 PROPOSED; production parser не создавался.
 
 ## 5. Stage 2
 
-30 IDs, 5 групп; matrix 32/12/39/352; UNDECIDED ≠ ALLOWED. PR #10 не слит.
+- Ровно 30 утверждённых Semantic IDs и 5 смысловых групп.
+- Matrix: 32 ALLOWED, 12 DISALLOWED, 39 CONTEXTUAL, 352 UNDECIDED.
+- UNDECIDED не означает ALLOWED.
+- PR #10 открыт, не слит.
 
-## 6. Stage 4 readiness matrix
+## 6. Stage 4 — состав и критерии завершения
 
-| Подсистема | Реализация | Автотесты | Runtime QA | Статус |
-|---|---|---|---|---|
-| Palette Validator | Да | Да (palette-validate) | n/a | **VERIFIED** |
-| Background Validator | Да | Да (background-validate) | n/a | **VERIFIED** |
-| Render Plan Builder | Да | Да (render-plan) | n/a | **VERIFIED** |
-| Palette Engine | Да | Да (engines-and-session) | n/a | **VERIFIED** |
-| Background Engine | Да | Да (gradients, opacity) | n/a | **VERIFIED** |
-| Effect Runtime / budget | Да | Да | device perf | **VERIFIED** (logic) / NOT VERIFIED (device) |
-| Style Session | Да | Да (create/replace) | n/a | **VERIFIED** |
-| StylingController | Да | Да (activate/deactivate/fail) | Desktop activate | **VERIFIED** (unit) / NOT VERIFIED (Desktop) |
-| Reading View adapter | Да (post-processor, no parser) | Частично (injector unit) | Desktop | **REPORTED** code / **NOT VERIFIED** runtime |
-| Live Preview adapter | Scaffold: root apply + empty CM6 extensions | Минимально | — | **PARTIAL** / NOT VERIFIED runtime |
-| Lifecycle / Cleanup | onload/onunload, clearAllEsdsRoots | Unit injector clear | Vault reload | **VERIFIED** unit / NOT VERIFIED vault |
-| Scoped CSS / no table fills | Да | Да (contrast-structural) | visual | **VERIFIED** unit |
-| Quality gate (check/CI) | — | format/typecheck/lint/test/build | — | **VERIFIED** |
+### 6.1 Что подтверждено автоматическими проверками
 
-### 6.1 Fixtures vs validators (VERIFIED 3 Dec 2026)
+- Palette Validator, Background Validator, Render Plan Builder.
+- Palette Engine, Background Engine, Style Session.
+- Effect Runtime logic и StylingController unit behavior.
+- Scoped CSS; отсутствие фонов ячеек таблиц.
+- Lifecycle/Cleanup unit checks.
+- Fixtures: palette v2 (30 roles), background v1 (4 layers); запрещённый raw CSS отклоняется.
+- Quality gate: format/typecheck/lint/test/build; 80/80 tests PASS; CI #106/#107 SUCCESS.
 
-- `valid-palette-v2-stage2-ids.json` → validatePaletteV2 **ok**, 30 roles  
-- `valid-palette-v2-minimal.json` → **ok**, 30 roles  
-- `valid-background-multi-layer.json` → validateBackgroundV1 **ok**, 4 layers  
-- `invalid-raw-css.json` → **rejected** (`BG_LAYER_FORBIDDEN_PAYLOAD`)  
-- `createStyleSession(stage2 palette + multi-layer bg)` → **ok**; CSS length 4675; `.esds-root` scope; **no** global `h1{}`; table rule border-only, **no** td/th background  
+### 6.2 Что ещё необходимо для приёмки
 
-### 6.2 API активации (факт кода)
+1. **Desktop Reading View Runtime QA:** установка актуальной сборки и проверка T1–T11: загрузка, получение controller, activate, DOM root/style, фон, scope/no leak, таблицы без cell fill, deactivate, cleanup, unload.
+2. **ADR-002:** владелец принимает или отклоняет предложенный inline-синтаксис. До ACCEPT production parser и полноценные CM6 decorations не создавать.
+3. **Live Preview:** после решения ADR-002 реализовать согласованный контракт и проверить отображение/обновление/очистку в реальном редакторе.
+4. **Android QA:** проверить установку, Reading View, Live Preview (если входит в утверждённый контракт), переключение/очистку оформления и ошибки на реальном Android.
+5. **Performance:** измерить время применения, память, очистку и работу на больших заметках/библиотеках; до измерений статус NOT MEASURED.
+6. **Acceptance report:** свести доказательства, известные ограничения и результаты Desktop/Android; получить явную приёмку владельца.
 
-```
-app.plugins.plugins["2esds"].getStylingController().activate(paletteJson, backgroundJson): boolean
-```
+До выполнения необходимых runtime-проверок Stage 4 остаётся НЕЗАВЕРШЁННЫМ. Stage 5–8 не начинать.
 
-Нет UI; post-processor применяет session при следующем Reading View render. `deactivate()` + `clearAllEsdsRoots` на unload.
+## 7. ADR-002 и ограничения parser
 
-### 6.3 Ограничения
+- Кандидат inline-разметки: `[содержимое]{.st-le}`; несколько классов: `[beautiful]{.st-le .st-fo}`; Markdown внутри span — кандидат.
+- ADR-002 остаётся PROPOSED до испытания inline-кандидата и решения владельца.
+- `:::` не является синтаксисом 2ESDS.
+- Для блочных структур используются штатные Obsidian Callouts.
+- Не вводить fenced divs, собственные block delimiters, новые типы Callout или парсер для `:::`.
+- 32 декоративных пользовательских Callout исключены.
+- Production parser и полноценные CM6 semantic decorations не начинать до принятия ADR.
+- Тестовую заметку ADR-002 обновлять и испытывать только по отдельному согласованному плану после полной сборки.
 
-- ADR-002 PROPOSED → нет production parser, нет semantic CM6 decorations (`createLivePreviewExtensions` → `[]`).
-- Нет Stage 5 UI/storage.
-- 2 eslint warnings `prefer-instanceof` (не блокируют CI).
+## 8. Жёсткие ограничения владельца
 
-## 7. Runtime QA
+- Не менять 30 Semantic IDs, их определения и пять групп.
+- Не смешивать Palette и Background.
+- Не вводить Light/Dark варианты и не привязывать оформление к теме Obsidian/ОС/телефона.
+- Для таблиц не задавать фон ячеек/строк/колонок; допускается оформление текста по ролям.
+- Не реализовывать 32 декоративных Callout.
+- Не использовать `:::` как синтаксис 2ESDS.
+- Не создавать production parser до принятия ADR-002.
+- Не менять Markdown, YAML/frontmatter и пользовательские данные.
+- Не трогать `data.json`, пользовательскую папку плагина, настройки Obsidian без отдельного разрешения.
+- Не сливать PR и не менять default branch без явного разрешения.
+- Не заявлять тестирование или PASS без фактических доказательств.
+- Автосохранение контекста не даёт разрешения на изменение кода, веток, PR или пользовательских данных.
 
-**Статус: NOT STARTED** (ждёт владельца и Obsidian Desktop).
+## 9. Предлагаемая дорожная карта после приёмки Stage 4
 
-Подготовлена инструкция: установка `main.js`+`manifest.json`, activate через DevTools, критерии T1–T11 (load, activate, DOM marks, background, no leak, tables, deactivate, unload).
+Нумерация уточнена: пользовательский Stage 5 — это **проектирование UX/UI и подготовка полного дизайн-ТЗ**, которое независимо прорабатывают Mistral и Grok. Реализация интерфейса вынесена в Stage 6. Хранение/обмен — Stage 7. Финальная проверка и выпуск — Stage 8.
 
-## 8. Жёсткие ограничения
+Это **PROPOSED ROADMAP**, не утверждённое разрешение начинать этапы. До приёмки Stage 4 запрещено приступать к Stage 5–8.
 
-30 IDs / 5 групп; не смешивать Palette/Background; без Light/Dark; без table cell fills; без 32 callouts; без `:::` как ESDS; без parser до ADR-002 ACCEPT; без merge PR без решения; без Stage 5–7.
+### Stage 5. UX/UI-дизайн и техническое задание (Mistral + Grok)
 
-## 9. Следующий шаг
+Цель: определить, как приложение устроено и выглядит, до написания UI-кода.
 
-1. **Владелец:** Desktop Reading View Runtime QA по инструкции (T1–T11) на сборке `ebe4123`.  
-2. По результатам — решение по приёмке Stage 4 / ADR-002.  
-3. Опционально: lint warnings отдельным согласованием.
+1. Зафиксировать пользовательские задачи, роли экранов и основные сценарии.
+2. Составить информационную архитектуру: разделы, навигация, иерархия библиотеки.
+3. Описать карту экранов и переходы между ними.
+4. Подготовить wireframes ключевых экранов для Desktop и Android.
+5. Проработать визуальную концепцию: композиция, типографика, отступы, размеры, иерархия, компоненты.
+6. Спроектировать библиотеку: категории, карточки Palette/Background, просмотр деталей.
+7. Спроектировать выбор Palette и Background, их независимое применение и предпросмотр.
+8. Спроектировать редакторы Palette и Background, включая поля, валидацию и безопасные состояния.
+9. Описать поиск, фильтры, сортировку, избранное, недавние и массовое выделение/действия.
+10. Описать состояния loading, empty, error, disabled, selected, confirmation и unsaved changes.
+11. Проверить доступность, читаемость, контраст и удобство на небольших экранах.
+12. Mistral и Grok готовят независимые варианты; затем сравнивают решения, устраняют противоречия и формируют единое ТЗ с макетами, поведением компонентов и критериями приёмки.
+13. Передать единый вариант владельцу на утверждение. Без утверждения Stage 6 не начинать.
 
-**Правило для нового чата:** читать этот файл → сверить GitHub → не начинать проект заново.
+Результаты Stage 5: UX specification, screen map, user flows, wireframes/mockups, component/state specification, responsive rules, acceptance criteria. На Stage 5 не менять код плагина.
+
+### Stage 6. Интерфейс и редакторы
+
+1. Подготовить UI-архитектуру и компонентную основу по утверждённому Stage 5 ТЗ.
+2. Реализовать навигацию и основные разделы библиотеки.
+3. Реализовать категории и карточки Palette/Background.
+4. Реализовать выбор Palette и Background независимо друг от друга.
+5. Реализовать предпросмотр оформления на тестовой заметке/образце.
+6. Реализовать редактор Palette.
+7. Реализовать редактор Background.
+8. Реализовать поиск, фильтры, сортировку.
+9. Реализовать избранное и недавние элементы.
+10. Реализовать выделение одного/нескольких элементов и действия: перемещение, удаление и другие утверждённые операции.
+11. Обработать пустые, ошибочные, загрузочные и несохранённые состояния.
+12. Проверить UI на Desktop и Android; покрыть основные сценарии тестами.
+
+### Stage 7. Хранение и обмен
+
+1. Утвердить схему данных, версии форматов и правила совместимости.
+2. Реализовать постоянное хранение библиотеки.
+3. Реализовать CRUD для Palette, Background и категорий.
+4. Реализовать создание, переименование, перемещение и удаление категорий.
+5. Реализовать импорт/экспорт одной Palette и одного Background.
+6. Реализовать импорт/экспорт наборов и категорий.
+7. Реализовать обнаружение дубликатов и варианты: пропустить, обновить, сохранить как новый — с понятным подтверждением.
+8. Реализовать резервное копирование и восстановление.
+9. Реализовать миграции версий и защиту пользовательских данных от потери/повреждения.
+10. Проверить ошибки файлов, частичный импорт, отмену операций, конфликты и восстановление.
+11. Проверить совместимость старых данных и обратную безопасность миграций.
+
+### Stage 8. Финальная проверка и выпуск
+
+1. Составить полную матрицу поддерживаемых версий Obsidian и платформ Desktop/Android.
+2. Провести функциональную регрессию всех сценариев.
+3. Проверить импорт/экспорт, миграции, резервное копирование и восстановление.
+4. Измерить производительность на больших библиотеках и заметках.
+5. Проверить память, утечки, lifecycle и очистку DOM/CSS.
+6. Проверить совместимость с темами Obsidian при сохранении фиксированного внешнего вида Palette/Background.
+7. Проверить безопасность и валидацию импортируемых файлов.
+8. Исправить блокирующие и критичные дефекты; повторить тесты.
+9. Обновить пользовательскую и техническую документацию.
+10. Подготовить release build, changelog и инструкции обновления.
+11. Провести финальную приёмку владельцем и только после неё выпускать релиз.
+
+## 10. Система автосохранения контекста ИИ
+
+Статус: PROPOSED / Этап 0 начат документально.
+
+Опубликовано:
+- [ТЗ автосохранения контекста ИИ](./ТЗ_АВТОСОХРАНЕНИЕ_КОНТЕКСТА_ИИ.md)
+- Этот файл CURRENT_CONTEXT.md.
+
+Предлагаемая архитектура:
+1. ChatGPT Project «2ESDS — разработка плагина» — постоянные инструкции и проектные файлы.
+2. GitHub MyFajr/TZ — долговременное хранилище.
+3. CURRENT_CONTEXT.md — каноническая точка входа.
+4. MCP-сервис — будущие инструменты чтения/записи checkpoint и журнала.
+5. Отдельный API-клиент/оркестратор — только если потребуется гарантированное сохранение каждого хода без участия модели.
+
+Ограничение платформы: обычное подключаемое приложение ChatGPT не получает автоматически всю стенограмму каждого чата и не видит точный процент заполнения внутреннего контекстного окна. MCP-инструмент сам по себе не перехватывает каждое сообщение. Не обещать автоматическое срабатывание непосредственно перед лимитом.
+
+## 11. Источники и документы
+
+- [ТЗ автосохранения контекста ИИ](./ТЗ_АВТОСОХРАНЕНИЕ_КОНТЕКСТА_ИИ.md)
+- [PR Stage 2 #10](https://github.com/MyFajr/2esds/pull/10)
+- [PR Stage 4 #14](https://github.com/MyFajr/2esds/pull/14)
+
+---
+
+**Правило для нового чата:** сначала прочитать этот файл, затем сверить GitHub-статусы перед операциями. Не начинать Stage 5–8 до явной приёмки Stage 4. Не считать PROPOSED roadmap утверждённым ТЗ или разрешением на изменения.
