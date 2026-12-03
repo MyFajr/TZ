@@ -14,7 +14,7 @@
 | RSK-10 | Action icon/visual records are assumed approved | Medium / Medium | Keep G-07 REVIEW REQUIRED; verify against installed icon set before implementation | No icon catalog changes made |
 | RSK-11 | Production parser or CM6 decorations begin before ADR-002 acceptance | Low / Critical | Keep ADR-002 PROPOSED gate explicit in ledger and task scope | No parser/CM6 code added |
 | RSK-12 | Stage 4 status documents drift from actual PR head | Medium / Medium | Treat PR #14 metadata as current branch-head source; reconcile stale report during a separately authorized docs pass | PR #14 reports HEAD ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec; docs/phase-4/acceptance-report.md still states a279c641ad41103ac36ae388f06d90f87683bcd0 |
-| RSK-13 | G-04 source spike is mistaken for runtime proof | High / High | Keep G-04 OPEN until post-lint-fix automated evidence exists; runtime/accessibility claims remain deferred | CI #113 typecheck failed (TS1361); CI #114 typecheck passed but lint failed (no-floating-promises and unsupported revealLeaf); fix committed as 6a688f9; no later run; local clone failed DNS resolution |
+| RSK-13 | G-04 source spike is mistaken for runtime proof | High / High | Keep runtime/accessibility claims deferred; owner must accept G-04 recommendation; do not wire spike into production without separate approval | CI #116 SUCCESS: typecheck, lint, format, tests and build passed; no Obsidian runtime/device or performance test was performed |
 
 ## Open gates
 
