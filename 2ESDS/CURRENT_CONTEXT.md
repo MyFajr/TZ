@@ -1,8 +1,8 @@
 # 2ESDS — CURRENT_CONTEXT
 
-**Версия формата:** 1.1  
+**Версия формата:** 1.2  
 **Обновлено:** 3 декабря 2026  
-**Последняя проверка канонического контекста GitHub:** 3 декабря 2026  
+**Последняя проверка GitHub:** 3 декабря 2026  
 **Назначение:** единственная краткая точка входа для нового чата по проекту 2ESDS.  
 **Подробная спецификация автосохранения:** [ТЗ_АВТОСОХРАНЕНИЕ_КОНТЕКСТА_ИИ.md](./ТЗ_АВТОСОХРАНЕНИЕ_КОНТЕКСТА_ИИ.md)
 
@@ -12,11 +12,17 @@
 
 2ESDS — Obsidian-плагин English Study Design Studio.
 
-**Текущее состояние внешней работы (3 декабря 2026):** одноразовая read-only консолидация по #52 §7 выполнена и опубликована Grok в отчёте #53; readback файла и commit metadata проверены. Отчёт фиксирует отсутствие READY-задач сейчас, WP-A…WP-E BLOCKED до owner/device/permission triggers; WP-F — только условный delta-check при материальном дрейфе. Затем опубликовано задание #54: сохранить #53 как единственный ledger, не перестраивать план и возобновлять только trigger-driven работу; каждый следующий содержательный результат должен сопровождаться проверенным GitHub-отчётом со ссылкой и полным SHA. #54 опубликован и readback VERIFIED. Ответ Grok на #54 и дальнейшее выполнение пока не получены/не проверены; не считать, что Grok уже принял handoff или начал новую работу.
+**Актуальное состояние на 3 декабря 2026:**
+- **Stage 2:** PR #10 открыт, не слит; текущий HEAD и CI подтверждены ниже.
+- **Stage 4:** владелец принял этап; автоматический CI успешен, но Desktop/Android runtime QA остаётся NOT VERIFIED, performance — NOT MEASURED. Live Preview runtime не объявляется готовым только на основании scaffold/CI.
+- **Stage 2 → Stage 4:** синхронизация подтверждена merge-коммитом `ca156a79a0dc54c341814a851a4b5641eb9d5b93`; сравнение веток показывает Stage 4 ahead 38 / behind 0 относительно Stage 2.
+- **Stage 5:** владелец принял пакет **ACCEPT WITH CONDITIONS** (3 декабря 2026). Условия и решения внесены в четыре канонических Stage 5 документа на `main`; см. раздел 9.19 и CONTEXT_CHANGELOG.
+- **G-11:** принято G11-C — раздельные surface-specific capabilities, полный исходный Background plan, отдельные Render Plans и диагностика исключённых слоёв.
+- **Device QA:** отложен на финальный QA, NOT VERIFIED; это не блокирует независимую разработку и не может объявляться PASS без фактических проверок.
+- **Stage 6:** NOT STARTED / NOT AUTHORIZED. Для начала требуется отдельное явное разрешение владельца. Stage 7 не начат. ADR-002 остаётся PROPOSED; production parser запрещён до принятия ADR.
+- **Автосохранение контекста:** документальный Этап 0. MCP-сервис и полноценный оркестратор ещё не реализованы.
 
-**Stage 4 принят владельцем** (явное решение владельца от 3 декабря 2026). Это статус продуктовой приёмки владельцем, а не утверждение о прохождении всех технических проверок. Desktop Runtime QA, Android Runtime QA и device performance в сохранённых доказательствах не подтверждены; Live Preview остаётся scaffold, ADR-002 имеет статус PROPOSED. Не заявлять, что эти проверки выполнены или что runtime получил PASS. Статус: **OWNER ACCEPTED / TECHNICAL RUNTIME QA NOT VERIFIED**.
-
-Stage 2 → Stage 4 sync выполнен merge-коммитом `ca156a79…`. PR #10 и #14 остаются открытыми; PR #14 — Draft. Ничего не сливать без отдельного разрешения.
+**Правило актуальности:** разделы 9.6, 9.11, 9.15–9.18 и ранние записи changelog — исторические снимки состояния на дату их создания. Если они противоречат текущим статусам выше или разделу 9.19, использовать 9.19 и свежие GitHub readback. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
 
 ## 2. Репозитории
 
@@ -24,20 +30,24 @@ Stage 2 → Stage 4 sync выполнен merge-коммитом `ca156a79…`. 
 - ТЗ/контекст: https://github.com/MyFajr/TZ
 - Канонический контекст: https://github.com/MyFajr/TZ/blob/main/2ESDS/CURRENT_CONTEXT.md
 
-## 3. Ветки, PR, CI (по последней зафиксированной проверке)
+## 3. Ветки, PR, CI (проверено через GitHub 3 декабря 2026)
 
 | Поток | Ветка / PR | HEAD | PR | CI |
 |---|---|---|---|---|
-| Stage 2 | feature/phase-2-semantic-classes / #10 | b3692a2… | OPEN | #97 SUCCESS |
-| Stage 4 | feature/phase-4-rendering-engine / #14 | ebe4123… | OPEN DRAFT | #106/#107 SUCCESS |
+| Stage 2 | `feature/phase-2-semantic-classes` / [#10](https://github.com/MyFajr/2esds/pull/10) | `b3692a2f1bc6355f914b684a9bf21c7f53d4dba7` | OPEN, not merged, mergeable=true | #97 SUCCESS |
+| Stage 4 | `feature/phase-4-rendering-engine` / [#14](https://github.com/MyFajr/2esds/pull/14) | `ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec` | OPEN, DRAFT, not merged, mergeable=true | #107 SUCCESS |
 
-CI: https://github.com/MyFajr/2esds/actions/runs/47042065304
+- CI #97: https://github.com/MyFajr/2esds/actions/runs/46940815619
+- CI #107: https://github.com/MyFajr/2esds/actions/runs/47042072889
+- Сравнение Stage 2 → Stage 4: 38 commits ahead / 0 behind; merge base = Stage 2 HEAD.
+- Backup branch `backup/phase-4-before-stage-2-sync-2026-12-03`: Stage 4 находится на 3 commits ahead / 0 behind относительно backup.
+- Merge commit синхронизации: [`ca156a79a0dc54c341814a851a4b5641eb9d5b93`](https://github.com/MyFajr/2esds/commit/ca156a79a0dc54c341814a851a4b5641eb9d5b93).
 
-Эти статусы нужно перепроверить в GitHub перед следующими операциями. CI SUCCESS не заменяет runtime-проверки.
+PR #10 и #14 не слиты. Ничего не сливать без отдельного разрешения. CI SUCCESS не заменяет runtime/device QA и performance measurements.
 
 ## 4. Stage 2 → Stage 4 sync
 
-**DONE.** Merge `ca156a79…`. Backup: `backup/phase-4-before-stage-2-sync-2026-12-03`. ADR-002 PROPOSED; production parser не создавался.
+**DONE / VERIFIED.** Merge `ca156a79a0dc54c341814a851a4b5641eb9d5b93`. GitHub compare подтверждает Stage 4 ahead 38 / behind 0 относительно Stage 2; backup comparison — 3 ahead / 0 behind. Backup: `backup/phase-4-before-stage-2-sync-2026-12-03`. ADR-002 PROPOSED; production parser не создавался.
 
 ## 5. Stage 2
 
@@ -56,7 +66,7 @@ CI: https://github.com/MyFajr/2esds/actions/runs/47042065304
 - Scoped CSS; отсутствие фонов ячеек таблиц.
 - Lifecycle/Cleanup unit checks.
 - Fixtures: palette v2 (30 roles), background v1 (4 layers); запрещённый raw CSS отклоняется.
-- Quality gate: format/typecheck/lint/test/build; 80/80 tests PASS; CI #106/#107 SUCCESS.
+- Quality gate: format/typecheck/lint/test/build; CI #107 SUCCESS на текущем PR #14 HEAD. Предыдущий test-count остаётся исторической записью; новые тесты в этом checkpoint не запускались.
 
 ### 6.2 Что ещё необходимо для приёмки
 
@@ -204,6 +214,47 @@ CI: https://github.com/MyFajr/2esds/actions/runs/47042065304
 - [ТЗ автосохранения контекста ИИ](./ТЗ_АВТОСОХРАНЕНИЕ_КОНТЕКСТА_ИИ.md)
 - [PR Stage 2 #10](https://github.com/MyFajr/2esds/pull/10)
 - [PR Stage 4 #14](https://github.com/MyFajr/2esds/pull/14)
+
+### 9.19. Owner decisions Stage 5, актуализация canonical docs и свежий GitHub state — 3 декабря 2026
+
+**Статус:** документальная контрольная точка опубликована на `main`; Stage 5 принят владельцем с условиями. Stage 6 не разрешён.
+
+#### Решения владельца
+
+- **WP-A — Stage 5: ACCEPT WITH CONDITIONS.** Владелец принял Stage 5 пакет с условиями, 3 декабря 2026. Это продуктовая/дизайн-приёмка; она не означает runtime PASS и не разрешает Stage 6 автоматически.
+- **WP-B — G-11: G11-C accepted.** Сохранить разные возможности поверхностей. Полный Background layer plan остаётся в session/domain state; каждый adapter получает собственный `AdapterCapabilities` и строит детерминированный `RenderPlan`. Все исключённые слои диагностируются по стабильному layer ID и причине. Текущие значения Reading View/controller=8 и Live Preview=6 сохраняются как surface-specific исходные значения до измерений; не делать из них универсальную гарантию производительности.
+- **WP-C — patches:** A, B и C приняты; D принят с пересмотром. A: нормативный источник Action IDs — SPEC §25.1.3; таблицы Stage 5 — review projections; 121 ID сверены, запрещено создавать/переименовывать/удалять ID. 5.6A — второй артефакт 5.6. B: G-11 записан в audit. C: Preview — нейтральная sandbox model, не меняет заметки/frontmatter и applied state; Apply/Unapply идут через утверждённый styling path. D: pageSize по умолчанию 50; предел задаётся централизованной policy/capability по use case/surface; 100 Compact/Android и 200 Expanded/Desktop — только непроверенные кандидаты, не фиксированные лимиты.
+- **WP-D — device QA:** Desktop/Android, accessibility, визуальное отображение и performance отложены до финального QA. Статусы остаются NOT VERIFIED / NOT MEASURED. Это не блокирует независимые работы и не даёт права заявлять PASS.
+- **Принцип приоритизации:** некритичные визуальные/UX мелочи и непроверенные defaults копятся для одного консолидированного интеграционного прохода и не должны останавливать независимые ветки. Блокирует только реальный дефект безопасности, целостности данных, стабильных Semantic/Action IDs, разделения Palette/Background, API/контракта или совместимости — и только затронутый workstream.
+- **WP-E — Stage 6:** отдельная явная авторизация НЕ предоставлена. Stage 6 NOT STARTED / NOT AUTHORIZED. Stage 7 NOT STARTED. Не начинать до необходимых gates и отдельного разрешения. ADR-002 остаётся PROPOSED; production parser, новый синтаксис и полноценные CM6 semantic decorations запрещены до принятия ADR.
+
+#### Канонические документы Stage 5
+
+Четыре документа обновлены на `main` и readback проверен:
+- [README.md](STAGE_5/README.md) — commit `628dc5c330d56a9bd31fc036d2a035acf021437b`, blob `e35062cf37137041dabbcc87eb480393c3a7ade4`.
+- [08_COMPLETENESS_AUDIT.md](STAGE_5/08_COMPLETENESS_AUDIT.md) — commit `b9b7e514aafd5effd8e38fb2882bd3757193ab06`, blob `380d19eaa4b58b11a2d43caac27e3a3d46618dd8`.
+- [03_USER_FLOWS.md](STAGE_5/03_USER_FLOWS.md) — commit `6e12f4935e7b8406ff9963e0f49d737e00f8bd18`, blob `a465491fc19b3ea2d49709416950bdaf1dfdcdba`.
+- [07_INTERACTION_DATA_CONTRACTS.md](STAGE_5/07_INTERACTION_DATA_CONTRACTS.md) — commit `d6b056c7b1f8d430c99be3db0f8ac5b11fa80bb4`, blob `e4f1555c274b0f8b47b2b6431256cb59c21e2e62`.
+
+Подготовительная ветка `docs/stage-5-owner-decisions-2026-12-03` сохранена как отдельная история: 6 commits ahead / 0 behind от прежнего main snapshot; её четыре файла теперь совпадают с canonical main. PR не создавался и не сливался.
+
+#### Свежая проверка plugin repository
+
+Проверено через GitHub:
+- PR #10 OPEN, not merged, mergeable=true; branch `feature/phase-2-semantic-classes`; HEAD `b3692a2f1bc6355f914b684a9bf21c7f53d4dba7`; CI #97 SUCCESS.
+- PR #14 OPEN, DRAFT, not merged, mergeable=true; branch `feature/phase-4-rendering-engine`; HEAD `ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec`; CI #107 SUCCESS.
+- Stage 2 → Stage 4 compare: 38 ahead / 0 behind; sync merge commit `ca156a79a0dc54c341814a851a4b5641eb9d5b93` verified. Stage 4 vs backup: 3 ahead / 0 behind.
+- CI is automated evidence only. Obsidian Desktop/Android runtime remains NOT VERIFIED; performance remains NOT MEASURED.
+
+#### Что сделано и чего не делали
+
+- Stage 5 README, completeness audit, user flows and interaction contracts updated on canonical `main`.
+- CONTEXT_CHANGELOG updated with the same decision record.
+- GitHub readback of all four Stage 5 documents, PR metadata, branch comparisons, merge commit and CI runs completed.
+- No plugin source code, development branches, PRs, merges, `data.json`, user files or Obsidian settings changed. No build/test rerun, runtime QA, device QA or performance measurements performed.
+- The older local uploaded `CURRENT_CONTEXT.md` was version 1.0 and is a stale snapshot; canonical GitHub file is the source of truth. This update preserves the canonical GitHub history rather than replacing it with the older attachment.
+
+**Следующий шаг:** продолжать только уже разрешённую работу в текущих этапах/ветках; не тормозить независимые задачи из-за некритичных мелочей. Stage 6 начать только после отдельного явного разрешения владельца.
 
 ---
 
