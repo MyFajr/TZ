@@ -830,3 +830,14 @@ No further work beyond this authorized scope is to be started until the owner re
 **Не выполнялось в рамках публикации задания:** изменения кода, ветки разработки, PR, сборка, тесты, Obsidian runtime/device QA. Grok ещё не подтвердил начало исполнения.
 
 **Следующий шаг:** передать Grok ссылку на опубликованное задание. После его ответа проверить GitHub report, commit SHA, code branch diff и CI; только затем принимать Stage 6.1 или определять оставшиеся блокеры.
+
+
+## 9.28. Следующее задание: независимая приёмочная проверка Stage 6.1 — 4 декабря 2026
+
+- Отчёт Grok по завершению 6.1 подтверждает CODE-COMPLETE candidate, но прямо требует OWNER ACCEPTANCE. Фактический заявленный final HEAD: `884faf14fede3b23e827ec6748ce0c0f15ab7395`; CI #137 SUCCESS. Runtime/device QA остаётся NOT VERIFIED; performance — NOT MEASURED; G-07 icon review остаётся open.
+- Следующее задание опубликовано: [02_6_1_ACCEPTANCE_AUDIT_AND_RECURSIVE_CLOSEOUT.md](STAGE_6/WAVE_1/02_6_1_ACCEPTANCE_AUDIT_AND_RECURSIVE_CLOSEOUT.md). Grok должен независимо сверить report с source/spec/tests/CI, закрыть все оставшиеся безопасные и уже разрешённые задачи 6.1, рекурсивно переходить к вновь разблокированным задачам без ожидания нового задания, подготовить 6.2 readiness map в режиме read-only и опубликовать единый evidence-backed acceptance report.
+- Grok обязан прочитать опубликованный отчёт обратно, затем обновить и перечитать CURRENT_CONTEXT и CONTEXT_CHANGELOG. В чате владельцу — только URL отчёта, полный commit SHA и при необходимости URL CURRENT_CONTEXT; без деталей.
+- **Owner gate сохранён:** Grok не принимает Stage 6.1 вместо владельца. 6.2 implementation не начинать, пока владелец явно не примет 6.1 и отдельно не разрешит реализацию 6.2. Stage 7 и ADR-002 parser restrictions остаются без изменений.
+- Task publication commit: `616f86bbc370d293b52764ed528e219f77746297`; task blob SHA: `88a67001756ece9022f9ca50bc69c2885530857e`. Changelog publication commit: `0b5be50728132b428d02e2db6a06a36b06fb727a`.
+- SHA `5dee5f9ed5a87fef52ff9aced58e15baffa33424`, предоставленный владельцем, Grok должен отдельно идентифицировать; не считать его final implementation HEAD без проверки.
+- Это документальные публикации. Исполнение нового задания Grok пока NOT VERIFIED.
