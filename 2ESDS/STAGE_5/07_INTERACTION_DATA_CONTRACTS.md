@@ -336,18 +336,20 @@ interface CategoryRepository {
 
 Illustrative port signatures only. Stage7 must reconcile exact types with existing schemas and choose the storage adapter. Stage5 does not decide a final storage engine or implement repositories.
 
-### 10.1. Stage 6 до появления постоянного хранилища — временная граница
+### 10.1. Утверждённая архитектура адаптеров и граница Stage 6/7
 
-**Предложение для owner approval; не разрешение начинать Stage 6.**
+**Решение владельца принято; это архитектурное решение, не разрешение начинать Stage 6/7.**
 
-- В Stage 6 fixture-backed in-memory repository adapter допускается только в dev/test harness для проверки UI, command routing, editor state, list behavior и operation feedback.
-- Такой adapter не является пользовательской библиотекой, не должен попадать в production как скрытая временная замена storage и не обещает сохранение после перезапуска.
-- В промежуточной production-сборке до приёмки Stage 7 операции, требующие durable write (CRUD, категории, favorites/recents и persistable preferences), остаются hidden/disabled. Нельзя показывать «Сохранено» для volatile test state.
-- Ошибка постоянного хранилища никогда не должна автоматически переключать приложение на memory adapter: это создаёт риск незаметной потери пользовательских изменений.
-- Stage 7 реализует production repository/storage adapter за теми же typed ports. Одинаковый repository contract suite сначала проверяется на in-memory test adapter, затем — на production adapter.
-- In-memory adapter не читает и не пишет пользовательский `data.json`, Vault, заметки или настройки Obsidian. UI не вызывает `Plugin.loadData/saveData` напрямую; физический формат и миграции выбираются только в Stage 7 ADR/spike.
+- UI и use cases зависят от typed repository ports/interfaces, а не от конкретного хранилища. Контракты разделяют read/write capabilities и возвращают типизированные результаты, ошибки, revision/version и operation outcome.
+- Composition root выбирает adapter и capability profile явно. Не использовать разбросанные проверки окружения и не подменять backend неявно.
+- Fixture-backed in-memory adapter используется только в dev/test и проходит тот же repository contract suite, что production adapter. Fixtures изолированы от Vault и пользовательских файлов.
+- In-memory adapter не включается как production fallback, не обещает сохранение после перезапуска и не выдаёт success/persisted outcome для volatile state.
+- До готовности и приёмки Stage 7 production write capabilities отсутствуют/disabled; UI сообщает, что сохранение недоступно до подключения постоянного хранилища.
+- Ошибка production storage возвращается типизированно. Автоматический fallback на память запрещён.
+- Stage 7 добавляет durable adapter за теми же ports; UI/use cases и общий contract suite не переписываются. Adapter-specific capabilities явно объявляются и проверяются.
+- UI не обращается напрямую к `Plugin.loadData/saveData`, Vault, заметкам, `data.json` или Obsidian settings. Физический формат, миграции, транзакции и recovery решаются отдельным Stage 7 ADR/spike.
 
-**Критерий закрытия:** архитектурная схема и availability rules однозначно различают test-only volatile operations и production durable operations; storage error не вызывает silent fallback; no user-data write is performed before the approved Stage 7 storage implementation.
+**Проверки будущей реализации:** общий contract suite для in-memory и production adapters; adapter conformance; capability gating; отсутствие silent fallback; restart durability; fault injection для read/write/partial failure; revision conflicts; migration/recovery tests; отсутствие доступа test adapter к пользовательским данным.
 
 ## 11. Import / export / backup boundaries
 
@@ -359,7 +361,7 @@ Illustrative port signatures only. Stage7 must reconcile exact types with existi
 - Every import has operation ID, content hashes, result and provenance metadata separate from payload.
 - Export builds a complete temporary package, validates it and only then exposes the completed output.
 - Backup restore is atomic for the whole library generation, unlike ordinary partial import.
-- Hard limits follow canonical spec: 50 MiB per archive, 150 MiB aggregate expanded budget, 10,000 file entries, 15 MiB per decoded object payload, nested depth maximum 3 including original archive.
+- Hard limits follow canonical spec: 50 MiB per archive, 150 MiB aggregate expanded budget, 10,000 file entries, nested depth maximum 3 including original archive. No separate per-object payload cap is imposed.
 - CPU/time/memory budgets need measured target-device values; do not invent numeric runtime budgets now.
 - ZIP implementation choice is a Stage7 ADR/spike: evaluate Android compatibility, streaming/memory, security handling, cancellation, licensing and maintenance.
 
@@ -399,14 +401,14 @@ Specific message keys are UX-layer identifiers; never surface only raw code. Err
 
 | Decision | Recommendation | Status |
 |---|---|---|
-| Independent first application/unapply | nullable composition branches; no placeholder objects | PROPOSED / blocking contract gap |
+| Independent first application/unapply | Palette and Background apply/unapply independently; applying/removing one never changes the other; nullable composition branches, no placeholder objects | ACCEPTED by owner (2026-12-03) |
 | UI tokens namespace | --esds-ui-* inside dedicated owned UI root | PROPOSED |
 | Medium layout | navigation rail + conditional details pane | PROPOSED |
 | Stage6 framework | defer; small vanilla Obsidian API spike before choosing any framework | PROPOSED |
 | ZIP library | evaluate in Stage7 spike; no package chosen yet | PROPOSED |
 | Storage adapter physical design | Stage7 ADR based on mobile-safe Obsidian API and rollback needs | OPEN |
 | Runtime capability limit mismatch 8 vs 6 | reconcile adapter-specific vs shared limits | OPEN / source mismatch verified |
-| Stage 6 interim repository | fixture-backed in-memory adapter only in dev/test; production writes disabled until Stage 7 | PROPOSED / owner review (G-10) |
+| Stage 6/7 repository architecture | typed ports + explicit composition-root adapter selection; shared contract suite; in-memory only dev/test; production writes gated until Stage 7 acceptance; no silent fallback | ACCEPTED by owner (2026-12-03) |
 
 
 
