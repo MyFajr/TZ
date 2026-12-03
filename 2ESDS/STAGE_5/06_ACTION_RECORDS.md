@@ -156,4 +156,4 @@
 
 В каноническом реестре встречаются два уникальных строковых ID с одной семантикой: `action.trash.open` и `action.library.open.trash` («Открыть Trash»). Обе записи сохранены для трассировки исходного предложения; это не означает, что должны существовать две независимые команды или два обработчика.
 
-**Предложение для owner review:** `action.trash.open` — единственный canonical runtime ID; `action.library.open.trash` — deprecated alias/tombstone, направленный на тот же handler и не регистрируемый отдельно. До решения владельца второй ID остаётся alias candidate; переименование/удаление ID не выполняется.
+**Решение владельца принято:** `action.trash.open` — canonical runtime ID; `action.library.open.trash` — deprecated compatibility alias, разрешаемый до dispatch. Один command registration и один handler. Alias не создаёт отдельный UI placement, telemetry event или capability. Оба ID сохранены без переименования и удаления; mapping тестируется на циклы, конфликты и single-dispatch.
