@@ -41,3 +41,8 @@
 - ADR-002: PROPOSED; production parser/CM6 semantic decorations remain blocked.
 
 G-04 owner decision: ACCEPT WITH CONDITIONS — Vanilla TypeScript + native Obsidian API. Wave 1 and production Stage 6 implementation remain gated by a separate explicit owner authorization. Android/Desktop runtime QA remains NOT RUN; accessibility NOT VERIFIED; performance NOT MEASURED.
+
+
+## Post-Wave-0 owner decision — 2026-12-03
+
+The owner accepted G-04 (Vanilla TypeScript + native Obsidian API) and separately authorized Wave 1 with the instruction to proceed. Wave 1 is now IN PROGRESS on feature/stage-6-ui-foundation. See the current Stage 6 execution checkpoint and CURRENT_CONTEXT section 9.26. This addendum supersedes the earlier "Wave 1 not started / awaiting owner decision" status above; it does not change the historical Wave 0 evidence.
