@@ -336,6 +336,19 @@ interface CategoryRepository {
 
 Illustrative port signatures only. Stage7 must reconcile exact types with existing schemas and choose the storage adapter. Stage5 does not decide a final storage engine or implement repositories.
 
+### 10.1. Stage 6 до появления постоянного хранилища — временная граница
+
+**Предложение для owner approval; не разрешение начинать Stage 6.**
+
+- В Stage 6 fixture-backed in-memory repository adapter допускается только в dev/test harness для проверки UI, command routing, editor state, list behavior и operation feedback.
+- Такой adapter не является пользовательской библиотекой, не должен попадать в production как скрытая временная замена storage и не обещает сохранение после перезапуска.
+- В промежуточной production-сборке до приёмки Stage 7 операции, требующие durable write (CRUD, категории, favorites/recents и persistable preferences), остаются hidden/disabled. Нельзя показывать «Сохранено» для volatile test state.
+- Ошибка постоянного хранилища никогда не должна автоматически переключать приложение на memory adapter: это создаёт риск незаметной потери пользовательских изменений.
+- Stage 7 реализует production repository/storage adapter за теми же typed ports. Одинаковый repository contract suite сначала проверяется на in-memory test adapter, затем — на production adapter.
+- In-memory adapter не читает и не пишет пользовательский `data.json`, Vault, заметки или настройки Obsidian. UI не вызывает `Plugin.loadData/saveData` напрямую; физический формат и миграции выбираются только в Stage 7 ADR/spike.
+
+**Критерий закрытия:** архитектурная схема и availability rules однозначно различают test-only volatile operations и production durable operations; storage error не вызывает silent fallback; no user-data write is performed before the approved Stage 7 storage implementation.
+
 ## 11. Import / export / backup boundaries
 
 - Package manifest is its own versioned schema. It does not extend Palette/Background.
@@ -393,6 +406,7 @@ Specific message keys are UX-layer identifiers; never surface only raw code. Err
 | ZIP library | evaluate in Stage7 spike; no package chosen yet | PROPOSED |
 | Storage adapter physical design | Stage7 ADR based on mobile-safe Obsidian API and rollback needs | OPEN |
 | Runtime capability limit mismatch 8 vs 6 | reconcile adapter-specific vs shared limits | OPEN / source mismatch verified |
+| Stage 6 interim repository | fixture-backed in-memory adapter only in dev/test; production writes disabled until Stage 7 | PROPOSED / owner review (G-10) |
 
 
 
