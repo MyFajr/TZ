@@ -22,3 +22,9 @@
 **Not performed:** no plugin source changes, development branch changes, PR changes, builds, tests, Obsidian runtime checks, device QA, or writes to user data/`data.json`.
 
 **Stage status:** Stage 5 remains READY FOR OWNER REVIEW — DESIGN PROPOSAL, not accepted. Stage 6/7 remain not started.
+
+### Follow-up checkpoint
+
+- Canonical context updated and read back: [2ESDS/CURRENT_CONTEXT.md](CURRENT_CONTEXT.md)
+- CURRENT_CONTEXT commit: `a6411f273535ac85a6432ce07cf36c6fd8d8f288`
+- CURRENT_CONTEXT blob SHA: `01b238f85fbb0cb0ca75d8113193a2704a9f8f9f`
