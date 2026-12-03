@@ -42,10 +42,10 @@ The implementation uses:
 | Branch starts with unchanged production entry | VERIFIED | src/main.ts blob SHA on the spike branch equals the Stage 4 base blob SHA 38c63549bf5b8b7526b40c2f9a81591305dd8a80 |
 | Spike paths written and read back | VERIFIED | GitHub file creation/update returned commit/blob SHAs; files are isolated under spike/test directories |
 | Existing production modules unchanged by this work | VERIFIED WITHIN CHANGE SCOPE | No production path was written; no package/build/manifest/lockfile path was written |
-| TypeScript typecheck | NOT RUN | No local repository checkout available; GitHub workflow-run/status queries returned no run/status for the spike commit |
-| ESLint / Prettier | NOT RUN | Same execution limitation |
-| Unit tests | NOT RUN | Same execution limitation |
-| Production build | NOT RUN | Same execution limitation |
+| TypeScript typecheck | FAILED on first run; fix committed, rerun pending | GitHub Actions run #113 failed on commit e4713c6f272601a8baf3eb22492f7f96a05da960 with TS1361: Plugin was imported as a type but extended as a runtime class. Corrected by importing Plugin as a value in commit 3fad5d515d2a6dc2866ac2bca4a819de7dec6586. No post-fix run/status has been returned yet. [Run #113](https://github.com/MyFajr/2esds/actions/runs/47164481012) |
+| ESLint / Prettier | NOT RUN | Run #113 stopped at typecheck; later steps were skipped. Post-fix run pending |
+| Unit tests | NOT RUN | Run #113 stopped at typecheck; later steps were skipped. Post-fix run pending |
+| Production build | NOT RUN | Run #113 stopped at typecheck; later steps were skipped. Post-fix run pending |
 | Obsidian runtime UI | NOT RUN | Explicitly excluded by owner instruction for Android/Desktop runtime QA; no disposable host installation was performed |
 | Accessibility runtime | NOT VERIFIED | No device/runtime session |
 | Performance | NOT MEASURED | No runtime benchmark |
@@ -62,7 +62,7 @@ A local git clone attempt was made only to execute checks, but the environment c
 - The proposed approach does not require React/Vue/Svelte, a state library, DI container or service locator for this small host integration.
 
 **Limitations / unproven points**
-- No compiler, lint, unit-test or build result was obtained for the spike files.
+- The first CI typecheck exposed one spike-source import error. That error was corrected, but no post-fix CI result is available yet; lint, tests and build therefore remain unverified.
 - No actual Obsidian view was opened; layout, focus, keyboard navigation, screen-reader output, close/reopen behavior and workspace restoration are not proven.
 - The current spike demonstrates a small ItemView and command, not the full responsive Stage 6 shell, catalog rendering or editor complexity.
 - Android/Desktop runtime QA and performance remain deferred / not measured.
@@ -75,7 +75,7 @@ A local git clone attempt was made only to execute checks, but the environment c
 Reason: the inspected Stage 4 codebase and project toolchain already align with this option; the small experiment uses only native host APIs and pure TypeScript, with no demonstrated need for a framework or additional dependency. No competing framework has a measured advantage in the current evidence.
 
 Conditions before closing G-04:
-1. Run the existing TypeScript typecheck, lint, formatting check, tests and build against the spike branch; record actual CI evidence.
+1. Obtain a post-fix CI run covering typecheck, lint, formatting, tests and build; record actual evidence.
 2. Review the spike diff to confirm only the four isolated paths changed.
 3. If owner continues to defer device QA, record the runtime/accessibility limitation explicitly and do not claim device compatibility or runtime PASS.
 4. Owner accepts the G-04 decision record before Wave 1 starts.
