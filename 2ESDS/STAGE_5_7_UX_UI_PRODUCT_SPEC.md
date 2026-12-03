@@ -1038,6 +1038,192 @@ src/
 
 Эта структура не должна копироваться вслепую: если эквивалентные модули уже существуют, расширить их без массового переноса кода. Размещение каждого нового модуля обосновать через ADR-001.
 
+
+### 25.1. Реестр стабильных Action ID и связь с обратной связью
+
+Раздел 25 ранее задавал архитектурное требование к реестру, но не содержал самого поимённого реестра. Этот подраздел закрывает пробел. Все ID ниже — **предлагаемые стабильные идентификаторы команд**, а не Semantic IDs. Пространства имён не пересекаются: `action.*` относится только к командам интерфейса и не меняет утверждённые 30 Semantic IDs.
+
+#### 25.1.1. Правила ID
+
+- Формат: `action.<domain>.<verb>`; только lowercase ASCII, точки как разделители.
+- ID описывает семантику действия, а не место кнопки, иконку, текст подписи или платформу.
+- Один ID используется из карточки, экрана деталей, overflow, selection toolbar, Ribbon, Obsidian Command Palette и hotkey, если это одно и то же действие.
+- Для различающихся предметных операций используются разные ID: например, `action.palette.apply` и `action.background.apply`; нельзя применять общий ID, который скрывает тип объекта.
+- Переименование label, смена icon, перемещение кнопки или добавление новой точки входа не меняют ID.
+- Удалённый ID не переиспользуется для другого смысла. Deprecated ID сохраняется как tombstone/alias в истории реестра.
+- Параметры (object ID, category ID, selection, destination, filter, conflict strategy) передаются команде как typed input, а не кодируются в строке ID.
+- UI entry point — это размещение/представление команды, а не отдельная команда. Например, Ribbon и hotkey для открытия Palette вызывают один `action.library.open.palette`.
+- Все действия имеют явный scope: Palette, Background, Category, Selection, Library, Editor, Import/Export, Backup/Restore, Settings или Diagnostics. Смешанная выборка не разрешает неявную конвертацию между Palette и Background.
+
+#### 25.1.2. Профили обратной связи
+
+Каждый Action ID в таблице ссылается на один профиль. Профиль — сокращённая запись полного контракта; исключения и предметные правила из разделов 13, 17, 21–23 и 29.2 имеют приоритет.
+
+| Профиль | Feedback / success | Confirmation | Undo | Retry | Cancel | Result |
+|---|---|---|---|---|---|---|
+| NAV | none; ошибка — inline error state | never | none | безопасен после ошибки чтения | не требуется | opened / failed |
+| READ | none; ошибка — inline error state | never | none | безопасен после сверки источника | только если операция длительная | loaded / failed |
+| VIEW | none; пустое состояние не ошибка | never | none | безопасен | немедленно закрыть/перейти | changed / empty / failed |
+| TOGGLE | snackbar при необходимости | never | available, если состояние достоверно | идемпотентен | не требуется | success / failed |
+| EDIT | inline validation + snackbar после сохранения | conditional при потере черновика | available, если revision не устарела | после перечитывания/сверки версии | до commit | saved / failed / outcome-unknown |
+| DESTRUCTIVE | dialog + итоговый report | required | только если обратимость и снимок подтверждены | только после reconciliation | до commit | success / partial / failed / cancelled / outcome-unknown |
+| BULK | один summary/report с количеством и деталями | conditional по риску; destructive — required | пообъектно, только если безопасно | только failed/skipped после сверки | прекращает запуск новых объектов; текущий объект завершить/rollback | success / partial / failed / cancelled / outcome-unknown |
+| LONG | progress + итоговый report | conditional по последствиям | по предметному контракту | после reconciliation | на безопасной границе | success / partial / failed / cancelled / outcome-unknown |
+| IMPORT | preflight + preview + progress/report | required перед commit; conflict policy отдельно | per-object, если возможно | только после reconciliation, failed objects only | до commit без записи; далее безопасная граница | success / partial / failed / cancelled / outcome-unknown |
+| EXPORT | progress + success после проверки готового файла | never, если нет перезаписи; overwrite — required | удалить готовый файл, если отмена/Undo предусмотрены и подтверждены | создать новую операцию после проверки | удалить временный файл | success / failed / cancelled |
+| CONFLICT | comparison dialog с последствиями | required для replace; для других стратегий — явный выбор | по стратегии и наличию checkpoint | после повторного сравнения | до commit | resolved / skipped / failed / outcome-unknown |
+| RESTORE | plan preview + required dialog + progress/report | required | recovery point; не обещать обычный Undo | только после проверки журнала/снимка | до commit; во время commit — безопасная граница | restored / failed / cancelled / outcome-unknown |
+| SETTINGS | inline/состояние контрола; snackbar только при необходимости | never для одиночной настройки; reset all — required | available при наличии snapshot | безопасен после проверки конфликта | не требуется | changed / failed |
+
+#### 25.1.3. Реестр команд
+
+| Action ID | Команда / назначение | Scope / этап | Профиль |
+|---|---|---|---|
+| `action.library.open.palette` | Открыть библиотеку Palette | Library / Stage 6 | NAV |
+| `action.library.open.background` | Открыть библиотеку Background | Library / Stage 6 | NAV |
+| `action.library.open.favorites` | Открыть избранное | Library / Stage 6 | NAV |
+| `action.library.open.recents` | Открыть недавние | Library / Stage 6 | NAV |
+| `action.library.open.categories` | Открыть управление категориями | Library / Stage 6 | NAV |
+| `action.library.open.settings` | Открыть настройки библиотеки | Settings / Stage 6 | NAV |
+| `action.library.open.help` | Открыть справку/информацию о формате | Library / Stage 6 | NAV |
+| `action.library.open.activity-log` | Открыть журнал операций | Diagnostics / Stage 7 | NAV |
+| `action.library.refresh` | Явно перечитать библиотеку | Library / Stage 6–7 | READ |
+| `action.search.open` | Открыть ввод поиска | Library / Stage 6 | VIEW |
+| `action.search.query` | Изменить поисковый запрос | Library / Stage 6 | VIEW |
+| `action.search.clear` | Очистить запрос | Library / Stage 6 | VIEW |
+| `action.search.history.clear` | Очистить историю запросов | Settings / Stage 6 | DESTRUCTIVE |
+| `action.sort.set` | Установить порядок сортировки | Library / Stage 6 | VIEW |
+| `action.filter.open` | Открыть панель фильтров | Library / Stage 6 | VIEW |
+| `action.filter.set` | Применить фильтр | Library / Stage 6 | VIEW |
+| `action.filter.reset` | Сбросить фильтры | Library / Stage 6 | VIEW |
+| `action.view.set-grid` | Переключить каталог в сетку | Library / Stage 6 | VIEW |
+| `action.view.set-list` | Переключить каталог в список | Library / Stage 6 | VIEW |
+| `action.view.set-density` | Изменить плотность отображения | Settings / Stage 6 | SETTINGS |
+| `action.view.toggle-metadata` | Показать/скрыть метаданные карточек | Settings / Stage 6 | SETTINGS |
+| `action.selection.enter` | Войти в режим выделения | Selection / Stage 6 | VIEW |
+| `action.selection.toggle-item` | Выбрать/снять один элемент | Selection / Stage 6 | VIEW |
+| `action.selection.select-all-results` | Выбрать все элементы текущего результата | Selection / Stage 6 | VIEW |
+| `action.selection.clear` | Снять всё выделение | Selection / Stage 6 | VIEW |
+| `action.selection.invert` | Инвертировать выбор в точно определённой области | Selection / Stage 6 | VIEW |
+| `action.selection.exit` | Выйти из режима выделения | Selection / Stage 6 | VIEW |
+| `action.object.open` | Открыть объект соответствующего типа | Palette/Background / Stage 6 | NAV |
+| `action.object.open-details` | Открыть подробности объекта | Palette/Background / Stage 6 | NAV |
+| `action.object.preview` | Открыть изолированный предпросмотр | Palette/Background / Stage 6 | READ |
+| `action.palette.apply` | Применить выбранную Palette | Palette / Stage 4–6 | TOGGLE |
+| `action.background.apply` | Применить выбранный Background | Background / Stage 4–6 | TOGGLE |
+| `action.palette.unapply` | Снять применение Palette | Palette / Stage 6 | TOGGLE |
+| `action.background.unapply` | Снять применение Background | Background / Stage 6 | TOGGLE |
+| `action.object.favorite.add` | Добавить объект в избранное | Palette/Background / Stage 6 | TOGGLE |
+| `action.object.favorite.remove` | Убрать объект из избранного | Palette/Background / Stage 6 | TOGGLE |
+| `action.object.create` | Создать объект текущего явно выбранного типа | Palette или Background / Stage 6 | EDIT |
+| `action.object.create-from` | Создать объект на основе существующего | Palette/Background / Stage 6–7 | EDIT |
+| `action.object.edit` | Открыть редактор объекта | Palette/Background / Stage 6 | NAV |
+| `action.object.duplicate` | Дублировать один объект с новым ID | Palette/Background / Stage 6–7 | EDIT |
+| `action.object.rename` | Переименовать объект | Palette/Background / Stage 6–7 | EDIT |
+| `action.object.update-metadata` | Изменить описание/теги объекта | Palette/Background / Stage 6–7 | EDIT |
+| `action.object.move-category` | Переместить объект в категорию того же типа | Palette/Background / Stage 6–7 | DESTRUCTIVE |
+| `action.object.trash` | Переместить объект в Trash | Palette/Background / Stage 7 | DESTRUCTIVE |
+| `action.object.copy-id` | Скопировать ID объекта | Diagnostics / Stage 6–7 | READ |
+| `action.object.inspect-json` | Показать JSON объекта в read-only режиме | Diagnostics / Stage 6–7 | READ |
+| `action.selection.move-category` | Переместить выбранные объекты | Selection / Stage 6–7 | BULK |
+| `action.selection.favorite.add` | Добавить выбранные объекты в избранное | Selection / Stage 6–7 | BULK |
+| `action.selection.favorite.remove` | Убрать выбранные объекты из избранного | Selection / Stage 6–7 | BULK |
+| `action.selection.tags.add` | Массово назначить теги | Selection / Stage 7 | BULK |
+| `action.selection.tags.remove` | Массово снять теги | Selection / Stage 7 | BULK |
+| `action.selection.duplicate` | Дублировать выбранные объекты с новыми ID | Selection / Stage 7 | BULK |
+| `action.selection.trash` | Переместить выбранные объекты в Trash | Selection / Stage 7 | BULK |
+| `action.category.create.palette` | Создать категорию Palette | Category / Stage 7 | EDIT |
+| `action.category.create.background` | Создать категорию Background | Category / Stage 7 | EDIT |
+| `action.category.open` | Открыть категорию | Category / Stage 6 | NAV |
+| `action.category.rename` | Переименовать категорию | Category / Stage 7 | EDIT |
+| `action.category.update-metadata` | Изменить описание/значок/обложку при поддержке моделью | Category / Stage 7 | EDIT |
+| `action.category.reorder` | Изменить порядок категории | Category / Stage 7 | TOGGLE |
+| `action.category.sort` | Изменить сортировку списка категорий | Category / Stage 6 | VIEW |
+| `action.category.move-items` | Переместить элементы категории в другую категорию того же типа | Category / Stage 7 | BULK |
+| `action.category.merge` | Объединить категории после preview | Category / Stage 7 | DESTRUCTIVE |
+| `action.category.trash` | Удалить категорию с явным выбором судьбы элементов | Category / Stage 7 | DESTRUCTIVE |
+| `action.category.pin` | Закрепить категорию | Category / Stage 6–7 | TOGGLE |
+| `action.category.hide` | Скрыть категорию только из quick access | Category / Stage 6–7 | TOGGLE |
+| `action.category.show` | Показать скрытую категорию | Category / Stage 6–7 | TOGGLE |
+| `action.editor.save` | Сохранить изменения текущего объекта | Editor / Stage 6–7 | EDIT |
+| `action.editor.save-copy` | Сохранить редактор как новый объект | Editor / Stage 6–7 | EDIT |
+| `action.editor.discard` | Отбросить несохранённый черновик | Editor / Stage 6 | DESTRUCTIVE |
+| `action.editor.undo` | Отменить последнее изменение редактора | Editor / Stage 6 | TOGGLE |
+| `action.editor.redo` | Повторить отменённое изменение редактора | Editor / Stage 6 | TOGGLE |
+| `action.editor.reset-field` | Сбросить выбранное поле | Editor / Stage 6 | EDIT |
+| `action.editor.reset` | Сбросить редактор к исходному значению | Editor / Stage 6 | DESTRUCTIVE |
+| `action.editor.validate` | Запустить валидацию | Editor / Stage 6 | READ |
+| `action.editor.validation.toggle-details` | Показать/скрыть детали валидации | Editor / Stage 6 | VIEW |
+| `action.editor.preview` | Открыть preview из редактора без потери ввода | Editor / Stage 6 | READ |
+| `action.editor.exit` | Выйти из редактора с проверкой черновика | Editor / Stage 6 | EDIT |
+| `action.trash.open` | Открыть Trash | Library / Stage 7 | NAV |
+| `action.trash.restore` | Восстановить объект | Palette/Background / Stage 7 | EDIT |
+| `action.trash.delete-permanently` | Безвозвратно удалить один объект | Palette/Background / Stage 7 | DESTRUCTIVE |
+| `action.trash.empty` | Очистить Trash | Library / Stage 7 | DESTRUCTIVE |
+| `action.selection.export` | Экспортировать выбранные объекты | Selection / Stage 7 | EXPORT |
+| `action.object.export` | Экспортировать один объект | Palette/Background / Stage 7 | EXPORT |
+| `action.category.export` | Экспортировать категорию/набор | Category / Stage 7 | EXPORT |
+| `action.library.export` | Экспортировать весь раздел или библиотеку | Library / Stage 7 | EXPORT |
+| `action.import.inspect` | Открыть архив и выполнить preflight/dry-run | Import/Export / Stage 7 | IMPORT |
+| `action.import.choose-entries` | Выбрать объекты/ветви для импорта | Import/Export / Stage 7 | VIEW |
+| `action.import.palette` | Импортировать Palette | Palette / Stage 7 | IMPORT |
+| `action.import.background` | Импортировать Background | Background / Stage 7 | IMPORT |
+| `action.import.bundle` | Импортировать пакет с раздельными типами | Import/Export / Stage 7 | IMPORT |
+| `action.import.resolve-conflict` | Применить выбранную стратегию конфликта | Import/Export / Stage 7 | CONFLICT |
+| `action.import.commit` | Подтвердить и выполнить commit импорта | Import/Export / Stage 7 | IMPORT |
+| `action.import.cancel` | Отменить импорт на безопасной границе | Import/Export / Stage 7 | LONG |
+| `action.backup.create` | Создать и проверить backup | Backup/Restore / Stage 7 | LONG |
+| `action.backup.restore.inspect` | Проверить backup и показать план восстановления | Backup/Restore / Stage 7 | READ |
+| `action.backup.restore.commit` | Подтвердить атомарное восстановление | Backup/Restore / Stage 7 | RESTORE |
+| `action.migration.run` | Выполнить миграцию данных | Maintenance / Stage 7 | RESTORE |
+| `action.operation.report.open` | Открыть итог операции | Diagnostics / Stage 7 | READ |
+| `action.operation.report.copy` | Скопировать безопасный отчёт | Diagnostics / Stage 7 | READ |
+| `action.activity-log.filter` | Фильтровать журнал | Diagnostics / Stage 7 | VIEW |
+| `action.activity-log.event.open` | Открыть запись журнала | Diagnostics / Stage 7 | READ |
+| `action.activity-log.clear` | Очистить выбранную часть журнала | Diagnostics / Stage 7 | DESTRUCTIVE |
+| `action.settings.preference.set` | Изменить отдельную настройку интерфейса | Settings / Stage 6–7 | SETTINGS |
+| `action.settings.reset` | Сбросить настройки к значениям по умолчанию | Settings / Stage 6–7 | DESTRUCTIVE |
+| `action.settings.hotkey.configure` | Назначить hotkey через возможности Obsidian | Settings / Stage 6–7 | SETTINGS |
+| `action.diagnostics.copy-report` | Скопировать безопасную диагностику | Diagnostics / Stage 6–7 | READ |
+| `action.command.availability.explain` | Показать причину недоступности команды | Diagnostics / Stage 6–7 | READ |
+
+**Важно:** `action.import.cancel` — это команда отмены процесса импорта, а не отдельная транзакция записи; её handler подчиняется общей модели cancel из 29.2.10. `action.import.commit` не должен появляться до завершения preflight, validation и разрешения обязательных конфликтов. Команды Stage 7 регистрируются как unavailable/hidden до фактической реализации; они не должны выглядеть активными.
+
+#### 25.1.4. Трассировка покрытия источников
+
+| Источник | Что покрывает реестр |
+|---|---|
+| Раздел 12.1 | Глобальная навигация, поиск, создание двух типов, категории, настройки, справка |
+| Раздел 12.2 | Карточка: open/apply/favorite/preview/edit/duplicate/rename/move/export/trash |
+| Раздел 12.3 | Выбор, select all, clear, move, favorites, export, trash, exit |
+| Раздел 12.4 | CRUD категорий, reorder, move items, delete with explicit strategy |
+| Раздел 12.5 | Save, save-copy, discard, preview, undo/redo, reset, validation |
+| Раздел 12.6 | Import/export, backup/restore, operation report |
+| A10 | Search, More (entry point only), Create, Sort, Filter, Grid/List, long press, Check, Move, Favorite, Apply, Preview, Duplicate, Rename, Delete/Restore, Export/Import, Manage categories |
+| B2 | Library and object commands, metadata, details, diagnostics |
+| B3 | Sort/filter/search/query history/reset |
+| B4 | Selection, bulk move/favorite/export/trash/tags/duplicate |
+| B5 | Category CRUD, metadata, order, move, merge, delete, inspect, sort |
+| B6 | Object details, preview, apply, edit, overflow, metadata |
+| B7 | Editor lifecycle, save, copy, undo/redo, reset, validate, preview |
+| B8 | Trash, restore, permanent delete, undo, backup-before-critical-operation |
+| B9 | Import/export, inspect, conflicts, reports, cancel/recovery |
+| B10 | Activity log, filters, diagnostics, copy report, rotation/clear |
+| B11 | Preferences, density, view, sorting, metadata, hotkeys, history |
+| B12 | Command Palette/Ribbon/hotkey aliases, keyboard and accessibility activation |
+
+**Термины без отдельного Action ID:** `More`, `Overflow`, `Ribbon`, `Command Palette`, `hotkey`, `long press`, `checkbox`, `tooltip`, `Escape`, `Enter`, `Space` — это точки входа, жесты или способы активации уже зарегистрированной команды. Они не должны порождать дублирующие handler IDs.
+
+#### 25.1.5. Правила проверки полноты
+
+- Каждый интерактивный элемент в макете должен ссылаться на существующий Action ID либо быть явно обозначен как неинтерактивный display-only элемент.
+- Для каждого ID должен быть заполнен полный registry record: label, description, icon, scope, context, target type, placement slots, priority, destructive flag, platform availability, stage availability, enabled predicate/reason, feedback profile, success/error message IDs, confirmation, undo, retry, cancel, result и diagnostics policy.
+- Профиль не освобождает от описания конкретных success/error message IDs и конкретного enabled reason в записи команды. Неизвестные/неприменимые поля отмечаются `N/A` с причиной, а не пропускаются.
+- Одна команда с несколькими входами имеет один ID и один handler. Различные типы данных, разные последствия или разные транзакционные гарантии требуют разных ID.
+- Реестр считается полным только после трассировки всех интерактивных элементов финальных Android/Desktop макетов к ID и обратной трассировки каждого ID к экрану/сценарию.
+- Любая новая кнопка, пункт меню, команда Obsidian или hotkey без ID и feedback profile не допускается к Stage 6 implementation.
+
+
 ## 26. Границы связи с текущим Rendering Engine
 
 - Использовать существующие контракты Palette/Background Validators и Style Session/StylingController.
@@ -2658,8 +2844,10 @@ One UI: свайп вверх по фото открывает панель ме
 14. **Принцип безопасного расширения.** Новые команды получают стабильный action ID и полный feedback contract до появления в UI. Новые поля/состояния расширяют registry, не меняя смысл существующих Semantic IDs и не смешивая Palette/Background.
 
 #### C. Итог аудита
+- После добавления раздела 25.1 поимённый Action ID registry является нормативной картой команд. Каждый интерактивный элемент макета должен трассироваться к ID; раздел 29.2.10 задаёт поэлементный feedback contract, а профили 25.1.2 сокращают повторение общих правил без отмены индивидуальных message IDs и enabled reasons.
+
 
 - Раздел 29.2.5 покрывает основные классы операций, но до этого дополнения не давал отдельного контракта для ряда действий из B4–B12: инверсия/массовое дублирование, управление метаданными категории и обложкой, очистка журнала, конфликтующие hotkeys, preview navigation, отдельные стратегии conflict resolution и некоторые команды доступности.
 - Выявленные пробелы закрываются этим дополнением на уровне требований. Для массового дублирования закреплено детерминированное именование копий; для виртуализированного списка — точная область действия select-all/invert; для повторов — reconciliation по operation ID; для Undo — проверка актуальности исходного состояния.
 - Подтверждено, что это не меняет ZIP policy, Palette/Background separation, утверждённые Semantic IDs, ограничения таблиц, ADR-002 или границы Stage 5–7.
-- После добавления дополнения требуется отдельная финальная сверка всех action IDs реестра раздела 25 с этой матрицей и подготовка owner review checklist. Наличие текста само по себе не означает реализацию или приёмку.
+- Реестр стабильных Action ID добавлен в раздел 25.1; его трассировка к 29.2.10 и источникам 12/A10/B2–B12 подготовлена. Остаётся проверить полноту каждого интерактивного элемента на финальных Android/Desktop макетах и заполнение конкретных message IDs/enabled reasons в registry records. Наличие реестра не означает реализацию или приёмку.
