@@ -19,7 +19,7 @@
 - **Stage 5:** владелец принял пакет **ACCEPT WITH CONDITIONS** (3 декабря 2026). Условия и решения внесены в четыре канонических Stage 5 документа на `main`; см. раздел 9.19 и CONTEXT_CHANGELOG.
 - **G-11:** принято G11-C — раздельные surface-specific capabilities, полный исходный Background plan, отдельные Render Plans и диагностика исключённых слоёв.
 - **Device QA:** отложен на финальный QA, NOT VERIFIED; это не блокирует независимую разработку и не может объявляться PASS без фактических проверок.
-- **Stage 6:** подробная спецификация опубликована. Владелец 3 декабря 2026 отдельно разрешил Wave 0 и ограниченный G-04 spike; Wave 0 завершена, spike находится в отдельной временной ветке. Production UI/Wave 1 не разрешены до отдельного решения. Stage 7 не начат. ADR-002 остаётся PROPOSED; production parser запрещён до принятия ADR.
+- **Stage 6:** подробная спецификация и Wave 0 опубликованы. Ограниченный G-04 spike прошёл CI #116 (typecheck/lint/format/tests/build SUCCESS); техническая рекомендация — ACCEPT WITH CONDITIONS для Vanilla TypeScript + native Obsidian API, ожидается решение владельца. Production UI/Wave 1 не разрешены до отдельного решения. Stage 7 не начат. ADR-002 остаётся PROPOSED.
 - **Автосохранение контекста:** документальный Этап 0. MCP-сервис и полноценный оркестратор ещё не реализованы.
 
 **Правило актуальности:** разделы 9.6–9.18 и датированные append-only дополнения — исторические снимки на дату создания. Для текущего состояния использовать последнюю запись 9.24 и свежие GitHub readback; раздел 9.24 supersedes 9.23 там, где они расходятся. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
@@ -735,7 +735,7 @@ PR #10 и #14 не слиты. Ничего не сливать без отде�
 - Repo: MyFajr/2esds.
 - Base: exact Stage 4 HEAD from PR #14: ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec.
 - Temporary branch: feature/experiment-g04-vanilla-obsidian-ui-spike.
-- Latest branch commit at checkpoint: 6499acb2cf647f6dd97faafb48db7ba63766602b.
+- Latest branch commit at checkpoint: 29c7bfde796046efcf3b9c339585bc5206189a13.
 - Compare: 8 commits ahead / 0 behind; exactly four changed paths, all under src/spikes/g04/ and tests/spikes/g04/.
 - src/main.ts blob on the spike branch matched the Stage 4 base blob 38c63549bf5b8b7526b40c2f9a81591305dd8a80 before adding spike files.
 - No production module, existing branch, existing PR, manifest, package.json, lockfile, build config or dependency was changed. No data.json, user file or Obsidian setting was accessed or changed.
@@ -744,12 +744,13 @@ PR #10 и #14 не слиты. Ничего не сливать без отде�
 
 - CI run #113 failed TypeScript typecheck with TS1361 because Plugin was imported as a type while used as a runtime base class. Corrected in commit 3fad5d515d2a6dc2866ac2bca4a819de7dec6586.
 - CI run #114 on that corrected commit passed TypeScript typecheck but failed lint: no-floating-promises and Workspace.revealLeaf requires Obsidian 1.7.2 while manifest minAppVersion is 1.5.0. The spike removed revealLeaf and normalized UI labels in commit 6a688f9d563f6840fbdf39d5c467f5abbf3a758a.
-- Latest branch commit includes a README evidence note. No CI run has been returned for the post-lint-fix commit. Prettier, unit tests and build were skipped in run #114.
+- CI run #116 on commit 6499acb2cf647f6dd97faafb48db7ba63766602b completed SUCCESS: typecheck, lint, format check, unit tests and build all passed. The branch then received a README-only evidence note in commit 29c7bfde796046efcf3b9c339585bc5206189a13; the tested source/test blobs are unchanged.
 - Run #113: https://github.com/MyFajr/2esds/actions/runs/47164481012
 - Run #114: https://github.com/MyFajr/2esds/actions/runs/47165106758
+- Run #116: https://github.com/MyFajr/2esds/actions/runs/47165470110
 - A local clone attempt failed because the execution environment could not resolve github.com; no local tests were run.
 
-**G-04 recommendation:** provisionally favor Vanilla TypeScript + native Obsidian API; keep G-04 OPEN until a post-fix CI run covers typecheck, lint, formatting, tests and build, and the owner accepts the decision record. No actual Obsidian view, Android/Desktop runtime, accessibility or performance test was performed. These statuses remain NOT VERIFIED / NOT MEASURED.
+**G-04 recommendation:** ACCEPT WITH CONDITIONS — select Vanilla TypeScript + native Obsidian API as the Stage 6 UI baseline. Automated CI evidence is complete; owner acceptance remains pending. No actual Obsidian view, Android/Desktop runtime, accessibility or performance test was performed. These statuses remain NOT VERIFIED / NOT MEASURED.
 
 ### Additional source-state discrepancy
 
@@ -758,7 +759,7 @@ PR #14 metadata reports current Stage 4 HEAD ebe4123ec8003caf8aea5d7c176b6c1a9c9
 ### Gates and next action
 
 - Wave 0: COMPLETE.
-- G-04: OPEN; provisional Vanilla TS + Obsidian API recommendation, post-fix automated evidence pending.
+- G-04: OWNER DECISION PENDING; recommendation ACCEPT WITH CONDITIONS for Vanilla TypeScript + native Obsidian API; CI #116 SUCCESS.
 - G-07: REVIEW REQUIRED.
 - G-08: runtime/accessibility NOT VERIFIED; performance NOT MEASURED.
 - Android/Desktop QA: NOT RUN per owner instruction.
