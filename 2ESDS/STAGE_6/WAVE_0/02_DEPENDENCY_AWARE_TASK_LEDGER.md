@@ -66,7 +66,7 @@ These waves are sequencing recommendations only. They are not authorization to s
 
 ## Current gates
 
-- G-04: source spike created; final evidence incomplete; decision remains OPEN.
+- G-04: CI #116 SUCCESS for typecheck/lint/format/tests/build; technical recommendation ACCEPT WITH CONDITIONS; owner decision remains pending.
 - G-07: Action visual/icon records still require review against the installed icon set.
 - G-08: actual runtime/accessibility device checks NOT VERIFIED; performance NOT MEASURED.
 - ADR-002: PROPOSED; production parser/CM6 semantic decorations remain blocked.
