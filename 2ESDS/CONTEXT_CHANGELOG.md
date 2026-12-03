@@ -346,3 +346,19 @@ The final GitHub compare after the spike README evidence note and final document
 - Stage 7 not started; ADR-002 remains PROPOSED and parser/CM6 work remains blocked.
 
 **Current state:** Wave 1 IN PROGRESS; substage 6.1 UI Foundation PARTIAL.
+
+
+## 2026-12-04 — Stage 6.1 autonomous completion task published
+
+**Scope:** documentation-only task publication in `MyFajr/TZ`, branch `main`.
+
+- Published the consolidated autonomous execution brief: [01_6_1_AUTONOMOUS_COMPLETION_TASK.md](STAGE_6/WAVE_1/01_6_1_AUTONOMOUS_COMPLETION_TASK.md).
+- Task authorizes work only within the already owner-authorized Stage 6.1 scope on `MyFajr/2esds` branch `feature/stage-6-ui-foundation`.
+- Grok is instructed to continue through newly unblocked, authorized tasks without waiting for repeated prompts, while respecting platform/session limits and stopping only at a concrete blocker or owner gate.
+- The task explicitly excludes Stage 6.2 navigation/product wiring, Stage 7, merges/PRs, other branches, user data, `data.json`, Obsidian settings, new dependencies without approval, parser/CM6 work before ADR-002, and all other owner constraints.
+- Grok must publish its final report to `2ESDS/STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_1_COMPLETION_REPORT.md`, read it back, and return only the report link and full commit SHA in chat.
+- Task file GitHub commit: `e3fcf1e42336ad6e2ff53f1ba12dc3dabcafc81d`.
+- Task file blob SHA verified by readback: `6ca59dac99fa3c459e9d075877186b5ea4812385`.
+
+**No plugin source, development branch, PR, build, test, user file, `data.json` or Obsidian setting was changed by this documentation publication.** No claim is made that Grok has started or completed the task.
+
