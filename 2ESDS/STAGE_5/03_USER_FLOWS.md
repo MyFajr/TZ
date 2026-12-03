@@ -75,7 +75,7 @@
 5. Apply вызывает use case только для выбранного типа.
 6. Success отображается только после подтверждения apply handler.
 
-Ветки: object no longer exists → stale item message; validation error → конкретная диагностика; apply blocked by missing counterpart under current core contract → friendly blocked state until core contract decision; unknown failure → reconcile before retry.  
+Ветки: object no longer exists → stale item message; validation error → конкретная диагностика; typed apply failure or unavailable adapter capability → friendly blocked state with a specific reason; unknown failure → reconcile before retry.  
 Команды: action.object.preview, action.preview.previous/next, action.palette.apply или action.background.apply.
 
 ## 7. Независимое применение Palette / Background
