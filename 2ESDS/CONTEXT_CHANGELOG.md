@@ -35,3 +35,10 @@
 - G-09 accepted: `action.trash.open` canonical; `action.library.open.trash` deprecated compatibility alias resolved before dispatch. Single registration/handler; keep both IDs, no rename/delete.
 - G-10 accepted: typed repository ports, explicit composition-root adapter selection, shared adapter contract suite; in-memory only dev/test; production write capability gated until Stage 7 acceptance; typed errors and no silent memory fallback. Physical persistence remains Stage 7 ADR.
 - No code, development branches, PRs, user files, `data.json`, or Obsidian settings were changed. Stage 5 is not accepted; Stage 6/7 have not started.
+
+### Final checkpoint — G-01/G-09/G-10
+
+- CURRENT_CONTEXT commit: `d40cc65b6b71131835cec87ade7bc6d6ae1662a9`
+- CURRENT_CONTEXT blob SHA: `4f330a35da3db4f13c0c89a5280fe22d85e1989d`
+- Final contract/audit corrections: 5.7 `455985e5b2e2748958bcf0215f2549fc903d1c25`; 5.8 `0b694933a73d320a0acc8c6ec1a6475c4da930b9`.
+- Verified owner decisions are reflected in 5.6, 5.6A, 5.7, 5.8, root specification, README and CURRENT_CONTEXT.
