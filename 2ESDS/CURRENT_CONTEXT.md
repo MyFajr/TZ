@@ -235,7 +235,7 @@ CI: https://github.com/MyFajr/2esds/actions/runs/47042065304
 
 **Статус:** документальная проверка завершена; спецификация обновлена и перечитана из GitHub. Это не приёмка Stage 5 и не проверка программной реализации.
 
-- Исправлено противоречие по лимиту одного объекта: каждый декодированный Palette/Background payload ограничен 15 MiB при импорте и экспорте; граничные тесты включают точный лимит и превышение на 1 byte.
+- **Историческая запись, позднее superseded:** на момент этой проверки для одного декодированного Palette/Background payload был указан предел 15 MiB. Последующая редакция §9.3 сняла этот отдельный предел; актуальная ZIP policy и явная отметка о замене зафиксированы в §9.12. Не использовать 15 MiB как действующее ограничение.
 - Лимит 10 000 файловых entries теперь явно применяется к импортируемому и создаваемому архивному дереву. Остальные ZIP limits: 50 MiB на каждый ZIP, 150 MiB общего распакованного бюджета, глубина до 3 архивов включая исходный ZIP.
 - Поиск закреплён по релевантности с точным совпадением выше частичного и стабильным tie-break.
 - Conflict resolution остаётся P0; B15 и D10 ссылаются на единую матрицу 29.1.
@@ -306,7 +306,7 @@ CI: https://github.com/MyFajr/2esds/actions/runs/47042065304
 
 **Фактически перепроверено после публикации:**
 - GitHub readback всех 16 файлов комплекта (11 Markdown + 5 SVG);
-- 121 Action ID из канонической спецификации сравнены с поэлементной таблицей: 121 unique source IDs, 121 mapped IDs, missing=0, extra=0;
+- Первичная сверка 121 Action ID была выполнена с поэлементной таблицей 5.6A. Отдельная проверка placement table 5.6 позже выявила 120 строк и пропуск `action.library.open.trash`; пропуск добавлен в follow-up, теперь placement table содержит 121 строку. Семантический дубль Trash между `action.trash.open` и `action.library.open.trash` вынесен в G-09.
 - owner checklist A1–F5 представлен всеми 35 пунктами;
 - пять SVG имеют открывающий и закрывающий root element; это структурная проверка содержимого, не полноценное визуальное/device rendering QA;
 - цветовые пары исходных AMOLED tokens пересчитаны по WCAG relative luminance formula;
@@ -332,4 +332,40 @@ CI: https://github.com/MyFajr/2esds/actions/runs/47042065304
 **Открытые решения владельца:** independent apply/unapply contract; proposed UI token corrections (#8A8A94 muted text, #7A7A86 UI boundary); --esds-ui-* namespace; Medium navigation/pane behavior; global search scope; icon proposals and message-key policy; technical defaults F2–F5.
 
 **Следующий шаг:** owner review Stage 5 package, решение по G-01 и визуальным/командным предложениям. Только после явной приёмки Stage 5 и проверки зависимостей можно планировать Stage 6. Stage 7 остаётся отдельным будущим этапом после стабилизации Stage 6 interfaces. Требование владельца к глубине будущего Stage 6/7 и отдельным аудитам сохранено в разделе 9.10.
+
+### 9.12. Повторный аудит Stage 5 и согласование документов — 3 декабря 2026
+
+**Статус:** follow-up документальный аудит опубликован в `MyFajr/TZ/main`. Stage 5 остаётся READY FOR OWNER REVIEW — DESIGN PROPOSAL; OWNER ACCEPTED: NO. Stage 6/7 не начинались.
+
+**Исправлено в документах:**
+1. **ZIP policy:** удалён отдельный лимит 15 MiB на один Palette/Background payload из действующих требований §21.4, экспорта, Stage 7 summary и acceptance checklist. Историческая запись сохранена с явной пометкой superseded. Действующие пределы: 50 MiB на каждый ZIP, 150 MiB совокупного фактически распакованного объёма, 10 000 файловых entries, глубина до 3 архивов включая исходный. Это согласовано с §9.3 настоящего контекста.
+2. **Подэтап 5.6:** placement table расширена с 120 до 121 строк; добавлен отсутствовавший `action.library.open.trash`. При этом обнаружено, что `action.trash.open` и `action.library.open.trash` описывают одну операцию. ID не переименованы и не удалены. Предлагается `action.trash.open` как единственный canonical runtime ID, а второй — как deprecated alias/tombstone к тому же handler. До решения владельца нельзя регистрировать два независимых обработчика. См. G-09.
+3. **Подэтап 5.7 / Stage 6–7 boundary:** описан fixture-backed in-memory repository adapter только для dev/test harness; production durable writes остаются hidden/disabled до реализации Stage 7; storage error не должен вызывать silent fallback в память; временный adapter не читает/не пишет пользовательский `data.json`, Vault или Obsidian settings. Это PROPOSED и требует owner review (G-10).
+4. **Индекс Stage 5:** исправлено число статических SVG с четырёх на пять.
+
+**Повторно проверено чтением GitHub:**
+- Канонический Action ID table §25.1.3 — 121 уникальная строка; per-action records 5.6A — 121 строка; components/placement table 5.6 — 121 строка после исправления. Все строковые ID уникальны; один семантический дубль Trash отмечен отдельно, не скрыт.
+- Owner checklist A1–F5 — 35 пунктов, без пропусков и повторов.
+- Wireframe inventory — 21 экран/состояние; ссылки на пять SVG присутствуют.
+- WCAG relative-luminance пересчитан: `#777782` даёт 4.75:1 / 4.49:1 / 4.22:1 / 3.87:1 на четырёх исходных UI surfaces; кандидат `#8A8A94` — 6.14:1 / 5.82:1 / 5.46:1 / 5.00:1. Это математическая проверка заданных HEX, не проверка фактического UI/device rendering.
+- Перечитаны все 9 Stage 5 Markdown substage files, Stage 5 README, root specification и текущий контекст; readback после каждого документального commit подтверждён.
+
+**Внешние технические опоры перепроверены:** Android window size classes используют доступные окну размеры и динамически меняются; Obsidian mobile не поддерживает Node.js/Electron API; Obsidian Component lifecycle предоставляет auto-cleanup для listeners; CodeMirror 6 использует immutable state/transactions и extension lifecycle; WCAG 2.2 задаёт минимум 4.5:1 для обычного текста и 3:1 для значимых UI/non-text cues. Эти источники поддерживают проектные ориентиры, но не заменяют device QA.
+
+**Новые / уточнённые gaps:**
+- **G-09 P1:** два Action ID с одинаковой семантикой Trash. Предложенное alias mapping требует решения владельца до регистрации runtime commands.
+- **G-10 P0:** переход Stage 6 до Stage 7 persistence. Требуется утвердить test-only memory adapter и запрет production writes/fallback до постоянного storage.
+
+**Документальные commits:**
+- Root specification: `a59f3a2a29cc831e2d8cedc852fe5e2255a9e957`
+- 5.7 contracts: `a9fae2c970343f8267d56e85951a255b72708624`
+- 5.6 command placement: `b9f9221de136d51df7af4548d68ba29fa96a787e`
+- 5.6A action records: `f0804cce7a71fb9e2ee0ca9df8c15f625d3cd90f`
+- 5.8 completeness audit: `f84467ae1bc0f102121a0aec908dde036eda5c79`
+- Stage 5 index: `5670affbd49944ad575ba22a945e788449ffc6c9`
+- Context changelog: `6448f521ef98a2a924831423c76564b6343c38f0`
+
+**Не выполнялось:** plugin build/tests, Obsidian runtime, Android/Desktop device QA, performance measurements, изменения исходников, веток разработки, PR, пользовательских данных, `data.json` или настроек Obsidian.
+
+**Следующий шаг:** owner review G-01, G-09, G-10 и визуальных/командных решений. Только после явной приёмки Stage 5 и выполнения зависимостей можно переходить к Stage 6 planning. Stage 7 остаётся отдельным будущим этапом; ADR-002 всё ещё PROPOSED, production parser не создавать.
 
