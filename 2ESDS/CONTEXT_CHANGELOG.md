@@ -254,7 +254,7 @@ P0/P1/P2 were traced to Stage 5 §29.1 only. No competing priority system was cr
 - Run #114: https://github.com/MyFajr/2esds/actions/runs/47165106758
 - Local git clone was attempted for direct checks but failed because the environment could not resolve github.com.
 
-**G-04 recommendation:** provisionally favor Vanilla TypeScript + native Obsidian API; leave G-04 OPEN until a post-fix CI run completes and the owner accepts the decision record. Android/Desktop runtime QA remains NOT RUN; accessibility runtime NOT VERIFIED; performance NOT MEASURED.
+**G-04 recommendation (superseded by final evidence below):** ACCEPT WITH CONDITIONS — Vanilla TypeScript + native Obsidian API. CI #116 later completed SUCCESS; owner acceptance remains pending. Android/Desktop runtime QA remains NOT RUN; accessibility runtime NOT VERIFIED; performance NOT MEASURED.
 
 ### Additional risk
 
@@ -278,3 +278,27 @@ PR #14 metadata reports Stage 4 HEAD ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec, w
 - CURRENT_CONTEXT latest commit: 26edf065f5fc5b0450cb4a6189fd675165590824; blob SHA: 40bae3a64f27a26f616a4feceacc09f800605b56.
 - Context update includes the final GitHub compare result: 8 commits ahead / 0 behind, four isolated spike paths.
 - No further implementation was performed after the G-04 post-lint-fix source change and owner-facing documentation checkpoint.
+
+
+## 2026-12-03 — Final G-04 automated verification
+
+- CI run #116 on code/test state commit 6499acb2cf647f6dd97faafb48db7ba63766602b completed SUCCESS. The quality gate confirms dependency installation, TypeScript typecheck, ESLint, Prettier, unit tests and production build all passed.
+- Run #116: https://github.com/MyFajr/2esds/actions/runs/47165470110.
+- The branch subsequently received a README-only evidence note in commit 29c7bfde796046efcf3b9c339585bc5206189a13; the tested source/test blobs were unchanged.
+- Compare from Stage 4 HEAD ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec to the latest spike branch reports 8 commits ahead / 0 behind and exactly four changed paths, all under src/spikes/g04/ and tests/spikes/g04/.
+- G-04 technical recommendation: **ACCEPT WITH CONDITIONS** — Vanilla TypeScript + native Obsidian API as the Stage 6 UI baseline. Owner acceptance remains pending.
+- No actual Obsidian view, Android/Desktop runtime QA, accessibility runtime test or performance measurement was performed. These statuses remain NOT VERIFIED / NOT MEASURED.
+- No Wave 1, production Stage 6 implementation or Stage 7 work was started.
+
+### Updated publication receipts
+
+- Wave 0 README: latest commit df21bb72e951267bfb7b8016f81254dda903f8b5.
+- §36 traceability: blob b59faf28c277c51d52286f49d118b9e03e24581e.
+- Dependency-aware task ledger: latest commit ec011f34159ef82cc818caf17a35856eb05c68b8.
+- G-04 results: latest commit 244c1bd05f009e82921f2ed3a413793e49f2c5a2.
+- Architecture-check design: blob e98a1dcecb33abd9ccfc93192ccb6511fd8701fe.
+- Risk register: latest commit 2bc3bc50c016222375e92a858f360a24b726f12a.
+- Stage 6 index: latest commit c72909478931be7648cdfbab1bec2bb063e5e851.
+- CURRENT_CONTEXT: latest commit 126a68e8fd68933cb897dd141567e78338bb10c5; blob 0d12e06a15789e0804b03b922076311275610a9d.
+
+**Next step:** stop for owner decision on G-04. Wave 1 and production Stage 6 remain unauthorized.
