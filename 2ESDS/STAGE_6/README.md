@@ -3,7 +3,7 @@
 **Статус:** DETAILED DESIGN SPECIFICATION PUBLISHED / TECHNICAL REVIEW ACCEPT WITH CONDITIONS  
 **Версия комплекта:** 1.0  
 **Дата:** 3 декабря 2026  
-**Реализация кода:** NOT AUTHORIZED этим документальным запросом; отдельное разрешение владельца обязательно.
+**Production Stage 6 implementation:** NOT AUTHORIZED. Wave 0 documentation and the isolated G-04 spike were explicitly authorized by the owner on 3 December 2026; Wave 1 still requires a separate decision.
 
 ## Главная точка входа
 
@@ -35,6 +35,7 @@
 | [6.7 — Integration & QA](SPECIFICATION/06_7_INTEGRATION_QA_ACCEPTANCE.md) | Contract/unit/integration/accessibility/performance evidence |
 | [09 — AI Execution Protocol](SPECIFICATION/09_AI_EXECUTION_PROTOCOL.md) | Task waves, parallelism, token/context efficiency, stop rules |
 | [10 — Research & Decisions](SPECIFICATION/10_RESEARCH_AND_DECISIONS.md) | Источники, выводы и открытые gates |
+| [WAVE_0/README.md](WAVE_0/README.md) | Завершение Wave 0, §36 traceability, task ledger, G-04 evidence, architecture checks and risks |
 | [PLAN_V1.md](PLAN_V1.md) | Неизменённая архивная копия первоначального плана 1.0 |
 
 ## Как устроено ТЗ
@@ -48,7 +49,7 @@ README — входная карта, а не место для дублиров
 - Stage 6: UI, navigation, catalogs, actions, editors, selection and UI integration/QA.
 - Stage 7: физическое хранение, durable writes, migrations, CRUD persistence, import/export, Trash, backup/restore. Не входит в Stage 6.
 - ADR-002: production parser/CM6 semantic decorations запрещены до принятия ADR.
-- Stage 6 planning/documentation is authorized. Code implementation is not authorized by this publication.
+- Wave 0 and the limited isolated G-04 spike are authorized and recorded in WAVE_0/. Wave 1 and production Stage 6 implementation remain gated by a separate owner decision.
 
 ## Основные источники
 
@@ -63,5 +64,8 @@ README — входная карта, а не место для дублиров
 - Техническое направление Stage 6: **ACCEPT WITH CONDITIONS** по делегированному review; подробности и границы — в [отчёте Grok](EXTERNAL_AUDIT/GROK_PREPARATION_REPORT_2026-12-03.md) и [CURRENT_CONTEXT](../CURRENT_CONTEXT.md#923-техническое-согласование-stage-6-и-отчёт-grok--3-декабря-2026).
 - Android/Desktop device/runtime QA отложены; NOT VERIFIED. Performance NOT MEASURED. Доступные автоматизированные проверки не отменены.
 - Отчёт Grok сохранён со статусом REPORTED, не независимо подтверждённый аудит.
-- Wave 0 неполная; G-04 spike не начинался. Ни Wave 0, ни spike, ни production UI implementation этим checkpoint не разрешены — требуется отдельное решение владельца.
-- Следующий шаг: согласовать точный scope разрешения на Wave 0 и disposable G-04 spike.
+- Wave 0 documentation is complete: §36 traceability, dependency-aware ledger, G-04 plan/results, architecture-check design and risk register are published in WAVE_0/.
+- G-04 disposable branch was created from Stage 4 HEAD ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec. Source diff is limited to four files under src/spikes/g04 and tests/spikes/g04. CI #114 passed typecheck but failed lint; the reported API/promise issues were corrected in a later commit, but no post-correction CI run is available. G-04 remains OPEN.
+- Android/Desktop runtime QA was not performed. Accessibility runtime is NOT VERIFIED; performance is NOT MEASURED.
+- Wave 1 and production Stage 6 implementation have not started and require a separate owner decision. Stage 7 remains NOT STARTED; ADR-002 remains PROPOSED.
+- Следующий шаг: owner review of the G-04 evidence and decision whether to accept the Vanilla TypeScript + Obsidian API direction or request additional automated evidence.
