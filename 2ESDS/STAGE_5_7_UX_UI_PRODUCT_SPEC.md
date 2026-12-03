@@ -1054,6 +1054,7 @@ src/
 - Для различающихся предметных операций используются разные ID: например, `action.palette.apply` и `action.background.apply`; нельзя применять общий ID, который скрывает тип объекта.
 - Переименование label, смена icon, перемещение кнопки или добавление новой точки входа не меняют ID.
 - Удалённый ID не переиспользуется для другого смысла. Deprecated ID сохраняется как tombstone/alias в истории реестра.
+- Alias IDs задаются metadata (`aliasOf`, `status: deprecated`, optional `since`/`removedIn`) и разрешаются в canonical ID до dispatch. Alias не создаёт отдельную регистрацию Obsidian command, handler, capability или telemetry action. Запрещены циклы и конфликты alias/canonical; mapping покрывается тестами single-dispatch.
 - Параметры (object ID, category ID, selection, destination, filter, conflict strategy) передаются команде как typed input, а не кодируются в строке ID.
 - UI entry point — это размещение/представление команды, а не отдельная команда. Например, Ribbon и hotkey для открытия Palette вызывают один `action.library.open.palette`.
 - Все действия имеют явный scope: Palette, Background, Category, Selection, Library, Editor, Import/Export, Backup/Restore, Settings или Diagnostics. Смешанная выборка не разрешает неявную конвертацию между Palette и Background.
@@ -1208,7 +1209,7 @@ src/
 | action.object.versions.open | Открыть доступные версии/снимки объекта, если реализованы | Diagnostics / Stage 7 | READ |
 | action.object.version.restore | Восстановить выбранную версию объекта после сравнения | Palette/Background / Stage 7 | RESTORE |
 
-**Аудит 5.6 / G-09 — дублирование команды Trash:** в реестре пока присутствуют `action.trash.open` и `action.library.open.trash` с одинаковым назначением «Открыть Trash». Это противоречит правилу §25.1.1 об одном Action ID для одной семантической операции. Предлагаемое безопасное решение для owner review: `action.trash.open` оставить единственным runtime command ID, а `action.library.open.trash` сохранить как deprecated alias/tombstone, направленный на тот же handler; не регистрировать два независимых обработчика. До явного решения владельца оба исходных ID сохраняются в документах, а alias не реализуется как отдельная команда.
+**G-09 — решение владельца принято:** `action.trash.open` — canonical runtime ID. `action.library.open.trash` сохраняется как deprecated compatibility alias, разрешаемый в canonical ID до dispatch. Один Obsidian command и один handler; alias не создаёт отдельную команду, telemetry event или capability. Оба исходных ID сохраняются без переименования/удаления. Реализация mapping относится к будущей работе с реестром Stage 6; это не разрешение начинать Stage 6.
 
 #### 25.1.4. Трассировка покрытия источников
 
@@ -1683,7 +1684,7 @@ src/
 
 ## 32. Stage 6 — реализация UI
 
-**Обязательная граница до Stage 7 persistence (предложение для owner approval):** Stage 6 может использовать fixture-backed in-memory repository adapter только в dev/test harness для проверки UI, command routing и состояний. Он не является пользовательской библиотекой и не должен незаметно попадать в production как временное хранилище. До готовности Stage 7 durable operations, требующие сохранения объектов/категорий/preferences, остаются скрытыми или недоступными в production UI; volatile test state нельзя называть «сохранённым». Ошибка реального storage не должна автоматически переключать приложение на memory adapter. Замена адаптера в Stage 7 выполняется за теми же repository ports, без переписывания UI/use cases. В рамках этих этапов Stage 5/6 нельзя менять `data.json`, настройки Obsidian или пользовательские файлы.
+**Утверждённая архитектурная граница Stage 6/7:** UI/use cases зависят от typed repository ports, а не от конкретного storage. Composition root выбирает adapter и capability profile явно; read/write capabilities разделены. Fixture-backed in-memory adapter используется только в dev/test и проходит тот же contract suite, что production adapter. Он не включается как production fallback и не выдаёт volatile state за сохранённое. До готовности и приёмки Stage 7 production write capabilities отсутствуют/disabled. Storage errors возвращаются типизированно; silent fallback на память запрещён. Stage 7 добавляет durable adapter за теми же ports без переписывания UI/use cases. Прямые обращения UI к `Plugin.loadData/saveData`, Vault, заметкам, `data.json` или Obsidian settings запрещены. Физический формат, миграции, транзакции и recovery выбираются только в Stage 7 ADR/spike. Никаких записей в пользовательские данные на Stage 5/6.
 
 ### Подэтап 6.1. UI foundation
 - Реализовать собственные UI tokens и scoped styles.
