@@ -31,6 +31,7 @@
 - [Medium](wireframes/medium.svg)
 - [Expanded / Desktop](wireframes/expanded.svg)
 - [Editors / Preview](wireframes/editor-preview.svg)
+- [Атлас 21 экрана](wireframes/screen-atlas.svg)
 
 ## Ключевые находки
 

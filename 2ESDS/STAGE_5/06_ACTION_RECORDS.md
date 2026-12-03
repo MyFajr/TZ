@@ -11,7 +11,7 @@
 - accessibleName uses the Russian label and appends the current target name/type when context-dependent. Icon-only controls must expose this accessible name; tooltip is supplemental.
 - placement describes one recommended visual entry point. Other entry points call the same Action ID/handler, they do not get cloned commands.
 - availability is derived from the canonical stage designation and runtime prerequisites. Stage 7 actions remain hidden until Stage7 features are implemented and accepted.
-- message keys are generated deterministically as `ui.action.<action-id-without-action-prefix>.<outcome>`. Only outcomes applicable to the assigned feedback profile are required. No empty or invented success notices are shown for silent navigation/read actions.
+- message keys are generated deterministically as `ui.message.<action-id-without-action-prefix>.<outcome>`. Only outcomes applicable to the assigned feedback profile are required. No empty or invented success notices are shown for silent navigation/read actions.
 
 | Action ID | Label | Icon name (proposed) | Placement | Profile | Message outcomes |
 |---|---|---|---|---|---|
@@ -140,7 +140,7 @@
 ## Accessible-name and message-key conventions
 
 1. Accessible name for a named object: `<label>: <object type> <object name>`. For a generic toolbar command, use the canonical Russian label. For selection, include selected count only where the count changes the action scope.
-2. A disabled command has a specific reason string, e.g. `ui.action.palette.apply.disabled.no-active-session`; never use a generic “Unavailable” without cause.
+2. A disabled command has a specific reason string, e.g. `ui.message.palette.apply.disabled.no-active-session`; never use a generic “Unavailable” without cause.
 3. Message keys are per Action ID and outcome; a profile chooses which outcomes are meaningful. Confirmation keys use `.confirm-title` and `.confirm-body`; success/error/partial/cancelled/unknown keys are only used where the feedback profile requires them.
 4. User-visible message templates state object/type and result. Bulk results contain total counts and per-item detail; don't emit one toast per object.
 5. Message IDs and accessible names are UI-localized strings, not Action IDs and not Semantic IDs.

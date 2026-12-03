@@ -29,6 +29,10 @@
 | 20 | Backup/Restore | Stage 7 future wizard | backup state, verification, restore plan, confirm | integrity error, recovery |
 | 21 | Empty/Error | inline and screen-level | cause, recovery action, stale/empty distinction | empty, failed, unavailable, unknown |
 
+## 1A. Атлас всех 21 экранов
+
+Статический контактный лист: [screen-atlas.svg](wireframes/screen-atlas.svg). Он визуально показывает все 21 экран/состояние; детальные размеры и правила для ключевых layouts показаны в responsive SVG ниже.
+
 ## 2. Общие шаблоны
 
 - App shell: navigation, title/toolbar, scrollable content, optional bottom action region.
