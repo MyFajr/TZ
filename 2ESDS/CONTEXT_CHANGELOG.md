@@ -190,3 +190,19 @@ Repository: [MyFajr/2esds](https://github.com/MyFajr/2esds). Default branch repo
 - Stage 6 root README converted to index — commit `b9691015347611fd4520955f924471f44530c40f`.
 - CURRENT_CONTEXT version 1.4 update — commit `eaae8e6ac5b55f1cd14ad7406e4a3819af26742c`; blob SHA `3970764bf35e97eff5eceef79415020bb73a7336`.
 - Readback: all 13 files in SPECIFICATION directory listed on GitHub; root index, spec index, governance links, CURRENT_CONTEXT and this changelog fetched back. Stage 5 source directory and root specification paths confirmed present. Relative links corrected and re-read. No source code or runtime tests were touched.
+
+## 2026-12-03 — Stage 6: техническое согласование и отчёт Grok
+
+**Scope:** документационный checkpoint в `MyFajr/TZ`, canonical branch `main`.
+
+- По делегированию владельца выполнено техническое согласование направления Stage 6: **ACCEPT WITH CONDITIONS**. Базис — feature-oriented modular monolith, typed ports/contracts, Composition Root, Capability Map, единый Action Dispatcher, строгая независимость Palette/Background, lifecycle ownership и минимальные зависимости.
+- Vanilla TypeScript + Obsidian API зафиксирован как кандидат G-04, не как окончательно выбранная технология; окончательный выбор требует disposable spike и decision record.
+- По решению владельца Android/Desktop device/runtime проверки отложены. Они остаются NOT VERIFIED; performance NOT MEASURED. Доступные автоматизированные/архитектурные/unit/contract/integration/lifecycle проверки не отменяются.
+- Получен и сохранён отчёт Grok: [GROK_PREPARATION_REPORT_2026-12-03.md](STAGE_6/EXTERNAL_AUDIT/GROK_PREPARATION_REPORT_2026-12-03.md). Его утверждения о read-only аудите и структуре кода имеют статус REPORTED до независимой проверки.
+- Grok сообщил, что W0-01/W0-02/W0-06 выполнены, а W0-03/W0-04/W0-05/W0-07 остаются OPEN. Wave 0 не завершена; G-04 spike не запускался.
+- В отчёте есть замечание, что нужен полный текст §36. Канонический §36 найден в `STAGE_5_7_UX_UI_PRODUCT_SPEC.md`; трассировку следует продолжить по первоисточнику. P0/P1/P2 не переопределять: единственный источник — §29.1.
+- **Разрешения:** Wave 0, G-04 spike, Wave 1 и production UI implementation не разрешены этим checkpoint; требуется отдельное явное решение владельца. Stage 7 не начат. ADR-002 PROPOSED.
+- **Не выполнялось:** независимый полный code audit, build/tests, device QA, performance measurements, изменения исходников, development branches, PR, dependencies, build config, tests, `data.json`, пользовательских файлов и Obsidian settings.
+
+**Отчёт Grok commit:** `2466c26046e0dffbd347c95253c6b6c711c5c377` (создание отчётного файла).  
+**Следующее действие:** запросить у владельца точное разрешение на документальное завершение Wave 0 и ограниченный G-04 spike; до разрешения ничего из этого не начинать.
