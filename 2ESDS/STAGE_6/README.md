@@ -75,7 +75,7 @@ README — входная карта, а не место для дублиров
 
 - Owner accepted G-04 and separately authorized Wave 1 with the instruction to proceed.
 - Branch: https://github.com/MyFajr/2esds/tree/feature/stage-6-ui-foundation, based on Stage 4 HEAD ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec.
-- Current branch head: ae40d7421073118a7aa5487ba9c13e420c658292; compare 17 ahead / 0 behind; six new files.
+- Current branch head: ae40d7421073118a7aa5487ba9c13e420c658292; compare 18 ahead / 0 behind; six new files.
 - 6.1 foundation package: tokens, scoped styles, native UI primitives, accessible-name/description contracts and lifecycle cleanup tests.
 - CI #136 SUCCESS: typecheck, lint, format, unit tests, build.
 - No icons (G-07 still open), no production entry wiring, no dependency/build config changes, no PR, no merge.
