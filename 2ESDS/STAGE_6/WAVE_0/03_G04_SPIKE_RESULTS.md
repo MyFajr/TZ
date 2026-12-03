@@ -1,6 +1,6 @@
 # G-04 — Vanilla TypeScript + Obsidian API spike
 
-**Decision status:** OWNER DECISION PENDING — technical recommendation ACCEPT WITH CONDITIONS  
+**Decision status:** OWNER ACCEPTED WITH CONDITIONS — Vanilla TypeScript + native Obsidian API baseline  
 **Date:** 2026-12-03
 
 ## Question
@@ -72,14 +72,14 @@ A local git clone attempt was made only to execute checks, but the environment c
 
 ## Recommendation
 
-**RECOMMEND ACCEPT WITH CONDITIONS: Vanilla TypeScript + native Obsidian API as the G-04 baseline. Owner acceptance remains pending.**
+**OWNER ACCEPTED WITH CONDITIONS: Vanilla TypeScript + native Obsidian API is the G-04 baseline.**
 
 Reason: the inspected Stage 4 codebase and project toolchain already align with this option; the small experiment uses only native host APIs and pure TypeScript, with no demonstrated need for a framework or additional dependency. No competing framework has a measured advantage in the current evidence.
 
 Conditions before closing G-04:
-1. Owner accepts or rejects this G-04 recommendation before Wave 1 starts.
+1. Owner accepted this G-04 recommendation on 2026-12-03. Wave 1 still requires a separate explicit authorization.
 2. Keep the four-file spike isolated; do not wire it into the production entry without separate authorization.
 3. Keep Android/Desktop runtime, accessibility and performance statuses explicitly NOT VERIFIED / NOT MEASURED until actual checks are authorized and performed.
 4. Reconsider a framework only if a measured Stage 6 requirement cannot be met with native Obsidian APIs and Vanilla TypeScript.
 
-No production UI implementation, dependency change, package/build configuration change, PR creation, merge, or Stage 7 work is authorized by this result.
+This acceptance selects the UI technology baseline only. It does not by itself authorize Wave 1, production UI implementation, dependency changes, package/build configuration changes, PR creation/merge, or Stage 7 work.
