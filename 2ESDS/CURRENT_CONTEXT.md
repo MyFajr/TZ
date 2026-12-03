@@ -19,7 +19,7 @@
 - **Stage 5:** владелец принял пакет **ACCEPT WITH CONDITIONS** (3 декабря 2026). Условия и решения внесены в четыре канонических Stage 5 документа на `main`; см. раздел 9.19 и CONTEXT_CHANGELOG.
 - **G-11:** принято G11-C — раздельные surface-specific capabilities, полный исходный Background plan, отдельные Render Plans и диагностика исключённых слоёв.
 - **Device QA:** отложен на финальный QA, NOT VERIFIED; это не блокирует независимую разработку и не может объявляться PASS без фактических проверок.
-- **Stage 6:** подробная спецификация и Wave 0 опубликованы. G-04 OWNER ACCEPTED WITH CONDITIONS: Vanilla TypeScript + native Obsidian API — базовый UI-подход. CI #116 SUCCESS (typecheck/lint/format/tests/build); Android/Desktop runtime QA NOT RUN, accessibility NOT VERIFIED, performance NOT MEASURED. Wave 1 и production UI по-прежнему требуют отдельного явного разрешения. Stage 7 не начат. ADR-002 остаётся PROPOSED.
+- **Stage 6:** G-04 OWNER ACCEPTED WITH CONDITIONS — Vanilla TypeScript + native Obsidian API. Владелец отдельно разрешил Wave 1 в текущем чате; подэтап 6.1 UI Foundation начат на изолированной ветке feature/stage-6-ui-foundation. Первый пакет tokens/scoped CSS/native UI primitives/dialog опубликован; CI #136 SUCCESS. Runtime/device QA NOT VERIFIED, performance NOT MEASURED; G-07 icon review остаётся открытым, иконки пока не добавлялись. Stage 7 не начат. ADR-002 остаётся PROPOSED.
 - **Автосохранение контекста:** документальный Этап 0. MCP-сервис и полноценный оркестратор ещё не реализованы.
 
 **Правило актуальности:** разделы 9.6–9.18 и датированные append-only дополнения — исторические снимки на дату создания. Для текущего состояния использовать последнюю запись 9.24 и свежие GitHub readback; раздел 9.24 supersedes 9.23 там, где они расходятся. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
@@ -783,3 +783,32 @@ No further work beyond this authorized scope is to be started until the owner re
 - **Проверено в этом чате:** актуальный CURRENT_CONTEXT прочитан из GitHub main; Wave 0 README, G-04 results, Stage 6 README и changelog прочитаны из GitHub main. G-04 CI #116 был подтверждён в предыдущем checkpoint, не перезапускался.
 
 **Следующий шаг:** получить отдельное разрешение на Wave 1; до него разрешены только документальные/проверочные действия, не нарушающие действующие gates.
+
+
+## 9.26. Отдельное разрешение Wave 1 и начало Stage 6 implementation — 3 декабря 2026
+
+**Разрешение владельца:** после принятия G-04 владелец дал команду продолжить необходимую работу («делай то, что надо… Вперёд»). Это трактуется как отдельное разрешение начать Wave 1 Stage 6 в пределах утверждённого ТЗ и всех hard constraints.
+
+### G-04
+- Решение: ACCEPT WITH CONDITIONS — Vanilla TypeScript + native Obsidian API.
+- Минимальные зависимости; feature-oriented modular monolith; разделение UI, application/domain logic и Obsidian platform adapters; чистые TypeScript contracts/use cases тестируются без Obsidian runtime.
+- Не добавлять React/Vue/state/DI framework без доказанного требования.
+
+### Wave 1 / 6.1 UI Foundation
+- Новая изолированная ветка: https://github.com/MyFajr/2esds/tree/feature/stage-6-ui-foundation.
+- База: Stage 4 HEAD ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec; compare с feature/phase-4-rendering-engine подтверждает 17 commits ahead / 0 behind.
+- Изменены только шесть новых файлов: src/features/shared-ui/tokens.ts, stylesheet.ts, contracts.ts, components.ts, tests/shared-ui-tokens.test.ts, tests/shared-ui-contracts.test.ts.
+- Реализованы фиксированные AMOLED UI tokens, namespaced scoped CSS, container-query responsive grid, reduced-motion support, native button/card/input/select/checkbox/message/dialog primitives, accessible-name/description helpers и lifecycle-owned DOM listener cleanup.
+- Palette/Background note styling не смешивались с UI tokens. Глобальные selectors не добавлялись. Не добавлялись icon keys, поэтому G-07 остаётся открытым. Нет production entry wiring или доступа к пользовательским данным.
+- CI #136 SUCCESS на commit ae40d7421073118a7aa5487ba9c13e420c658292: TypeScript typecheck, ESLint, Prettier, unit tests и production build.
+- Предыдущий CI #135 выявил TS2741: тип footer был ошибочно объявлен HTMLDivElement, хотя <footer> возвращает HTMLElement. Исправлено; #136 прошёл все проверки.
+- Runtime в Obsidian, keyboard/screen-reader поведение в реальном host, Android/Desktop QA и performance не проверялись. Они остаются NOT VERIFIED / NOT MEASURED.
+
+### Границы
+- PR не создан и не слит; Stage 4 PR #14 и Stage 2 PR #10 не менялись.
+- Default branch не менялась.
+- package.json, lockfile, build config и dependencies не менялись.
+- data.json, пользовательские файлы и настройки Obsidian не затрагивались.
+- Stage 7 не начат; ADR-002 PROPOSED; production parser/CM6 semantic decorations запрещены до принятия ADR-002.
+
+**Текущий статус:** Wave 1 IN PROGRESS; 6.1 UI Foundation PARTIAL. Следующий шаг — завершить и проверить оставшиеся responsive/accessibility primitives и UI shell contracts в рамках 6.1, затем перейти к следующему разрешённому work package по dependency ledger.
