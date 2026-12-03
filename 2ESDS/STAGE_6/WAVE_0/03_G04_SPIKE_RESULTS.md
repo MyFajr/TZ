@@ -47,7 +47,7 @@ The implementation uses:
 | ESLint | PASS | CI run #116 on commit 6499acb2cf647f6dd97faafb48db7ba63766602b |
 | Prettier | PASS | CI run #116 on commit 6499acb2cf647f6dd97faafb48db7ba63766602b |
 | Unit tests | PASS | CI run #116 on commit 6499acb2cf647f6dd97faafb48db7ba63766602b; includes tests/spikes/g04/counter-model.test.ts |
-| Production build | PASS | CI run #116 on commit 6499acb2cf647f6dd97faafb48db7ba63766602b |
+| Existing production build | PASS | CI run #116 on commit 6499acb2cf647f6dd97faafb48db7ba63766602b; the spike is deliberately not imported into the production entry or bundle |
 | Obsidian runtime UI | NOT RUN | Explicitly excluded by owner instruction for Android/Desktop runtime QA; no disposable host installation was performed |
 | Accessibility runtime | NOT VERIFIED | No device/runtime session |
 | Performance | NOT MEASURED | No runtime benchmark |
