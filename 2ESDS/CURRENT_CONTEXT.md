@@ -369,3 +369,12 @@ CI: https://github.com/MyFajr/2esds/actions/runs/47042065304
 
 **Следующий шаг:** owner review G-01, G-09, G-10 и визуальных/командных решений. Только после явной приёмки Stage 5 и выполнения зависимостей можно переходить к Stage 6 planning. Stage 7 остаётся отдельным будущим этапом; ADR-002 всё ещё PROPOSED, production parser не создавать.
 
+### 9.13. Решения владельца по G-01, G-09 и G-10 — 3 декабря 2026
+
+**G-01 — ACCEPTED:** Palette и Background применяются и снимаются независимо. Применение/снятие одного типа не меняет другой; композиция допускает отсутствие одного слоя без placeholder-объектов. Не смешивать Palette и Background.
+
+**G-09 — ACCEPTED:** `action.trash.open` — единственный canonical runtime command ID. `action.library.open.trash` сохраняется как deprecated compatibility alias и разрешается в canonical ID до dispatch. Один Obsidian command registration, один handler, одна telemetry-семантика. Оба исходных ID сохраняются; ни один не переименовывается/не удаляется. Будущая реализация обязана проверять alias cycles/conflicts и single dispatch.
+
+**G-10 — ACCEPTED:** UI/use cases зависят от typed repository ports. Composition root выбирает адаптер и capability profile явно. Fixture-backed in-memory adapter — только dev/test, с тем же contract suite, что production adapter; production fallback на память запрещён. До Stage 7 acceptance production write capabilities выключены. Storage errors типизированы, silent fallback запрещён. Stage 7 добавляет durable adapter за теми же ports; physical storage/migrations/recovery остаются в Stage 7 ADR. Никаких записей в пользовательские данные на Stage 5/6.
+
+**Stage gates не изменены:** это решения по дизайну, не приёмка Stage 5 и не разрешение начинать Stage 6/7. ADR-002 и запрет production parser сохраняются.
