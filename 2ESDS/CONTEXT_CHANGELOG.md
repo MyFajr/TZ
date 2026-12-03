@@ -242,7 +242,7 @@ P0/P1/P2 were traced to Stage 5 §29.1 only. No competing priority system was cr
 - Temporary branch: feature/experiment-g04-vanilla-obsidian-ui-spike in MyFajr/2esds.
 - Base: exact Stage 4 HEAD ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec.
 - Latest branch commit at this checkpoint: 6499acb2cf647f6dd97faafb48db7ba63766602b.
-- GitHub compare reports 8 commits ahead / 0 behind and exactly four changed paths, all under src/spikes/g04/ and tests/spikes/g04/.
+- GitHub compare reports 9 commits ahead / 0 behind and exactly four changed paths, all under src/spikes/g04/ and tests/spikes/g04/.
 - No production module, existing branch/PR, manifest, package.json, lockfile, build config or dependency was changed. No user data, data.json or Obsidian settings were accessed or changed.
 
 ### Automated evidence and correction history
@@ -302,3 +302,8 @@ PR #14 metadata reports Stage 4 HEAD ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec, w
 - CURRENT_CONTEXT: latest commit 126a68e8fd68933cb897dd141567e78338bb10c5; blob 0d12e06a15789e0804b03b922076311275610a9d.
 
 **Next step:** stop for owner decision on G-04. Wave 1 and production Stage 6 remain unauthorized.
+
+
+### Final branch comparison correction
+
+The final GitHub compare after the spike README evidence note and final documentation correction reports **9 commits ahead / 0 behind**, with the same four changed paths only. CURRENT_CONTEXT was updated to reflect this final count.
