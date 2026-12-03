@@ -14,6 +14,14 @@
 - Long-running: import/export/backup/restore.
 - Potentially unknown outcome: сбой после начала commit.
 
+## Global invariants
+
+- Preview uses a neutral sandbox note model only; it never reads or edits a real user note.
+- Preview, Apply and Unapply must not modify user Markdown files or front matter.
+- Apply/Unapply go only through the approved styling session/engine path and affect only the selected type.
+- Preview is read-only and does not mutate current applied state; an explicit Apply action is required to change it.
+- Non-critical visual polish and device-specific presentation differences are verified in the final QA pass; they must not block unrelated workstreams.
+
 ## 2. Открыть библиотеку и переключить тип
 
 1. Пользователь открывает 2ESDS из Obsidian command или ribbon/view.
@@ -78,7 +86,7 @@
 4. Unapply удаляет только выбранную составляющую.
 5. Ошибка не меняет вторую составляющую.
 
-**Blocker:** текущие createStyleSession/StylingController требуют оба payload. Требуется отдельный core/application contract с nullable sections и clear/unapply. Пока он не утверждён/не реализован, UI не должен обещать этот сценарий как работающий.
+**Owner decision recorded (2026-12-03):** Palette and Background apply/unapply independently through optional composition branches; absence is represented as absence/null, never a synthetic empty object. Applying or removing one branch preserves the other. Keep schemas, repositories and commands separate. Implementation must conform to 07 §6 and the accepted G-01 decision; this design statement does not claim that runtime behavior is already implemented.
 
 ## 8. Избранное и недавние
 
