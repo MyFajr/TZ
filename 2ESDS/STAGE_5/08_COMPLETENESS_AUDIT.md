@@ -21,7 +21,7 @@
 - accessibility tree/screen-reader/keyboard focus;
 - actual memory/frame timing for large libraries;
 - behavior of proposed contracts as code;
-- final owner approval.
+- separate Stage 6 start authorization and implementation/runtime evidence.
 
 ## 2. Аудит по 35 пунктам owner review checklist
 
