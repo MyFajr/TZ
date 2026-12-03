@@ -338,7 +338,7 @@ The final GitHub compare after the spike README evidence note and final document
 
 - Owner accepted G-04: Vanilla TypeScript + native Obsidian API, ACCEPT WITH CONDITIONS.
 - Owner's subsequent instruction to proceed was treated as separate authorization for Wave 1 within the approved Stage 6 specification.
-- Created feature/stage-6-ui-foundation from exact Stage 4 HEAD ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec; compare: 17 ahead / 0 behind, six added files only.
+- Created feature/stage-6-ui-foundation from exact Stage 4 HEAD ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec; compare: 18 ahead / 0 behind, six added files only.
 - Added fixed AMOLED UI tokens, scoped namespaced stylesheet, responsive container-query grid, reduced-motion handling, typed native-DOM primitives (button/card/text input/select/checkbox/inline message/dialog), accessible-name/description contracts and lifecycle-owned listener cleanup.
 - CI #136 SUCCESS on ae40d7421073118a7aa5487ba9c13e420c658292: typecheck, lint, format, unit tests and build. CI #135 initially failed typecheck due the dialog footer being typed as HTMLDivElement; corrected to HTMLElement before #136.
 - Runtime/device QA and performance remain NOT VERIFIED / NOT MEASURED. G-07 icon review remains open; no icons were added.
