@@ -212,7 +212,7 @@ type AppliedComposition = {
 };
 ~~~
 
-**Blocking dependency from 5.1:** current Stage4 core session requires both payloads. Stage6 implementation cannot promise independent initial apply/unapply until this contract mismatch is resolved. Proposed core/application design: optional Palette and Background branches, with no synthetic empty object; independent use cases and explicit removal of one branch while preserving the other. The owner must approve the dependency resolution (or adjust product expectation) before coding. Do not solve it by merging Palette and Background schemas.
+**Resolved by owner (2026-12-03):** Palette and Background apply/unapply independently. The application/session contract uses optional Palette and Background branches; absence of one branch is represented as absence/null, never as a synthetic empty object. Applying or removing one branch preserves the other. Implement separate use cases/commands and keep the two schemas and repositories distinct. Do not solve this by merging Palette and Background schemas.
 
 Preview:
 - uses deterministic neutral sample content, not a real user note;
