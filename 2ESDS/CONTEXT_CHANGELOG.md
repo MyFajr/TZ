@@ -715,3 +715,13 @@ The final GitHub compare after the spike README evidence note and final document
 - Owner QA pack extended (invert/stale/Stage7/cross-kind + integrity notes).
 - Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_7_WAVE_16_RECURSIVE_EVIDENCE_INTAKE_AND_CLOSEOUT_REPORT.md`.
 - OWNER ACCEPTANCE: PENDING. Stage 7 not started.
+
+
+## 2026-12-04 — Wave 16 reviewed; Wave 17 owner-evidence recursive closeout authorized
+
+- Reviewed Wave 16 report supplied with documentation commit `3686515cf918c7c4f95f258739a13b03afabf6b3`; report blob readback `f227c050fce065bd91dc7bfb7eb6db43ade67bf6`. Read back CURRENT_CONTEXT and owner QA README.
+- Wave 16 records code HEAD `48550143d09699f2059ad5811e64d21862952cc6`, CI #154 SUCCESS and 145 tests; no code changes. Desktop/Android runtime, host accessibility and performance remain owner-evidence gaps; Stage 6.7 owner acceptance remains PENDING.
+- Published Wave 17 task `STAGE_6/WAVE_17/01_STAGE_6_7_OWNER_EVIDENCE_RECURSIVE_CLOSEOUT.md`, commit `1c104a29253bcef46d5d38da42997eaf1cc77df3`.
+- Wave 17 requires Grok to ingest available owner evidence immediately, validate provenance/build/environment, fix authorized Stage 6.7 defects, add regression coverage, and recursively execute all newly READY useful/feasible/authorized tasks without waiting for another prompt. It must stop only when the READY queue is exhausted or remaining work is genuinely owner-only/blocked/out of scope; no artificial work or background-execution claims.
+- Stage 6.1 and 6.2–6.6 remain OWNER ACCEPTED; Stage 6.7/overall Stage 6 remain PENDING owner acceptance; Stage 7 remains NOT AUTHORIZED / NOT STARTED. Existing restrictions remain unchanged.
+- Documentation-only publication; no plugin source, development branch, PR, build/test, user file, `data.json` or Obsidian setting changed. Grok execution of Wave 17 is NOT YET VERIFIED.
