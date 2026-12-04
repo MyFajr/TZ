@@ -1013,3 +1013,16 @@ No further work beyond this authorized scope is to be started until the owner re
 - This checkpoint is documentation-only. No plugin source, development branch, PR, build/test, user file, `data.json` or Obsidian setting was changed by this publication. Grok execution of Wave 17 is NOT YET VERIFIED.
 
 **Next action:** send Grok the published Wave 17 task. Review its GitHub-only report and readback; provide the completed owner QA evidence when available.
+
+
+## 9.40. Wave 17 reviewed; Wave 18 conditional final owner-evidence intake authorized — 4 December 2026
+
+- Reviewed Wave 17 report supplied with documentation commit `71fe9a0b6f4d64ca6c09ae802209e60693c9aeb6`; verified commit metadata and read back report blob `295f9c4bc7927affe5f97ec5e47949b3f36164eb`, CURRENT_CONTEXT and owner QA README.
+- Wave 17 reports implementation branch `feature/stage-6-7-integration-qa` HEAD `48550143d09699f2059ad5811e64d21862952cc6`, CI #154 SUCCESS and 145 tests; no source drift or code changes. No completed owner Desktop/Android/accessibility/performance evidence was found. No code defect was READY without host evidence.
+- Owner QA pack remains a set of instructions/templates, not executed evidence. Desktop/Android runtime and host accessibility remain NOT VERIFIED; performance remains NOT MEASURED. Stage 6.7 and overall Stage 6 owner acceptance remain PENDING.
+- Published [Wave 18 — Stage 6.7 final owner-evidence intake and conditional closeout](STAGE_6/WAVE_18/01_STAGE_6_7_FINAL_OWNER_EVIDENCE_INTAKE_AND_CONDITIONAL_CLOSEOUT.md), task publication commit `e184b9fc9d637b38ce37b1150161275c14d04c00`.
+- Wave 18 is a bounded, evidence-triggered task: recheck for new owner evidence/source drift, then recursively execute every newly READY useful/feasible/authorized Stage 6.7 task without waiting for another prompt. If no new evidence, no source drift and no genuinely READY task exist, stop without repeating unchanged audits or inventing Wave 19; remaining checks are owner-controlled.
+- Stage 6.1 and 6.2–6.6 remain OWNER ACCEPTED. Stage 6.7/overall Stage 6 remain PENDING explicit owner acceptance. Stage 7 remains NOT AUTHORIZED / NOT STARTED. All existing restrictions and accepted invariants remain unchanged.
+- This checkpoint is documentation-only. No plugin source, development branch, PR, build/test, user file, `data.json` or Obsidian setting was changed. Grok execution of Wave 18 is NOT YET VERIFIED.
+
+**Next action:** send Grok the Wave 18 task. The owner should complete the relevant QA checklists against the recorded build and provide only safe, non-personal evidence; Grok can then resume the recursive defect-resolution/acceptance loop.
