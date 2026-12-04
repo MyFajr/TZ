@@ -601,3 +601,12 @@ The final GitHub compare after the spike README evidence note and final document
 - ValidationIssue codes, conflict status, 30-role Palette UI, Background layers/baseColor; CI #149; 127 tests.
 - Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_2_TO_6_6_WAVE_10_EDITOR_AND_CONFORMANCE_CLOSEOUT_REPORT.md`.
 - Stage 6.7/7 not started; runtime QA NOT VERIFIED.
+
+
+## 2026-12-04 — Wave 10 closeout and Wave 11 authorization
+
+- Reviewed Wave 10 report: code HEAD `01156bc90166eeefe1c710a2d06850a39778bb61`, CI #149 SUCCESS, 127 tests. 6.5 editor contracts improved; 6.2/6.3/6.6 remain PARTIAL; runtime NOT VERIFIED and performance NOT MEASURED.
+- Re-read normative Stage 6.7 specification: it is the cross-feature integration, QA, accessibility, performance evidence and final acceptance phase; it is a separate owner gate and remains NOT AUTHORIZED.
+- Published Wave 11 task for remaining authorized Stage 6.2–6.6 gaps and a 6.7 readiness matrix only: `STAGE_6/WAVE_11/01_STAGE_6_2_TO_6_6_REMAINING_RUNTIME_INDEPENDENT_GAPS_AND_READINESS.md`.
+- Recursive execution without waiting for another owner prompt remains mandatory for newly READY, specified and authorized tasks. Wave 11 explicitly prohibits executing Stage 6.7 or Stage 7.
+- Wave 11 task publication commit: `727065ebf91f79c698b0815f5c163383e490da16`. Grok execution NOT YET VERIFIED.
