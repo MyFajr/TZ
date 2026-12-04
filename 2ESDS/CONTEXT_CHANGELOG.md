@@ -734,3 +734,13 @@ The final GitHub compare after the spike README evidence note and final document
 - No Stage 6.7 code defects READY to fix without host evidence.
 - Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_7_WAVE_17_OWNER_EVIDENCE_RECURSIVE_CLOSEOUT_REPORT.md`.
 - OWNER ACCEPTANCE: PENDING. Stage 7 not started.
+
+
+## 2026-12-04 — Wave 17 reviewed; Wave 18 conditional final owner-evidence intake authorized
+
+- Verified supplied Wave 17 documentation commit `71fe9a0b6f4d64ca6c09ae802209e60693c9aeb6`; report readback blob `295f9c4bc7927affe5f97ec5e47949b3f36164eb`.
+- Wave 17 found no filled owner QA evidence, no source drift and no Stage 6.7 defect READY without host evidence. Reported code HEAD remains `48550143d09699f2059ad5811e64d21862952cc6`, CI #154 SUCCESS, 145 tests. Desktop/Android/a11y remain NOT VERIFIED; performance NOT MEASURED; owner acceptance PENDING.
+- Published Wave 18 task `STAGE_6/WAVE_18/01_STAGE_6_7_FINAL_OWNER_EVIDENCE_INTAKE_AND_CONDITIONAL_CLOSEOUT.md`, commit `e184b9fc9d637b38ce37b1150161275c14d04c00`.
+- Wave 18 requires fresh bounded evidence intake and immediate recursive execution of every newly READY useful/feasible/authorized Stage 6.7 task. If no new evidence, no source drift and no READY work exists, stop without artificial work or Wave 19; wait for owner-run QA evidence.
+- Stage 6.1 and 6.2–6.6 remain OWNER ACCEPTED; Stage 6.7/overall Stage 6 remain PENDING owner acceptance; Stage 7 remains NOT AUTHORIZED / NOT STARTED. Existing restrictions unchanged.
+- Documentation-only; no plugin source, development branch, PR, build/test, user file, `data.json` or Obsidian setting changed. Grok execution of Wave 18 NOT YET VERIFIED.
