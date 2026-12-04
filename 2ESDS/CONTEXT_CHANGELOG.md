@@ -557,3 +557,11 @@ The final GitHub compare after the spike README evidence note and final document
 - CURRENT_CONTEXT append commit: `9c5254c71093c1cb53c82791dd54882d8e0c3fcd`.
 - Documentation publication only; Grok execution and G-07 completion are NOT VERIFIED.
 
+
+## 2026-12-04 — Wave 8 G-07 metadata completeness
+
+**Scope:** `feature/stage-6-2-to-6-6` @ `e6ce6d35153d124cf10726bd182efd5a38cf4ef6`.
+
+- Full G-07 fields: priority, destructive, minStage, messageOutcomes, message-key helper; 125 tests; CI #147 SUCCESS.
+- Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_2_TO_6_6_WAVE_8_G07_AND_CODELEVEL_CLOSEOUT_REPORT.md`.
+- Runtime icon paint NOT VERIFIED; Stage 6.7/7 not started.
