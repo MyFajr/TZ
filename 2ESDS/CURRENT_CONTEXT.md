@@ -19,7 +19,7 @@
 - **Stage 5:** владелец принял пакет **ACCEPT WITH CONDITIONS** (3 декабря 2026). Условия и решения внесены в четыре канонических Stage 5 документа на `main`; см. раздел 9.19 и CONTEXT_CHANGELOG.
 - **G-11:** принято G11-C — раздельные surface-specific capabilities, полный исходный Background plan, отдельные Render Plans и диагностика исключённых слоёв.
 - **Device QA:** отложен на финальный QA, NOT VERIFIED; это не блокирует независимую разработку и не может объявляться PASS без фактических проверок.
-- **Stage 6:** G-04 OWNER ACCEPTED WITH CONDITIONS — Vanilla TypeScript + native Obsidian API. Wave 1 / **6.1 UI Foundation CODE-COMPLETE — OWNER ACCEPTANCE REQUIRED** (independent acceptance audit). Implementation HEAD `dd78a96a1215ed8312b1cf9fba86cca7f39b6d41` (includes G-04 decision record); CI #138 SUCCESS. Audit: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_1_ACCEPTANCE_AUDIT.md`. Runtime/device QA NOT VERIFIED; performance NOT MEASURED; G-07 open; Stage 6.2 not started. Stage 7 not started. ADR-002 PROPOSED.
+- **Stage 6:** G-04 OWNER ACCEPTED WITH CONDITIONS — Vanilla TypeScript + native Obsidian API. Wave 1 / **6.1 UI Foundation CODE-COMPLETE — OWNER ACCEPTANCE REQUIRED** (independent acceptance audit). Implementation HEAD `dd78a96a1215ed8312b1cf9fba86cca7f39b6d41` (includes G-04 decision record); CI #138 SUCCESS. Audit: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_1_ACCEPTANCE_AUDIT.md`. Runtime/device QA NOT VERIFIED; performance NOT MEASURED; G-07 open. Published the owner-decision and autonomous 6.2–6.6 handoff at `STAGE_6/WAVE_2/01_STAGE_6_1_OWNER_DECISION_AND_6_2_TO_6_6_AUTONOMOUS_HANDOFF.md`; current task is documentation/readiness only. 6.2 implementation remains blocked until explicit 6.1 owner acceptance and explicit 6.2–6.6 authorization. Stage 6.7 remains the separate final integration/QA/acceptance stage. Stage 7 not started. ADR-002 PROPOSED.
 - **Автосохранение контекста:** документальный Этап 0. MCP-сервис и полноценный оркестратор ещё не реализованы.
 
 **Правило актуальности:** разделы 9.6–9.18 и датированные append-only дополнения — исторические снимки на дату создания. Для текущего состояния использовать последнюю запись 9.24 и свежие GitHub readback; раздел 9.24 supersedes 9.23 там, где они расходятся. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
@@ -841,3 +841,16 @@ No further work beyond this authorized scope is to be started until the owner re
 - Task publication commit: `616f86bbc370d293b52764ed528e219f77746297`; task blob SHA: `88a67001756ece9022f9ca50bc69c2885530857e`. Changelog publication commit: `0b5be50728132b428d02e2db6a06a36b06fb727a`.
 - SHA `5dee5f9ed5a87fef52ff9aced58e15baffa33424`, предоставленный владельцем, Grok должен отдельно идентифицировать; не считать его final implementation HEAD без проверки.
 - Это документальные публикации. Исполнение нового задания Grok пока NOT VERIFIED.
+
+
+## 9.29. Stage 6.1 owner decision and autonomous 6.2–6.6 handoff — 4 December 2026
+
+- Fresh GitHub readback verified the independent audit at `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_1_ACCEPTANCE_AUDIT.md`. Owner-supplied commit `81d6e06c19ac86eeb173b98f36fe0d32a7c68372` is the TZ documentation commit for the audit, not the implementation HEAD.
+- Audit evidence: implementation branch `feature/stage-6-ui-foundation` at `dd78a96a1215ed8312b1cf9fba86cca7f39b6d41`; CI #137/#138 SUCCESS; local `npm run check` PASS on `884faf14fede3b23e827ec6748ce0c0f15ab7395` (98 tests). Verdict: **CODE-COMPLETE — OWNER ACCEPTANCE REQUIRED**.
+- Runtime/Desktop/Android QA remains NOT VERIFIED; performance NOT MEASURED; G-07 remains open and must be assigned according to its normative scope. No owner acceptance of 6.1 is recorded in this checkpoint.
+- Published the master handoff [01_STAGE_6_1_OWNER_DECISION_AND_6_2_TO_6_6_AUTONOMOUS_HANDOFF.md](STAGE_6/WAVE_2/01_STAGE_6_1_OWNER_DECISION_AND_6_2_TO_6_6_AUTONOMOUS_HANDOFF.md). It directs Grok to prepare a 6.1 owner decision packet and one autonomous 6.2–6.6 execution package, with recursive continuation through newly unblocked authorized work, per-substage evidence, a consolidated report and links-only chat response.
+- The task does **not** accept 6.1 or authorize 6.2 implementation. It explicitly requires both owner decisions before production 6.2–6.6 work. Stage 6.7 remains a distinct final integration/QA/acceptance phase.
+- Task publication commit: `86e8b02131127cb3f64407289b607ba56508aa39`; task blob SHA: `8e16ce1d5e2949c56d4aaaec31ef27682fda2f9b`. Changelog update commit: `0654ad48f6330bea36ff0626c380676a7fe08e23`.
+- No plugin source, development branch, PR, merge, build/test, user file, `data.json` or Obsidian setting was changed. Grok execution of the new task is NOT VERIFIED.
+
+**Next action:** send Grok the published handoff. Review its GitHub readiness report and decision packet; then the owner can explicitly accept 6.1 (with conditions if appropriate) and authorize the 6.2–6.6 batch.
