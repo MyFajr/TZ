@@ -565,3 +565,14 @@ The final GitHub compare after the spike README evidence note and final document
 - Full G-07 fields: priority, destructive, minStage, messageOutcomes, message-key helper; 125 tests; CI #147 SUCCESS.
 - Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_2_TO_6_6_WAVE_8_G07_AND_CODELEVEL_CLOSEOUT_REPORT.md`.
 - Runtime icon paint NOT VERIFIED; Stage 6.7/7 not started.
+
+
+## 2026-12-04 — Wave 9 authorized: recursive remaining Stage 6.2–6.6 functional gap closure
+
+- Reviewed owner-supplied Wave 8 report documentation commit `9ede84aa547298c782e0bd15cd3ec881b72a0b60`; report readback records code HEAD `e6ce6d35153d124cf10726bd182efd5a38cf4ef6`, CI #147 SUCCESS and 125 tests.
+- Verified live `feature/stage-6-2-to-6-6` branch HEAD and CI #147 exact head SHA. Wave 8 reports G-07 metadata complete at code level, while runtime icon rendering remains NOT VERIFIED and 6.2, 6.3, 6.5 and 6.6 remain PARTIAL.
+- Published [01_STAGE_6_2_TO_6_6_REMAINING_FUNCTIONAL_GAP_CLOSURE.md](STAGE_6/WAVE_9/01_STAGE_6_2_TO_6_6_REMAINING_FUNCTIONAL_GAP_CLOSURE.md). Grok is directed to recursively audit and complete all feasible, specified, authorized code-level gaps across Stage 6.2–6.6, immediately continuing READY work after every meaningful result without waiting for another owner prompt.
+- Stage 6.7 and Stage 7 remain prohibited. No PR/merge, dependency/configuration change, parser before ADR-002, durable persistence, user data, `data.json` or Obsidian settings are authorized. Runtime/device QA and performance must remain NOT VERIFIED / NOT MEASURED absent real evidence.
+- Wave 9 task publication commit: `e62b0b4e3c0d4130dfce9b150d36a7b51007665d`.
+- CURRENT_CONTEXT update commit: pending final readback.
+- Documentation-only publication; no plugin source or development branch changed. Grok execution is NOT YET VERIFIED.
