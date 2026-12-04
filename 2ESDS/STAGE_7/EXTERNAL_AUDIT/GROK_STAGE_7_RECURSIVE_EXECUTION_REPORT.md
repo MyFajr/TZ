@@ -1,49 +1,54 @@
-# Stage 7 — Recursive execution report (foundation)
+# Stage 7 — Recursive execution report (cumulative)
 
-**Date:** 2026-12 mon 2026-12-04  
-**Owner authorization:** Stage 6 accepted; Stage 7 authorized  
+**Date:** 2026-12-04  
 **Branch:** `feature/stage-7-persistence`  
-**Baseline:** `feature/stage-6-7-integration-qa` @ `48550143d09699f2059ad5811e64d21862952cc6`  
-**Final HEAD:** `e30d50f0f9665d2c1793d60a6e948eb0796a397c`  
-**CI #156:** SUCCESS — https://github.com/MyFajr/2esds/actions/runs/47359080101  
-**Tests:** 151 PASS (`npm run check`)  
+**HEAD:** `2a66670af6a2d7c2340065db25da49e4653b9fb0`  
+**Prior HEAD:** `e30d50f0f9665d2c1793d60a6e948eb0796a397c`  
+**CI #157:** SUCCESS — https://github.com/MyFajr/2esds/actions/runs/47363619924  
+**Tests:** 154 PASS (`npm run check`)  
 **OWNER ACCEPTANCE: PENDING**
 
-## 1. Delivered (this run)
+## 1. Progress since foundation report (`83206787…`)
 
-| Sub-stage | Status | Evidence |
-|---|---|---|
-| 7.1 Repository port | PARTIAL→foundation | `LibraryRepository` + `MemoryLibraryRepository` |
-| 7.2 Revision / conflict | VERIFIED unit | stale revision leaves prior state |
-| 7.3 CRUD / categories / trash | PARTIAL | create/update/duplicate/trash/restore/permanent-delete/category create |
-| 7.4 Favorites / recents | PARTIAL | in-memory persist within process; clearRecents isolates history |
-| 7.5 Import/export | PARTIAL | snapshot export/import merge|replace; schemaVersion gate |
-| 7.6 Migrations | NOT STARTED | only version check on import |
-| 7.7 Vault file adapter / Obsidian data.json | NOT STARTED | memory adapter only |
-| UI full wiring stageCeiling=7 | PARTIAL | action gates when `library` injected |
+| Item | Status |
+|---|---|
+| JSON serialize/parse snapshot | VERIFIED unit |
+| Atomic temp→rename write helper | VERIFIED unit (MemoryFileSystem) |
+| Plugin composition root wires `MemoryLibraryRepository` | VERIFIED code |
+| `stageCeiling: 7` in action context | VERIFIED code |
+| Vault/Obsidian `data.json` adapter | NOT STARTED |
+| Catalog UI bound to durable records | NOT STARTED (demo seed remains) |
+| Full §21 ZIP packages | NOT STARTED |
+| Migration chain 7.6 | NOT STARTED |
 
-## 2. Changed paths
+## 2. Sub-stage matrix
 
-- `src/features/persistence/types.ts`
-- `src/features/persistence/library-repository.ts`
-- `src/features/navigation/register-actions.ts`
-- `tests/unit/persistence/library-repository.test.ts`
+| Sub-stage | Status |
+|---|---|
+| 7.1 Repository port | PARTIAL (memory + JSON pure IO) |
+| 7.2 Revision/conflict | VERIFIED unit |
+| 7.3 CRUD/categories/trash | PARTIAL unit |
+| 7.4 Favorites/recents | PARTIAL in-process |
+| 7.5 Import/export | PARTIAL snapshot; no ZIP |
+| 7.6 Migrations | NOT STARTED |
+| 7.7 Host durable path | NOT STARTED |
 
-## 3. Residual / next READY
+## 3. Changed paths (this continuation)
 
-1. Obsidian vault JSON adapter (plugin data directory) with atomic write + recovery journal  
-2. Wire composition root: construct `MemoryLibraryRepository` / vault adapter; `stageCeiling: 7`  
-3. Bind catalog UI to durable repository instead of demo seed only  
-4. Full category merge/reorder; bulk trash with OperationReport  
-5. ZIP package adapter (§21) behind interface  
-6. Migration chain 7.6  
-7. Host Desktop/Android still Stage 8 residuals (NOT VERIFIED from Stage 6)
+- `src/features/persistence/json-library-io.ts`
+- `src/app/lifecycle/plugin.ts`
+- `tests/unit/persistence/json-library-io.test.ts`
 
-## 4. Explicit non-claims
+## 4. Next READY
 
-- No PR/merge/release  
-- No production user vault writes in this environment  
-- Stage 7 not complete; owner acceptance not assumed  
-- Desktop/Android runtime remain NOT VERIFIED; performance NOT MEASURED  
+1. Obsidian adapter: load/save snapshot under plugin data dir using `atomicWriteText`  
+2. Load library on `onload` / persist after mutations  
+3. Bridge catalog repository from library list  
+4. Wire focused-item trash/duplicate to repository  
+5. Migration registry skeleton  
+
+## 5. Residuals
+
+Desktop/Android host QA remain Stage 8. No PR/merge. Stage 7 incomplete.
 
 **OWNER ACCEPTANCE: PENDING**
