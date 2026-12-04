@@ -744,3 +744,12 @@ The final GitHub compare after the spike README evidence note and final document
 - Wave 18 requires fresh bounded evidence intake and immediate recursive execution of every newly READY useful/feasible/authorized Stage 6.7 task. If no new evidence, no source drift and no READY work exists, stop without artificial work or Wave 19; wait for owner-run QA evidence.
 - Stage 6.1 and 6.2–6.6 remain OWNER ACCEPTED; Stage 6.7/overall Stage 6 remain PENDING owner acceptance; Stage 7 remains NOT AUTHORIZED / NOT STARTED. Existing restrictions unchanged.
 - Documentation-only; no plugin source, development branch, PR, build/test, user file, `data.json` or Obsidian setting changed. Grok execution of Wave 18 NOT YET VERIFIED.
+
+## 2026-12-04 — Wave 18 conditional Stage 6.7 closeout
+
+**Scope:** documentation; code HEAD unchanged `48550143d09699f2059ad5811e64d21862952cc6`.
+
+- No new owner Desktop/Android/a11y/perf evidence; no code drift.
+- Conditional handoff: wait for owner QA input or explicit Stage 6 acceptance.
+- Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_7_WAVE_18_FINAL_OWNER_EVIDENCE_INTAKE_AND_CONDITIONAL_CLOSEOUT.md`.
+- OWNER ACCEPTANCE: PENDING. Stage 7 not started.
