@@ -2,20 +2,20 @@
 
 **Date:** 2026-12-04  
 **Branch:** `feature/stage-7-persistence`  
-**HEAD:** `257a422c17400762d4df90a488017ed905b69b1a`  
-**CI #161:** SUCCESS — https://github.com/MyFajr/2esds/actions/runs/47369755818  
-**Tests:** 165 PASS  
+**HEAD:** `24502e35b1bffe061e1a2cb110ce53d6b95a2a72`  
+**CI #162:** SUCCESS — https://github.com/MyFajr/2esds/actions/runs/47371141360  
+**Tests:** 167 PASS  
 **OWNER ACCEPTANCE: PENDING**
 
-## 1. Closed from CI #160 READY queue
+## 1. Closed from CI #161 independent READY work
 
 | Item | Status |
 |---|---|
-| Logical library package (§21 payload/manifest/integrity) | VERIFIED unit |
-| Binary ZIP container | **BLOCKED** — no approved zip dependency; `zipContainerStatus()` documents deferral |
-| Category merge preview + same-kind merge | VERIFIED unit |
-| Catalog sync / autosave / bulk trash | VERIFIED (prior) |
-| Plugin data load/save | VERIFIED (prior) |
+| Category reorder + rename + ordered list | VERIFIED unit |
+| Backup/restore artifact (logical package) | VERIFIED unit |
+| Favorites/recents survive restore | VERIFIED unit |
+| ZIP dependency research | Documented `docs/stage-7/ZIP_DEPENDENCY_RESEARCH.md` |
+| Binary ZIP | **BLOCKED** (owner policy) |
 
 ## 2. Sub-stage matrix
 
@@ -23,26 +23,26 @@
 |---|---|
 | 7.1 | PARTIAL→improved |
 | 7.2 | VERIFIED unit |
-| 7.3 | PARTIAL→improved (merge) |
-| 7.4 | PARTIAL |
+| 7.3 | PARTIAL→improved (reorder/rename/merge) |
+| 7.4 | PARTIAL→improved (restore path) |
 | 7.5 | PARTIAL (logical package; ZIP blocked) |
-| 7.6 | PARTIAL |
-| 7.7 | PARTIAL plugin data |
+| 7.6 | PARTIAL→improved (backup/restore) |
+| 7.7 | PARTIAL |
 
 ## 3. Commit chain
 
-`e30d50f` → `2a66670` → `480419d` → `c884329` → `5417d54` → `257a422`
+… → `257a422` → `24502e3`
 
-## 4. Remaining
+## 4. Remaining / blocked
 
 | Item | Status |
 |---|---|
-| Approved ZIP dependency + ZipPackageAdapter | BLOCKED (owner/package policy) |
-| Deeper category reorder UX | PARTIAL |
+| Owner ZIP policy decision | BLOCKED |
 | Host Desktop/Android | Stage 8 residual |
+| Optional deeper UI for category management | PARTIAL |
 
 ## 5. Residuals
 
-No PR/merge. Stage 7 incomplete until ZIP policy resolved and remaining category UX closed or deferred.
+No PR/merge. Stage 7 incomplete until ZIP policy and residual PARTIAL items closed or owner-deferred.
 
 **OWNER ACCEPTANCE: PENDING**
