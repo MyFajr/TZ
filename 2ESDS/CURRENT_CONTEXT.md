@@ -896,3 +896,16 @@ No further work beyond this authorized scope is to be started until the owner re
 - This checkpoint changed documentation only. No plugin source, development branch, PR, build/test, user file, `data.json` or Obsidian setting was changed.
 
 **Next action:** send Grok the published task; verify its report, implementation evidence, CI and updated context before claiming G-07 closed.
+
+
+## 9.33. Owner authorizes Wave 8 — G-07 metadata completeness and recursive code-level closeout — 4 December 2026
+
+- Owner supplied G-07 closeout report documentation commit `2d0e3395323322618892929a781f8af78fa54d38`. The report records implementation branch `feature/stage-6-2-to-6-6`, final code HEAD `53dc408686d93fefd2515d6598d8e49a5710128d`, CI #146 SUCCESS and 124 tests; runtime icon rendering remains NOT VERIFIED.
+- Independently read the report and the live implementation file `src/features/actions/action-visual-metadata.ts`, its unit tests, Stage 5.6A Action Records and canonical Stage 6.4 specification. The current metadata interface contains ID, label, accessibleName, iconKey, iconSource, placement and feedbackProfile; Stage 6.4 G-07 additionally requires priority, destructive, availability, message keys, and confirmation/undo/retry/cancel rules. The current 121-row test verifies basic coverage and names/icons but does not by itself establish the full G-07 contract.
+- Researched Obsidian's native icon APIs and Lucide naming. Official/current references surfaced `getIcon`, `getIconIds`, `setIcon` and the built-in Lucide icon system; actual host rendering remains distinct from static type/unit evidence.
+- Published [01_G07_METADATA_COMPLETENESS_AND_RECURSIVE_CODELEVEL_CLOSEOUT.md](STAGE_6/WAVE_8/01_G07_METADATA_COMPLETENESS_AND_RECURSIVE_CODELEVEL_CLOSEOUT.md). It requires a full 121-row field-level traceability matrix, accurate separation of static metadata and runtime-derived capability/operation state, message/feedback validation, icon API verification, focused tests and recursive continuation through every newly READY authorized Stage 6.2–6.6 code-level gap.
+- Wave 8 continues only the existing authorized implementation branch `feature/stage-6-2-to-6-6`. Stage 6.7 and Stage 7 remain prohibited. No PR/merge, package/dependency change, user data, `data.json`, Obsidian settings or other excluded work is authorized.
+- Wave 8 task publication commit: `044bcb767deedf29003c839ff9c7baef5535a0f0`. Grok execution is NOT YET VERIFIED.
+- This checkpoint changed documentation only; no plugin source, development branch, PR, build/test, user file, `data.json` or Obsidian setting was changed.
+
+**Next action:** send Grok the Wave 8 task. Review its final GitHub report and independently verify code/test/CI evidence before treating G-07 or Stage 6.2–6.6 as accepted.
