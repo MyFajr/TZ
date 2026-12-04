@@ -513,3 +513,16 @@ The final GitHub compare after the spike README evidence note and final document
 - Stage 6.7 and Stage 7 remain explicitly prohibited. Existing restrictions on parser/ADR-002, Semantic IDs, Palette/Background, table backgrounds, Callouts, user files, `data.json`, Obsidian settings, PR/merge and dependencies remain unchanged.
 - Task publication commit: `041a4182013f98de2b1763c6ab97cbc2d518ba6b`. Grok execution of Wave 6 is NOT YET VERIFIED.
 - No plugin source, development branch, PR, build, test, user file, `data.json` or Obsidian setting was changed by this documentation publication.
+
+
+## 2026-12-04 — Owner delegates autonomous G-07 icon metadata resolution
+
+- Owner directed that G-07 be solved without asking for individual icon choices or waiting for intermediate owner prompts.
+- Reviewed the functional-depth report, CURRENT_CONTEXT, canonical Stage 6 G-07 governance and 6.4 specification, Stage 5.6A Action Records and Wave 6 recursive task.
+- Published [01_G07_ICON_METADATA_AUTONOMOUS_RESOLUTION.md](STAGE_6/WAVE_7/01_G07_ICON_METADATA_AUTONOMOUS_RESOLUTION.md) in `STAGE_6/WAVE_7/`. It requires evidence-backed review of all 121 visual records, actual installed Obsidian icon verification, semantic fallback mapping, accessibility metadata, automated checks, recursive continuation, and a GitHub-only closeout report.
+- Research references included in the task: Obsidian API icon registry/render methods (`getIconIds`, `getIcon`, `setIcon`), Lucide's tree-shaking and icon consistency guidance, and accessible icon-button requirements.
+- The task continues only the already authorized `feature/stage-6-2-to-6-6` work. Stage 6.7 and Stage 7 remain prohibited. No PR/merge, dependency change, user data, `data.json`, Obsidian settings or other excluded work is authorized.
+- Task publication commit: `013287d810527f3c43059b055e7bc67305ddfa49`.
+- CURRENT_CONTEXT append commit: `50001c3dddfa7808e5befc8bf09ed2bbb06c04ff`.
+- Documentation publication only; Grok execution and G-07 closure are NOT VERIFIED.
+
