@@ -526,3 +526,12 @@ The final GitHub compare after the spike README evidence note and final document
 - CURRENT_CONTEXT append commit: `50001c3dddfa7808e5befc8bf09ed2bbb06c04ff`.
 - Documentation publication only; Grok execution and G-07 closure are NOT VERIFIED.
 
+
+## 2026-12-04 — Stage 6.2–6.6 recursive gap closeout
+
+**Scope:** `feature/stage-6-2-to-6-6` @ `579437f2362338639e91b8eb97f3a974cf33f080`.
+
+- Editor role/layer depth, catalog paging, markOpened/recents, details route.
+- CI #144 SUCCESS; 121 unit tests.
+- Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_2_TO_6_6_RECURSIVE_CLOSEOUT_REPORT.md`.
+- Stage 6.7 not started; runtime QA NOT VERIFIED; G-07 still OPEN.
