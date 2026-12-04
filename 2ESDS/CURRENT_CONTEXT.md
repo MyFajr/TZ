@@ -19,7 +19,7 @@
 - **Stage 5:** владелец принял пакет **ACCEPT WITH CONDITIONS** (3 декабря 2026). Условия и решения внесены в четыре канонических Stage 5 документа на `main`; см. раздел 9.19 и CONTEXT_CHANGELOG.
 - **G-11:** принято G11-C — раздельные surface-specific capabilities, полный исходный Background plan, отдельные Render Plans и диагностика исключённых слоёв.
 - **Device QA:** отложен на финальный QA, NOT VERIFIED; это не блокирует независимую разработку и не может объявляться PASS без фактических проверок.
-- **Stage 6:** G-04 accepted; **6.1 OWNER ACCEPTED**. **6.2–6.6 batch implemented** on `feature/stage-6-2-to-6-6` HEAD `8485f6dd5f57b1f777a39b64ba4611a7d4924898`; CI #140 SUCCESS. Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_2_TO_6_6_EXECUTION_REPORT.md`. Runtime/device QA NOT VERIFIED. **Stage 6.7 not started.** Stage 7 not started. ADR-002 PROPOSED.
+- **Stage 6:** G-04 accepted; **6.1 OWNER ACCEPTED**. Stage 6.2–6.6 implementation candidate on `feature/stage-6-2-to-6-6` HEAD `8485f6dd5f57b1f777a39b64ba4611a7d4924898`; CI #140 SUCCESS. The execution report explicitly marks full 121-ID Action Registry parity PARTIAL. Owner authorized independent audit and recursive in-scope hardening; task: `STAGE_6/WAVE_3/01_STAGE_6_2_TO_6_6_INDEPENDENT_AUDIT_AND_RECURSIVE_HARDENING.md`. Runtime/device QA NOT VERIFIED; performance NOT MEASURED. **Stage 6.7 and Stage 7 not started and remain excluded.** ADR-002 PROPOSED.
 - **Автосохранение контекста:** документальный Этап 0. MCP-сервис и полноценный оркестратор ещё не реализованы.
 
 **Правило актуальности:** разделы 9.6–9.18 и датированные append-only дополнения — исторические снимки на дату создания. Для текущего состояния использовать последнюю запись 9.24 и свежие GitHub readback; раздел 9.24 supersedes 9.23 там, где они расходятся. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
@@ -868,3 +868,16 @@ No further work beyond this authorized scope is to be started until the owner re
 - Documentation publication only. Grok implementation has not yet been verified.
 
 **Next action:** send Grok the published authorization task. Review its GitHub per-substage reports and final consolidated report when returned.
+
+
+## 9.31. Owner authorizes recursive audit and hardening of Stage 6.2–6.6 — 4 December 2026
+
+- Owner supplied consolidated report commit `22aca94e919fcafa6276612343d0af59631caafe`; independently resolved it as a documentation commit in MyFajr/TZ, not the implementation HEAD.
+- Verified code branch `MyFajr/2esds:feature/stage-6-2-to-6-6` at `8485f6dd5f57b1f777a39b64ba4611a7d4924898`; CI run #140 / Quality gate SUCCESS.
+- The report says the Stage 5 Action Registry (121 IDs) is PARTIAL. The canonical 6.4 specification requires 121 unique IDs and 13 feedback profiles. Other 6.2–6.6 requirements still need independent source/test traceability; CI success alone is not full acceptance.
+- Published [01_STAGE_6_2_TO_6_6_INDEPENDENT_AUDIT_AND_RECURSIVE_HARDENING.md](STAGE_6/WAVE_3/01_STAGE_6_2_TO_6_6_INDEPENDENT_AUDIT_AND_RECURSIVE_HARDENING.md), commit `c44a9b3331e4cc8ea36dc08631786ed9d44d4c2e`. Grok is instructed to audit the exact code, close all in-scope code-level gaps, add regression tests, rerun checks, and recursively continue every READY task without waiting for another owner prompt.
+- Continue on the already authorized isolated implementation branch. No PR/merge, user vault/data/settings changes, or package/dependency changes are authorized.
+- Stage 6.7 remains explicitly excluded and must not start; Stage 7 remains excluded. Runtime/device QA is NOT VERIFIED; performance is NOT MEASURED until actual measurement.
+- This is a documentation authorization only. No plugin source code was changed by this publication; Grok execution is not yet verified.
+
+**Next action:** send Grok the published hardening task. Review its final GitHub report and per-substage evidence before considering Stage 6.2–6.6 accepted.
