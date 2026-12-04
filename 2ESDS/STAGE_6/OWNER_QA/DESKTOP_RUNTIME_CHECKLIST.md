@@ -24,5 +24,10 @@
 | D13 | Apply palette / background preview | Session only; notes unchanged | | |
 | D14 | Unload plugin | No leftover UI/errors in console | | |
 | D15 | Icons (`data-esds-icon`) | Icons render via Obsidian setIcon where wired | | |
+| D16 | Select-all then Invert | Invert works only after select-all (complete scope) | | |
+| D17 | Change search after selection | Selection does not silently retarget to new query | | |
+| D18 | Attempt Stage 7 action (Import) | Warning — Stage 7 not available; no vault write | | |
+| D19 | Cross-library selection move | Palette selection cannot move into Background category | | |
+| D20 | Console after full flow | No uncaught errors; no durable writes | | |
 
 **Desktop overall:** ☐ PASS ☐ FAIL ☐ BLOCKED  

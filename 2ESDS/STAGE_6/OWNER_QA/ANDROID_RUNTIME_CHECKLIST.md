@@ -18,5 +18,7 @@
 | A7 | Dirty editor back | Stay default | | |
 | A8 | Plugin unload/reload | Clean | | |
 | A9 | Touch targets | Comfortable hit area (~48dp product target) | | |
+| A10 | Select-all / invert / clear | Same selection rules as Desktop | | |
+| A11 | Stage 7 import action | Blocked/warning; no write | | |
 
 **Android overall:** ☐ PASS ☐ FAIL ☐ BLOCKED  

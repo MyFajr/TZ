@@ -27,4 +27,14 @@
 - **PASS** — observed as specified  
 - **FAIL** — defect with steps to reproduce  
 - **BLOCKED** — cannot run (missing build/device)  
-- **N/A** — not applicable on this platform  
+- **N/A** — not applicable on this platform
+
+## Evidence integrity
+
+Before running:
+
+1. Confirm installed `main.js` / plugin build matches SHA `48550143d09699f2059ad5811e64d21862952cc6` (or record the actual installed SHA if different — results then apply only to that SHA).
+2. Use an empty or disposable test vault.
+3. Do not paste personal note content into results.
+
+Host-independent automated evidence remains CI #154 / 145 tests on the same SHA.

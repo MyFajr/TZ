@@ -706,3 +706,12 @@ The final GitHub compare after the spike README evidence note and final document
 - Wave 16 requires a fresh source-first audit, validation of QA handoff artifacts, execution of any genuinely READY host-independent Stage 6.7 work, and mandatory recursive continuation after every meaningful result. Any available owner evidence must be ingested and acted on immediately within the authorized scope. Do not invent tasks or claim host QA PASS without direct evidence.
 - Stage 6.2–6.6 remain OWNER ACCEPTED; Stage 6.7 and overall Stage 6 remain PENDING owner acceptance. Stage 7 remains NOT AUTHORIZED / NOT STARTED. All established source/data/PR/merge/architecture restrictions remain in force.
 - This is documentation-only publication; no plugin source, development branch, PR, build/test or user data was changed. Grok execution of Wave 16 is NOT YET VERIFIED.
+
+## 2026-12-04 — Wave 16 Stage 6.7 evidence intake and closeout
+
+**Scope:** documentation; code HEAD unchanged `48550143d09699f2059ad5811e64d21862952cc6`.
+
+- Re-verified CI #154 / 145 tests.
+- Owner QA pack extended (invert/stale/Stage7/cross-kind + integrity notes).
+- Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_7_WAVE_16_RECURSIVE_EVIDENCE_INTAKE_AND_CLOSEOUT_REPORT.md`.
+- OWNER ACCEPTANCE: PENDING. Stage 7 not started.
