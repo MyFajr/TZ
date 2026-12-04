@@ -644,6 +644,6 @@ The final GitHub compare after the spike README evidence note and final document
 - Verified implementation baseline `feature/stage-6-2-to-6-6` @ `cff2b379006f8225149648a1cffb27c2339eadf2`; CI #151 SUCCESS on the exact HEAD. True virtualization, Desktop/Android runtime and performance remain NOT VERIFIED / NOT MEASURED.
 - Published [Wave 13 Stage 6.7 Integration, QA & Acceptance](STAGE_6/WAVE_13/01_STAGE_6_7_INTEGRATION_QA_ACCEPTANCE_AND_RECURSIVE_CLOSEOUT.md), commit `f370e4a2d1737f3cf418380e4b31adb2bdec09ee`. It requires contract/unit/integration/lifecycle/accessibility/performance checks, actual Desktop/Android evidence, conditional evidence-driven virtualization, §36 traceability, evidence ledger and recursive READY execution without waiting for another owner prompt.
 - Stage 7, durable writes, user data, `data.json`, Obsidian settings, PR/merge and default-branch changes remain excluded. Stage 7 is gated until Stage 6 owner acceptance/closure.
-- Updated CURRENT_CONTEXT and readback verification pending at the time of this changelog entry.
+- CURRENT_CONTEXT update was published in commit `b5ec6ba16ed7cca18e1a914431a502085f4e374d` (blob `ccb79a1f3bd9f67f52c99adbce7039fb5a3b2f11`) and read back successfully; this changelog entry was also read back after publication.
 - No plugin source, development branch, PR, build/test or user data was changed by this documentation publication. Grok execution of Wave 13 is NOT YET VERIFIED.
 
