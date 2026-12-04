@@ -687,3 +687,12 @@ The final GitHub compare after the spike README evidence note and final document
 - Wave 15 requires a fresh source-first audit, execution of every genuinely READY host-independent task, a recursive READY loop after every meaningful result, and a complete owner-run Desktop/Android/accessibility/performance QA pack. Do not invent work or claim host QA without real evidence.
 - Stage 6.2–6.6 remain OWNER ACCEPTED; Stage 6.7 and overall Stage 6 owner acceptance remain PENDING. Stage 7 remains NOT AUTHORIZED / NOT STARTED.
 - CURRENT_CONTEXT update commit `1c6b2df4c56c74cd22bf66d6b148b798eee5395c` (blob `0fd2bf38f54eb41494045504005584a039e9d7cb`). Grok execution of Wave 15 is NOT YET VERIFIED.
+
+## 2026-12-04 — Wave 15 Stage 6.7 final audit and owner QA handoff
+
+**Scope:** documentation only; code HEAD unchanged `48550143d09699f2059ad5811e64d21862952cc6`.
+
+- Re-verified `npm run check` / 145 tests / CI #154.
+- Published owner-run QA pack under `STAGE_6/OWNER_QA/`.
+- Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_7_WAVE_15_FINAL_AUDIT_AND_OWNER_QA_HANDOFF.md`.
+- OWNER ACCEPTANCE: PENDING. Stage 7 not started.
