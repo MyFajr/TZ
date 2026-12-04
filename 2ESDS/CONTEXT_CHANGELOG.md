@@ -409,3 +409,13 @@ The final GitHub compare after the spike README evidence note and final document
 - The task requires recursive continuation across all newly unblocked authorized work, per-substage evidence, one consolidated report, and links-only chat replies. It explicitly forbids starting 6.2 implementation until 6.1 is explicitly accepted and 6.2–6.6 implementation is explicitly authorized. Stage 6.7 remains a separate final integration/QA/acceptance stage.
 - Task publication commit: `86e8b02131127cb3f64407289b607ba56508aa39`; task blob SHA verified by readback: `8e16ce1d5e2949c56d4aaaec31ef27682fda2f9b`.
 - No plugin source, development branch, PR, merge, build/test, user file, `data.json` or Obsidian setting was changed. Grok execution of this new task is NOT VERIFIED.
+
+## 2026-12-04 — Stage 6.1 owner accepted; Wave 2 preparation only
+
+**Scope:** TZ main documentation; no 2esds code changes.
+
+- Owner accepted Stage 6.1 («6.1 принят») with no stated conditions.
+- Published owner decision packet and master 6.2–6.6 execution package under `STAGE_6/WAVE_2/`.
+- Preparation report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_WAVE2_PREPARATION_REPORT.md`.
+- Stage 6.2–6.6 implementation remains blocked until explicit batch authorization.
+- Runtime/device QA remains NOT VERIFIED; Stage 6.7 and Stage 7 not started.
