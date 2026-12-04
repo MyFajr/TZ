@@ -628,3 +628,11 @@ The final GitHub compare after the spike README evidence note and final document
 - Published Wave 12 at `STAGE_6/WAVE_12/01_STAGE_6_2_TO_6_6_SELECTION_BULK_LAZY_RENDERING_AND_RECURSIVE_CLOSEOUT.md`, authorizing remaining specified Stage 6.2–6.6 work and mandatory recursive READY execution after every meaningful result without waiting for another owner prompt.
 - Stage 6.7 execution and Stage 7 remain explicitly prohibited. Runtime/device QA remains NOT VERIFIED; performance remains NOT MEASURED. No plugin source or development branch was changed by this documentation publication. Grok execution of Wave 12 is NOT YET VERIFIED.
 - Wave 12 task publication commit: `28d95ad8dc193fc7465855a0dcc492690321ea48`.
+
+## 2026-12-04 — Wave 12 selection/bulk and closeout
+
+**Scope:** `feature/stage-6-2-to-6-6` @ `cff2b379006f8225149648a1cffb27c2339eadf2`.
+
+- Selection complete-scope invert, stale query, OperationReport, lazy window helper; CI #151; 135 tests.
+- Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_2_TO_6_6_WAVE_12_SELECTION_BULK_AND_CLOSEOUT_REPORT.md`.
+- Stage 6.7/7 not started; runtime NOT VERIFIED.
