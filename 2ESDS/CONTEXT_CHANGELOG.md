@@ -636,3 +636,14 @@ The final GitHub compare after the spike README evidence note and final document
 - Selection complete-scope invert, stale query, OperationReport, lazy window helper; CI #151; 135 tests.
 - Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_2_TO_6_6_WAVE_12_SELECTION_BULK_AND_CLOSEOUT_REPORT.md`.
 - Stage 6.7/7 not started; runtime NOT VERIFIED.
+
+## 2026-12-04 — Owner authorizes Stage 6.7; Wave 13 published
+
+- Owner explicitly authorized Stage 6.7 Integration, QA & Acceptance and clarified that Stage 7 follows only after Stage 6 is completed and formally accepted/closed.
+- Reviewed Wave 12 report (readback blob `f67cf4ba4c9040806b31de00d3d3a4b3f54a3ff0`), supplied documentation commit `2c5def5414e8c4640ac6a045b2011c7776bf70a6`, canonical 6.7 specification, governance, AI execution protocol, 6.3 and 6.6 specifications.
+- Verified implementation baseline `feature/stage-6-2-to-6-6` @ `cff2b379006f8225149648a1cffb27c2339eadf2`; CI #151 SUCCESS on the exact HEAD. True virtualization, Desktop/Android runtime and performance remain NOT VERIFIED / NOT MEASURED.
+- Published [Wave 13 Stage 6.7 Integration, QA & Acceptance](STAGE_6/WAVE_13/01_STAGE_6_7_INTEGRATION_QA_ACCEPTANCE_AND_RECURSIVE_CLOSEOUT.md), commit `f370e4a2d1737f3cf418380e4b31adb2bdec09ee`. It requires contract/unit/integration/lifecycle/accessibility/performance checks, actual Desktop/Android evidence, conditional evidence-driven virtualization, §36 traceability, evidence ledger and recursive READY execution without waiting for another owner prompt.
+- Stage 7, durable writes, user data, `data.json`, Obsidian settings, PR/merge and default-branch changes remain excluded. Stage 7 is gated until Stage 6 owner acceptance/closure.
+- Updated CURRENT_CONTEXT and readback verification pending at the time of this changelog entry.
+- No plugin source, development branch, PR, build/test or user data was changed by this documentation publication. Grok execution of Wave 13 is NOT YET VERIFIED.
+
