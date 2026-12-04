@@ -880,3 +880,12 @@ The final GitHub compare after the spike README evidence note and final document
 
 - Category reorder/rename; backup/restore; ZIP research doc; CI #162; 167 tests.
 - OWNER ACCEPTANCE: PENDING.
+
+
+## 2026-12-04 — Stage 7 continuation from CI #162
+
+- Verified `feature/stage-7-persistence` HEAD `24502e35b1bffe061e1a2cb110ce53d6b95a2a72`; CI #162 (`47371141360`) SUCCESS on exact HEAD; cumulative report records 167 PASS.
+- Reported verified unit work: category reorder/rename/ordered list; logical backup/restore round-trip; favorites/recents surviving restore. Binary ZIP remains BLOCKED pending owner package-policy decision; Stage 7.1, 7.3–7.7 remain mixed PARTIAL/VERIFIED; optional deeper category UI remains PARTIAL. OWNER ACCEPTANCE PENDING.
+- Published `STAGE_7/07_STAGE_7_CONTINUE_FROM_CI162_RECURSIVE_REMAINING_REQUIREMENTS.md`, commit `13bdc8e5b505b73db74f7f35fdb66b9ef401c514`. Requires recursive execution of all useful, logical, feasible, already-authorized READY work without waiting for another owner message, exact evidence, cumulative report/context/changelog updates and GitHub-links-only chat responses.
+- Preserves owner restrictions: no live user data/real `data.json`/vault/notes/settings operations; no PR/merge/release/default-branch code changes; no Stage 8; no Semantic ID/group changes; Palette/Background separation; no Light/Dark, table backgrounds, decorative Callouts, `:::` syntax or production parser/CM6 work before ADR-002 acceptance.
+- Documentation-only publication. No plugin source, implementation branch, PR, build/test, live user data, real `data.json`, vault, notes or Obsidian settings changed by this assistant. Grok execution of task 07 is NOT YET VERIFIED; Stage 7 owner acceptance remains PENDING.
