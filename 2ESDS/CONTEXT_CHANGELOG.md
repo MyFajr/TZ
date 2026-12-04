@@ -453,3 +453,12 @@ The final GitHub compare after the spike README evidence note and final document
 - Explicitly excludes Stage 6.7 and Stage 7. Runtime/device QA remains NOT VERIFIED; performance remains NOT MEASURED unless measured. No PR/merge or user-data/settings changes authorized.
 - Task publication commit: `c44a9b3331e4cc8ea36dc08631786ed9d44d4c2e`.
 - Documentation only at this checkpoint; no plugin source code was changed by this publication and Grok's hardening execution is NOT YET VERIFIED.
+
+## 2026-12-04 — Stage 6.2–6.6 independent audit and registry hardening
+
+**Scope:** `feature/stage-6-2-to-6-6` code + TZ audit report.
+
+- Independent review of prior batch; closed 121 Action ID / 13 feedback profile registry gap; G-09 alias verified.
+- Final code HEAD `2da6be773de9d79fe920060660bc4f346c777b82`; CI #141 SUCCESS.
+- Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_2_TO_6_6_HARDENING_REPORT.md`.
+- Handlers remain partial; runtime QA NOT VERIFIED; Stage 6.7 not started.
