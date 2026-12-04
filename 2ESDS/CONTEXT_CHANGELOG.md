@@ -696,3 +696,13 @@ The final GitHub compare after the spike README evidence note and final document
 - Published owner-run QA pack under `STAGE_6/OWNER_QA/`.
 - Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_7_WAVE_15_FINAL_AUDIT_AND_OWNER_QA_HANDOFF.md`.
 - OWNER ACCEPTANCE: PENDING. Stage 7 not started.
+
+
+## 2026-12-04 — Wave 16 recursive Stage 6.7 evidence intake and closeout authorized
+
+- Reviewed Wave 15 report (report blob readback `709f43305ea512fe5b24afe3968cebacd949d2bc`) and read back the owner QA pack README, Desktop checklist, Android checklist, accessibility checklist and performance protocol.
+- Wave 15 reports implementation branch `feature/stage-6-7-integration-qa` @ `48550143d09699f2059ad5811e64d21862952cc6`, CI #154 SUCCESS and 145 tests. Host runtime, host accessibility and performance remain NOT VERIFIED / NOT MEASURED; owner acceptance remains PENDING.
+- Published Wave 16 task `STAGE_6/WAVE_16/01_STAGE_6_7_RECURSIVE_EVIDENCE_INTAKE_AND_FINAL_CLOSEOUT.md`, task commit `2434830afa64bcb1695d6e6aa7b6ce480293881f`.
+- Wave 16 requires a fresh source-first audit, validation of QA handoff artifacts, execution of any genuinely READY host-independent Stage 6.7 work, and mandatory recursive continuation after every meaningful result. Any available owner evidence must be ingested and acted on immediately within the authorized scope. Do not invent tasks or claim host QA PASS without direct evidence.
+- Stage 6.2–6.6 remain OWNER ACCEPTED; Stage 6.7 and overall Stage 6 remain PENDING owner acceptance. Stage 7 remains NOT AUTHORIZED / NOT STARTED. All established source/data/PR/merge/architecture restrictions remain in force.
+- This is documentation-only publication; no plugin source, development branch, PR, build/test or user data was changed. Grok execution of Wave 16 is NOT YET VERIFIED.
