@@ -811,12 +811,12 @@ No further work beyond this authorized scope is to be started until the owner re
 - data.json, пользовательские файлы и настройки Obsidian не затрагивались.
 - Stage 7 не начат; ADR-002 PROPOSED; production parser/CM6 semantic decorations запрещены до принятия ADR-002.
 
-**Текущий статус:** Wave 1 IN PROGRESS; 6.1 UI Foundation PARTIAL. Следующий шаг — завершить и проверить оставшиеся responsive/accessibility primitives и UI shell contracts в рамках 6.1, затем перейти к следующему разрешённому work package по dependency ledger.
+**Текущий статус (superseded by §1 / acceptance audit):** 6.1 UI Foundation **CODE-COMPLETE — OWNER ACCEPTANCE REQUIRED**. Implementation HEAD `dd78a96a1215ed8312b1cf9fba86cca7f39b6d41`; CI #138 SUCCESS. Audit: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_1_ACCEPTANCE_AUDIT.md`. Stage 6.2 not started.
 
 
 ## 9.27. Автономное задание на завершение Stage 6.1 — 4 декабря 2026
 
-**Статус:** задание опубликовано; выполнение Grok ещё не подтверждено.
+**Статус:** autonomous completion executed; independent acceptance audit published 2026-12-04. Owner acceptance still required.
 
 - Единое dependency-aware задание опубликовано: [Stage 6.1 autonomous completion task](STAGE_6/WAVE_1/01_6_1_AUTONOMOUS_COMPLETION_TASK.md).
 - Задание использует уже выданное владельцем разрешение Wave 1 и ограничивает реализацию веткой `feature/stage-6-ui-foundation`.
