@@ -576,3 +576,11 @@ The final GitHub compare after the spike README evidence note and final document
 - Wave 9 task publication commit: `e62b0b4e3c0d4130dfce9b150d36a7b51007665d`.
 - CURRENT_CONTEXT update commit: `febdd6789ca051c705755a4a88ba2db9641b224f` (blob `c2023729c1e8cbcae9c6f9c6e51ecc19739dd86b`).
 - Documentation-only publication; no plugin source or development branch changed. Grok execution is NOT YET VERIFIED.
+
+## 2026-12-04 — Wave 9 remaining functional gap closure
+
+**Scope:** `feature/stage-6-2-to-6-6` @ `1a8c937652d53b7e443fdbd786282f79cb29c892`.
+
+- Details/categories/selection-mode surfaces; focused item; markOpened; CI #148 SUCCESS; 126 tests.
+- Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_2_TO_6_6_WAVE_9_REMAINING_FUNCTIONAL_GAP_CLOSURE_REPORT.md`.
+- Stage 6.7/7 not started; runtime QA NOT VERIFIED.
