@@ -535,3 +535,12 @@ The final GitHub compare after the spike README evidence note and final document
 - CI #144 SUCCESS; 121 unit tests.
 - Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_2_TO_6_6_RECURSIVE_CLOSEOUT_REPORT.md`.
 - Stage 6.7 not started; runtime QA NOT VERIFIED; G-07 still OPEN.
+
+## 2026-12-04 — G-07 action visual metadata resolved (code-level)
+
+**Scope:** `feature/stage-6-2-to-6-6` @ `53dc408686d93fefd2515d6598d8e49a5710128d`.
+
+- 121/121 Action visual records (label, accessibleName, Lucide iconKey, placement, profile).
+- CI #146 SUCCESS; 124 unit tests.
+- Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_G07_ICON_METADATA_CLOSEOUT_REPORT.md`.
+- Runtime icon paint NOT VERIFIED; Stage 6.7/7 not started.
