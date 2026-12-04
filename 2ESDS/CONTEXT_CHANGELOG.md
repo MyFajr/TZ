@@ -584,3 +584,12 @@ The final GitHub compare after the spike README evidence note and final document
 - Details/categories/selection-mode surfaces; focused item; markOpened; CI #148 SUCCESS; 126 tests.
 - Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_2_TO_6_6_WAVE_9_REMAINING_FUNCTIONAL_GAP_CLOSURE_REPORT.md`.
 - Stage 6.7/7 not started; runtime QA NOT VERIFIED.
+
+
+## 2026-12-04 — Wave 9 closeout and Wave 10 authorization
+
+- Wave 9 report reviewed; verified implementation branch `feature/stage-6-2-to-6-6` at `1a8c937652d53b7e443fdbd786282f79cb29c892`, CI #148 SUCCESS on the exact head.
+- Remaining explicit code-level gap: Stage 6.5 Editors PARTIAL. Host runtime NOT VERIFIED; virtualization NOT VERIFIED; performance NOT MEASURED.
+- Published Wave 10 task for source-backed Stage 6.5 editor contract completion plus recursive conformance audit of Stage 6.2–6.6: `STAGE_6/WAVE_10/01_STAGE_6_5_EDITOR_CONTRACT_COMPLETION_AND_STAGE_6_2_TO_6_6_CONFORMANCE.md`.
+- Wave 10 requires immediate recursive continuation through every useful, feasible, authorized READY item without waiting for another owner prompt; Stage 6.7 and Stage 7 remain prohibited.
+- Wave 10 task publication commit: `10c06ca37e16f981b0d87aec6478c7cd50e0004d`. Grok execution is NOT YET VERIFIED.
