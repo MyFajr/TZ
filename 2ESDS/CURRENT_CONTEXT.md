@@ -19,11 +19,11 @@
 - **Stage 5:** владелец принял пакет **ACCEPT WITH CONDITIONS** (3 декабря 2026). Условия и решения внесены в четыре канонических Stage 5 документа на `main`; см. раздел 9.19 и CONTEXT_CHANGELOG.
 - **G-11:** принято G11-C — раздельные surface-specific capabilities, полный исходный Background plan, отдельные Render Plans и диагностика исключённых слоёв.
 - **Device QA:** отложен на финальный QA, NOT VERIFIED; это не блокирует независимую разработку и не может объявляться PASS без фактических проверок.
-- **Stage 6:** 6.1 and **6.2–6.6 OWNER ACCEPTED**. Stage 6.7 on `feature/stage-6-7-integration-qa` HEAD `48550143d09699f2059ad5811e64d21862952cc6`; CI #154 SUCCESS; 145 tests. Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_7_RECURSIVE_CLOSEOUT_REPORT.md`. Desktop/Android Runtime NOT VERIFIED; performance NOT MEASURED. **OWNER ACCEPTANCE (Stage 6 overall): PENDING.** Stage 7 not started. ADR-002 PROPOSED.
+- **Stage 6:** 6.1 and **6.2–6.6 OWNER ACCEPTED**. Stage 6.7 host-independent code evidence reported complete on `feature/stage-6-7-integration-qa` HEAD `48550143d09699f2059ad5811e64d21862952cc6`; CI #154 SUCCESS; 145 tests. Wave 14 report publication commit `edc1bfccd8c8a3d1e5661a9743804a29f786773f`. Remaining: Desktop/Android runtime NOT VERIFIED; host accessibility/TalkBack NOT VERIFIED; catalog/search/scroll performance NOT MEASURED. Wave 15 recursive audit and owner QA handoff task published at `STAGE_6/WAVE_15/01_STAGE_6_7_FINAL_AUDIT_OWNER_QA_HANDOFF_AND_RECURSIVE_EXECUTION.md` (task commit `b56701c372bb7198ab9ba12b9d484feb0b364507`). Stage 6.7/Stage 6 OWNER ACCEPTANCE remains PENDING; Stage 7 NOT AUTHORIZED / NOT STARTED.
 - **Stage 6.2–6.6 recursive gap-closure continuation:** owner supplied functional-depth report in TZ commit `bf8fac047c6ee7e277b712218c131fd06604014f`; report readback confirms implementation branch `feature/stage-6-2-to-6-6` HEAD `4b91762ae8823f7dc13772834b78633a96403405`, CI #143 SUCCESS (reported local check: 118 tests). Remaining gaps: host runtime NOT VERIFIED; catalog virtualization NOT VERIFIED/performance NOT MEASURED; several action experiences remain session-scaffold; G-07 OPEN; full accepted editor schema traceability PARTIAL; Stage 6.6 PARTIAL. Published [01_STAGE_6_2_TO_6_6_RECURSIVE_GAP_CLOSURE.md](STAGE_6/WAVE_6/01_STAGE_6_2_TO_6_6_RECURSIVE_GAP_CLOSURE.md), authorizing recursive completion of feasible, unambiguous, in-scope 6.2–6.6 work without waiting for another owner prompt. It preserves all existing exclusions; Stage 6.7 and Stage 7 remain prohibited. Task commit: `041a4182013f98de2b1763c6ab97cbc2d518ba6b`. Grok execution of Wave 6 is NOT YET VERIFIED.
 - **Автосохранение контекста:** документальный Этап 0. MCP-сервис и полноценный оркестратор ещё не реализованы.
 
-**Правило актуальности:** разделы 9.6–9.18 и датированные append-only дополнения — исторические снимки на дату создания. Для текущего состояния использовать последнюю запись 9.35 и свежие GitHub readback; раздел 9.35 supersedes earlier Stage 6.7/Stage 7 gate statements where they conflict. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
+**Правило актуальности:** разделы 9.6–9.18 и датированные append-only дополнения — исторические снимки на дату создания. Для текущего состояния использовать последнюю запись 9.37 и свежие GitHub readback; записи 9.35–9.36 — исторические снимки. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
 
 ## 2. Репозитории
 
@@ -974,3 +974,16 @@ No further work beyond this authorized scope is to be started until the owner re
 - This publication changes TZ documentation only; no plugin source, development branch, PR, build/test or user data was changed by this assistant. Grok execution of Wave 14 is NOT YET VERIFIED.
 
 **Next action:** send Grok the Wave 14 task. Review its final GitHub report and independently verify all remaining evidence before deciding whether to accept Stage 6.7 and close Stage 6.
+
+
+## 9.37. Wave 14 reviewed; Wave 15 recursive final audit and owner QA handoff — 4 December 2026
+
+- Reviewed the supplied Wave 14 report at `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_7_RECURSIVE_CLOSEOUT_REPORT.md`, documentation commit `edc1bfccd8c8a3d1e5661a9743804a29f786773f`; report readback blob `afe3bd1381c00ce2fa8c0a29c0bad3112f7d96b2`.
+- Independently verified implementation branch `feature/stage-6-7-integration-qa` HEAD `48550143d09699f2059ad5811e64d21862952cc6` and CI #154 SUCCESS on that exact SHA. Report records 145 local tests and `npm run check` PASS.
+- Re-read the evidence ledger, repository `AGENTS.md`, `package.json` and testing strategy. Ledger confirms integration/invariant/lifecycle code-level rows, while Desktop runtime, Android runtime, TalkBack/host accessibility remain NOT VERIFIED and performance remains NOT MEASURED. CI/Node evidence is not a substitute for real Obsidian host QA.
+- Published [Wave 15 — Stage 6.7 final audit, owner QA handoff and recursive execution](STAGE_6/WAVE_15/01_STAGE_6_7_FINAL_AUDIT_OWNER_QA_HANDOFF_AND_RECURSIVE_EXECUTION.md), TZ documentation commit `b56701c372bb7198ab9ba12b9d484feb0b364507`.
+- Wave 15 requires a fresh source-first audit, execution of every genuinely READY host-independent task, a recursive READY loop after every meaningful result, and a complete owner-run Desktop/Android/accessibility/performance QA pack. It forbids invented work, false runtime/performance PASS, and stopping while any useful authorized READY task remains.
+- Stage 6.2–6.6 remain OWNER ACCEPTED. Stage 6.7 and overall Stage 6 owner acceptance remain PENDING. Stage 7 remains NOT AUTHORIZED / NOT STARTED. All existing restrictions on durable writes, user files, `data.json`, Obsidian settings, PR/merge and semantic/architecture invariants remain unchanged.
+- This update changes TZ documentation only; no plugin source, development branch, PR, build/test or user data was changed by this assistant. Grok execution of Wave 15 is NOT YET VERIFIED.
+
+**Next action:** send Grok the published Wave 15 task. Review its final report and owner QA handoff links; only the owner can provide host evidence and accept Stage 6.7.
