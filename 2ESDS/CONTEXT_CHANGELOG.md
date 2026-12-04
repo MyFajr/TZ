@@ -770,3 +770,14 @@ The final GitHub compare after the spike README evidence note and final document
 - Final planned Grok Stage 6.7 request: no new host evidence; READY queue empty.
 - Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_7_FINAL_OWNER_EVIDENCE_RECURSIVE_CLOSEOUT_REPORT.md`.
 - OWNER ACCEPTANCE: PENDING. Stage 7 not started.
+
+
+## 2026-12-04 — Owner accepts Stage 6; Stage 7 implementation task published
+
+- Owner explicitly accepted overall Stage 6 and authorized Stage 7.
+- Stage 6 residual QA facts remain unchanged: Desktop/Android host runtime and host accessibility NOT VERIFIED; performance NOT MEASURED. Carry to Stage 8; do not claim PASS.
+- Verified Stage 6 baseline: `feature/stage-6-7-integration-qa` HEAD `48550143d09699f2059ad5811e64d21862952cc6`, CI #154 SUCCESS, reported 145 tests.
+- Published `STAGE_7/01_STAGE_7_IMPLEMENTATION_AND_RECURSIVE_EXECUTION.md`, task commit `e5ac866bca177bd51d2396bcba8fc332aa049ff9`.
+- Task covers Stage 7.1–7.7 and requires recursive READY-queue execution, source-first audit, safe storage/import/export/backup/migrations, evidence ledger, GitHub report, context/changelog readback, and links-only Grok chat response.
+- Existing safety and architecture restrictions remain. No plugin source, code branch, PR, build/test, live user data, `data.json`, or Obsidian settings changed by this documentation publication.
+- Stage 7 is authorized but not started; Grok execution not yet verified.
