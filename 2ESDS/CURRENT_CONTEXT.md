@@ -987,3 +987,16 @@ No further work beyond this authorized scope is to be started until the owner re
 - This update changes TZ documentation only; no plugin source, development branch, PR, build/test or user data was changed by this assistant. Grok execution of Wave 15 is NOT YET VERIFIED.
 
 **Next action:** send Grok the published Wave 15 task. Review its final report and owner QA handoff links; only the owner can provide host evidence and accept Stage 6.7.
+
+
+## 9.38. Wave 15 reviewed; Wave 16 recursive evidence intake and final closeout authorized — 4 December 2026
+
+- Reviewed Wave 15 report (GitHub report readback blob `709f43305ea512fe5b24afe3968cebacd949d2bc`) and owner QA pack README plus Desktop, Android, accessibility and performance checklists.
+- Wave 15 reports code HEAD `48550143d09699f2059ad5811e64d21862952cc6`, CI #154 SUCCESS and 145 tests. Its own conclusion: no further host-independent code edits were READY; Desktop/Android runtime, host accessibility and performance still require owner-run evidence. Stage 6.7 and overall Stage 6 owner acceptance remain PENDING.
+- QA pack readback confirms four owner-run artifacts exist: Desktop checklist, Android checklist, accessibility checklist and performance protocol. These are instructions/templates, not evidence that checks were performed.
+- Published Wave 16 task `STAGE_6/WAVE_16/01_STAGE_6_7_RECURSIVE_EVIDENCE_INTAKE_AND_FINAL_CLOSEOUT.md`, documentation commit `2434830afa64bcb1695d6e6aa7b6ce480293881f`.
+- Wave 16 authorizes a fresh bounded Stage 6.7 source/evidence audit, validation or correction of the owner QA pack where needed, completion of any genuinely READY host-independent task, and recursive execution after every meaningful result. It requires immediate intake and processing of any owner QA evidence that becomes available during the run, without waiting for another task prompt. It forbids manufactured work and false PASS claims.
+- Stage 6.2–6.6 remain OWNER ACCEPTED; Stage 6.7/overall Stage 6 remain PENDING owner acceptance. Stage 7 remains NOT AUTHORIZED / NOT STARTED. All existing restrictions on PR/merge, persistence, user files, `data.json`, Obsidian settings and approved semantics/architecture remain unchanged.
+- Documentation publication only at this checkpoint. Grok execution of Wave 16 is NOT YET VERIFIED.
+
+**Next action:** send the Wave 16 task to Grok; review its GitHub-only report and readback. Owner-run Desktop/Android/accessibility/performance results remain necessary for full product acceptance.
