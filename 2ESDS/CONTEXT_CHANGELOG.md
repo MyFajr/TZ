@@ -610,3 +610,11 @@ The final GitHub compare after the spike README evidence note and final document
 - Published Wave 11 task for remaining authorized Stage 6.2–6.6 gaps and a 6.7 readiness matrix only: `STAGE_6/WAVE_11/01_STAGE_6_2_TO_6_6_REMAINING_RUNTIME_INDEPENDENT_GAPS_AND_READINESS.md`.
 - Recursive execution without waiting for another owner prompt remains mandatory for newly READY, specified and authorized tasks. Wave 11 explicitly prohibits executing Stage 6.7 or Stage 7.
 - Wave 11 task publication commit: `727065ebf91f79c698b0815f5c163383e490da16`. Grok execution NOT YET VERIFIED.
+
+## 2026-12-04 — Wave 11 remaining gaps and 6.7 readiness packet
+
+**Scope:** `feature/stage-6-2-to-6-6` @ `dcf5f98f398860efa7cc9df11858606298d6effe`.
+
+- Catalog empty/out-of-range status, stable sort tie-break, nav lifecycle tests; CI #150; 130 tests.
+- 6.7 readiness inventory only — Stage 6.7 not started.
+- Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_2_TO_6_6_WAVE_11_REMAINING_GAPS_AND_6_7_READINESS_REPORT.md`.
