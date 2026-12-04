@@ -386,3 +386,14 @@ The final GitHub compare after the spike README evidence note and final document
 - The owner-supplied SHA `5dee5f9ed5a87fef52ff9aced58e15baffa33424` is explicitly marked for identification/verification by Grok; it is not assumed to be the report's final implementation HEAD.
 
 **Not performed:** no plugin source, development branch, PR, merge, build/test, user file, `data.json`, or Obsidian setting was changed. No claim is made that Grok has executed this new task.
+
+## 2026-12-04 — Stage 6.1 independent acceptance audit
+
+**Scope:** verification of `feature/stage-6-ui-foundation`; report on TZ main.
+
+- Confirmed implementation tip `dd78a96a1215ed8312b1cf9fba86cca7f39b6d41` (G-04 decision record on top of `884faf1`).
+- Owner SHA `5dee5f9…` identified as TZ docs commit for the prior completion report, not code HEAD.
+- Re-verified CI #137/#138 SUCCESS; local quality gate on `884faf1` PASS (98 tests).
+- Audit verdict: CODE-COMPLETE — OWNER ACCEPTANCE REQUIRED. Runtime/device still NOT VERIFIED.
+- Report: [GROK_STAGE_6_1_ACCEPTANCE_AUDIT.md](STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_1_ACCEPTANCE_AUDIT.md)
+- Stage 6.2 not authorized by this audit.
