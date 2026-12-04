@@ -842,3 +842,10 @@ The final GitHub compare after the spike README evidence note and final document
 - Current gaps: post-mutation autosave is partial (save on unload only); production catalog lists still use demo seed; ZIP package workflows are not started; bulk trash OperationReport integration remains READY/incomplete. Stage 7 owner acceptance remains PENDING.
 - Published `STAGE_7/04_STAGE_7_CONTINUE_FROM_CI159_AND_CLOSE_READY_QUEUE.md`, commit `f20ade29ef7445680257943d45fce543b8660c24`. It prioritizes those gaps and requires recursive execution of all useful/logical/feasible/already-authorized READY tasks without waiting for another owner prompt, with cumulative GitHub evidence and links-only chat response.
 - Updated `CURRENT_CONTEXT.md`, commit `f284d4e55a2f1169e45621e7dccd5b6eb2a7cb15`. Documentation-only publication; no plugin source, implementation branch, PR, build/test, live user data, real `data.json`, vault, notes or Obsidian settings changed. Grok execution of this new task is NOT YET VERIFIED.
+
+## 2026-12-04 — Stage 7 READY queue: session sync and bulk trash
+
+**Scope:** `feature/stage-7-persistence` @ `5417d5423458eb5f53eef42e7e371f8a18043bd0`.
+
+- LibrarySession catalog sync + autosave; bulk trash OperationReport; CI #160; 161 tests.
+- Cumulative report updated. OWNER ACCEPTANCE: PENDING.
