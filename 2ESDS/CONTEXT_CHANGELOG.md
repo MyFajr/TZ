@@ -618,3 +618,13 @@ The final GitHub compare after the spike README evidence note and final document
 - Catalog empty/out-of-range status, stable sort tie-break, nav lifecycle tests; CI #150; 130 tests.
 - 6.7 readiness inventory only — Stage 6.7 not started.
 - Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_2_TO_6_6_WAVE_11_REMAINING_GAPS_AND_6_7_READINESS_REPORT.md`.
+
+
+## 2026-12-04 — Wave 12: recursive Stage 6.2–6.6 selection/bulk and lazy-rendering closeout authorized
+
+- Reviewed Wave 11 report supplied with documentation commit `cf01640c485bdd507f4e062079690c2a163cfee3`; read back report blob `7ed6af595df04f03067be1d2031b5e712e901e7e` and Wave 11 task blob `fa245e53cc3bf640b40810a829fd683af4ec4b8c`.
+- Independently verified live code branch `feature/stage-6-2-to-6-6` at `dcf5f98f398860efa7cc9df11858606298d6effe`; CI #150 SUCCESS targets that exact HEAD.
+- Re-read canonical Stage 6.3, 6.6 and 6.7 specifications. Stage 6.6 remains PARTIAL; Stage 6.3 requires lazy rendering and says virtualization only after measurements/accessibility/focus/selection checks.
+- Published Wave 12 at `STAGE_6/WAVE_12/01_STAGE_6_2_TO_6_6_SELECTION_BULK_LAZY_RENDERING_AND_RECURSIVE_CLOSEOUT.md`, authorizing remaining specified Stage 6.2–6.6 work and mandatory recursive READY execution after every meaningful result without waiting for another owner prompt.
+- Stage 6.7 execution and Stage 7 remain explicitly prohibited. Runtime/device QA remains NOT VERIFIED; performance remains NOT MEASURED. No plugin source or development branch was changed by this documentation publication. Grok execution of Wave 12 is NOT YET VERIFIED.
+- Wave 12 task publication commit: `28d95ad8dc193fc7465855a0dcc492690321ea48`.
