@@ -19,7 +19,7 @@
 - **Stage 5:** владелец принял пакет **ACCEPT WITH CONDITIONS** (3 декабря 2026). Условия и решения внесены в четыре канонических Stage 5 документа на `main`; см. раздел 9.19 и CONTEXT_CHANGELOG.
 - **G-11:** принято G11-C — раздельные surface-specific capabilities, полный исходный Background plan, отдельные Render Plans и диагностика исключённых слоёв.
 - **Device QA:** отложен на финальный QA, NOT VERIFIED; это не блокирует независимую разработку и не может объявляться PASS без фактических проверок.
-- **Stage 6:** 6.1 OWNER ACCEPTED. 6.2–6.6 on `feature/stage-6-2-to-6-6` HEAD `e6ce6d35153d124cf10726bd182efd5a38cf4ef6` — **G-07 metadata fields complete (121)**; CI #147 SUCCESS. Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_2_TO_6_6_WAVE_8_G07_AND_CODELEVEL_CLOSEOUT_REPORT.md`. Runtime icon paint NOT VERIFIED. **Stage 6.7 not started.** Stage 7 not started. ADR-002 PROPOSED.
+- **Stage 6:** 6.1 OWNER ACCEPTED. 6.2–6.6 on `feature/stage-6-2-to-6-6` HEAD `e6ce6d35153d124cf10726bd182efd5a38cf4ef6` — Wave 8 reports G-07 metadata fields complete for 121 actions; CI #147 SUCCESS. Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_2_TO_6_6_WAVE_8_G07_AND_CODELEVEL_CLOSEOUT_REPORT.md`. 6.2, 6.3, 6.5 and 6.6 remain PARTIAL; 6.4 G-07 metadata is code-level VERIFIED, not overall stage acceptance. Runtime icon paint NOT VERIFIED; performance NOT MEASURED. Wave 9 recursively continues remaining feasible, authorized code-level gaps in 6.2–6.6. **Stage 6.7 not started/authorized.** Stage 7 not started/authorized. ADR-002 PROPOSED.
 - **Stage 6.2–6.6 recursive gap-closure continuation:** owner supplied functional-depth report in TZ commit `bf8fac047c6ee7e277b712218c131fd06604014f`; report readback confirms implementation branch `feature/stage-6-2-to-6-6` HEAD `4b91762ae8823f7dc13772834b78633a96403405`, CI #143 SUCCESS (reported local check: 118 tests). Remaining gaps: host runtime NOT VERIFIED; catalog virtualization NOT VERIFIED/performance NOT MEASURED; several action experiences remain session-scaffold; G-07 OPEN; full accepted editor schema traceability PARTIAL; Stage 6.6 PARTIAL. Published [01_STAGE_6_2_TO_6_6_RECURSIVE_GAP_CLOSURE.md](STAGE_6/WAVE_6/01_STAGE_6_2_TO_6_6_RECURSIVE_GAP_CLOSURE.md), authorizing recursive completion of feasible, unambiguous, in-scope 6.2–6.6 work without waiting for another owner prompt. It preserves all existing exclusions; Stage 6.7 and Stage 7 remain prohibited. Task commit: `041a4182013f98de2b1763c6ab97cbc2d518ba6b`. Grok execution of Wave 6 is NOT YET VERIFIED.
 - **Автосохранение контекста:** документальный Этап 0. MCP-сервис и полноценный оркестратор ещё не реализованы.
 
@@ -909,3 +909,16 @@ No further work beyond this authorized scope is to be started until the owner re
 - This checkpoint changed documentation only; no plugin source, development branch, PR, build/test, user file, `data.json` or Obsidian setting was changed.
 
 **Next action:** send Grok the Wave 8 task. Review its final GitHub report and independently verify code/test/CI evidence before treating G-07 or Stage 6.2–6.6 as accepted.
+
+
+## 9.34. Owner authorizes Wave 9 — recursive remaining Stage 6.2–6.6 functional gap closure — 4 December 2026
+
+- Owner supplied Wave 8 report documentation commit `9ede84aa547298c782e0bd15cd3ec881b72a0b60`; verified this is the MyFajr/TZ report/context documentation commit, not the implementation HEAD.
+- Read back the Wave 8 report (blob `8431b9a447ace2a27a1d78f62b1bbb58d04eb59b`). It records implementation HEAD `e6ce6d35153d124cf10726bd182efd5a38cf4ef6`, CI #147 SUCCESS and 125 tests; G-07 metadata fields complete at code level for 121 actions. Runtime icon rendering remains NOT VERIFIED; 6.2, 6.3, 6.5 and 6.6 remain PARTIAL; 6.4 G-07 metadata completion is not whole-stage acceptance.
+- Independently verified live implementation branch `feature/stage-6-2-to-6-6` at `e6ce6d35153d124cf10726bd182efd5a38cf4ef6` and CI #147 head SHA matches.
+- Published [01_STAGE_6_2_TO_6_6_REMAINING_FUNCTIONAL_GAP_CLOSURE.md](STAGE_6/WAVE_9/01_STAGE_6_2_TO_6_6_REMAINING_FUNCTIONAL_GAP_CLOSURE.md). It directs Grok to audit and complete all feasible, specified, authorized code-level gaps across 6.2–6.6 using a mandatory recursive READY/BLOCKED loop after every meaningful result, without waiting for another owner prompt.
+- Wave 9 preserves the existing isolated branch authorization and all owner restrictions. Stage 6.7 and Stage 7 remain prohibited; runtime/device QA and performance must not be claimed without actual evidence. No PR/merge, dependency change, parser, persistence, user data, `data.json` or Obsidian settings are authorized.
+- Wave 9 task publication commit: `e62b0b4e3c0d4130dfce9b150d36a7b51007665d`. Grok execution is NOT YET VERIFIED.
+- This publication changes TZ documentation only; no plugin source, development branch, PR, build/test, user file, `data.json` or Obsidian setting was changed.
+
+**Next action:** send Grok the Wave 9 task. Review its final GitHub report, code/test/CI evidence and updated context before considering Stage 6.2–6.6 accepted.
