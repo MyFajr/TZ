@@ -1039,3 +1039,17 @@ No further work beyond this authorized scope is to be started until the owner re
 - Documentation-only publication; no plugin source, development branch, PR, build/test, user file, `data.json` or Obsidian setting was changed. Grok execution of this final request is NOT YET VERIFIED.
 
 **Next action:** send Grok the published final request. If owner QA results arrive later, provide them in the next active request; Grok cannot be assumed to monitor or resume after its execution has ended.
+
+
+## 9.42. Owner accepts Stage 6; Stage 7 implementation and recursive Grok task authorized — 4 December 2026
+
+- Owner explicitly stated: “Stage 6 I accept; Stage 7 must be done” and requested a Grok implementation task with recursive execution after each meaningful result. This is the explicit owner acceptance of overall Stage 6 and authorization to begin Stage 7.
+- Acceptance does not rewrite test facts: Desktop/Android host runtime and host accessibility remain NOT VERIFIED; performance remains NOT MEASURED. Carry these residuals into the separate Stage 8 final QA; do not mark them PASS.
+- Independently rechecked the Stage 6 implementation baseline: `MyFajr/2esds` branch `feature/stage-6-7-integration-qa`, HEAD `48550143d09699f2059ad5811e64d21862952cc6`; GitHub Actions CI #154 SUCCESS on that exact SHA. Reported automated suite: 145 tests. This is not a substitute for host runtime QA.
+- Re-read canonical Stage 7 specification Part VII (§18–23), Part X §33 (sub-stages 7.1–7.7), Stage 7 acceptance criteria, source `AGENTS.md`, and accepted ADR-001. ADR-002 remains PROPOSED.
+- Published [Stage 7 implementation and recursive execution task](STAGE_7/01_STAGE_7_IMPLEMENTATION_AND_RECURSIVE_EXECUTION.md), documentation commit `e5ac866bca177bd51d2396bcba8fc332aa049ff9`.
+- Task authorizes Stage 7 source/test implementation on an isolated feature branch, requires source-first audit, all seven sub-stages, data-integrity/security invariants, evidence ledger, recursive READY queue execution without waiting for another prompt, and GitHub-only detailed report/context/changelog with readback verification.
+- Existing prohibitions remain: no direct edits to live user data/vault/settings or real `data.json`; no PR/merge/release/default-branch code changes; no Stage 8 execution; no changes to approved 30 Semantic IDs/five groups; Palette/Background stay separate; no Light/Dark, table backgrounds, 32 decorative Callouts, `:::` syntax, or production parser/CM6 semantic decorations before ADR-002 acceptance.
+- Stage 7 is AUTHORIZED but NOT YET STARTED; Grok execution is NOT YET VERIFIED. No plugin source, development branch, PR, build, test, user file, `data.json`, or Obsidian setting was changed by this documentation publication.
+
+**Next action:** send Grok the published Stage 7 task. Review its GitHub-only report and readback; Stage 7 owner acceptance remains pending until the final evidence is reviewed.
