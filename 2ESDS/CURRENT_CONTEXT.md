@@ -882,3 +882,17 @@ No further work beyond this authorized scope is to be started until the owner re
 - This is a documentation authorization only. No plugin source code was changed by this publication; Grok execution is not yet verified.
 
 **Next action:** send Grok the published hardening task. Review its final GitHub report and per-substage evidence before considering Stage 6.2–6.6 accepted.
+
+
+## 9.32. Owner delegates autonomous G-07 icon metadata resolution — 4 December 2026
+
+- Owner explicitly instructed that G-07 be resolved autonomously without asking the owner to select icons or provide intermediate task prompts.
+- Re-read the functional-depth report (documentation commit `bf8fac047c6ee7e277b712218c131fd06604014f`), CURRENT_CONTEXT, Stage 6 governance, Stage 6.4 Actions/Preview/Feedback specification, Stage 5.6A Action Records and the existing Wave 6 recursive gap-closure task.
+- Normative G-07 scope: audit all 121 action visual records, including label/accessibility name, icon key and actual installed-icon availability, placement/priority, destructive/availability state, feedback profile/message keys and confirmation/undo/retry/cancel rules. Preserve 121 canonical Action IDs and 13 feedback profiles.
+- Research indicates the plugin declares Obsidian API `1.14.4` and no separate Lucide dependency in the inspected `package.json`; this package snapshot must be re-verified by Grok on the live branch. Obsidian API references expose `getIconIds()`, `getIcon()` and `setIcon()`; the actual running host registry, not the current public Lucide catalog or type declarations alone, is the source of truth.
+- Published [01_G07_ICON_METADATA_AUTONOMOUS_RESOLUTION.md](STAGE_6/WAVE_7/01_G07_ICON_METADATA_AUTONOMOUS_RESOLUTION.md). The task delegates routine semantic icon mapping and fallback choices to Grok, requires a complete 121-row evidence crosswalk, deterministic runtime-aware icon resolution, accessibility checks, automated tests, recursive continuation, GitHub report/readback and context/changelog readback.
+- The task continues the existing authorization on `feature/stage-6-2-to-6-6`; it does not authorize Stage 6.7, Stage 7, PR/merge, dependency changes, user data, `data.json`, Obsidian settings or any standing excluded work.
+- Task publication commit: `013287d810527f3c43059b055e7bc67305ddfa49`. Grok execution is NOT YET VERIFIED.
+- This checkpoint changed documentation only. No plugin source, development branch, PR, build/test, user file, `data.json` or Obsidian setting was changed.
+
+**Next action:** send Grok the published task; verify its report, implementation evidence, CI and updated context before claiming G-07 closed.
