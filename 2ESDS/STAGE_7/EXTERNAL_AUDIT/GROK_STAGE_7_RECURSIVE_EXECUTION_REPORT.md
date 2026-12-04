@@ -2,53 +2,52 @@
 
 **Date:** 2026-12-04  
 **Branch:** `feature/stage-7-persistence`  
-**HEAD:** `2a66670af6a2d7c2340065db25da49e4653b9fb0`  
-**Prior HEAD:** `e30d50f0f9665d2c1793d60a6e948eb0796a397c`  
-**CI #157:** SUCCESS — https://github.com/MyFajr/2esds/actions/runs/47363619924  
-**Tests:** 154 PASS (`npm run check`)  
+**HEAD:** `480419dd93d5618ec0faa210c1f78eb67af9fb08`  
+**CI #158:** SUCCESS — https://github.com/MyFajr/2esds/actions/runs/47364820688  
+**Tests:** 157 PASS  
 **OWNER ACCEPTANCE: PENDING**
 
-## 1. Progress since foundation report (`83206787…`)
+## 1. Latest continuation
 
-| Item | Status |
+| Deliverable | Status |
 |---|---|
-| JSON serialize/parse snapshot | VERIFIED unit |
-| Atomic temp→rename write helper | VERIFIED unit (MemoryFileSystem) |
-| Plugin composition root wires `MemoryLibraryRepository` | VERIFIED code |
-| `stageCeiling: 7` in action context | VERIFIED code |
-| Vault/Obsidian `data.json` adapter | NOT STARTED |
-| Catalog UI bound to durable records | NOT STARTED (demo seed remains) |
-| Full §21 ZIP packages | NOT STARTED |
-| Migration chain 7.6 | NOT STARTED |
+| Migration chain v0→v1 | VERIFIED unit |
+| `catalogItemsFromLibrary` bridge | VERIFIED unit |
+| Focused trash / duplicate handlers | VERIFIED code (needs focused item) |
+| JSON IO + atomic write | VERIFIED (prior) |
+| Plugin `stageCeiling: 7` + library | VERIFIED (prior) |
+| Obsidian vault data adapter | NOT STARTED |
+| Catalog UI live-bound to library | PARTIAL (bridge exists; demo seed still default) |
+| ZIP §21 packages | NOT STARTED |
 
 ## 2. Sub-stage matrix
 
 | Sub-stage | Status |
 |---|---|
-| 7.1 Repository port | PARTIAL (memory + JSON pure IO) |
-| 7.2 Revision/conflict | VERIFIED unit |
-| 7.3 CRUD/categories/trash | PARTIAL unit |
-| 7.4 Favorites/recents | PARTIAL in-process |
-| 7.5 Import/export | PARTIAL snapshot; no ZIP |
-| 7.6 Migrations | NOT STARTED |
-| 7.7 Host durable path | NOT STARTED |
+| 7.1 | PARTIAL |
+| 7.2 | VERIFIED unit |
+| 7.3 | PARTIAL |
+| 7.4 | PARTIAL in-process |
+| 7.5 | PARTIAL snapshot |
+| 7.6 | PARTIAL (v0→v1 only) |
+| 7.7 | NOT STARTED (host path) |
 
-## 3. Changed paths (this continuation)
+## 3. Commits
 
-- `src/features/persistence/json-library-io.ts`
-- `src/app/lifecycle/plugin.ts`
-- `tests/unit/persistence/json-library-io.test.ts`
+- `e30d50f` foundation repository  
+- `2a66670` JSON IO + composition root  
+- `480419d` migrations + catalog bridge + focused trash/duplicate  
 
 ## 4. Next READY
 
-1. Obsidian adapter: load/save snapshot under plugin data dir using `atomicWriteText`  
-2. Load library on `onload` / persist after mutations  
-3. Bridge catalog repository from library list  
-4. Wire focused-item trash/duplicate to repository  
-5. Migration registry skeleton  
+1. Obsidian `Plugin.saveData` / loadData adapter using serialize + atomic semantics  
+2. Rebuild catalog from library after mutations  
+3. Persist after create/trash/favorite  
+4. Expand migrations as schema evolves  
+5. ZIP adapter behind interface  
 
 ## 5. Residuals
 
-Desktop/Android host QA remain Stage 8. No PR/merge. Stage 7 incomplete.
+Host Desktop/Android Stage 8. No PR/merge. Stage 7 incomplete.
 
 **OWNER ACCEPTANCE: PENDING**
