@@ -827,3 +827,10 @@ The final GitHub compare after the spike README evidence note and final document
 - v0→v1 migrations; library→catalog bridge; focused trash/duplicate; CI #158; 157 tests.
 - Cumulative report updated.
 - OWNER ACCEPTANCE: PENDING.
+
+## 2026-12-04 — Stage 7 plugin data adapter
+
+**Scope:** `feature/stage-7-persistence` @ `c8843297503508dc5cec5fd671967c55091e22b4`.
+
+- loadLibraryFromPluginData / saveLibraryToPluginData; CI #159; 159 tests.
+- Cumulative report updated. OWNER ACCEPTANCE: PENDING.
