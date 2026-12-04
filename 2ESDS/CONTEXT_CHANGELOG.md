@@ -544,3 +544,16 @@ The final GitHub compare after the spike README evidence note and final document
 - CI #146 SUCCESS; 124 unit tests.
 - Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_G07_ICON_METADATA_CLOSEOUT_REPORT.md`.
 - Runtime icon paint NOT VERIFIED; Stage 6.7/7 not started.
+
+
+## 2026-12-04 — Wave 8: G-07 metadata completeness and recursive code-level closeout authorized
+
+- Reviewed the supplied G-07 report (documentation commit `2d0e3395323322618892929a781f8af78fa54d38`) and read back the reported code module, unit tests, Stage 5.6A Action Records and canonical Stage 6.4 specification.
+- Identified a traceability gap: the current action visual metadata interface covers ID, label, accessible name, icon key/source, placement and feedback profile, while G-07 §3 additionally requires priority, destructive, availability, message keys and confirmation/undo/retry/cancel rules. Existing 121-row unit coverage does not alone verify all these fields.
+- Researched Obsidian's native icon APIs and Lucide support; the actual host's icon rendering remains NOT VERIFIED in the supplied report.
+- Published [01_G07_METADATA_COMPLETENESS_AND_RECURSIVE_CODELEVEL_CLOSEOUT.md](STAGE_6/WAVE_8/01_G07_METADATA_COMPLETENESS_AND_RECURSIVE_CODELEVEL_CLOSEOUT.md). Grok is instructed to produce a complete 121-row source-backed matrix, complete implementation/tests where authorized, verify icon API claims, and recursively continue every READY Stage 6.2–6.6 code-level gap without waiting for another owner prompt.
+- Stage 6.7 and Stage 7 remain explicitly prohibited. No PR/merge, package/dependency change, user data, `data.json`, Obsidian settings or excluded work is authorized.
+- Wave 8 task publication commit: `044bcb767deedf29003c839ff9c7baef5535a0f0`.
+- CURRENT_CONTEXT append commit: `9c5254c71093c1cb53c82791dd54882d8e0c3fcd`.
+- Documentation publication only; Grok execution and G-07 completion are NOT VERIFIED.
+
