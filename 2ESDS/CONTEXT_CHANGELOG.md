@@ -473,3 +473,12 @@ The final GitHub compare after the spike README evidence note and final document
 - Task publication commit: `cf3e9d49dc692b65f36a48de00dc3a21dd3b2f9c`.
 - Stage 6.7 and Stage 7 remain explicitly excluded. Runtime/device QA and performance must not be marked verified/measured without actual evidence.
 - No plugin source, development branch, PR, build/test, user file, `data.json` or Obsidian setting was changed by this documentation publication. Grok execution of Wave 4 is NOT YET VERIFIED.
+
+## 2026-12-04 — Stage 6.2–6.6 continuation (handler coverage)
+
+**Scope:** `feature/stage-6-2-to-6-6` @ `40dd6502a9a827cca4c7cf606e8d07c8aa18c7c4`.
+
+- Registered handlers for all Stage 6 (minStage≤6) Action IDs; dirty-draft stay default; selection invert.
+- CI #142 SUCCESS; 116 unit tests.
+- Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_2_TO_6_6_CONTINUATION_REPORT.md`.
+- Stage 6.7 not started; runtime QA NOT VERIFIED.
