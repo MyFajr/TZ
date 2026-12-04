@@ -19,7 +19,7 @@
 - **Stage 5:** владелец принял пакет **ACCEPT WITH CONDITIONS** (3 декабря 2026). Условия и решения внесены в четыре канонических Stage 5 документа на `main`; см. раздел 9.19 и CONTEXT_CHANGELOG.
 - **G-11:** принято G11-C — раздельные surface-specific capabilities, полный исходный Background plan, отдельные Render Plans и диагностика исключённых слоёв.
 - **Device QA:** отложен на финальный QA, NOT VERIFIED; это не блокирует независимую разработку и не может объявляться PASS без фактических проверок.
-- **Stage 6:** G-04 OWNER ACCEPTED WITH CONDITIONS. **Stage 6.1 OWNER ACCEPTED** (2026-12-04, no conditions stated). Implementation tip `feature/stage-6-ui-foundation` (see decision packet). Runtime/device QA still NOT VERIFIED. Wave 2 preparation published: `STAGE_6/WAVE_2/02_STAGE_6_1_OWNER_DECISION_PACKET.md`, `STAGE_6/WAVE_2/03_MASTER_6_2_TO_6_6_EXECUTION_PACKAGE.md`, `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_WAVE2_PREPARATION_REPORT.md`. **Stage 6.2–6.6 implementation not authorized yet.** Stage 6.7/7 not started. ADR-002 PROPOSED.
+- **Stage 6:** G-04 OWNER ACCEPTED WITH CONDITIONS. **Stage 6.1 OWNER ACCEPTED** (2026-12-04, no conditions stated). Owner explicitly authorized the autonomous **Stage 6.2–6.6 batch** on 2026-12-04; execution task: `STAGE_6/WAVE_2/04_OWNER_AUTHORIZATION_AND_RECURSIVE_6_2_TO_6_6_EXECUTION.md`. Grok is authorized to create isolated branch `feature/stage-6-2-to-6-6` from the verified 6.1 tip and execute substages in dependency order with recursive continuation. Runtime/device QA remains NOT VERIFIED. Stage 6.7 and Stage 7 remain NOT started and separately gated. ADR-002 PROPOSED.
 - **Автосохранение контекста:** документальный Этап 0. MCP-сервис и полноценный оркестратор ещё не реализованы.
 
 **Правило актуальности:** разделы 9.6–9.18 и датированные append-only дополнения — исторические снимки на дату создания. Для текущего состояния использовать последнюю запись 9.24 и свежие GitHub readback; раздел 9.24 supersedes 9.23 там, где они расходятся. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
@@ -854,3 +854,17 @@ No further work beyond this authorized scope is to be started until the owner re
 - No plugin source, development branch, PR, merge, build/test, user file, `data.json` or Obsidian setting was changed. Grok execution of the new task is NOT VERIFIED.
 
 **Next action:** send Grok the published handoff. Review its GitHub readiness report and decision packet; then the owner can explicitly accept 6.1 (with conditions if appropriate) and authorize the 6.2–6.6 batch.
+
+
+## 9.30. Owner authorization for autonomous Stage 6.2–6.6 batch — 4 December 2026
+
+- Owner explicitly accepted Stage 6.1 and authorized implementation of 6.2–6.6 as one autonomous batch.
+- Published [04_OWNER_AUTHORIZATION_AND_RECURSIVE_6_2_TO_6_6_EXECUTION.md](STAGE_6/WAVE_2/04_OWNER_AUTHORIZATION_AND_RECURSIVE_6_2_TO_6_6_EXECUTION.md). This is the explicit batch authorization that was missing from the Wave 2 preparation report.
+- Grok is authorized to create isolated branch `feature/stage-6-2-to-6-6` from the verified Stage 6.1 implementation tip `dd78a96a1215ed8312b1cf9fba86cca7f39b6d41` (must re-verify before branching), then implement 6.2→6.6 in dependency order.
+- Recursive continuation is mandatory: after each meaningful result, update evidence, re-evaluate dependencies, continue every READY authorized task without waiting for another owner message, fix in-scope defects and repeat. Blocked work does not stop independent READY work.
+- Separate evidence for each substage and one consolidated execution report are required. Grok must publish/read back reports and update/read back CURRENT_CONTEXT and CONTEXT_CHANGELOG; chat response is links + full SHA only.
+- Stage 6.7 remains excluded and requires separate owner authorization. Stage 7, durable persistence, PR/merge, user data, `data.json`, Obsidian settings and all standing owner constraints remain excluded.
+- Task publication commit: `44c3d9fd7c511158abdd5feb6353b99d6b9a2861`; changelog update commit: `1db309f7f2c2fcf48ca2b9478eecd3c50862fe2e`.
+- Documentation publication only. Grok implementation has not yet been verified.
+
+**Next action:** send Grok the published authorization task. Review its GitHub per-substage reports and final consolidated report when returned.
