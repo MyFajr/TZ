@@ -647,3 +647,12 @@ The final GitHub compare after the spike README evidence note and final document
 - CURRENT_CONTEXT update was published in commit `b5ec6ba16ed7cca18e1a914431a502085f4e374d` (blob `ccb79a1f3bd9f67f52c99adbce7039fb5a3b2f11`) and read back successfully; this changelog entry was also read back after publication.
 - No plugin source, development branch, PR, build/test or user data was changed by this documentation publication. Grok execution of Wave 13 is NOT YET VERIFIED.
 
+
+## 2026-12-04 — Stage 6.7 integration QA (Wave 13)
+
+**Scope:** branch `feature/stage-6-7-integration-qa` @ `4e469b8a8dd11bfbf85044342e7d8cb5f8362fa1`.
+
+- Owner authorized 6.7 (“6.7 начинай”). Integration/lifecycle/invariant tests added; CI #153 SUCCESS; 143 tests.
+- Desktop/Android runtime NOT VERIFIED; performance NOT MEASURED.
+- Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_7_INTEGRATION_QA_ACCEPTANCE_REPORT.md`.
+- OWNER ACCEPTANCE: PENDING. Stage 7 not started.
