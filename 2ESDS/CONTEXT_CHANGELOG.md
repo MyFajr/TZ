@@ -857,3 +857,10 @@ The final GitHub compare after the spike README evidence note and final document
 - Reported remaining work: secure ZIP package import/export NOT STARTED; category merge/reorder PARTIAL; Stage 7.1–7.7 not complete; OWNER ACCEPTANCE PENDING.
 - Published `STAGE_7/05_STAGE_7_CONTINUE_FROM_CI160_AND_CLOSE_REMAINING_READY_QUEUE.md`, requiring recursive execution of all useful, logical, feasible, already-authorized READY work without waiting for another owner prompt. It prioritizes ZIP §21, category merge/reorder, favorites/recents, backup/restore, migrations and re-audit of persistence/catalog integration.
 - Updated CURRENT_CONTEXT.md. Documentation-only; no plugin source, implementation branch, PR, build/test, live user data, real `data.json`, vault, notes or Obsidian settings changed by this assistant. Grok execution of task 05 not yet verified; Stage 7 owner acceptance remains PENDING.
+
+## 2026-12-04 — Stage 7 package format and category merge
+
+**Scope:** `feature/stage-7-persistence` @ `257a422c17400762d4df90a488017ed905b69b1a`.
+
+- Logical ESDS package with integrity; category merge preview; ZIP explicitly blocked without approved dependency.
+- CI #161 SUCCESS; 165 tests. OWNER ACCEPTANCE: PENDING.
