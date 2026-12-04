@@ -1000,3 +1000,16 @@ No further work beyond this authorized scope is to be started until the owner re
 - Documentation publication only at this checkpoint. Grok execution of Wave 16 is NOT YET VERIFIED.
 
 **Next action:** send the Wave 16 task to Grok; review its GitHub-only report and readback. Owner-run Desktop/Android/accessibility/performance results remain necessary for full product acceptance.
+
+
+## 9.39. Wave 16 reviewed; Wave 17 owner-evidence recursive closeout authorized — 4 December 2026
+
+- Reviewed Wave 16 report supplied with documentation commit `3686515cf918c7c4f95f258739a13b03afabf6b3`; report readback blob `f227c050fce065bd91dc7bfb7eb6db43ade67bf6`. Verified the commit metadata and read back the report, CURRENT_CONTEXT and owner QA README.
+- Wave 16 reports code branch `feature/stage-6-7-integration-qa` HEAD `48550143d09699f2059ad5811e64d21862952cc6`, CI #154 SUCCESS and 145 tests. The report states no code changes; owner Desktop/Android/accessibility/performance evidence remains outstanding; Stage 6.7 and overall Stage 6 owner acceptance remain PENDING.
+- Owner QA pack exists and was refined in Wave 16. Its checklists are instructions/templates, not evidence that device or host checks have been executed.
+- Published [Wave 17 — Stage 6.7 owner-evidence intake, recursive defect resolution and closeout](STAGE_6/WAVE_17/01_STAGE_6_7_OWNER_EVIDENCE_RECURSIVE_CLOSEOUT.md), task publication commit `1c104a29253bcef46d5d38da42997eaf1cc77df3`.
+- Wave 17 requires a fresh source-first audit, search and validation of newly available owner evidence, immediate action on every newly READY authorized task, regression verification after fixes, and a mandatory recursive loop after every meaningful result. Continue until no useful, logical, feasible and authorized work remains; do not invent tasks or claim background execution after the run ends.
+- Stage 6.1 and 6.2–6.6 remain OWNER ACCEPTED. Stage 6.7 and overall Stage 6 remain PENDING explicit owner acceptance. Stage 7 remains NOT AUTHORIZED / NOT STARTED. All existing restrictions on PR/merge, persistence, user files, `data.json`, Obsidian settings and approved semantic/architecture invariants remain unchanged.
+- This checkpoint is documentation-only. No plugin source, development branch, PR, build/test, user file, `data.json` or Obsidian setting was changed by this publication. Grok execution of Wave 17 is NOT YET VERIFIED.
+
+**Next action:** send Grok the published Wave 17 task. Review its GitHub-only report and readback; provide the completed owner QA evidence when available.
