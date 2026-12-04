@@ -905,3 +905,10 @@ The final GitHub compare after the spike README evidence note and final document
 - Published `STAGE_7/08_STAGE_7_CONTINUE_FROM_CI163_RECURSIVE_CLOSEOUT.md`, commit `e83f7de9a09884b14aab011de21eeba83c5252f0`. Requires recursive execution of all useful, logical, feasible, already-authorized READY work without waiting for another owner message, exact evidence, cumulative report/context/changelog updates and GitHub-links-only chat responses.
 - Preserves owner restrictions: no live user data/real `data.json`/vault/notes/settings operations; no PR/merge/release/default-branch code changes; no Stage 8; no Semantic ID/group changes; Palette/Background separation; no Light/Dark, table backgrounds, decorative Callouts, `:::` syntax or production parser/CM6 work before ADR-002 acceptance.
 - Documentation-only publication. No plugin source, implementation branch, PR, build/test, live user data, real `data.json`, vault, notes or Obsidian settings changed by this assistant. Grok execution of task 08 is NOT YET VERIFIED; Stage 7 owner acceptance remains PENDING.
+
+## 2026-12-04 — Stage 7 move/export/activity-log
+
+**Scope:** `feature/stage-7-persistence` @ `7bed329e65df1d93867e4daab91491cb15b298d8`.
+
+- moveToCategory; activity log; library export package action; CI #165; 172 tests.
+- OWNER ACCEPTANCE: PENDING.

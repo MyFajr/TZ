@@ -2,18 +2,19 @@
 
 **Date:** 2026-12-04  
 **Branch:** `feature/stage-7-persistence`  
-**HEAD:** `3ab4ae3303da84fa4ebeb28127b1742c632eff79`  
-**CI #163:** SUCCESS — https://github.com/MyFajr/2esds/actions/runs/47372022968  
-**Tests:** 170 PASS  
+**HEAD:** `7bed329e65df1d93867e4daab91491cb15b298d8`  
+**CI #165:** SUCCESS — https://github.com/MyFajr/2esds/actions/runs/47392116529  
+**Tests:** 172 PASS  
 **OWNER ACCEPTANCE: PENDING**
 
-## 1. Closed from CI #162 READY work
+## 1. Closed from CI #163 READY work
 
 | Item | Status |
 |---|---|
-| Category delete + disposition (block / uncategorized) | VERIFIED unit |
-| `importLibraryPackage` | VERIFIED unit/integration |
-| Stage 7 library integration path | VERIFIED integration |
+| `moveToCategory` same-kind + revision | VERIFIED unit |
+| Activity log (bounded diagnostics) | VERIFIED unit + plugin wire |
+| `action.library.export` package summary | VERIFIED code |
+| Activity log open/clear actions | VERIFIED code |
 | Binary ZIP | **BLOCKED** (owner policy) |
 
 ## 2. Sub-stage matrix
@@ -22,23 +23,23 @@
 |---|---|
 | 7.1 | PARTIAL→improved |
 | 7.2 | VERIFIED unit |
-| 7.3 | PARTIAL→improved (CRUD/merge/reorder/delete) |
+| 7.3 | PARTIAL→improved (move/delete/merge/reorder) |
 | 7.4 | PARTIAL→improved |
-| 7.5 | PARTIAL (logical package; ZIP blocked) |
-| 7.6 | PARTIAL→improved (backup/restore + package import) |
-| 7.7 | PARTIAL |
+| 7.5 | PARTIAL (logical export; ZIP blocked) |
+| 7.6 | PARTIAL→improved |
+| 7.7 | PARTIAL→improved (activity log) |
 
 ## 3. Commit chain
 
-… → `24502e3` → `3ab4ae3`
+… → `3ab4ae3` → `08ea5f0` → `7bed329`
 
 ## 4. Remaining
 
 | Item | Status |
 |---|---|
-| ZIP binary container | BLOCKED — owner package policy |
+| Binary ZIP / approved dependency | BLOCKED |
 | Host Desktop/Android | Stage 8 residual |
-| Optional full UI for every category/package action | PARTIAL |
+| Optional full UI for every Stage 7 action surface | PARTIAL |
 
 ## 5. Residuals
 

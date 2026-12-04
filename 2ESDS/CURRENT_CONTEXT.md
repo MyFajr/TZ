@@ -360,7 +360,7 @@ PR #10 и #14 не слиты. Ничего не сливать без отде�
 
 Специфика этапов сохраняется:
 - **Stage 6:** OWNER ACCEPTED (2026-12-04). Host Desktop/Android QA remain NOT VERIFIED; performance NOT MEASURED (Stage 8 residual).
-- **Stage 7:** IN PROGRESS on `feature/stage-7-persistence` HEAD `3ab4ae3303da84fa4ebeb28127b1742c632eff79`; CI #163 SUCCESS; 170 tests. Category delete disposition + package import + integration. ZIP blocked. Report: `STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md`. **OWNER ACCEPTANCE: PENDING.**
+- **Stage 7:** IN PROGRESS on `feature/stage-7-persistence` HEAD `7bed329e65df1d93867e4daab91491cb15b298d8`; CI #165 SUCCESS; 172 tests. moveToCategory + activity log + export package. ZIP blocked. Report: `STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md`. **OWNER ACCEPTANCE: PENDING.**
 
 Для Stage 6 и Stage 7 требуется отдельный подробный план, полный набор артефактов и аудит, адаптированные к их технической природе; нельзя механически копировать UX-аудит Stage 5. Приёмка каждого этапа должна опираться на собственные проверяемые критерии, тесты и доказательства.
 
@@ -629,7 +629,7 @@ PR #10 и #14 не слиты. Ничего не сливать без отде�
 - **Stage 4:** владелец принял этап; PR #14 OPEN / DRAFT, не слит; HEAD `ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec`; CI #107 SUCCESS. Stage 2 sync подтверждён merge `ca156a79a0dc54c341814a851a4b5641eb9d5b93`. Runtime QA NOT VERIFIED; performance NOT MEASURED.
 - **Stage 5:** OWNER ACCEPTED WITH CONDITIONS. Решения WP-A…WP-D и G11-C внесены в канонические документы на `main`; подробности и SHA — раздел 9.19 и `CONTEXT_CHANGELOG.md`.
 - **Stage 6:** OWNER ACCEPTED (2026-12-04). Host Desktop/Android QA remain NOT VERIFIED; performance NOT MEASURED (Stage 8 residual).
-- **Stage 7:** IN PROGRESS on `feature/stage-7-persistence` HEAD `3ab4ae3303da84fa4ebeb28127b1742c632eff79`; CI #163 SUCCESS; 170 tests. Category delete disposition + package import + integration. ZIP blocked. Report: `STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md`. **OWNER ACCEPTANCE: PENDING.**
+- **Stage 7:** IN PROGRESS on `feature/stage-7-persistence` HEAD `7bed329e65df1d93867e4daab91491cb15b298d8`; CI #165 SUCCESS; 172 tests. moveToCategory + activity log + export package. ZIP blocked. Report: `STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md`. **OWNER ACCEPTANCE: PENDING.**
 - **ADR-002:** PROPOSED. Не создавать production parser, новый синтаксис или полноценные CM6 semantic decorations до принятия ADR.
 - **Device QA:** Desktop/Android, accessibility, rendering and performance — финальный QA, NOT VERIFIED / NOT MEASURED. Не блокирует независимые работы; не заявлять PASS без доказательств.
 - **Рабочий принцип:** не останавливать независимые задачи из-за косметических/некритичных замечаний. Собирать такие замечания для одного интеграционного прохода. Реальные дефекты безопасности, целостности данных, Semantic/Action IDs, разделения Palette/Background, API-контрактов и совместимости блокируют только затронутую работу.
