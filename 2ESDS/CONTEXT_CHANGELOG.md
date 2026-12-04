@@ -781,3 +781,13 @@ The final GitHub compare after the spike README evidence note and final document
 - Task covers Stage 7.1–7.7 and requires recursive READY-queue execution, source-first audit, safe storage/import/export/backup/migrations, evidence ledger, GitHub report, context/changelog readback, and links-only Grok chat response.
 - Existing safety and architecture restrictions remain. No plugin source, code branch, PR, build/test, live user data, `data.json`, or Obsidian settings changed by this documentation publication.
 - Stage 7 is authorized but not started; Grok execution not yet verified.
+
+## 2026-12-04 — Stage 7 foundation implementation start
+
+**Scope:** `feature/stage-7-persistence` @ `e30d50f0f9665d2c1793d60a6e948eb0796a397c`.
+
+- Owner authorized Stage 7 after Stage 6 acceptance.
+- MemoryLibraryRepository: CRUD, revision conflicts, trash, favorites/recents, snapshot import/export.
+- CI #156 SUCCESS; 151 tests.
+- Report: `STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md`.
+- Vault adapter, migrations, full UI binding still open. OWNER ACCEPTANCE: PENDING.

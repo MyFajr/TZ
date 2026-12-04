@@ -19,7 +19,7 @@
 - **Stage 5:** владелец принял пакет **ACCEPT WITH CONDITIONS** (3 декабря 2026). Условия и решения внесены в четыре канонических Stage 5 документа на `main`; см. раздел 9.19 и CONTEXT_CHANGELOG.
 - **G-11:** принято G11-C — раздельные surface-specific capabilities, полный исходный Background plan, отдельные Render Plans и диагностика исключённых слоёв.
 - **Device QA:** отложен на финальный QA, NOT VERIFIED; это не блокирует независимую разработку и не может объявляться PASS без фактических проверок.
-- **Stage 6:** 6.1 and **6.2–6.6 OWNER ACCEPTED**. Stage 6.7 code HEAD `48550143d09699f2059ad5811e64d21862952cc6` (CI #154, 145 tests). Final handoff report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_7_FINAL_OWNER_EVIDENCE_RECURSIVE_CLOSEOUT_REPORT.md`. No filled owner host evidence yet. **OWNER ACCEPTANCE: PENDING.** Stage 7 not started. ADR-002 PROPOSED.
+- **Stage 6:** OWNER ACCEPTED (2026-12-04). Host Desktop/Android QA remain NOT VERIFIED; performance NOT MEASURED (Stage 8 residual).
 - **Stage 6.2–6.6 recursive gap-closure continuation:** owner supplied functional-depth report in TZ commit `bf8fac047c6ee7e277b712218c131fd06604014f`; report readback confirms implementation branch `feature/stage-6-2-to-6-6` HEAD `4b91762ae8823f7dc13772834b78633a96403405`, CI #143 SUCCESS (reported local check: 118 tests). Remaining gaps: host runtime NOT VERIFIED; catalog virtualization NOT VERIFIED/performance NOT MEASURED; several action experiences remain session-scaffold; G-07 OPEN; full accepted editor schema traceability PARTIAL; Stage 6.6 PARTIAL. Published [01_STAGE_6_2_TO_6_6_RECURSIVE_GAP_CLOSURE.md](STAGE_6/WAVE_6/01_STAGE_6_2_TO_6_6_RECURSIVE_GAP_CLOSURE.md), authorizing recursive completion of feasible, unambiguous, in-scope 6.2–6.6 work without waiting for another owner prompt. It preserves all existing exclusions; Stage 6.7 and Stage 7 remain prohibited. Task commit: `041a4182013f98de2b1763c6ab97cbc2d518ba6b`. Grok execution of Wave 6 is NOT YET VERIFIED.
 - **Автосохранение контекста:** документальный Этап 0. MCP-сервис и полноценный оркестратор ещё не реализованы.
 
@@ -359,8 +359,8 @@ PR #10 и #14 не слиты. Ничего не сливать без отде�
 9. Подготовить полный комплект для owner review с результатами проверок и точными ограничениями того, что реально проверено.
 
 Специфика этапов сохраняется:
-- **Stage 6:** UI и функциональные сценарии — реализация навигации, библиотеки, карточек, команд, выбора, предпросмотра, редакторов, поиска, фильтров, сортировки и массовых действий через согласованные прикладные контракты.
-- **Stage 7:** данные, библиотека и обмен — постоянное хранение, CRUD, категории, импорт/экспорт, разрешение конфликтов, backup/restore и миграции.
+- **Stage 6:** OWNER ACCEPTED (2026-12-04). Host Desktop/Android QA remain NOT VERIFIED; performance NOT MEASURED (Stage 8 residual).
+- **Stage 7:** AUTHORIZED and IN PROGRESS on `feature/stage-7-persistence` HEAD `e30d50f0f9665d2c1793d60a6e948eb0796a397c`; CI #156 SUCCESS; 151 tests. Report: `STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md`. Foundation repository only; vault adapter/migrations incomplete. **OWNER ACCEPTANCE: PENDING.**
 
 Для Stage 6 и Stage 7 требуется отдельный подробный план, полный набор артефактов и аудит, адаптированные к их технической природе; нельзя механически копировать UX-аудит Stage 5. Приёмка каждого этапа должна опираться на собственные проверяемые критерии, тесты и доказательства.
 
@@ -628,8 +628,8 @@ PR #10 и #14 не слиты. Ничего не сливать без отде�
 - **Stage 2:** PR #10 OPEN, не слит; HEAD `b3692a2f1bc6355f914b684a9bf21c7f53d4dba7`; CI #97 SUCCESS.
 - **Stage 4:** владелец принял этап; PR #14 OPEN / DRAFT, не слит; HEAD `ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec`; CI #107 SUCCESS. Stage 2 sync подтверждён merge `ca156a79a0dc54c341814a851a4b5641eb9d5b93`. Runtime QA NOT VERIFIED; performance NOT MEASURED.
 - **Stage 5:** OWNER ACCEPTED WITH CONDITIONS. Решения WP-A…WP-D и G11-C внесены в канонические документы на `main`; подробности и SHA — раздел 9.19 и `CONTEXT_CHANGELOG.md`.
-- **Stage 6:** проектирование/исследование разрешено владельцем в текущем чате и оформлено в `STAGE_6/README.md`; план ожидает review. Реализация кода отдельно не разрешена. Не трактовать разрешение на документальную проработку как разрешение менять исходники.
-- **Stage 7:** NOT STARTED; физическое хранилище требует отдельного Stage 7 ADR/спайка после выполнения зависимостей.
+- **Stage 6:** OWNER ACCEPTED (2026-12-04). Host Desktop/Android QA remain NOT VERIFIED; performance NOT MEASURED (Stage 8 residual).
+- **Stage 7:** AUTHORIZED and IN PROGRESS on `feature/stage-7-persistence` HEAD `e30d50f0f9665d2c1793d60a6e948eb0796a397c`; CI #156 SUCCESS; 151 tests. Report: `STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md`. Foundation repository only; vault adapter/migrations incomplete. **OWNER ACCEPTANCE: PENDING.**
 - **ADR-002:** PROPOSED. Не создавать production parser, новый синтаксис или полноценные CM6 semantic decorations до принятия ADR.
 - **Device QA:** Desktop/Android, accessibility, rendering and performance — финальный QA, NOT VERIFIED / NOT MEASURED. Не блокирует независимые работы; не заявлять PASS без доказательств.
 - **Рабочий принцип:** не останавливать независимые задачи из-за косметических/некритичных замечаний. Собирать такие замечания для одного интеграционного прохода. Реальные дефекты безопасности, целостности данных, Semantic/Action IDs, разделения Palette/Background, API-контрактов и совместимости блокируют только затронутую работу.
