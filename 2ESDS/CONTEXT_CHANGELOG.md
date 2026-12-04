@@ -493,3 +493,12 @@ The final GitHub compare after the spike README evidence note and final document
 - Task publication commit: `3902ca4cd3d5cc24f17b48ce3cea462c59685863`.
 - Stage 6.7 and Stage 7 remain explicitly excluded. No production persistence, user data/settings changes, parser work before ADR-002, or unapproved dependency/configuration changes are authorized.
 - No plugin source code, development branch, PR, build or test was changed by this documentation publication. Grok execution of Wave 5 is NOT YET VERIFIED.
+
+## 2026-12-04 — Stage 6.2–6.6 functional depth wave
+
+**Scope:** `feature/stage-6-2-to-6-6` @ `4b91762ae8823f7dc13772834b78633a96403405`.
+
+- Favorites/recents catalog filters; nav sort/density/layout/metadata; editor notes/field errors.
+- CI #143 SUCCESS; 118 unit tests.
+- Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_2_TO_6_6_FUNCTIONAL_DEPTH_REPORT.md`.
+- Stage 6.7 not started; runtime QA NOT VERIFIED.
