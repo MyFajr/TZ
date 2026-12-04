@@ -934,3 +934,15 @@ No further work beyond this authorized scope is to be started until the owner re
 - Stage 6.7 and Stage 7 remain prohibited. No PR/merge, dependencies, durable persistence, parser before ADR-002, user data, `data.json` or Obsidian settings are authorized. Runtime/device QA and performance cannot be claimed without actual evidence.
 - Wave 10 task publication commit: `10c06ca37e16f981b0d87aec6478c7cd50e0004d`.
 - Documentation publication only; Grok execution is NOT YET VERIFIED.
+
+
+## 2026-12-04 — Wave 10 reviewed; Wave 11 authorized; Stage 6.7 remains gated
+
+- Reviewed Wave 10 report supplied with TZ documentation commit `4dbeaec58ae7f2b07aab8ccbf80815785ee7dc4a`; report readback blob SHA `830cd39d62bbb59c61f3d8e2c4b516790d514e2d`.
+- Wave 10 reports implementation branch `feature/stage-6-2-to-6-6`, final code HEAD `01156bc90166eeefe1c710a2d06850a39778bb61`, CI #149 SUCCESS and 127 tests.
+- Report indicates 6.5 editor session contracts improved substantially; 6.2, 6.3 and 6.6 remain PARTIAL. Runtime/device QA NOT VERIFIED; performance NOT MEASURED; preview isolation has remaining host-dependent depth. Owner acceptance is not assumed.
+- Re-read canonical `06_7_INTEGRATION_QA_ACCEPTANCE.md` and governance. Stage 6.7 is the cross-feature integration, contract/integration/lifecycle/accessibility/performance QA and final acceptance evidence phase; it requires a separate owner decision and is NOT AUTHORIZED.
+- Published [01_STAGE_6_2_TO_6_6_REMAINING_RUNTIME_INDEPENDENT_GAPS_AND_READINESS.md](STAGE_6/WAVE_11/01_STAGE_6_2_TO_6_6_REMAINING_RUNTIME_INDEPENDENT_GAPS_AND_READINESS.md). Wave 11 authorizes only remaining explicit Stage 6.2–6.6 code-level work plus a 6.7 readiness matrix; it explicitly forbids starting/executing 6.7 and Stage 7.
+- Mandatory recursive READY loop continues within the current Grok execution session; no waiting for another owner prompt where work is already specified, feasible and authorized.
+- Wave 11 task publication commit: `727065ebf91f79c698b0815f5c163383e490da16`.
+- Documentation publication only; Grok execution is NOT YET VERIFIED.
