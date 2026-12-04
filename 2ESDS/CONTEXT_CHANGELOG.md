@@ -889,3 +889,10 @@ The final GitHub compare after the spike README evidence note and final document
 - Published `STAGE_7/07_STAGE_7_CONTINUE_FROM_CI162_RECURSIVE_REMAINING_REQUIREMENTS.md`, commit `13bdc8e5b505b73db74f7f35fdb66b9ef401c514`. Requires recursive execution of all useful, logical, feasible, already-authorized READY work without waiting for another owner message, exact evidence, cumulative report/context/changelog updates and GitHub-links-only chat responses.
 - Preserves owner restrictions: no live user data/real `data.json`/vault/notes/settings operations; no PR/merge/release/default-branch code changes; no Stage 8; no Semantic ID/group changes; Palette/Background separation; no Light/Dark, table backgrounds, decorative Callouts, `:::` syntax or production parser/CM6 work before ADR-002 acceptance.
 - Documentation-only publication. No plugin source, implementation branch, PR, build/test, live user data, real `data.json`, vault, notes or Obsidian settings changed by this assistant. Grok execution of task 07 is NOT YET VERIFIED; Stage 7 owner acceptance remains PENDING.
+
+## 2026-12-04 — Stage 7 category delete and package import
+
+**Scope:** `feature/stage-7-persistence` @ `3ab4ae3303da84fa4ebeb28127b1742c632eff79`.
+
+- Category delete disposition; package import; Stage 7 integration tests; CI #163; 170 tests.
+- OWNER ACCEPTANCE: PENDING.
