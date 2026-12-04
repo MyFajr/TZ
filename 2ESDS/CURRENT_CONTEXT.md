@@ -12,18 +12,18 @@
 
 2ESDS — Obsidian-плагин English Study Design Studio.
 
-**Актуальное состояние на 3 декабря 2026:**
+**Актуальное состояние на 4 декабря 2026:**
 - **Stage 2:** PR #10 открыт, не слит; текущий HEAD и CI подтверждены ниже.
 - **Stage 4:** владелец принял этап; автоматический CI успешен, но Desktop/Android runtime QA остаётся NOT VERIFIED, performance — NOT MEASURED. Live Preview runtime не объявляется готовым только на основании scaffold/CI.
 - **Stage 2 → Stage 4:** синхронизация подтверждена merge-коммитом `ca156a79a0dc54c341814a851a4b5641eb9d5b93`; сравнение веток показывает Stage 4 ahead 38 / behind 0 относительно Stage 2.
 - **Stage 5:** владелец принял пакет **ACCEPT WITH CONDITIONS** (3 декабря 2026). Условия и решения внесены в четыре канонических Stage 5 документа на `main`; см. раздел 9.19 и CONTEXT_CHANGELOG.
 - **G-11:** принято G11-C — раздельные surface-specific capabilities, полный исходный Background plan, отдельные Render Plans и диагностика исключённых слоёв.
 - **Device QA:** отложен на финальный QA, NOT VERIFIED; это не блокирует независимую разработку и не может объявляться PASS без фактических проверок.
-- **Stage 6:** 6.1 OWNER ACCEPTED. 6.2–6.6 on `feature/stage-6-2-to-6-6` HEAD `cff2b379006f8225149648a1cffb27c2339eadf2` (Wave 12 selection/bulk); CI #151 SUCCESS. Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_2_TO_6_6_WAVE_12_SELECTION_BULK_AND_CLOSEOUT_REPORT.md`. Runtime NOT VERIFIED; performance NOT MEASURED. **Stage 6.7 NOT STARTED / NOT AUTHORIZED.** Stage 7 not started.
+- **Stage 6:** 6.1 OWNER ACCEPTED. 6.2–6.6 baseline on `feature/stage-6-2-to-6-6` HEAD `cff2b379006f8225149648a1cffb27c2339eadf2`; CI #151 SUCCESS (Wave 12). Wave 12 report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_2_TO_6_6_WAVE_12_SELECTION_BULK_AND_CLOSEOUT_REPORT.md`. On 4 Dec 2026 owner explicitly authorized Stage 6.7 Integration, QA & Acceptance; Wave 13 task published at `STAGE_6/WAVE_13/01_STAGE_6_7_INTEGRATION_QA_ACCEPTANCE_AND_RECURSIVE_CLOSEOUT.md` (TZ commit `f370e4a2d1737f3cf418380e4b31adb2bdec09ee`). Stage 6.7 execution NOT YET VERIFIED; Desktop/Android runtime NOT VERIFIED; performance NOT MEASURED; true virtualization NOT VERIFIED. Stage 7 remains NOT STARTED and is gated until Stage 6 is formally accepted/closed by owner.
 - **Stage 6.2–6.6 recursive gap-closure continuation:** owner supplied functional-depth report in TZ commit `bf8fac047c6ee7e277b712218c131fd06604014f`; report readback confirms implementation branch `feature/stage-6-2-to-6-6` HEAD `4b91762ae8823f7dc13772834b78633a96403405`, CI #143 SUCCESS (reported local check: 118 tests). Remaining gaps: host runtime NOT VERIFIED; catalog virtualization NOT VERIFIED/performance NOT MEASURED; several action experiences remain session-scaffold; G-07 OPEN; full accepted editor schema traceability PARTIAL; Stage 6.6 PARTIAL. Published [01_STAGE_6_2_TO_6_6_RECURSIVE_GAP_CLOSURE.md](STAGE_6/WAVE_6/01_STAGE_6_2_TO_6_6_RECURSIVE_GAP_CLOSURE.md), authorizing recursive completion of feasible, unambiguous, in-scope 6.2–6.6 work without waiting for another owner prompt. It preserves all existing exclusions; Stage 6.7 and Stage 7 remain prohibited. Task commit: `041a4182013f98de2b1763c6ab97cbc2d518ba6b`. Grok execution of Wave 6 is NOT YET VERIFIED.
 - **Автосохранение контекста:** документальный Этап 0. MCP-сервис и полноценный оркестратор ещё не реализованы.
 
-**Правило актуальности:** разделы 9.6–9.18 и датированные append-only дополнения — исторические снимки на дату создания. Для текущего состояния использовать последнюю запись 9.24 и свежие GitHub readback; раздел 9.24 supersedes 9.23 там, где они расходятся. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
+**Правило актуальности:** разделы 9.6–9.18 и датированные append-only дополнения — исторические снимки на дату создания. Для текущего состояния использовать последнюю запись 9.35 и свежие GitHub readback; раздел 9.35 supersedes earlier Stage 6.7/Stage 7 gate statements where they conflict. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
 
 ## 2. Репозитории
 
@@ -948,3 +948,16 @@ No further work beyond this authorized scope is to be started until the owner re
 - Documentation publication only; Grok execution is NOT YET VERIFIED.
 
 - **Wave 12 authorization (4 Dec 2026):** published `STAGE_6/WAVE_12/01_STAGE_6_2_TO_6_6_SELECTION_BULK_LAZY_RENDERING_AND_RECURSIVE_CLOSEOUT.md` in TZ commit `28d95ad8dc193fc7465855a0dcc492690321ea48`. Baseline verified: branch `feature/stage-6-2-to-6-6` @ `dcf5f98f398860efa7cc9df11858606298d6effe`, CI #150 SUCCESS on exact HEAD. Scope: complete remaining explicit 6.2–6.6 selection/bulk and lazy-rendering code gaps; mandatory recursive READY execution after every meaningful result without waiting for another owner prompt. Stage 6.7 and Stage 7 remain prohibited. Grok execution of Wave 12 is NOT YET VERIFIED.
+
+## 9.35. Owner authorizes Stage 6.7 Integration, QA & Acceptance — 4 December 2026
+
+- Owner explicitly authorized starting Stage 6.7 (“6.7 начинай”) and clarified the sequence: Stage 7 is next only after the plugin's Stage 6 work is completed and Stage 6 is formally closed/accepted.
+- Reviewed the supplied Wave 12 report and verified its documentation commit `2c5def5414e8c4640ac6a045b2011c7776bf70a6` updates CURRENT_CONTEXT; report readback blob SHA `f67cf4ba4c9040806b31de00d3d3a4b3f54a3ff0`.
+- Independently verified `MyFajr/2esds:feature/stage-6-2-to-6-6` HEAD `cff2b379006f8225149648a1cffb27c2339eadf2` and CI #151 SUCCESS on that exact SHA. Wave 12 confirms only the lazy-window helper at unit level; true virtualization and runtime/performance evidence remain NOT VERIFIED / NOT MEASURED.
+- Re-read canonical `06_7_INTEGRATION_QA_ACCEPTANCE.md`, governance, AI execution protocol, 6.3 Catalogs and 6.6 Selection/Bulk specifications. Stage 6.7 requires contract/unit/integration/lifecycle/accessibility/performance checks, Desktop/Android runtime evidence, §36 traceability and an explicit owner acceptance decision.
+- Published [01_STAGE_6_7_INTEGRATION_QA_ACCEPTANCE_AND_RECURSIVE_CLOSEOUT.md](STAGE_6/WAVE_13/01_STAGE_6_7_INTEGRATION_QA_ACCEPTANCE_AND_RECURSIVE_CLOSEOUT.md). It authorizes Stage 6.7 implementation-side QA and in-scope defect fixes on an isolated branch, with a mandatory recursive READY loop after every meaningful result; it forbids Stage 7 work, durable writes, PR/merge and user-data/settings changes.
+- Stage 7 remains NOT STARTED. It may become the next stage only after Stage 6 owner acceptance/closure; persistent-write capability remains disabled until Stage 7's own acceptance.
+- Wave 13 task publication commit: `f370e4a2d1737f3cf418380e4b31adb2bdec09ee`.
+- Documentation publication only: no plugin source, development branch, PR, build, test, user file, `data.json` or Obsidian setting was changed. Grok execution of Wave 13 is NOT YET VERIFIED.
+
+**Next action:** send Grok the published Wave 13 task. Review its final GitHub report and independently verify code, CI, Desktop/Android, accessibility, virtualization and performance evidence before asking the owner to accept Stage 6.
