@@ -667,3 +667,12 @@ The final GitHub compare after the spike README evidence note and final document
 - Mandatory recursive READY loop: after every meaningful result, update evidence, rescan all requirements, immediately execute every newly READY feasible and authorized task without waiting for another owner prompt; continue independent tasks if one is blocked; stop only when no useful authorized READY task remains or remaining work genuinely requires unavailable host/access/owner action.
 - Stage 6.7 remains IN PROGRESS and requires explicit owner acceptance. Stage 7 remains NOT AUTHORIZED / NOT STARTED. Existing restrictions on PR/merge, default branch, durable writes, user files, `data.json`, Obsidian settings and all semantic/architecture invariants remain unchanged.
 - CURRENT_CONTEXT update commit: `2136911727e492ca52d198bbb56dfa2ae8e93b51` (blob `45fba3242c60436f91b981b2ca2d94a6de3732ca`). Grok execution of Wave 14 is NOT YET VERIFIED.
+
+## 2026-12-04 — Stage 6.7 recursive closeout (Wave 14)
+
+**Scope:** `feature/stage-6-7-integration-qa` @ `48550143d09699f2059ad5811e64d21862952cc6`.
+
+- Bulk report + stale-query integration evidence; icon metadata attr; CI #154; 145 tests.
+- Runtime/device QA still NOT VERIFIED; performance NOT MEASURED.
+- Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_7_RECURSIVE_CLOSEOUT_REPORT.md`.
+- OWNER ACCEPTANCE: PENDING. Stage 7 not started.
