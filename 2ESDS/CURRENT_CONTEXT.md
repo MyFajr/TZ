@@ -1448,3 +1448,50 @@ No further work beyond this authorized scope is to be started until the owner re
 **Exact matching CI:** [#268](https://github.com/MyFajr/2esds/actions/runs/47529690992)  
 **Implementation HEAD:** `932a120d2d62aaa9846d23bd0e78c2ee5e3ef09c`  
 **Next action:** replace the flat ZIP payload with per-object manifest/payload entries and shared-budget archive inspection. Stage 7 owner acceptance remains PENDING.
+
+
+## 9.65 — Per-object ZIP payloads and nested archive budget (2026-12-05)
+
+**Implementation branch:** `MyFajr/2esds:feature/stage-7-persistence`  
+**Latest implementation HEAD:** `fd72c8c4482118224b873aad2581b290c27a742a`  
+**Exact matching CI:** [CI #278 — SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47530324013). Typecheck, Lint, Format, 39 test files / 219 tests and Build passed.
+
+### Newly completed
+- Replaced the flat `library.json` ZIP payload with per-record files at `records/<kind>/<encoded-id>.json`.
+- Outer manifest now includes each record's kind, stable ID, schema version, byte size and SHA-256; `recents.json` has independent size/hash metadata.
+- Decoder validates individual record payloads and returns diagnostics for invalid/missing/hash-mismatched records; valid records can still be prepared.
+- Added nested ESDS ZIP entries and `openNestedLibraryZip`; shared budget tracks nested entry count and uncompressed bytes.
+- Enforced 50 MiB per archive, 150 MiB aggregate uncompressed bytes, 10,000 aggregate entries and maximum depth 3.
+- Added CRC32, local/central header agreement, overlap checks, path traversal and symlink/special-file protection.
+- CI #278 passed with 219 tests.
+
+### Remaining limitations
+- Archive processing still materializes bytes in memory; streaming/chunked processing is not implemented.
+- Nested open currently decodes nested ESDS packages only; generic ZIP-tree navigation and arbitrary nested entry selection are not implemented.
+- UI still lacks archive entry selection, category destination mapping, nested navigation and export selection.
+- Import still uses a whole-package repository transaction; best-effort per-object transactions and per-object rollback/reporting are not implemented.
+- Conflict classification by content hash/name, update-after-diff, separately confirmed replace and apply-to-all with exceptions remain.
+- Host picker/download runtime on actual Obsidian Desktop/Android remains NOT VERIFIED.
+- Stage 7.6 durable generation-level restore and Stage 7.7 replayable journal recovery remain PARTIAL / NOT VERIFIED.
+
+### READY queue — NOT EMPTY
+1. Add generic nested ZIP-tree inspection/navigation, back/selection flow and diagnostics with shared budgets.
+2. Add import preview with per-entry selection, category destination mapping and final dry-run summary.
+3. Implement best-effort per-object import with dependency/category grouping, rollback limited to the failed object and a detailed final report.
+4. Use per-object SHA-256 for content duplicate classification and add all same-ID/content/name combinations.
+5. Add update-after-diff, separately confirmed replace and apply-to-all with per-item exceptions.
+6. Add export selection for individual objects, selected objects, categories and whole Palette/Background sections without mixing types.
+7. Implement streaming/chunked archive processing or document/test a defensible mobile-compatible memory bound.
+8. Continue Stage 7.6 generation-level restore and Stage 7.7 replay/recovery audit; rescan the full Stage 7.1–7.7 matrix.
+
+### Boundaries
+- No dependency or lockfile change; no PR, merge, release or default-branch implementation change.
+- No live vault, notes, user data, Obsidian settings or actual `data.json` touched.
+- Stage 8 remains OUT OF SCOPE; actual Android/Desktop QA is not claimed.
+- Stage 7 OWNER ACCEPTANCE remains PENDING.
+
+**Cumulative execution report:** [GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md](https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md)  
+**Implementation branch:** [feature/stage-7-persistence](https://github.com/MyFajr/2esds/tree/feature/stage-7-persistence)  
+**Exact matching CI:** [#278](https://github.com/MyFajr/2esds/actions/runs/47530324013)  
+**Implementation HEAD:** `fd72c8c4482118224b873aad2581b290c27a742a`  
+**Next action:** implement best-effort per-object import with dependency/category grouping and per-object rollback/reporting.
