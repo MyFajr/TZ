@@ -1250,3 +1250,16 @@ The final GitHub compare after the spike README evidence note and final document
 - Stage 7 remains PARTIAL / OWNER ACCEPTANCE PENDING. Generic nested ZIP-tree UI, entry selection, best-effort per-object import, content-hash conflict classification, update/replace confirmation, export selection, streaming/chunking, generation-level restore and replayable recovery remain READY.
 - No dependencies or lockfiles changed. Stage 8, PR/merge/release and live vault/data.json changes remain outside authorization.
 - Detailed evidence and READY queue: [GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md](https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md).
+
+
+## 2026-12-05 — Best-effort object import checkpoint (CURRENT_CONTEXT 9.66)
+
+- Added stable ID remappings to repository import results.
+- Merge import now processes object/category dependency groups independently; failures roll back only the failed group while unrelated objects continue.
+- Duplicate categories are reused across later objects; category cover links and recents are remapped.
+- Added paginated import report UI for object failures, archive diagnostics and nested ZIP paths.
+- Exact matching CI #305 passed: Typecheck, Lint, Format, 39 test files / 222 tests and Build.
+- Implementation HEAD: `6a3ce0b2009f1f0da79e87122a7006d9cc4223f4`.
+- Stage 7 remains PARTIAL / OWNER ACCEPTANCE PENDING. Per-entry selection, category destination mapping, generic nested ZIP UI, complete conflict classification/update/replace UX, export selection, streaming/chunking, generation-level restore and replayable recovery remain READY.
+- No dependencies/lockfiles changed; Stage 8, PR/merge/release and live vault/data.json changes remain outside authorization.
+- Detailed evidence and READY queue: [GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md](https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md).
