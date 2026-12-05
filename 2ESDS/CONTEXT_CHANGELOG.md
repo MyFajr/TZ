@@ -1325,3 +1325,18 @@ The final GitHub compare after the spike README evidence note and final document
 **Implementation commit:** https://github.com/MyFajr/2esds/commit/ab5518852486046707cc19a1fd8fde286e786694  
 **Exact matching CI #365:** https://github.com/MyFajr/2esds/actions/runs/47560153182  
 **Updated CURRENT_CONTEXT:** https://github.com/MyFajr/TZ/blob/main/2ESDS/CURRENT_CONTEXT.md
+
+
+## 2026-12-05 — Stage 7 conflict review hardening (checkpoint 9.70)
+
+- Working branch `feature/stage-7-persistence` advanced to `6ff2bcb54a8f05a01377ebda774f4f9ecb52ea62`, 17 commits ahead / 0 behind from the last verified checkpoint `ab5518852486046707cc19a1fd8fde286e786694`.
+- Added four-way import conflict classification, deterministic field-level before/after diff values, owner-aware category matching, apply-to-all with per-item exceptions, and a separate confirmation step for same-ID replacement.
+- Fixed explicit skip semantics for different-ID duplicates and mapping of skipped package categories to existing same-owner categories without replacing the existing category.
+- Added integration tests for classification, diff values, explicit skip, category mapping and Palette/Background separation.
+- GitHub readback confirmed changed source/UI/test files. Exact matching CI #382 (`47561677735`) was PENDING; earlier CI #375 was CANCELLED after later pushes. No TypeScript/Lint/Format/Test/Build PASS is claimed; current changes remain NOT VERIFIED pending CI on the exact HEAD.
+- Stage 7 remains IN PROGRESS / OWNER ACCEPTANCE PENDING. Remaining: replay/resume and generation-level recovery, nested ZIP navigation, export selection, bounded/streamed processing, full 7.1–7.7 rescan. Live Desktop/Android QA remains NOT VERIFIED. Stage 8 remains NOT STARTED / OUT OF SCOPE.
+- No dependencies/lockfiles, PR/merge/release/default branch, live vault, notes, user data, Obsidian settings or actual `data.json` changed.
+
+**Implementation commit:** https://github.com/MyFajr/2esds/commit/6ff2bcb54a8f05a01377ebda774f4f9ecb52ea62  
+**CI #382:** https://github.com/MyFajr/2esds/actions/runs/47561677735  
+**Cumulative report:** https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md
