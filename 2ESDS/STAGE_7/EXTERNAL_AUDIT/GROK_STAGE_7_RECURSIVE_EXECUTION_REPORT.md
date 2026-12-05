@@ -383,3 +383,56 @@ No PR/merge. Stage 7 incomplete until ZIP policy and residual PARTIAL items clos
 
 **Implementation commit:** https://github.com/MyFajr/2esds/commit/017a9fa350b0bd21d1d4c24f0b375da83bc7ab5a  
 **CI #340:** https://github.com/MyFajr/2esds/actions/runs/47546778576
+
+
+## Task 25 — selective import review and category destination UI (2026-12-05)
+
+**Implementation branch:** `feature/stage-7-persistence`  
+**Latest implementation HEAD:** `ab5518852486046707cc19a1fd8fde286e786694`  
+**Exact matching CI:** [#365](https://github.com/MyFajr/2esds/actions/runs/47560153182) — SUCCESS; Typecheck, Lint, Format, 40 test files / 231 tests and Build.
+
+### Implemented and verified
+
+1. **Paginated per-entry import selection**
+   - Added an Obsidian host modal listing incoming Palette, Background and category records in pages of 25.
+   - Users can include or exclude individual records before merge import.
+   - Package categories required by selected items are included automatically; Palette and Background category ownership remains separate.
+   - Cancelling the review leaves the target library unchanged.
+
+2. **Category destination mapping**
+   - Each selected Palette/Background record can keep its package category, be imported without a category, or be assigned to an existing category of the matching owner kind.
+   - Explicit `null` destination is preserved as “No category”; it is not mistaken for the default package category.
+   - Conflict review is restricted to selected record keys; unselected conflicts are not shown.
+
+3. **Coverage**
+   - Added integration tests for selecting only one of multiple incoming records.
+   - Added import-core coverage for explicitly removing the package category.
+   - CI #365 passed: 40 test files / 231 tests; Typecheck, Lint, Format and Build passed.
+
+### Remaining limitations
+
+- The import UI has not been exercised in a live Obsidian Desktop or Android runtime; host picker/download and actual file operations remain NOT VERIFIED.
+- Generic nested ZIP-tree navigation and archive-entry selection remain absent.
+- Full conflict classification, object-level diffs, update-after-diff, separately confirmed Replace and apply-to-all with exceptions remain incomplete.
+- Export selection and bounded/streamed ZIP processing remain incomplete.
+- Safe replay/resume semantics and Stage 7.6 generation-level durable restore remain PARTIAL / NOT VERIFIED.
+
+### Updated READY queue — NOT EMPTY
+
+1. Define safe import replay/resume semantics, including durable package payload, idempotency and recovery across interrupted generations.
+2. Complete Stage 7.6 generation-level durable restore and re-audit Stage 7.7 recovery behavior.
+3. Add generic nested ZIP-tree inspection/navigation, entry selection, back flow and diagnostics with shared budgets.
+4. Complete conflict classification/diff, update-after-diff, confirmed Replace and apply-to-all with exceptions.
+5. Add export selection for individual objects, selected objects, categories and whole Palette/Background sections without mixing types.
+6. Implement streaming/chunked ZIP processing or document/test a defensible mobile-compatible memory bound.
+7. Verify real Obsidian Desktop/Android picker/download and file operations; rescan Stage 7.1–7.7 before owner acceptance.
+
+### Boundaries
+
+- No dependency or lockfile change; no PR, merge, release or default-branch implementation change.
+- No live vault, notes, user data, Obsidian settings or actual `data.json` touched.
+- Stage 8 remains NOT STARTED / OUT OF SCOPE.
+- **Stage 7 OWNER ACCEPTANCE: PENDING.**
+
+**Implementation commit:** https://github.com/MyFajr/2esds/commit/ab5518852486046707cc19a1fd8fde286e786694  
+**CI #365:** https://github.com/MyFajr/2esds/actions/runs/47560153182
