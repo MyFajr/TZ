@@ -2,45 +2,50 @@
 
 **Date:** 2026-12-05  
 **Branch:** `feature/stage-7-persistence`  
-**HEAD:** `27b31b38016ae642e8151029bd60d09f1ba08c50`  
-**CI #166:** SUCCESS — https://github.com/MyFajr/2esds/actions/runs/47491244416  
-**Tests:** 172 PASS  
+**HEAD:** `fe0d5ff2756d99ab44b84a6e829193768354bb8f`  
+**CI #167:** SUCCESS — https://github.com/MyFajr/2esds/actions/runs/47491945798  
+**Tests:** 174 PASS  
 **OWNER ACCEPTANCE: PENDING**
 
-## 1. Closed from CI #165 READY work
+## 1. Independent gap audit (task 10)
 
-| Item | Status |
-|---|---|
-| Durable favorites via library + session | VERIFIED code |
-| Trash restore / permanent delete | VERIFIED code |
-| Import palette port (Stage 7 gate) | VERIFIED code |
-| Binary ZIP | **BLOCKED** (owner package policy) |
+Claimed empty READY queue at `27b31b3` was **incorrect**.
 
-## 2. Sub-stage matrix
+| Gap found | Classification | Action |
+|---|---|---|
+| Stage 7 handlers nested inside `missingStage6.length > 0` | Defect | Fixed — always register |
+| `action.category.create/rename/reorder/merge/trash` session stubs | READY | Wired to `LibraryRepository` |
+| `action.object.move-category` session stub | READY | Wired to `moveToCategory` |
+| `action.trash.open` unavailable stub | READY | Lists trashed count |
+| Binary ZIP | BLOCKED | Owner package policy |
+| Host Desktop/Android | Stage 8 residual | Out of scope |
 
-| Sub-stage | Status |
-|---|---|
-| 7.1 | PARTIAL→improved |
-| 7.2 | VERIFIED unit |
-| 7.3 | PARTIAL→improved |
-| 7.4 | PARTIAL→improved (durable favorites) |
-| 7.5 | PARTIAL (logical package; ZIP blocked) |
-| 7.6 | PARTIAL→improved |
-| 7.7 | PARTIAL→improved |
+## 2. Traceability (condensed)
+
+| Sub-stage | Status | Evidence |
+|---|---|---|
+| 7.1 repository port | PARTIAL→improved | `library-repository.ts`, plugin data adapter |
+| 7.2 revision/conflict | VERIFIED unit | repository tests |
+| 7.3 CRUD/categories | PARTIAL→improved | create/rename/reorder/merge/delete/move handlers + unit |
+| 7.4 favorites/recents | PARTIAL→improved | durable setFavorite + restore path |
+| 7.5 import/export | PARTIAL | logical package/export/import; ZIP BLOCKED |
+| 7.6 backup/restore | PARTIAL→improved | `backup-restore.ts` + tests |
+| 7.7 integrity/activity | PARTIAL→improved | migrations, activity log, integrity hashes |
 
 ## 3. Commit chain
 
-… → `7bed329` → `27b31b3`
+… → `27b31b3` → `fe0d5ff`
 
-## 4. READY queue status
+## 4. READY queue after this closeout
 
 | Item | Status |
 |---|---|
-| Binary ZIP / dependency approval | BLOCKED — owner decision |
-| Host Desktop/Android runtime QA | Stage 8 residual / owner device |
-| Optional richer import file-picker UX | PARTIAL (port ready; host UI residual) |
+| Binary ZIP / dependency approval | **BLOCKED** — owner decision (`docs/stage-7/ZIP_DEPENDENCY_RESEARCH.md`) |
+| Host Desktop/Android QA | Stage 8 residual |
+| Optional host file-picker UX for import | PARTIAL — service port ready; host UI residual |
+| pin/hide/cover category UX | PARTIAL — product-optional session stubs remain |
 
-No further independent host-independent READY implementation items identified without either (a) owner ZIP policy, or (b) expanding into Stage 8 host QA, or (c) speculative UI polish without new explicit requirements.
+No further independent host-independent READY implementation items identified without owner ZIP policy or Stage 8 host work.
 
 ## 5. Residuals
 
