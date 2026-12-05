@@ -2,38 +2,37 @@
 
 **Date:** 2026-12-05  
 **Branch:** `feature/stage-7-persistence`  
-**HEAD:** `26043a765291250814da04c7b6b6e2fc596ef792`  
-**CI #180:** SUCCESS — https://github.com/MyFajr/2esds/actions/runs/47522370520  
-**Tests:** 187 PASS  
+**HEAD:** `02169cc64b3018773da1b1785195f023d56c3e30`  
+**CI #181:** SUCCESS — https://github.com/MyFajr/2esds/actions/runs/47522934530  
+**Tests:** 188 PASS  
 **OWNER ACCEPTANCE: PENDING**
 
-## 1. Continuation from CI #179 (task 22)
+## 1. Continuation from CI #180 (task 23)
 
 | Item | Status |
 |---|---|
-| Durable `recoveryPoint` in plugin-data envelope | VERIFIED unit + integration |
-| Pre-restore recovery stored (not log-only) | VERIFIED integration |
-| Restore can apply recovery when no lastBackup | VERIFIED code |
-| inspect-json returns payload snippet | VERIFIED code |
+| `object.update-metadata` / `category.update-metadata` durable | VERIFIED code |
+| `category.sort` order normalization | VERIFIED code |
+| Restore from `recoveryPoint` after lastBackup cleared | VERIFIED integration |
 | Binary ZIP | **BLOCKED** (owner policy) |
 | Host file-picker import UX | PARTIAL / host residual |
 | Host Desktop/Android | Stage 8 residual |
 
-## 2. Criterion matrix (updated)
+## 2. Criterion matrix
 
 | Clause area | Evidence | Status |
 |---|---|---|
 | Repository port / plugin-data only | plugin-data-adapter, library-session | PARTIAL→improved |
 | Revision conflict | stage7-editor-save | VERIFIED |
-| CRUD + categories + favorites/tags | handlers + unit | PARTIAL→improved |
+| CRUD + categories + favorites/tags + metadata/sort | handlers + unit/integration | PARTIAL→improved |
 | Logical package integrityToken | package-format tests | PARTIAL (ZIP blocked) |
-| Backup + durable recoveryPoint | stage7-backup, plugin-data | PARTIAL→improved |
+| Backup + durable recoveryPoint + rollback | stage7-backup | PARTIAL→improved |
 | Journal restart recovery | operation-journal failIncomplete | PARTIAL→improved |
 | Import merge/replace | stage7-import-pipeline | PARTIAL→improved |
 
 ## 3. Commit chain
 
-… → `12e48f5` → `26043a7`
+… → `26043a7` → `02169cc`
 
 ## 4. READY queue
 

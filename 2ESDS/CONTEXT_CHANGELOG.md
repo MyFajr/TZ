@@ -1203,3 +1203,10 @@ The final GitHub compare after the spike README evidence note and final document
 
 - recoveryPoint envelope; inspect-json payload; CI #180; 187 tests.
 - OWNER ACCEPTANCE: PENDING.
+
+## 2026-12-05 — Stage 7 metadata/sort and recovery rollback
+
+**Scope:** `feature/stage-7-persistence` @ `02169cc64b3018773da1b1785195f023d56c3e30`.
+
+- update-metadata + category.sort; recovery rollback test; CI #181; 188 tests.
+- OWNER ACCEPTANCE: PENDING.
