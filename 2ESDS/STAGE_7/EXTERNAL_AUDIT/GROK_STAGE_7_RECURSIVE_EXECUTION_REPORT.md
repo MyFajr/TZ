@@ -2,48 +2,44 @@
 
 **Date:** 2026-12-05  
 **Branch:** `feature/stage-7-persistence`  
-**HEAD:** `fe0d5ff2756d99ab44b84a6e829193768354bb8f`  
-**CI #167:** SUCCESS — https://github.com/MyFajr/2esds/actions/runs/47491945798  
-**Tests:** 174 PASS  
+**HEAD:** `7ca8bf0bfb472b9f941373958227ac47d007b8aa`  
+**CI #168:** SUCCESS — https://github.com/MyFajr/2esds/actions/runs/47494955184  
+**Tests:** 175 PASS  
 **OWNER ACCEPTANCE: PENDING**
 
-## 1. Independent gap audit (task 10)
-
-Claimed empty READY queue at `27b31b3` was **incorrect**.
-
-| Gap found | Classification | Action |
-|---|---|---|
-| Stage 7 handlers nested inside `missingStage6.length > 0` | Defect | Fixed — always register |
-| `action.category.create/rename/reorder/merge/trash` session stubs | READY | Wired to `LibraryRepository` |
-| `action.object.move-category` session stub | READY | Wired to `moveToCategory` |
-| `action.trash.open` unavailable stub | READY | Lists trashed count |
-| Binary ZIP | BLOCKED | Owner package policy |
-| Host Desktop/Android | Stage 8 residual | Out of scope |
-
-## 2. Traceability (condensed)
-
-| Sub-stage | Status | Evidence |
-|---|---|---|
-| 7.1 repository port | PARTIAL→improved | `library-repository.ts`, plugin data adapter |
-| 7.2 revision/conflict | VERIFIED unit | repository tests |
-| 7.3 CRUD/categories | PARTIAL→improved | create/rename/reorder/merge/delete/move handlers + unit |
-| 7.4 favorites/recents | PARTIAL→improved | durable setFavorite + restore path |
-| 7.5 import/export | PARTIAL | logical package/export/import; ZIP BLOCKED |
-| 7.6 backup/restore | PARTIAL→improved | `backup-restore.ts` + tests |
-| 7.7 integrity/activity | PARTIAL→improved | migrations, activity log, integrity hashes |
-
-## 3. Commit chain
-
-… → `27b31b3` → `fe0d5ff`
-
-## 4. READY queue after this closeout
+## 1. Continuation after gap audit (task 11)
 
 | Item | Status |
 |---|---|
-| Binary ZIP / dependency approval | **BLOCKED** — owner decision (`docs/stage-7/ZIP_DEPENDENCY_RESEARCH.md`) |
+| Category pin / hide / show / cover | VERIFIED unit + action wiring |
+| Bulk selection favorite add/remove | VERIFIED code → LibraryRepository |
+| Import host file-picker UX | PARTIAL / host residual |
+| Binary ZIP | **BLOCKED** (owner policy) |
+| Host Desktop/Android | Stage 8 residual |
+
+## 2. Sub-stage matrix
+
+| Sub-stage | Status |
+|---|---|
+| 7.1 | PARTIAL→improved |
+| 7.2 | VERIFIED unit |
+| 7.3 | PARTIAL→improved (pin/hide/cover) |
+| 7.4 | PARTIAL→improved (bulk favorite) |
+| 7.5 | PARTIAL (logical package; ZIP blocked) |
+| 7.6 | PARTIAL→improved |
+| 7.7 | PARTIAL→improved |
+
+## 3. Commit chain
+
+… → `fe0d5ff` → `7ca8bf0`
+
+## 4. READY queue
+
+| Item | Status |
+|---|---|
+| Binary ZIP / dependency approval | **BLOCKED** — owner decision |
+| Host file-picker import UX | OUT OF SCOPE / host residual without Stage 8 |
 | Host Desktop/Android QA | Stage 8 residual |
-| Optional host file-picker UX for import | PARTIAL — service port ready; host UI residual |
-| pin/hide/cover category UX | PARTIAL — product-optional session stubs remain |
 
 No further independent host-independent READY implementation items identified without owner ZIP policy or Stage 8 host work.
 

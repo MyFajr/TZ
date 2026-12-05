@@ -972,3 +972,10 @@ The final GitHub compare after the spike README evidence note and final document
 
 **Task 11 commit:** `a1880cc35915206fa3ddf888cc0ce61007e7d09d`  
 **Task URL:** https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/11_STAGE_7_RECURSIVE_CONTINUATION_AFTER_GAP_AUDIT.md
+
+## 2026-12-05 — Stage 7 pin/hide/cover and bulk favorite
+
+**Scope:** `feature/stage-7-persistence` @ `7ca8bf0bfb472b9f941373958227ac47d007b8aa`.
+
+- Category pin/hide/cover fields and mutators; bulk favorite paths; CI #168; 175 tests.
+- OWNER ACCEPTANCE: PENDING.
