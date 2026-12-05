@@ -928,3 +928,11 @@ The final GitHub compare after the spike README evidence note and final document
 
 **Task 09 commit:** `c66b58df2e1eb2bf99696a5b27541c88625e5704`
 **Task URL:** https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/09_STAGE_7_CONTINUOUS_RECURSIVE_EXECUTION_UNTIL_NO_READY_WORK.md
+
+## 2026-12-05 — Stage 7 continuous execution: favorites and trash lifecycle
+
+**Scope:** `feature/stage-7-persistence` @ `27b31b38016ae642e8151029bd60d09f1ba08c50`.
+
+- Durable favorites; trash restore/permanent delete; import port; CI #166; 172 tests.
+- Independent READY queue largely exhausted pending ZIP policy / Stage 8 host QA.
+- OWNER ACCEPTANCE: PENDING.
