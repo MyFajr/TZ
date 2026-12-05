@@ -992,3 +992,10 @@ The final GitHub compare after the spike README evidence note and final document
 
 **Task 12 commit:** `4d8633abca73b1b95395b6f5132e067d8d050388`  
 **Task URL:** https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/12_STAGE_7_RECURSIVE_CONTINUATION_FROM_CI168.md
+
+## 2026-12-05 — Stage 7 bulk move/duplicate and editor.save
+
+**Scope:** `feature/stage-7-persistence` @ `d2640eaf14283ce11d3277d2a14631c9afd58867`.
+
+- Selection bulk move/duplicate; editor.save persist; cover clear on trash; CI #169; 176 tests.
+- OWNER ACCEPTANCE: PENDING.
