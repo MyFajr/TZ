@@ -1308,3 +1308,20 @@ The final GitHub compare after the spike README evidence note and final document
 **Implementation commit:** https://github.com/MyFajr/2esds/commit/017a9fa350b0bd21d1d4c24f0b375da83bc7ab5a  
 **Exact matching CI #340:** https://github.com/MyFajr/2esds/actions/runs/47546778576  
 **Updated CURRENT_CONTEXT:** https://github.com/MyFajr/TZ/blob/main/2ESDS/CURRENT_CONTEXT.md
+
+
+## 2026-12-05 — Selective import UI checkpoint (CURRENT_CONTEXT 9.69)
+
+- Added a paginated Obsidian import-selection modal for individual Palette, Background and category records.
+- Added per-item category destinations: keep package category, no category, or an existing category of the same owner kind.
+- Required package categories are included automatically for selected items; explicit `null` is preserved as “No category”.
+- Conflict review is filtered to selected record keys.
+- Added integration coverage for selected-only import and explicit uncategorized import.
+- Exact matching CI #365 passed on implementation HEAD `ab5518852486046707cc19a1fd8fde286e786694`: Typecheck, Lint, Format, 40 test files / 231 tests and Build.
+- Stage 7 remains IN PROGRESS / OWNER ACCEPTANCE PENDING. Remaining: replay/resume semantics and generation-level recovery; nested ZIP navigation; full conflict classification/update/replace UX; export selection; bounded/streamed ZIP processing; real Obsidian Desktop/Android runtime verification.
+- No dependencies/lockfiles, PR/merge/release, default-branch source, live vault, notes, user data, Obsidian settings or actual `data.json` changed. Stage 8 remains NOT STARTED / OUT OF SCOPE.
+
+**Implementation branch:** https://github.com/MyFajr/2esds/tree/feature/stage-7-persistence  
+**Implementation commit:** https://github.com/MyFajr/2esds/commit/ab5518852486046707cc19a1fd8fde286e786694  
+**Exact matching CI #365:** https://github.com/MyFajr/2esds/actions/runs/47560153182  
+**Updated CURRENT_CONTEXT:** https://github.com/MyFajr/TZ/blob/main/2ESDS/CURRENT_CONTEXT.md
