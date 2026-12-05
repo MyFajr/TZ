@@ -282,3 +282,54 @@ No PR/merge. Stage 7 incomplete until ZIP policy and residual PARTIAL items clos
 **Exact matching CI:** https://github.com/MyFajr/2esds/actions/runs/47531471322  
 **Implementation commit:** https://github.com/MyFajr/2esds/commit/6a3ce0b2009f1f0da79e87122a7006d9cc4223f4  
 **Next action:** wire per-entry selection and category destination mapping into the import preview, then feed selected keys into best-effort import.
+
+
+## Task 23 continuation checkpoint — durable per-object commits (2026-12-05)
+
+**Implementation branch:** `MyFajr/2esds:feature/stage-7-persistence`  
+**Latest implementation HEAD:** `73bc2338ee039a2332e0d6ae8b6382259bdf4ef4`  
+**Exact matching CI:** [#325](https://github.com/MyFajr/2esds/actions/runs/47532563500) — SUCCESS; Typecheck, Lint, Format, 39 test files / 224 tests and Build all passed.
+
+### Newly completed and verified
+
+- Import now stores a full pre-import recovery point and a started journal entry before changing the library; import is aborted if that checkpoint cannot be saved.
+- Merge import is asynchronous and persists each successful object/category dependency transaction before moving to the next object.
+- The operation journal now stores progress counters: total, completed, failed, skipped and last record key.
+- Validation failures and skips update journal progress; successful object commits persist library state and journal progress together through the session.
+- If an object save fails, its in-memory transaction is rolled back to the snapshot captured immediately before that object; earlier successful object commits remain.
+- Whole-library Replace still uses one atomic repository transaction; if its save fails, the pre-import recovery snapshot is restored and a rollback save is attempted.
+- Added a test that simulates a storage failure on the second object and verifies that the first object remains committed while only the second is rolled back.
+- CI #325 passed with 224 tests.
+
+### Remaining limitations
+
+- The journal currently stores aggregate progress and the last record key, not a complete replayable per-object status map. Crash recovery/replay still requires the Stage 7.7 audit.
+- The pre-import recovery point is persisted, but automatic startup recovery for an interrupted import has not been implemented/verified.
+- Per-entry selection and category destination mapping are supported by the import core options but are not yet wired to the host UI.
+- Generic nested ZIP-tree navigation and arbitrary nested archive browsing remain absent.
+- Full content-hash/name conflict classification, update-after-diff, separately confirmed Replace and apply-to-all with exceptions remain absent.
+- Export selection remains whole-library only; streaming/chunked ZIP processing remains absent.
+- Actual Obsidian Desktop/Android picker/download behavior remains NOT VERIFIED.
+- Stage 7.6 durable generation-level restore and Stage 7.7 replayable journal recovery remain PARTIAL / NOT VERIFIED.
+
+### Updated READY queue — NOT EMPTY
+
+1. Wire per-entry selection and category destination mapping into import preview; pass selected keys and destinations to the best-effort import core.
+2. Add generic nested ZIP-tree inspection/navigation, entry selection, back flow and diagnostics with shared budgets.
+3. Add complete dry-run preview with all conflict classes, content-hash comparisons and object-level diffs.
+4. Implement update-after-diff, separately confirmed Replace and apply-to-all with per-item exceptions.
+5. Add export selection for individual objects, selected objects, categories and whole Palette/Background sections without mixing types.
+6. Implement streaming/chunked archive processing or document/test a defensible mobile-compatible memory bound.
+7. Implement automatic interrupted-import recovery and a replayable per-object journal; continue Stage 7.6/7.7 and rescan the full Stage 7.1–7.7 matrix.
+
+### Boundaries
+
+- No dependency or lockfile change; no PR, merge, release or default-branch implementation change.
+- No live vault, notes, user data, Obsidian settings or real `data.json` touched.
+- Stage 8 remains OUT OF SCOPE. Actual Android/Desktop QA is not claimed.
+- **Stage 7 OWNER ACCEPTANCE: PENDING.**
+
+**Latest implementation HEAD:** `73bc2338ee039a2332e0d6ae8b6382259bdf4ef4`  
+**Exact matching CI:** https://github.com/MyFajr/2esds/actions/runs/47532563500  
+**Implementation commit:** https://github.com/MyFajr/2esds/commit/73bc2338ee039a2332e0d6ae8b6382259bdf4ef4  
+**Next action:** wire per-entry selection and category destination mapping into the import preview and host UI.
