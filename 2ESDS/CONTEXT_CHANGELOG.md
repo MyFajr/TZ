@@ -1384,3 +1384,19 @@ The final GitHub compare after the spike README evidence note and final document
 
 **Implementation commit:** https://github.com/MyFajr/2esds/commit/bb1206ad3276728e54b9d21d52d99904f7d530fa  
 **CI #433:** https://github.com/MyFajr/2esds/actions/runs/47579348720
+
+
+## 2026-12-06 — Full Stage 7 audit and Stage 6 audit (checkpoint 9.74)
+
+- Stage 7 full criteria audit 7.1–7.7 completed on `feature/stage-7-persistence`.
+- Stage 7 fixes: catalog projection now clears stale/demo entries when the persisted library is empty; plugin-data saves preserve unrelated root-level plugin fields. Regression tests added.
+- Exact Stage 7 HEAD: `aa3eb01a2a0a0a159db4e1c6b1d8d24c618b7fb8`; exact CI #439 SUCCESS: TypeScript, Lint, Prettier, 41 test files / 246 tests, Production Build.
+- Audit disposition: Stage 7 remains IN PROGRESS. Outstanding criteria include incomplete persisted preferences/provenance/hash/Trash schema; FNV-1a rather than SHA-256 package integrity; STORE-only non-streaming ZIP path; incomplete durable generation-level restore and migration guarantees. Desktop/Android file-picker QA and Android heap measurements remain NOT VERIFIED / NOT MEASURED.
+- Stage 6 audit completed for 6.1–6.7. 6.2–6.6 branch HEAD `2888ae6aaced3951610e2d3c97d14f47f6fa6dfa`, CI #418 SUCCESS (22 files / 141 tests); 6.7 integration branch HEAD `48550143d09699f2059ad5811e64d21862952cc6`, CI #154 SUCCESS (145 tests).
+- Stage 6 branches are divergent: 6.2–6.6 is 10 commits ahead / 3 behind 6.7 integration. Audit found multiple success-returning no-op action scaffolds, incomplete editor undo/redo/reset-field behavior, unverified host runtime/accessibility/performance, and no true virtualization evidence. Stage 6 remains IN PROGRESS; no Stage 6 code changes or branch merge were made.
+- Corrected prior CI label: run ID `47579348720` is workflow run #435, not #433. The exact latest Stage 7 verification is #439 at HEAD `aa3eb01…`.
+- Full reports: [Stage 7 audit](STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_FULL_AUDIT_2026-12-06.md) · [Stage 6 audit](STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_FULL_AUDIT_2026-12-06.md).
+- No PR, merge, release, default-branch code changes, live vault, notes, Obsidian settings or actual `data.json` access/modification. Stage 8 remains NOT STARTED / OUT OF SCOPE.
+
+**Stage 7 implementation HEAD:** https://github.com/MyFajr/2esds/commit/aa3eb01a2a0a0a159db4e1c6b1d8d24c618b7fb8  
+**Stage 7 CI #439:** https://github.com/MyFajr/2esds/actions/runs/47582709608
