@@ -1495,3 +1495,51 @@ No further work beyond this authorized scope is to be started until the owner re
 **Exact matching CI:** [#278](https://github.com/MyFajr/2esds/actions/runs/47530324013)  
 **Implementation HEAD:** `fd72c8c4482118224b873aad2581b290c27a742a`  
 **Next action:** implement best-effort per-object import with dependency/category grouping and per-object rollback/reporting.
+
+
+## 9.66 — Best-effort object import and import report (2026-12-05)
+
+**Implementation branch:** `MyFajr/2esds:feature/stage-7-persistence`  
+**Latest implementation HEAD:** `6a3ce0b2009f1f0da79e87122a7006d9cc4223f4`  
+**Exact matching CI:** [CI #305 — SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47531471322). Typecheck, Lint, Format, 39 test files / 222 tests and Build passed.
+
+### Newly completed
+- Repository import transactions return stable ID remappings.
+- Merge import now processes Palette/Background objects as independent transactions, grouping each item with its required category when necessary.
+- Failed object/category groups roll back without blocking unrelated valid objects.
+- Duplicate categories are created once and reused; item/category references are remapped.
+- Category cover links are restored atomically with the cover item.
+- Recents are remapped after object imports.
+- Whole-library Replace remains a separate atomic operation.
+- Added a paginated import report modal with imported/skipped/failed counts, per-object failures, archive diagnostics and nested ZIP paths.
+- CI #305 passed with 222 tests.
+
+### Remaining limitations
+- Import still selects all valid records; per-entry selection and category destination mapping are not wired to the host UI.
+- Nested ZIP navigation only supports decoding nested ESDS packages programmatically; generic ZIP-tree navigation and arbitrary nested-entry selection are absent.
+- Export selection remains whole-library only.
+- Full content-hash/name conflict classification, update-after-diff, separately confirmed Replace and apply-to-all with exceptions remain absent.
+- ZIP processing still materializes archive/entry bytes in memory; streaming/chunked processing is absent.
+- Actual Obsidian Desktop/Android picker/download behavior is NOT VERIFIED.
+- Stage 7.6 durable generation-level restore and Stage 7.7 replayable journal recovery remain PARTIAL / NOT VERIFIED.
+
+### READY queue — NOT EMPTY
+1. Add generic nested ZIP-tree inspection/navigation, entry selection, back flow and diagnostics with shared budgets.
+2. Wire per-entry selection and category destination mapping into import preview; pass selected keys into best-effort import.
+3. Add complete dry-run preview with all conflict classes, content-hash comparisons and object-level diffs.
+4. Implement update-after-diff, separately confirmed Replace and apply-to-all with per-item exceptions.
+5. Add export selection for individual objects, selected objects, categories and whole Palette/Background sections without mixing types.
+6. Implement streaming/chunked archive processing or document/test a defensible mobile-compatible memory bound.
+7. Continue Stage 7.6 generation-level restore and Stage 7.7 replay/recovery audit; rescan the full Stage 7.1–7.7 matrix.
+
+### Boundaries
+- No dependency or lockfile change; no PR, merge, release or default-branch implementation change.
+- No live vault, notes, user data, Obsidian settings or actual `data.json` touched.
+- Stage 8 remains OUT OF SCOPE; actual Android/Desktop QA is not claimed.
+- Stage 7 OWNER ACCEPTANCE remains PENDING.
+
+**Cumulative execution report:** [GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md](https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md)  
+**Implementation branch:** [feature/stage-7-persistence](https://github.com/MyFajr/2esds/tree/feature/stage-7-persistence)  
+**Exact matching CI:** [#305](https://github.com/MyFajr/2esds/actions/runs/47531471322)  
+**Implementation HEAD:** `6a3ce0b2009f1f0da79e87122a7006d9cc4223f4`  
+**Next action:** wire per-entry selection and category destination mapping into the import preview and best-effort import.
