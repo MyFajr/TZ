@@ -436,3 +436,46 @@ No PR/merge. Stage 7 incomplete until ZIP policy and residual PARTIAL items clos
 
 **Implementation commit:** https://github.com/MyFajr/2esds/commit/ab5518852486046707cc19a1fd8fde286e786694  
 **CI #365:** https://github.com/MyFajr/2esds/actions/runs/47560153182
+
+
+## Task 26 — import conflict review hardening (2026-12-05)
+
+**Implementation branch:** `MyFajr/2esds:feature/stage-7-persistence`  
+**Implementation HEAD:** `6ff2bcb54a8f05a01377ebda774f4f9ecb52ea62`  
+**Compare from last verified checkpoint:** 17 commits ahead / 0 behind `ab5518852486046707cc19a1fd8fde286e786694`.  
+**Exact matching CI:** [#382](https://github.com/MyFajr/2esds/actions/runs/47561677735) — PENDING at this checkpoint; no test/build PASS is claimed.
+
+### Implemented in source (CI verification pending)
+
+- Import preview classifies four cases: same ID/same content, same ID/changed content, different ID/same content, and same name/different ID.
+- Content comparison ignores record identity and volatile revision/timestamp fields; deterministic field-level before/after values are included in the conflict preview (each displayed value capped at 120 characters).
+- Category same-name matching preserves Palette/Background owner separation.
+- Conflict UI now supports a global default action with per-record exceptions. Replace is offered only for same-ID conflicts and requires a separate confirmation step after reviewing the diff.
+- Explicit skip is honored for different-ID conflicts. When a package category is explicitly skipped, selected items can map to an existing same-name category of the same owner kind; the existing category is preserved rather than overwritten.
+- Added integration coverage for the four conflict classes, before/after diff values, explicit skip, skipped-category mapping and Palette/Background category separation.
+
+### Verification status
+
+- GitHub readback confirms the three changed implementation/test files on the working branch.
+- Compare confirms 17 commits ahead / 0 behind from the last verified checkpoint.
+- CI #382 (`47561677735`) was pending and had no job records available at the time of this checkpoint. The earlier CI #375 was cancelled after subsequent branch pushes. Combined commit status was empty.
+- No local TypeScript, lint, formatting, test or build execution was available in this environment. Therefore the new code and tests remain **NOT VERIFIED** until CI completes on the exact HEAD.
+
+### Remaining Stage 7 work
+
+1. Safe replay/resume semantics with durable package payload, idempotency and recovery across interrupted generations.
+2. Stage 7.6 generation-level durable restore and a full Stage 7.7 replay/recovery audit.
+3. Generic nested ZIP-tree inspection/navigation, entry selection, back flow and diagnostics under the existing shared budgets.
+4. Export selection for individual records, selected records, categories and separate Palette/Background sections.
+5. Streaming/chunked ZIP processing or a measured and tested mobile-compatible memory bound.
+6. Re-scan Stage 7.1–7.7 and request owner acceptance only after all feasible criteria are verified or explicitly deferred.
+7. Real Obsidian Desktop/Android picker/download and file-operation QA remains unverified and is not claimed here; Stage 8 remains out of scope.
+
+### Boundaries
+
+- No dependency/lockfile change, PR, merge, release or default-branch implementation change.
+- No live vault, notes, user data, Obsidian settings or actual `data.json` touched.
+- **Stage 7 OWNER ACCEPTANCE: PENDING. Stage 8: NOT STARTED / OUT OF SCOPE.**
+
+**Implementation commit:** https://github.com/MyFajr/2esds/commit/6ff2bcb54a8f05a01377ebda774f4f9ecb52ea62  
+**CI #382:** https://github.com/MyFajr/2esds/actions/runs/47561677735
