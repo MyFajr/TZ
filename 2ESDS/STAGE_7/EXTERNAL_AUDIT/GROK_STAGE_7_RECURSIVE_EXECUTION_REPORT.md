@@ -2,9 +2,9 @@
 
 **Date:** 2026-12-05  
 **Branch:** `feature/stage-7-persistence`  
-**HEAD:** `4aa788810dd867919a9b4e305fd4ecf641e28519`  
-**CI #222:** SUCCESS — https://github.com/MyFajr/2esds/actions/runs/47526530397  
-**Tests:** 207 PASS  
+**HEAD:** `017a9fa350b0bd21d1d4c24f0b375da83bc7ab5a`  
+**CI #340:** SUCCESS — https://github.com/MyFajr/2esds/actions/runs/47546778576  
+**Tests:** 229 PASS across 40 files  
 **OWNER ACCEPTANCE: PENDING**
 
 ## 1. Continuation from CI #180 (task 23)
@@ -333,3 +333,53 @@ No PR/merge. Stage 7 incomplete until ZIP policy and residual PARTIAL items clos
 **Exact matching CI:** https://github.com/MyFajr/2esds/actions/runs/47532563500  
 **Implementation commit:** https://github.com/MyFajr/2esds/commit/73bc2338ee039a2332e0d6ae8b6382259bdf4ef4  
 **Next action:** wire per-entry selection and category destination mapping into the import preview and host UI.
+
+
+## Task 24 — startup rollback recovery and per-object journal outcomes (2026-12-05)
+
+**Implementation branch:** `feature/stage-7-persistence`  
+**Latest implementation HEAD:** `017a9fa350b0bd21d1d4c24f0b375da83bc7ab5a`  
+**Exact matching CI:** [#340](https://github.com/MyFajr/2esds/actions/runs/47546778576) — SUCCESS; Typecheck, Lint, Format, 40 test files / 229 tests and Build.
+
+### Implemented and verified
+
+1. **Interrupted-import startup recovery**
+   - Detects an unfinished `package.import` journal entry during plugin startup.
+   - With exactly one interrupted import and a valid persisted pre-import recovery point, restores the pre-import library snapshot.
+   - Marks the operation `rolled_back`, persists the restored library and journal, and clears the recovery point only after persistence succeeds.
+   - If the recovery point is missing/invalid, multiple imports are simultaneously incomplete, or recovery persistence fails, Stage 7 actions remain disabled rather than proceeding on ambiguous or unsaved state.
+   - Four unit tests cover successful rollback, no-op, missing recovery point and ambiguous multiple imports.
+
+2. **Per-object journal outcome map**
+   - Journal progress now stores each record key with `committed`, `failed` or `skipped` status and timestamp.
+   - Best-effort import callbacks update the outcome map for each object; aggregate progress updates preserve earlier outcomes.
+   - The map is retained by the existing plugin-data journal envelope and survives journal hydration.
+   - Added integration coverage for skipped and committed object outcomes.
+
+### Remaining limitations — do not overstate recovery
+
+- Automatic startup recovery currently rolls back an interrupted import; it does not resume/replay the import.
+- The per-object status map is an outcome ledger, not a complete replay engine. The original package payload and safe resume protocol are not yet persisted/implemented.
+- Stage 7.6 generation-level durable restore remains PARTIAL / NOT VERIFIED.
+- Per-entry selection/category destination UI, generic nested ZIP navigation, full conflict classification/update/replace UX, export selection and streaming/chunking remain incomplete.
+- Real Obsidian Desktop/Android picker/download and actual file operations remain NOT VERIFIED.
+
+### Updated READY queue — NOT EMPTY
+
+1. Define and implement safe import resume/replay semantics, including durable package payload and idempotency rules.
+2. Complete Stage 7.6 generation-level durable restore and re-audit Stage 7.7 recovery behavior.
+3. Wire per-entry selection and category destination mapping into import preview and host UI.
+4. Add full conflict classification/diff, update-after-diff, confirmed Replace and apply-to-all with exceptions.
+5. Complete generic nested ZIP-tree navigation and entry selection.
+6. Add export selection and bounded/streamed ZIP processing.
+7. Verify real Obsidian Desktop/Android picker/download and file operations; rescan Stage 7.1–7.7 before owner acceptance.
+
+### Boundaries
+
+- No dependency/lockfile change; no PR, merge, release or default-branch implementation change.
+- No live vault, notes, user data, Obsidian settings or actual `data.json` touched.
+- Stage 8 remains NOT STARTED / OUT OF SCOPE.
+- **Stage 7 OWNER ACCEPTANCE: PENDING.**
+
+**Implementation commit:** https://github.com/MyFajr/2esds/commit/017a9fa350b0bd21d1d4c24f0b375da83bc7ab5a  
+**CI #340:** https://github.com/MyFajr/2esds/actions/runs/47546778576

@@ -1292,3 +1292,19 @@ The final GitHub compare after the spike README evidence note and final document
 - Commit: https://github.com/MyFajr/2esds/commit/73bc2338ee039a2332e0d6ae8b6382259bdf4ef4
 - CI #325: https://github.com/MyFajr/2esds/actions/runs/47532563500
 - Updated canonical context: https://github.com/MyFajr/TZ/blob/main/2ESDS/CURRENT_CONTEXT.md
+
+
+## 2026-12-05 — Stage 7 startup recovery and per-object journal checkpoint (CURRENT_CONTEXT 9.68)
+
+- Implemented automatic startup rollback for a single interrupted `package.import` using the persisted pre-import recovery point.
+- Startup marks the interrupted import `rolled_back` and persists the restored library/journal before clearing the recovery point. Missing/invalid/ambiguous recovery state or failed persistence keeps Stage 7 actions disabled.
+- Added a per-object journal status map (record key, `committed` / `failed` / `skipped`, timestamp), integrated with best-effort import callbacks and preserved across aggregate progress updates and journal hydration.
+- Added startup recovery tests and import-pipeline coverage for object outcome persistence.
+- Exact matching CI #340 passed on implementation HEAD `017a9fa350b0bd21d1d4c24f0b375da83bc7ab5a`: Typecheck, Lint, Format, 40 test files / 229 tests and Build.
+- Recovery is rollback, not import replay/resume. Full replay/resume semantics and Stage 7.6 generation-level durable recovery remain PARTIAL. Stage 7 remains IN PROGRESS / OWNER ACCEPTANCE PENDING; Stage 8 remains NOT STARTED / OUT OF SCOPE.
+- No dependencies/lockfiles, PR/merge/release, default-branch source, live vault, notes, user data, Obsidian settings or actual `data.json` changed.
+
+**Implementation branch:** https://github.com/MyFajr/2esds/tree/feature/stage-7-persistence  
+**Implementation commit:** https://github.com/MyFajr/2esds/commit/017a9fa350b0bd21d1d4c24f0b375da83bc7ab5a  
+**Exact matching CI #340:** https://github.com/MyFajr/2esds/actions/runs/47546778576  
+**Updated CURRENT_CONTEXT:** https://github.com/MyFajr/TZ/blob/main/2ESDS/CURRENT_CONTEXT.md

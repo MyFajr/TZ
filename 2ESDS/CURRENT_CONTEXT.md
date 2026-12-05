@@ -21,10 +21,10 @@
 - **Device QA:** отложен на финальный QA, NOT VERIFIED; это не блокирует независимую разработку и не может объявляться PASS без фактических проверок.
 - **Stage 6:** OWNER ACCEPTED (2026-12-04). Host Desktop/Android QA remain NOT VERIFIED; performance NOT MEASURED (Stage 8 residual).
 - **Stage 6.2–6.6 recursive gap-closure continuation:** owner supplied functional-depth report in TZ commit `bf8fac047c6ee7e277b712218c131fd06604014f`; report readback confirms implementation branch `feature/stage-6-2-to-6-6` HEAD `4b91762ae8823f7dc13772834b78633a96403405`, CI #143 SUCCESS (reported local check: 118 tests). Remaining gaps: host runtime NOT VERIFIED; catalog virtualization NOT VERIFIED/performance NOT MEASURED; several action experiences remain session-scaffold; G-07 OPEN; full accepted editor schema traceability PARTIAL; Stage 6.6 PARTIAL. Published [01_STAGE_6_2_TO_6_6_RECURSIVE_GAP_CLOSURE.md](STAGE_6/WAVE_6/01_STAGE_6_2_TO_6_6_RECURSIVE_GAP_CLOSURE.md), authorizing recursive completion of feasible, unambiguous, in-scope 6.2–6.6 work without waiting for another owner prompt. It preserves all existing exclusions; Stage 6.7 and Stage 7 remain prohibited. Task commit: `041a4182013f98de2b1763c6ab97cbc2d518ba6b`. Grok execution of Wave 6 is NOT YET VERIFIED.
-- **Stage 7:** IN PROGRESS on `feature/stage-7-persistence`; GitHub branch HEAD verified as `73bc2338ee039a2332e0d6ae8b6382259bdf4ef4`. Exact matching CI #325 — SUCCESS: Typecheck, Lint, Format, 39 test files / 224 tests and Build. Durable per-object import commits now persist a pre-import recovery point and per-object successful transactions; failed object saves roll back to the pre-object snapshot. Remaining work: automatic interrupted-import/startup recovery and replayable per-object journal; complete conflict classification and resolution (hash/name, update-after-diff, separately confirmed Replace, apply-to-all with exceptions); wire per-entry selection/category mapping; complete nested ZIP navigation, export selection and bounded/streamed processing; verify real Obsidian Desktop/Android file picker/download and actual file operations. Stage 7 is NOT ACCEPTED; **OWNER ACCEPTANCE: PENDING.** Stage 8 is not started and remains OUT OF SCOPE. Report: `STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md`.
+- **Stage 7:** IN PROGRESS on `feature/stage-7-persistence`; verified HEAD `017a9fa350b0bd21d1d4c24f0b375da83bc7ab5a`. Exact matching [CI #340 — SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47546778576): Typecheck, Lint, Format, 40 test files / 229 tests and Build. Implemented automatic startup rollback for a single interrupted `package.import`: restore the durable pre-import recovery point, mark the journal `rolled_back`, and persist the restored library before re-enabling Stage 7. Missing/invalid/ambiguous recovery points or failed persistence keep Stage 7 actions disabled. Added a per-object journal status map (`committed` / `failed` / `skipped`) with record key and timestamp, wired into best-effort import callbacks and retained across progress updates. This is rollback recovery plus an object outcome ledger, **not full replay/resume**. Remaining: full replay/resume and generation-level recovery; complete conflict classification/resolution; wire per-entry selection/category mapping; nested ZIP navigation, export selection and bounded/streamed processing; verify real Obsidian Desktop/Android file picker/download and actual file operations. Stage 7 is NOT ACCEPTED; **OWNER ACCEPTANCE: PENDING.** Stage 8 is not started and remains OUT OF SCOPE. Report: `STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md`.
 - **Автосохранение контекста:** документальный Этап 0. MCP-сервис и полноценный оркестратор ещё не реализованы.
 
-**Правило актуальности:** разделы 9.6–9.18 и датированные append-only дополнения — исторические снимки на дату создания. Для текущего состояния использовать последнюю запись 9.67 и свежие GitHub readback; более ранние записи — исторические снимки. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
+**Правило актуальности:** разделы 9.6–9.18 и датированные append-only дополнения — исторические снимки на дату создания. Для текущего состояния использовать последнюю запись 9.68 и свежие GitHub readback; более ранние записи — исторические снимки. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
 
 ## 2. Репозитории
 
@@ -1589,3 +1589,46 @@ No further work beyond this authorized scope is to be started until the owner re
 **Exact matching CI:** [#325](https://github.com/MyFajr/2esds/actions/runs/47532563500)  
 **Implementation HEAD:** `73bc2338ee039a2332e0d6ae8b6382259bdf4ef4`  
 **Next action:** continue Stage 7 only: prioritize automatic recovery of interrupted imports and replayable per-object journal; complete conflict classification/resolution; then finish per-entry UI wiring and validate actual Obsidian Desktop/Android file-picker/download operations. Stage 8 remains NOT STARTED / OUT OF SCOPE.
+
+
+## 9.68 — Startup recovery and per-object journal checkpoint (2026-12-05)
+
+**Implementation branch:** `MyFajr/2esds:feature/stage-7-persistence`  
+**Latest implementation HEAD:** `017a9fa350b0bd21d1d4c24f0b375da83bc7ab5a`  
+**Exact matching CI:** [CI #340 — SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47546778576) — Typecheck, Lint, Format, 40 test files / 229 tests and Build all passed.
+
+### Newly completed and verified
+
+- Added startup detection for an unfinished `package.import` journal entry.
+- When exactly one interrupted import and a valid durable pre-import recovery point exist, startup restores that snapshot, marks the journal entry `rolled_back`, saves the restored library and journal, and clears the recovery point only after the save succeeds.
+- Missing/invalid recovery points, multiple unfinished imports, or failed recovery persistence do not silently proceed: Stage 7 actions remain disabled to protect stored data.
+- Added a per-object journal status map with record key, status (`committed`, `failed`, `skipped`) and timestamp. Import callbacks update the map; subsequent aggregate progress updates preserve it; journal hydration retains it after restart.
+- Added startup recovery tests and import-pipeline coverage for persisted committed/skipped object outcomes.
+- Exact CI #340 passed: 40 test files / 229 tests.
+
+### Important boundary
+
+- Startup recovery currently performs a safe rollback to the pre-import snapshot; it does **not** resume or replay the interrupted import.
+- The per-object status map is an outcome ledger, not yet a complete replay engine. Persisting the package payload and defining safe resume semantics remain PARTIAL.
+- Stage 7.6 generation-level durable restore remains PARTIAL / NOT VERIFIED.
+- Real Obsidian Desktop/Android picker/download and live file-operation behavior remain NOT VERIFIED.
+
+### Remaining Stage 7 work
+
+1. Complete replay/resume semantics and generation-level durable recovery without risking duplicate mutations.
+2. Complete conflict classification/resolution: content-hash/name comparisons, update-after-diff, separately confirmed Replace and apply-to-all with exceptions.
+3. Wire per-entry selection and category destination mapping into import preview and host UI.
+4. Complete generic nested ZIP-tree navigation and entry selection.
+5. Add export selection and bounded/streamed ZIP processing.
+6. Verify real Obsidian Desktop/Android file-picker/download and file operations.
+7. Rescan Stage 7.1–7.7 and request owner acceptance only after residuals are closed or explicitly deferred.
+
+### Boundaries
+
+- No dependency or lockfile change; no PR, merge, release or default-branch implementation change.
+- No live vault, notes, user data, Obsidian settings or actual `data.json` touched.
+- Stage 8 remains NOT STARTED / OUT OF SCOPE.
+- **Stage 7 OWNER ACCEPTANCE: PENDING.**
+
+**Implementation commit:** https://github.com/MyFajr/2esds/commit/017a9fa350b0bd21d1d4c24f0b375da83bc7ab5a  
+**CI #340:** https://github.com/MyFajr/2esds/actions/runs/47546778576
