@@ -1120,3 +1120,10 @@ The final GitHub compare after the spike README evidence note and final document
 
 **Task 18 commit:** `8412bd19e0b8c03425e47f4ab4a8dfde5e1d2e54`  
 **Task URL:** https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/18_STAGE_7_RECURSIVE_CONTINUATION_FROM_CI175_BACKUP_IMPORT_GAP_CLOSURE.md
+
+## 2026-12-05 — Stage 7 durable backup envelope
+
+**Scope:** `feature/stage-7-persistence` @ `2e465cdb01339d8b5bb907005e4b9b00a27d4828`.
+
+- Plugin-data lastBackup; categories in package; CI #176; 181 tests.
+- OWNER ACCEPTANCE: PENDING.

@@ -2,16 +2,18 @@
 
 **Date:** 2026-12-05  
 **Branch:** `feature/stage-7-persistence`  
-**HEAD:** `a085d398b9ea54655c07fe046248695f68afec47`  
-**CI #175:** SUCCESS — https://github.com/MyFajr/2esds/actions/runs/47498704131  
-**Tests:** 179 PASS  
+**HEAD:** `2e465cdb01339d8b5bb907005e4b9b00a27d4828`  
+**CI #176:** SUCCESS — https://github.com/MyFajr/2esds/actions/runs/47499348310  
+**Tests:** 181 PASS  
 **OWNER ACCEPTANCE: PENDING**
 
-## 1. Continuation from CI #174 (task 17)
+## 1. Continuation from CI #175 (task 18)
 
 | Item | Status |
 |---|---|
-| `action.backup.create` / inspect / restore.commit / cancel | VERIFIED integration |
+| Durable `lastBackup` in plugin-data envelope | VERIFIED unit |
+| Backup survives reload path (load → setLastBackup) | VERIFIED code |
+| Package/backup includes categories | VERIFIED unit |
 | Binary ZIP | **BLOCKED** (owner policy) |
 | Host file-picker import UX | PARTIAL / host residual |
 | Host Desktop/Android | Stage 8 residual |
@@ -25,12 +27,12 @@
 | 7.3 | PARTIAL→improved |
 | 7.4 | PARTIAL→improved |
 | 7.5 | PARTIAL (logical package; ZIP blocked; host picker residual) |
-| 7.6 | PARTIAL→improved (backup actions wired) |
+| 7.6 | PARTIAL→improved (durable backup) |
 | 7.7 | PARTIAL→improved |
 
 ## 3. Commit chain
 
-… → `40acb89` → `a085d39`
+… → `a085d39` → `2e465cd`
 
 ## 4. READY queue
 
