@@ -1015,3 +1015,10 @@ The final GitHub compare after the spike README evidence note and final document
 
 **Task 13 commit:** `a5759237a7aeb2fce02ef44f9df5092e8815dfd7`  
 **Task URL:** https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/13_STAGE_7_RECURSIVE_CONTINUATION_FROM_CI169.md
+
+## 2026-12-05 — Stage 7 tags and editor.save record write
+
+**Scope:** `feature/stage-7-persistence` @ `5c9ea4bec5a93548eb6506213317a881c3030cd5`.
+
+- Durable tags; bulk tag actions; editor.save updates focused record; CI #171; 176 tests.
+- OWNER ACCEPTANCE: PENDING.
