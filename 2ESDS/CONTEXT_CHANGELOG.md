@@ -1036,3 +1036,10 @@ The final GitHub compare after the spike README evidence note and final document
 
 **Task 14 commit:** `bddeb69d79fc0c9efd7deeff2811562d4d378b99`  
 **Task URL:** https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/14_STAGE_7_RECURSIVE_CONTINUATION_FROM_CI171.md
+
+## 2026-12-05 — Stage 7 create/rename and operation journal
+
+**Scope:** `feature/stage-7-persistence` @ `fb4b49bead131862083ca7aebbd212b1e394d68e`.
+
+- Durable object.create/rename/create-from; OperationJournal; CI #172; 177 tests.
+- OWNER ACCEPTANCE: PENDING.
