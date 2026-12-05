@@ -1276,3 +1276,19 @@ The final GitHub compare after the spike README evidence note and final document
 - Stage 7 remains PARTIAL / OWNER ACCEPTANCE PENDING. Automatic interrupted-import recovery, replayable per-object journal, import selection/category destination UI, generic nested ZIP UI, complete conflict UX, export selection and streaming remain READY.
 - No dependencies/lockfiles changed; Stage 8, PR/merge/release and live vault/data.json changes remain outside authorization.
 - Detailed evidence and READY queue: [GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md](https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md).
+
+## 2026-12-05 — Stage 7 persistence checkpoint refresh (CI #325)
+
+**Scope:** documentation-only update in `MyFajr/TZ`, branch `main`; no implementation files or development branches changed.
+
+- Reconciled the CURRENT_CONTEXT Stage 7 summary with the latest verified implementation branch head: `feature/stage-7-persistence` at `73bc2338ee039a2332e0d6ae8b6382259bdf4ef4`.
+- Verified matching GitHub Actions run #325 is completed / SUCCESS on that exact head. Its Quality gate steps Typecheck, Lint, Format check, Test and Build all completed successfully; test summary recorded in the handoff: 39 test files / 224 tests.
+- Recorded durable per-object import checkpointing: pre-import recovery point and started journal entry; successful item/category dependency transactions persisted individually; failed-object save restores the pre-object in-memory snapshot; whole-library Replace remains atomic with rollback persistence attempt.
+- Clarified remaining Stage 7 work: automatic interrupted-import recovery and replayable per-object journal; full conflict classification/resolution; per-entry selection and category mapping in host UI; nested ZIP navigation, export selection and bounded/streamed processing; real Obsidian Desktop/Android file-picker/download and file-operation verification.
+- Stage 7 remains IN PROGRESS / NOT ACCEPTED; owner acceptance PENDING. Stage 8 remains NOT STARTED / OUT OF SCOPE.
+
+**Evidence:**
+- Implementation branch: https://github.com/MyFajr/2esds/tree/feature/stage-7-persistence
+- Commit: https://github.com/MyFajr/2esds/commit/73bc2338ee039a2332e0d6ae8b6382259bdf4ef4
+- CI #325: https://github.com/MyFajr/2esds/actions/runs/47532563500
+- Updated canonical context: https://github.com/MyFajr/TZ/blob/main/2ESDS/CURRENT_CONTEXT.md
