@@ -2,42 +2,38 @@
 
 **Date:** 2026-12-05  
 **Branch:** `feature/stage-7-persistence`  
-**HEAD:** `12e48f5d66125ab3cc2f4ffec702275e13019fc1`  
-**CI #179:** SUCCESS — https://github.com/MyFajr/2esds/actions/runs/47521832364  
-**Tests:** 185 PASS  
+**HEAD:** `26043a765291250814da04c7b6b6e2fc596ef792`  
+**CI #180:** SUCCESS — https://github.com/MyFajr/2esds/actions/runs/47522370520  
+**Tests:** 187 PASS  
 **OWNER ACCEPTANCE: PENDING**
 
-## 1. Continuation from CI #178 (task 21)
+## 1. Continuation from CI #179 (task 22)
 
 | Item | Status |
 |---|---|
-| Pre-restore recovery point logged before replace restore | VERIFIED code |
-| `action.object.inspect-json` from durable record | VERIFIED code |
-| Import merge-mode integration | VERIFIED integration |
+| Durable `recoveryPoint` in plugin-data envelope | VERIFIED unit + integration |
+| Pre-restore recovery stored (not log-only) | VERIFIED integration |
+| Restore can apply recovery when no lastBackup | VERIFIED code |
+| inspect-json returns payload snippet | VERIFIED code |
 | Binary ZIP | **BLOCKED** (owner policy) |
 | Host file-picker import UX | PARTIAL / host residual |
 | Host Desktop/Android | Stage 8 residual |
 
-## 2. Criterion matrix (clause-oriented)
+## 2. Criterion matrix (updated)
 
-| Clause area (spec §§18/20–22/33/37) | Implementation | User path | Evidence | Status |
-|---|---|---|---|---|
-| Typed repository port; no direct vault writes | `library-repository.ts`, plugin-data adapter only | composition root | unit plugin-data | PARTIAL→improved |
-| Revision / optimistic concurrency | `revision` on records; editor `baseRevision` | editor.save CONFLICT | stage7-editor-save | VERIFIED |
-| Palette/Background CRUD | create/update/duplicate/trash/restore/permanentDelete | object.* Stage 7 handlers | unit + integration | PARTIAL→improved |
-| Categories order/pin/hide/cover/merge/delete | CategoryRecord mutators | category.* handlers | unit library-repository | PARTIAL→improved |
-| Favorites / recents | setFavorite, recordRecent, restore path | object.favorite.*, backup | unit/backup | PARTIAL→improved |
-| Tags | `tags[]` + updateTags | selection.tags.* | unit | PARTIAL→improved |
-| Logical package + integrity | package-format `integrityToken` (FNV-1a) | library.export / import API | package-format, import-pipeline | PARTIAL (ZIP blocked) |
-| Backup create/inspect/restore/cancel | durable lastBackup envelope | backup.* | stage7-backup, plugin-data | PARTIAL→improved |
-| Pre-restore recovery logging | createBackup before restore | backup.restore.commit | code path | PARTIAL→improved |
-| Migration v0→v1 | migrations.ts | loadLibraryFromPluginData | migrations unit | PARTIAL→improved |
-| Operation journal + restart recovery | OperationJournal.failIncomplete | load hydrate | operation-journal unit | PARTIAL→improved |
-| Catalog projection / autosave | LibrarySession.afterMutation | post-mutation | library-session | PARTIAL→improved |
+| Clause area | Evidence | Status |
+|---|---|---|
+| Repository port / plugin-data only | plugin-data-adapter, library-session | PARTIAL→improved |
+| Revision conflict | stage7-editor-save | VERIFIED |
+| CRUD + categories + favorites/tags | handlers + unit | PARTIAL→improved |
+| Logical package integrityToken | package-format tests | PARTIAL (ZIP blocked) |
+| Backup + durable recoveryPoint | stage7-backup, plugin-data | PARTIAL→improved |
+| Journal restart recovery | operation-journal failIncomplete | PARTIAL→improved |
+| Import merge/replace | stage7-import-pipeline | PARTIAL→improved |
 
 ## 3. Commit chain
 
-… → `ba55d21` → `12e48f5`
+… → `12e48f5` → `26043a7`
 
 ## 4. READY queue
 

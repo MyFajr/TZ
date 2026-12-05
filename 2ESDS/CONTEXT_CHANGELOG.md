@@ -1196,3 +1196,10 @@ The final GitHub compare after the spike README evidence note and final document
 - Task commit: `dccd59a80ef00fd2de5f12a1b78665e35423975e`.
 - Owner-supplied SHA `209dc134e6b32d346a325fb96b59f004899bda3b` was not found in the implementation repository during this check. ZIP/dependency policy remains owner-blocked; Stage 8 remains out of scope; all owner boundaries remain binding.
 - Documentation-only update. No implementation source/branch, PR, build/test, live vault, user data, real `data.json`, or Obsidian settings changed.
+
+## 2026-12-05 — Stage 7 durable recoveryPoint and inspect payload
+
+**Scope:** `feature/stage-7-persistence` @ `26043a765291250814da04c7b6b6e2fc596ef792`.
+
+- recoveryPoint envelope; inspect-json payload; CI #180; 187 tests.
+- OWNER ACCEPTANCE: PENDING.
