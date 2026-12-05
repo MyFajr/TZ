@@ -1,6 +1,6 @@
 # 2ESDS — CURRENT_CONTEXT
 
-**Версия формата:** 1.5  
+**Версия формата:** 1.6  
 **Обновлено:** 5 декабря 2026  
 **Последняя проверка GitHub:** 5 декабря 2026  
 **Назначение:** единственная краткая точка входа для нового чата по проекту 2ESDS.  
@@ -21,10 +21,10 @@
 - **Device QA:** отложен на финальный QA, NOT VERIFIED; это не блокирует независимую разработку и не может объявляться PASS без фактических проверок.
 - **Stage 6:** OWNER ACCEPTED (2026-12-04). Host Desktop/Android QA remain NOT VERIFIED; performance NOT MEASURED (Stage 8 residual).
 - **Stage 6.2–6.6 recursive gap-closure continuation:** owner supplied functional-depth report in TZ commit `bf8fac047c6ee7e277b712218c131fd06604014f`; report readback confirms implementation branch `feature/stage-6-2-to-6-6` HEAD `4b91762ae8823f7dc13772834b78633a96403405`, CI #143 SUCCESS (reported local check: 118 tests). Remaining gaps: host runtime NOT VERIFIED; catalog virtualization NOT VERIFIED/performance NOT MEASURED; several action experiences remain session-scaffold; G-07 OPEN; full accepted editor schema traceability PARTIAL; Stage 6.6 PARTIAL. Published [01_STAGE_6_2_TO_6_6_RECURSIVE_GAP_CLOSURE.md](STAGE_6/WAVE_6/01_STAGE_6_2_TO_6_6_RECURSIVE_GAP_CLOSURE.md), authorizing recursive completion of feasible, unambiguous, in-scope 6.2–6.6 work without waiting for another owner prompt. It preserves all existing exclusions; Stage 6.7 and Stage 7 remain prohibited. Task commit: `041a4182013f98de2b1763c6ab97cbc2d518ba6b`. Grok execution of Wave 6 is NOT YET VERIFIED.
-- **Stage 7:** IN PROGRESS on `feature/stage-7-persistence`. Latest implementation commit/readback: `6ff2bcb54a8f05a01377ebda774f4f9ecb52ea62`; 17 commits ahead / 0 behind from last verified checkpoint `ab5518852486046707cc19a1fd8fde286e786694`. Added four-way conflict classification, before/after field diffs, owner-aware category matching, apply-to-all with per-item exceptions, and separately confirmed same-ID replacement; explicit skip and skipped-category mapping are covered by new integration tests. **CI #382 is PENDING; these latest changes are NOT VERIFIED by CI yet.** Prior verified checkpoint remains `ab5518852486046707cc19a1fd8fde286e786694` / CI #365 SUCCESS. Remaining: replay/resume and generation-level recovery; generic nested ZIP navigation; export selection; bounded/streamed processing; full Stage 7.1–7.7 rescan. Real Obsidian Desktop/Android file-picker/download QA remains NOT VERIFIED. Stage 7 is NOT ACCEPTED; **OWNER ACCEPTANCE: PENDING.** Stage 8 is NOT STARTED / OUT OF SCOPE. Report: `STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md`.
+- **Stage 7:** IN PROGRESS on `feature/stage-7-persistence`. Latest implementation HEAD/readback: `a7c1689a5c2ae2623a9f918e4c9c9cd5772ef56d`; 43 commits ahead / 0 behind from verified checkpoint `ab5518852486046707cc19a1fd8fde286e786694`. Latest completed block: conflict classification/resolution with before/after field diffs, owner-aware category matching, apply-to-all with per-item exceptions and separately confirmed same-ID replacement; plus selective export by independent Palette/Background section, individual objects and categories, automatic category dependency inclusion, dangling reference cleanup, trashed-record exclusion, filtered recents and paginated export UI. Exact CI #408 SUCCESS: TypeScript, Lint, Prettier, 41 test files / 240 tests, Production Build all PASS. Remaining: resumable replay and generation-level recovery; generic nested ZIP-tree navigation; bounded/streamed ZIP processing; full Stage 7.1–7.7 rescan. Real Obsidian Desktop/Android file-picker/download QA remains NOT VERIFIED. Stage 7 is NOT ACCEPTED; **OWNER ACCEPTANCE: PENDING.** Stage 8 is NOT STARTED / OUT OF SCOPE. Report: `STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md`.
 - **Автосохранение контекста:** документальный Этап 0. MCP-сервис и полноценный оркестратор ещё не реализованы.
 
-**Правило актуальности:** разделы 9.6–9.18 и датированные append-only дополнения — исторические снимки на дату создания. Для текущего состояния использовать последнюю запись 9.69 и свежие GitHub readback; более ранние записи — исторические снимки. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
+**Правило актуальности:** разделы 9.6–9.18 и датированные append-only дополнения — исторические снимки на дату создания. Для текущего состояния использовать последнюю запись 9.71 и свежие GitHub readback; более ранние записи — исторические снимки. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
 
 ## 2. Репозитории
 
@@ -1680,3 +1680,42 @@ No further work beyond this authorized scope is to be started until the owner re
 **Implementation commit:** https://github.com/MyFajr/2esds/commit/6ff2bcb54a8f05a01377ebda774f4f9ecb52ea62  
 **CI #382:** https://github.com/MyFajr/2esds/actions/runs/47561677735  
 **Cumulative report:** [GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md](STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md)
+
+
+## 9.71 — Stage 7 selective export (2026-12-05)
+
+**Implementation branch:** `MyFajr/2esds:feature/stage-7-persistence`  
+**Latest implementation HEAD:** `a7c1689a5c2ae2623a9f918e4c9c9cd5772ef56d`  
+**Compare from last verified checkpoint:** 43 commits ahead / 0 behind `ab5518852486046707cc19a1fd8fde286e786694`.  
+**Exact matching CI:** [CI #408 — SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47563328177) — TypeScript, Lint, Prettier, 41 test files / 240 tests and Production Build all passed.
+
+### Newly completed and verified
+
+- Added core selection of export records for exactly one library owner kind per package: Palette or Background.
+- Individual objects and categories can be selected. Selecting an object includes its category dependency when available and not trashed.
+- Export excludes trashed records, prevents cross-section mixing and clears dangling category/cover references in exported copies without mutating source records.
+- Added paginated Obsidian export UI with separate Palette/Background section selection, individual toggles, Select all, Clear and Export selected.
+- Current explicit object selection is preselected when it matches the chosen section; otherwise the current section is preselected in full.
+- ZIP filename identifies the selected section; recent events are filtered to exported items in that section.
+- Added tests for category dependency inclusion, section separation, cover-reference cleanup and end-to-end action wiring.
+- Exact CI #408 passed: 41 test files / 240 tests.
+
+### Remaining Stage 7 work
+
+1. Safe replay/resume of interrupted imports with idempotency and recovery across interrupted generations.
+2. Stage 7.6 generation-level durable restore and full Stage 7.7 replay/recovery audit.
+3. Generic nested ZIP-tree inspection/navigation, entry selection, back flow and diagnostics under shared budgets.
+4. Streaming/chunked ZIP processing or a measured and tested mobile-compatible memory bound.
+5. Full Stage 7.1–7.7 criteria rescan and owner acceptance only after residuals are closed or explicitly deferred.
+6. Real Obsidian Desktop/Android picker/download and file-operation QA remains NOT VERIFIED.
+
+### Boundaries
+
+- No dependency/lockfile change; no PR, merge, release or default-branch implementation change.
+- No live vault, notes, user data, Obsidian settings or actual `data.json` touched.
+- Stage 8 remains NOT STARTED / OUT OF SCOPE.
+- **Stage 7 OWNER ACCEPTANCE: PENDING.**
+
+**Implementation commit:** https://github.com/MyFajr/2esds/commit/a7c1689a5c2ae2623a9f918e4c9c9cd5772ef56d  
+**CI #408:** https://github.com/MyFajr/2esds/actions/runs/47563328177  
+**Cumulative execution report:** [GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md](STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md)
