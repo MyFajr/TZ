@@ -1356,3 +1356,18 @@ The final GitHub compare after the spike README evidence note and final document
 **Implementation commit:** https://github.com/MyFajr/2esds/commit/a7c1689a5c2ae2623a9f918e4c9c9cd5772ef56d  
 **CI #408:** https://github.com/MyFajr/2esds/actions/runs/47563328177  
 **Cumulative report:** https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md
+
+
+## 2026-12-05 — Stage 6.4/6.6 recursive gap-closure update (checkpoint 9.72)
+
+- Implementation branch `MyFajr/2esds:feature/stage-6-2-to-6-6`; verified HEAD `2888ae6aaced3951610e2d3c97d14f47f6fa6dfa`.
+- Exact matching CI #418 SUCCESS: TypeScript, Lint, Prettier, 22 test files / 141 tests, Production Build.
+- Fixed full-scope Select All beyond 10,000 records and stale-query invert retargeting.
+- Implemented fixture-backed bulk favorite add/remove with per-item outcomes and exception isolation.
+- Removed ActionDispatcher's synthetic-success fallback when a handler returns no outcome.
+- Added regression/integration tests; improved Prettier CI diagnostics.
+- Stage 6.2–6.6 remains IN PROGRESS; host runtime QA NOT VERIFIED, virtualization NOT VERIFIED, performance NOT MEASURED, G-07 and editor-schema traceability remain open. Stage 6.7 / Stage 7 work remains prohibited until closure.
+- No PR/merge/release, default branch implementation, live vault, notes, user data, settings or actual `data.json` changed.
+
+**Implementation commit:** https://github.com/MyFajr/2esds/commit/2888ae6aaced3951610e2d3c97d14f47f6fa6dfa  
+**CI #418:** https://github.com/MyFajr/2esds/actions/runs/47567387351

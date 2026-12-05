@@ -20,7 +20,7 @@
 - **G-11:** принято G11-C — раздельные surface-specific capabilities, полный исходный Background plan, отдельные Render Plans и диагностика исключённых слоёв.
 - **Device QA:** отложен на финальный QA, NOT VERIFIED; это не блокирует независимую разработку и не может объявляться PASS без фактических проверок.
 - **Stage 6:** OWNER ACCEPTED (2026-12-04). Host Desktop/Android QA remain NOT VERIFIED; performance NOT MEASURED (Stage 8 residual).
-- **Stage 6.2–6.6 recursive gap-closure continuation:** owner supplied functional-depth report in TZ commit `bf8fac047c6ee7e277b712218c131fd06604014f`; report readback confirms implementation branch `feature/stage-6-2-to-6-6` HEAD `4b91762ae8823f7dc13772834b78633a96403405`, CI #143 SUCCESS (reported local check: 118 tests). Remaining gaps: host runtime NOT VERIFIED; catalog virtualization NOT VERIFIED/performance NOT MEASURED; several action experiences remain session-scaffold; G-07 OPEN; full accepted editor schema traceability PARTIAL; Stage 6.6 PARTIAL. Published [01_STAGE_6_2_TO_6_6_RECURSIVE_GAP_CLOSURE.md](STAGE_6/WAVE_6/01_STAGE_6_2_TO_6_6_RECURSIVE_GAP_CLOSURE.md), authorizing recursive completion of feasible, unambiguous, in-scope 6.2–6.6 work without waiting for another owner prompt. It preserves all existing exclusions; Stage 6.7 and Stage 7 remain prohibited. Task commit: `041a4182013f98de2b1763c6ab97cbc2d518ba6b`. Grok execution of Wave 6 is NOT YET VERIFIED.
+- **Stage 6.2–6.6 recursive gap-closure continuation:** owner-authorized work continues on `feature/stage-6-2-to-6-6`; latest verified HEAD `2888ae6aaced3951610e2d3c97d14f47f6fa6dfa`. Exact matching CI #418 SUCCESS: TypeScript, Lint, Prettier, 22 test files / 141 tests, Production Build. This pass closed specific Stage 6.4/6.6 gaps: full query-snapshot selection beyond 10,000 records using 50-item pages; stale-snapshot invert rejection; fixture-backed bulk favorite add/remove with aggregate and per-item outcomes plus per-item exception isolation; dispatcher no longer reports success when a handler returns no outcome. Regression and action-integration tests added. Remaining: full 6.2–6.6 recursive audit/acceptance; host runtime NOT VERIFIED; catalog virtualization NOT VERIFIED and performance NOT MEASURED; other action experiences remain session-scaffold; G-07 OPEN; editor schema traceability PARTIAL. [01_STAGE_6_2_TO_6_6_RECURSIVE_GAP_CLOSURE.md](STAGE_6/WAVE_6/01_STAGE_6_2_TO_6_6_RECURSIVE_GAP_CLOSURE.md) remains the authorization. Stage 6.7 and new Stage 7 work remain prohibited until this continuation is closed; Stage 8 remains out of scope.
 - **Stage 7:** IN PROGRESS on `feature/stage-7-persistence`. Latest implementation HEAD/readback: `a7c1689a5c2ae2623a9f918e4c9c9cd5772ef56d`; 43 commits ahead / 0 behind from verified checkpoint `ab5518852486046707cc19a1fd8fde286e786694`. Latest completed block: conflict classification/resolution with before/after field diffs, owner-aware category matching, apply-to-all with per-item exceptions and separately confirmed same-ID replacement; plus selective export by independent Palette/Background section, individual objects and categories, automatic category dependency inclusion, dangling reference cleanup, trashed-record exclusion, filtered recents and paginated export UI. Exact CI #408 SUCCESS: TypeScript, Lint, Prettier, 41 test files / 240 tests, Production Build all PASS. Remaining: resumable replay and generation-level recovery; generic nested ZIP-tree navigation; bounded/streamed ZIP processing; full Stage 7.1–7.7 rescan. Real Obsidian Desktop/Android file-picker/download QA remains NOT VERIFIED. Stage 7 is NOT ACCEPTED; **OWNER ACCEPTANCE: PENDING.** Stage 8 is NOT STARTED / OUT OF SCOPE. Report: `STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md`.
 - **Автосохранение контекста:** документальный Этап 0. MCP-сервис и полноценный оркестратор ещё не реализованы.
 
@@ -1719,3 +1719,31 @@ No further work beyond this authorized scope is to be started until the owner re
 **Implementation commit:** https://github.com/MyFajr/2esds/commit/a7c1689a5c2ae2623a9f918e4c9c9cd5772ef56d  
 **CI #408:** https://github.com/MyFajr/2esds/actions/runs/47563328177  
 **Cumulative execution report:** [GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md](STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md)
+
+
+## 9.72 — Stage 6.4/6.6 recursive gap-closure update (2026-12-05)
+
+**Implementation branch:** `MyFajr/2esds:feature/stage-6-2-to-6-6`  
+**Verified implementation HEAD:** `2888ae6aaced3951610e2d3c97d14f47f6fa6dfa`  
+**Exact matching CI:** [CI #418 — SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47567387351) — TypeScript, Lint, Prettier, 22 test files / 141 tests and Production Build all passed.
+
+### Completed in this pass
+
+- Select All now captures the complete matching query snapshot through 50-item pages; it no longer truncates at 10,000 records.
+- Invert validates the captured query/category/revision and refuses to retarget a stale selection.
+- Fixture-backed bulk favorite add/remove now applies to the selected records and returns one aggregate result with per-item statuses.
+- A thrown per-item session mutation is isolated as a failed item; remaining items continue.
+- ActionDispatcher now returns a warning, not a synthetic success, when a registered handler returns no outcome.
+- Added regression tests for 10,037-item selection, stale invert, exception isolation, bulk-favorite action wiring and void-handler feedback.
+- Prettier CI helper now prints its report so formatting failures identify the affected file.
+
+### Remaining / boundaries
+
+- Stage 6.2–6.6 recursive closure is still IN PROGRESS; this update does not claim Stage 6 acceptance.
+- Desktop/Android runtime QA remains NOT VERIFIED; catalog virtualization remains NOT VERIFIED and performance NOT MEASURED.
+- Other session-scaffold actions, G-07 and full editor-schema traceability remain open.
+- Stage 6.7 and new Stage 7 work remain prohibited until the authorized 6.2–6.6 continuation is closed. Stage 8 remains out of scope.
+- No PR, merge, release, default-branch implementation change, live vault, notes, user data, Obsidian settings or actual `data.json` changed.
+
+**Implementation commit:** https://github.com/MyFajr/2esds/commit/2888ae6aaced3951610e2d3c97d14f47f6fa6dfa  
+**CI #418:** https://github.com/MyFajr/2esds/actions/runs/47567387351
