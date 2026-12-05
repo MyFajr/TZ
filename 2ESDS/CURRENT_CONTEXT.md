@@ -1,6 +1,6 @@
 # 2ESDS — CURRENT_CONTEXT
 
-**Версия формата:** 1.4  
+**Версия формата:** 1.5  
 **Обновлено:** 5 декабря 2026  
 **Последняя проверка GitHub:** 5 декабря 2026  
 **Назначение:** единственная краткая точка входа для нового чата по проекту 2ESDS.  
@@ -21,7 +21,7 @@
 - **Device QA:** отложен на финальный QA, NOT VERIFIED; это не блокирует независимую разработку и не может объявляться PASS без фактических проверок.
 - **Stage 6:** OWNER ACCEPTED (2026-12-04). Host Desktop/Android QA remain NOT VERIFIED; performance NOT MEASURED (Stage 8 residual).
 - **Stage 6.2–6.6 recursive gap-closure continuation:** owner supplied functional-depth report in TZ commit `bf8fac047c6ee7e277b712218c131fd06604014f`; report readback confirms implementation branch `feature/stage-6-2-to-6-6` HEAD `4b91762ae8823f7dc13772834b78633a96403405`, CI #143 SUCCESS (reported local check: 118 tests). Remaining gaps: host runtime NOT VERIFIED; catalog virtualization NOT VERIFIED/performance NOT MEASURED; several action experiences remain session-scaffold; G-07 OPEN; full accepted editor schema traceability PARTIAL; Stage 6.6 PARTIAL. Published [01_STAGE_6_2_TO_6_6_RECURSIVE_GAP_CLOSURE.md](STAGE_6/WAVE_6/01_STAGE_6_2_TO_6_6_RECURSIVE_GAP_CLOSURE.md), authorizing recursive completion of feasible, unambiguous, in-scope 6.2–6.6 work without waiting for another owner prompt. It preserves all existing exclusions; Stage 6.7 and Stage 7 remain prohibited. Task commit: `041a4182013f98de2b1763c6ab97cbc2d518ba6b`. Grok execution of Wave 6 is NOT YET VERIFIED.
-- **Stage 7:** IN PROGRESS on `feature/stage-7-persistence`; verified HEAD `ab5518852486046707cc19a1fd8fde286e786694`. Exact matching [CI #365 — SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47560153182): Typecheck, Lint, Format, 40 test files / 231 tests and Build. Implemented startup rollback for one interrupted `package.import` with a durable pre-import recovery point and per-object journal outcomes (`committed` / `failed` / `skipped`); this is rollback recovery, **not full replay/resume**. Added paginated host UI for selecting individual Palette, Background and category records; selected items can retain the package category, be left uncategorized, or be assigned to an existing category of the matching owner kind. Conflict review is limited to selected records. Explicit no-category mapping is covered by tests. Remaining: replay/resume and generation-level recovery; generic nested ZIP navigation; complete conflict classification/diff/update/replace UX; export selection; bounded/streamed ZIP processing; real Obsidian Desktop/Android picker/download and file-operation verification. Stage 7 is NOT ACCEPTED; **OWNER ACCEPTANCE: PENDING.** Stage 8 is NOT STARTED / OUT OF SCOPE. Report: `STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md`.
+- **Stage 7:** IN PROGRESS on `feature/stage-7-persistence`. Latest implementation commit/readback: `6ff2bcb54a8f05a01377ebda774f4f9ecb52ea62`; 17 commits ahead / 0 behind from last verified checkpoint `ab5518852486046707cc19a1fd8fde286e786694`. Added four-way conflict classification, before/after field diffs, owner-aware category matching, apply-to-all with per-item exceptions, and separately confirmed same-ID replacement; explicit skip and skipped-category mapping are covered by new integration tests. **CI #382 is PENDING; these latest changes are NOT VERIFIED by CI yet.** Prior verified checkpoint remains `ab5518852486046707cc19a1fd8fde286e786694` / CI #365 SUCCESS. Remaining: replay/resume and generation-level recovery; generic nested ZIP navigation; export selection; bounded/streamed processing; full Stage 7.1–7.7 rescan. Real Obsidian Desktop/Android file-picker/download QA remains NOT VERIFIED. Stage 7 is NOT ACCEPTED; **OWNER ACCEPTANCE: PENDING.** Stage 8 is NOT STARTED / OUT OF SCOPE. Report: `STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md`.
 - **Автосохранение контекста:** документальный Этап 0. MCP-сервис и полноценный оркестратор ещё не реализованы.
 
 **Правило актуальности:** разделы 9.6–9.18 и датированные append-only дополнения — исторические снимки на дату создания. Для текущего состояния использовать последнюю запись 9.69 и свежие GitHub readback; более ранние записи — исторические снимки. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
@@ -1665,3 +1665,18 @@ No further work beyond this authorized scope is to be started until the owner re
 **Implementation commit:** https://github.com/MyFajr/2esds/commit/ab5518852486046707cc19a1fd8fde286e786694  
 **CI #365:** https://github.com/MyFajr/2esds/actions/runs/47560153182  
 **Cumulative execution report:** [GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md](STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md)
+
+
+## 9.70 — Stage 7 conflict review hardening (2026-12-05)
+
+- Implementation branch: `feature/stage-7-persistence`; latest code commit/readback: `6ff2bcb54a8f05a01377ebda774f4f9ecb52ea62`.
+- Compare from the last verified checkpoint `ab5518852486046707cc19a1fd8fde286e786694`: 17 commits ahead / 0 behind.
+- Added four conflict classes, deterministic before/after field diffs, category owner-kind separation, global default conflict action with per-record exceptions, and a second confirmation for same-ID Replace.
+- Explicit skip is applied to different-ID conflicts; skipped package categories map to an existing same-name category only when owner kind matches, preserving the existing category.
+- Added integration tests for these cases. GitHub readback confirms changed files.
+- Exact matching CI #382: PENDING at checkpoint; no PASS claim. New changes remain NOT VERIFIED until the exact-HEAD run completes. Prior verified checkpoint: CI #365 SUCCESS.
+- Stage 7 remains IN PROGRESS / OWNER ACCEPTANCE PENDING. Remaining: replay/resume, generation-level restore, generic nested ZIP navigation, export selection, bounded/streamed processing, full 7.1–7.7 rescan. Live host QA is NOT VERIFIED. Stage 8 remains NOT STARTED / OUT OF SCOPE.
+
+**Implementation commit:** https://github.com/MyFajr/2esds/commit/6ff2bcb54a8f05a01377ebda774f4f9ecb52ea62  
+**CI #382:** https://github.com/MyFajr/2esds/actions/runs/47561677735  
+**Cumulative report:** [GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md](STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md)
