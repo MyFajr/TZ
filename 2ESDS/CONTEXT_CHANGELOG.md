@@ -1226,3 +1226,15 @@ The final GitHub compare after the spike README evidence note and final document
 **CI #222:** https://github.com/MyFajr/2esds/actions/runs/47526530397  
 **Implementation commit:** https://github.com/MyFajr/2esds/commit/4aa788810dd867919a9b4e305fd4ecf641e28519  
 **Next action:** owner review of remaining Stage 7 blockers and explicit ZIP/dependency decision; do not begin Stage 8.
+
+## 2026-12-05 — Stage 7 continuation checkpoint (CURRENT_CONTEXT 9.64)
+
+- Recorded explicit owner authorization for binary ZIP work; no dependency or lockfile change was made.
+- Added and CI-verified the STORE-only ZIP foundation, CRC32/SHA-256 checks and corruption/path/size validation.
+- Added and CI-verified per-record skip/replace/duplicate conflict handling, duplicate reference remapping, conflict preview and staged reference-graph rollback.
+- Added Obsidian host file input/download adapter, import/export actions and paginated per-record conflict UI; mocked action integration is included in CI.
+- Exact matching implementation CI #268 passed: Typecheck, Lint, Format, 39 test files / 217 tests and Build.
+- Current implementation HEAD: `932a120d2d62aaa9846d23bd0e78c2ee5e3ef09c`.
+- Stage 7 remains PARTIAL / OWNER ACCEPTANCE PENDING. Flat ZIP payload, nested archive navigation/budgets, per-object selection/export, best-effort per-object import, content-hash conflict classification, generation-level restore and replayable recovery remain READY.
+- Stage 8, dependency changes, PR/merge/release and live vault/data.json changes remain prohibited/not authorized.
+- Detailed evidence and READY queue: [GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md](https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md).
