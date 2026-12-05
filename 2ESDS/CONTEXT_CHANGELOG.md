@@ -1160,3 +1160,10 @@ The final GitHub compare after the spike README evidence note and final document
 
 **Task 20 commit:** `bf05da83c8d89551f10c6a2855acd24d7825002c`  
 **Task URL:** https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/20_STAGE_7_RECURSIVE_CONTINUATION_FROM_CI177_JOURNAL_AND_CRITERION_CLOSURE.md
+
+## 2026-12-05 — Stage 7 journal recovery and import pipeline tests
+
+**Scope:** `feature/stage-7-persistence` @ `ba55d21888c047ff6aacb0af7039b4649998e91a`.
+
+- failIncomplete recovery; journal envelope tests; import pipeline integration; CI #178; 184 tests.
+- OWNER ACCEPTANCE: PENDING.
