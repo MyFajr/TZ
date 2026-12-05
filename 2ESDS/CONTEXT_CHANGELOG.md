@@ -1340,3 +1340,19 @@ The final GitHub compare after the spike README evidence note and final document
 **Implementation commit:** https://github.com/MyFajr/2esds/commit/6ff2bcb54a8f05a01377ebda774f4f9ecb52ea62  
 **CI #382:** https://github.com/MyFajr/2esds/actions/runs/47561677735  
 **Cumulative report:** https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md
+
+
+## 2026-12-05 — Stage 7 selective export (checkpoint 9.71)
+
+- Working branch `MyFajr/2esds:feature/stage-7-persistence`; latest code HEAD `a7c1689a5c2ae2623a9f918e4c9c9cd5772ef56d`.
+- Compared with verified checkpoint `ab5518852486046707cc19a1fd8fde286e786694`: 43 commits ahead / 0 behind.
+- CI #408 SUCCESS: TypeScript, Lint, Prettier, 41 test files / 240 tests, Production Build all PASS.
+- Added safe export selection by independent Palette/Background section, individual objects and categories; object selections include their category dependency; dangling cover/category refs are cleared in exported copies; trash is excluded; recents are limited to selected exported objects.
+- Added paginated Obsidian export UI with section switch, individual toggles, Select all/Clear and export action; added integration coverage for dependency closure, type separation, cover cleanup and action wiring.
+- Latest source/test readback verified. Temporary CI diagnostic edits were removed; workflow file unchanged in final branch state.
+- Stage 7 remains IN PROGRESS / OWNER ACCEPTANCE PENDING. Remaining: resumable replay and generation recovery, generic nested ZIP navigation, bounded/streamed ZIP processing, full 7.1–7.7 rescan, and real Desktop/Android QA. Stage 8 remains NOT STARTED / OUT OF SCOPE.
+- No dependencies/lockfiles, PR/merge/release/default branch, live vault, notes, user data, Obsidian settings or actual `data.json` changed.
+
+**Implementation commit:** https://github.com/MyFajr/2esds/commit/a7c1689a5c2ae2623a9f918e4c9c9cd5772ef56d  
+**CI #408:** https://github.com/MyFajr/2esds/actions/runs/47563328177  
+**Cumulative report:** https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md
