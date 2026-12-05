@@ -12,7 +12,7 @@
 
 2ESDS — Obsidian-плагин English Study Design Studio.
 
-**Актуальное состояние на 4 декабря 2026:**
+**Актуальное состояние на 5 декабря 2026:**
 - **Stage 2:** PR #10 открыт, не слит; текущий HEAD и CI подтверждены ниже.
 - **Stage 4:** владелец принял этап; автоматический CI успешен, но Desktop/Android runtime QA остаётся NOT VERIFIED, performance — NOT MEASURED. Live Preview runtime не объявляется готовым только на основании scaffold/CI.
 - **Stage 2 → Stage 4:** синхронизация подтверждена merge-коммитом `ca156a79a0dc54c341814a851a4b5641eb9d5b93`; сравнение веток показывает Stage 4 ahead 38 / behind 0 относительно Stage 2.
@@ -21,7 +21,7 @@
 - **Device QA:** отложен на финальный QA, NOT VERIFIED; это не блокирует независимую разработку и не может объявляться PASS без фактических проверок.
 - **Stage 6:** OWNER ACCEPTED (2026-12-04). Host Desktop/Android QA remain NOT VERIFIED; performance NOT MEASURED (Stage 8 residual).
 - **Stage 6.2–6.6 recursive gap-closure continuation:** owner supplied functional-depth report in TZ commit `bf8fac047c6ee7e277b712218c131fd06604014f`; report readback confirms implementation branch `feature/stage-6-2-to-6-6` HEAD `4b91762ae8823f7dc13772834b78633a96403405`, CI #143 SUCCESS (reported local check: 118 tests). Remaining gaps: host runtime NOT VERIFIED; catalog virtualization NOT VERIFIED/performance NOT MEASURED; several action experiences remain session-scaffold; G-07 OPEN; full accepted editor schema traceability PARTIAL; Stage 6.6 PARTIAL. Published [01_STAGE_6_2_TO_6_6_RECURSIVE_GAP_CLOSURE.md](STAGE_6/WAVE_6/01_STAGE_6_2_TO_6_6_RECURSIVE_GAP_CLOSURE.md), authorizing recursive completion of feasible, unambiguous, in-scope 6.2–6.6 work without waiting for another owner prompt. It preserves all existing exclusions; Stage 6.7 and Stage 7 remain prohibited. Task commit: `041a4182013f98de2b1763c6ab97cbc2d518ba6b`. Grok execution of Wave 6 is NOT YET VERIFIED.
-- **Stage 7:** IN PROGRESS on `feature/stage-7-persistence` HEAD `02169cc64b3018773da1b1785195f023d56c3e30`; CI #181 SUCCESS; 188 tests. Metadata/sort + recovery rollback. ZIP blocked. Report: `STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md`. **OWNER ACCEPTANCE: PENDING.**
+- **Stage 7:** IN PROGRESS on `feature/stage-7-persistence` HEAD `4aa788810dd867919a9b4e305fd4ecf641e28519`; CI #222 SUCCESS on exact HEAD; 207 tests. Recursive continuation closed several persistence, package-validation, import-atomicity, recovery, corruption-safety and action-honesty gaps. ZIP/dependency policy remains owner-blocked; host file-picker remains host-only. Report: `STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md`. **OWNER ACCEPTANCE: PENDING.**
 - **Автосохранение контекста:** документальный Этап 0. MCP-сервис и полноценный оркестратор ещё не реализованы.
 
 **Правило актуальности:** разделы 9.6–9.18 и датированные append-only дополнения — исторические снимки на дату создания. Для текущего состояния использовать последнюю запись 9.37 и свежие GitHub readback; записи 9.35–9.36 — исторические снимки. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
@@ -1357,3 +1357,48 @@ No further work beyond this authorized scope is to be started until the owner re
 
 **Task 22 commit:** `dccd59a80ef00fd2de5f12a1b78665e35423975e`  
 **Task URL:** https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/22_STAGE_7_RECURSIVE_CONTINUATION_FROM_CI179_RECOVERY_INSPECTION_AND_FINAL_GAP_CLOSURE.md
+
+
+## 9.63. Task 23 — independent recursive Stage 7 continuation through CI #222 — 5 December 2026
+
+- Verified the Grok handoff CI #181 [run 47522934530](https://github.com/MyFajr/2esds/actions/runs/47522934530): SUCCESS on `feature/stage-7-persistence`, exact HEAD `02169cc64b3018773da1b1785195f023d56c3e30`. The SHA supplied separately in the Grok chat, `114608a09e2086553d2211bf745042e3036620d4`, does not resolve in `MyFajr/2esds`; it is not treated as an implementation commit.
+- Continued the authorized Stage 7 work on the existing branch only. Latest live HEAD is `4aa788810dd867919a9b4e305fd4ecf641e28519`; CI #222 [run 47526530397](https://github.com/MyFajr/2esds/actions/runs/47526530397) is SUCCESS on that exact HEAD. Quality gate Typecheck, Lint, Format check, Test and Build all succeeded; report: 37 test files, 207 tests passed.
+- Package validation: manifest must cover payload records; duplicate, orphan, path/type/schema and malformed record/recent-event entries are rejected; entry sizes now count UTF-8 bytes. The 32-bit FNV integrity token is explicitly not cryptographic SHA-256 and does not satisfy the blocked ZIP integrity requirement.
+- Import safety: `parseSnapshot` validates record and recent-event shapes; `MemoryLibraryRepository.importSnapshot` stages a candidate map, checks category/cover references and swaps only after validation. Invalid replacement leaves the prior in-memory generation unchanged.
+- Persistence feedback: `LibrarySession.afterMutation` serializes pending writes and exposes save failures; action dispatch awaits pending persistence and reports warnings instead of success when plugin-data save fails.
+- Backup/restore: the restore preview reports added/updated/removed/unchanged counts without mutation. Restore persists the pre-restore recovery point before replacement and aborts if that persistence fails. The snapshot repository swap is atomic in memory; durable generation-pointer/host atomic-switch behavior remains NOT VERIFIED.
+- Plugin lifecycle/corruption safety: unload now persists through `LibrarySession.persist()`, retaining backup, recoveryPoint and journal fields rather than writing adapter defaults. A corrupt persisted library disables Stage 7 actions and prevents unload from overwriting the existing plugin data.
+- Removed false-success behavior: metadata and preference actions now report missing input/schema support; backup cancel no longer deletes a stored backup when no active creation job exists; import/export actions report the missing host file-picker/save integration rather than claiming completion.
+- The previous Grok report claim that `object.update-metadata` and `category.update-metadata` are VERIFIED is superseded: source inspection found those handlers only appended placeholder text/changed the category name. They now report the missing input/schema boundary and do not mutate records.
+- Changed files are limited to Stage 7 persistence/navigation lifecycle and their unit/integration tests. GitHub compare from CI #181 HEAD to the latest HEAD is 41 commits ahead / 0 behind across 14 files. No PR, merge, release, default-branch source change, live vault, real `data.json`, user data or Obsidian settings were changed.
+
+### Stage 7.1–7.7 clause matrix (current evidence)
+
+| Clause area | Status | Evidence and remaining gap |
+|---|---|---|
+| 7.1 plugin-data envelope and session persistence | PARTIAL | `LibrarySession.persist`, awaited mutation flush, save-failure propagation, unload persistence of backup/recovery/journal. Automated CI only; actual Obsidian restart/runtime persistence remains NOT VERIFIED. |
+| 7.1 schema and malformed snapshot handling | PARTIAL | `parseSnapshot`, `isLibraryRecord`, `isRecentEvent`; malformed records/events rejected and corrupt load preserves the existing repository. Migration coverage remains limited to the implemented v0→v1 path. |
+| 7.2 revision conflict and repository operations | PARTIAL | Existing `stage7-editor-save` revision-conflict tests; atomic staged import and referential checks in `MemoryLibraryRepository.importSnapshot`. Full host-backed repository lifecycle and durable generation switch remain NOT VERIFIED. |
+| 7.3 CRUD, categories, Trash, bulk operations and references | PARTIAL | Existing handlers/unit coverage; import now rejects cross-owner category and invalid cover references without partial replacement. Full bulk-move/Trash/reference lifecycle matrix remains incomplete. |
+| 7.4 favorites, recents and tags | PARTIAL | Session/plugin-data envelope persistence and existing handler/catalog tests. Full reload/restart and user-reachable Obsidian UI behavior remain NOT VERIFIED. |
+| 7.5 manifest and logical package integrity | PARTIAL | `package-format.test.ts`: complete payload coverage, duplicate/orphan/path/type/schema rejection, malformed payload checks and UTF-8 byte-size test. FNV-1a 32-bit `integrityToken` is not SHA-256. |
+| 7.5 import merge/conflict semantics | PARTIAL | Existing `stage7-import-pipeline` integration coverage and atomic snapshot import. Current merge behavior skips same-type ID conflicts; copy/update/per-item override and complete dry-run conflict UX are not implemented. |
+| 7.5 binary ZIP and host file picker/save | BLOCKED / HOST-ONLY | Binary ZIP, compression/dependency and package-policy changes require explicit owner approval. Obsidian file-picker/open/save integration is a host residual. |
+| 7.6 backup and pre-restore recovery | PARTIAL | `stage7-backup.test.ts`: recovery point is persisted before restore; failed persistence blocks restore; recovery can be used after lastBackup is cleared. Actual Obsidian restart/device recovery remains NOT VERIFIED. |
+| 7.6 restore preview and replacement | PARTIAL | Restore preview now reports add/update/remove/unchanged counts without mutation. Repository import stages and swaps an in-memory map atomically; persistent staging generation and durable atomic pointer switch remain NOT VERIFIED. |
+| 7.7 migration, journal and restart recovery | PARTIAL | v0→v1 migration path, journal envelope hydration and incomplete-operation failure marking. Automatic replay/rollback is not proven because persisted journal entries do not contain a complete replayable operation payload. |
+| 7.7 corruption protection | VERIFIED unit/code; host runtime NOT VERIFIED | Corrupt snapshot test preserves existing repository; plugin gates Stage 7 and skips unload persistence after a failed load. Actual Obsidian host behavior is not tested. |
+
+### Residuals and continuation decision
+
+- **OWNER-BLOCKED:** binary ZIP, SHA-256 archive integrity and dependency/package-policy changes until explicit owner approval.
+- **HOST-ONLY:** file-picker import/export and actual Obsidian runtime/restart/device behavior.
+- **CONTRACT-BLOCKED:** object/category metadata editing and preference setting require real input payloads and/or schema fields; the current handlers now warn and do not fake a mutation.
+- **PARTIAL / NOT VERIFIED:** full per-item import conflict choices, persistent generation-level atomic restore, replayable journal recovery and actual host restart tests.
+- No additional independent host-agnostic READY implementation item was identified in this pass. This is not proof of Stage 7 acceptance and does not close the PARTIAL clauses above.
+- **STAGE 7 OWNER ACCEPTANCE: PENDING. STAGE 8: OUT OF SCOPE.**
+
+**Latest implementation HEAD:** `4aa788810dd867919a9b4e305fd4ecf641e28519`  
+**Exact matching CI:** [#222 — SUCCESS, 207 tests](https://github.com/MyFajr/2esds/actions/runs/47526530397)  
+**Implementation commit:** [4aa7888](https://github.com/MyFajr/2esds/commit/4aa788810dd867919a9b4e305fd4ecf641e28519)  
+**Next action:** owner review of the remaining ZIP/dependency decision and Stage 7 residual matrix; do not begin Stage 8.

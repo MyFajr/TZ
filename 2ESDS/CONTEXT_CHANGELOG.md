@@ -1210,3 +1210,19 @@ The final GitHub compare after the spike README evidence note and final document
 
 - update-metadata + category.sort; recovery rollback test; CI #181; 188 tests.
 - OWNER ACCEPTANCE: PENDING.
+
+
+## 2026-12-05 — Task 23 independent recursive Stage 7 continuation through CI #222
+
+- Verified CI #181 (`47522934530`) SUCCESS on exact implementation HEAD `02169cc64b3018773da1b1785195f023d56c3e30`. The SHA supplied in Grok chat (`114608a09e2086553d2211bf745042e3036620d4`) was not found in `MyFajr/2esds`.
+- Continued on the existing `feature/stage-7-persistence` branch only. Latest HEAD `4aa788810dd867919a9b4e305fd4ecf641e28519`; exact-HEAD CI #222 (`47526530397`) SUCCESS; Typecheck, Lint, Format, Test and Build succeeded; 207 tests across 37 files.
+- Implemented strict package/snapshot validation, UTF-8 byte-size accounting, atomic in-memory snapshot import with category/cover reference checks, queued persistence result propagation, pre-restore recovery persistence, restore preview counts, unload persistence through `LibrarySession`, and corrupt-load Stage 7 gating.
+- Reframed incomplete metadata/preferences/import/export/backup-cancel actions to warn instead of claiming unsupported work or performing placeholder mutations.
+- Updated the cumulative Grok report with a clause-level Stage 7.1–7.7 matrix and remaining blockers. Stage 7 remains PARTIAL; OWNER ACCEPTANCE remains PENDING.
+- Remaining: ZIP/SHA-256/dependency policy is owner-blocked; host file-picker and Obsidian runtime QA are host residuals; per-item import conflict choices, persistent generation-level atomic restore and replayable journal recovery remain PARTIAL/NOT VERIFIED. Stage 8 remains OUT OF SCOPE.
+- No PR, merge, release, default-branch source change, live vault, real `data.json`, user data or Obsidian settings changed.
+
+**Implementation HEAD:** `4aa788810dd867919a9b4e305fd4ecf641e28519`  
+**CI #222:** https://github.com/MyFajr/2esds/actions/runs/47526530397  
+**Implementation commit:** https://github.com/MyFajr/2esds/commit/4aa788810dd867919a9b4e305fd4ecf641e28519  
+**Next action:** owner review of remaining Stage 7 blockers and explicit ZIP/dependency decision; do not begin Stage 8.
