@@ -1,8 +1,8 @@
 # 2ESDS — CURRENT_CONTEXT
 
 **Версия формата:** 1.6  
-**Обновлено:** 5 декабря 2026  
-**Последняя проверка GitHub:** 5 декабря 2026  
+**Обновлено:** 6 декабря 2026  
+**Последняя проверка GitHub:** 6 декабря 2026  
 **Назначение:** единственная краткая точка входа для нового чата по проекту 2ESDS.  
 **Подробная спецификация автосохранения:** [ТЗ_АВТОСОХРАНЕНИЕ_КОНТЕКСТА_ИИ.md](./ТЗ_АВТОСОХРАНЕНИЕ_КОНТЕКСТА_ИИ.md)
 
@@ -12,19 +12,18 @@
 
 2ESDS — Obsidian-плагин English Study Design Studio.
 
-**Актуальное состояние на 5 декабря 2026:**
+**Актуальное состояние на 6 декабря 2026:**
 - **Stage 2:** PR #10 открыт, не слит; текущий HEAD и CI подтверждены ниже.
 - **Stage 4:** владелец принял этап; автоматический CI успешен, но Desktop/Android runtime QA остаётся NOT VERIFIED, performance — NOT MEASURED. Live Preview runtime не объявляется готовым только на основании scaffold/CI.
 - **Stage 2 → Stage 4:** синхронизация подтверждена merge-коммитом `ca156a79a0dc54c341814a851a4b5641eb9d5b93`; сравнение веток показывает Stage 4 ahead 38 / behind 0 относительно Stage 2.
 - **Stage 5:** владелец принял пакет **ACCEPT WITH CONDITIONS** (3 декабря 2026). Условия и решения внесены в четыре канонических Stage 5 документа на `main`; см. раздел 9.19 и CONTEXT_CHANGELOG.
 - **G-11:** принято G11-C — раздельные surface-specific capabilities, полный исходный Background plan, отдельные Render Plans и диагностика исключённых слоёв.
 - **Device QA:** отложен на финальный QA, NOT VERIFIED; это не блокирует независимую разработку и не может объявляться PASS без фактических проверок.
-- **Stage 6:** OWNER ACCEPTED (2026-12-04). Host Desktop/Android QA remain NOT VERIFIED; performance NOT MEASURED (Stage 8 residual).
-- **Stage 6.2–6.6 recursive gap-closure continuation:** owner-authorized work continues on `feature/stage-6-2-to-6-6`; latest verified HEAD `2888ae6aaced3951610e2d3c97d14f47f6fa6dfa`. Exact matching CI #418 SUCCESS: TypeScript, Lint, Prettier, 22 test files / 141 tests, Production Build. This pass closed specific Stage 6.4/6.6 gaps: full query-snapshot selection beyond 10,000 records using 50-item pages; stale-snapshot invert rejection; fixture-backed bulk favorite add/remove with aggregate and per-item outcomes plus per-item exception isolation; dispatcher no longer reports success when a handler returns no outcome. Regression and action-integration tests added. Remaining: full 6.2–6.6 recursive audit/acceptance; host runtime NOT VERIFIED; catalog virtualization NOT VERIFIED and performance NOT MEASURED; other action experiences remain session-scaffold; G-07 OPEN; editor schema traceability PARTIAL. [01_STAGE_6_2_TO_6_6_RECURSIVE_GAP_CLOSURE.md](STAGE_6/WAVE_6/01_STAGE_6_2_TO_6_6_RECURSIVE_GAP_CLOSURE.md) remains the authorization. This was the prior scope snapshot. Owner correction on 2026-12-06 re-authorized Stage 7 continuation only; Stage 6.2–6.6 remains unaccepted but is not the active workstream in this turn. Stage 8 remains out of scope.
-- **Stage 7:** ACTIVE / IN PROGRESS by explicit owner correction on 2026-12-06. Working branch `feature/stage-7-persistence`, verified HEAD `bb1206ad3276728e54b9d21d52d99904f7d530fa`; exact CI #433 SUCCESS (TypeScript, Lint, Prettier, 41 test files / 244 tests, Production Build). Completed this continuation: durable startup rollback for interrupted imports and backup restores; import intent retained across restarts with explicit `Resume interrupted import` command; nested ZIP navigation with open/back/current-archive selection and diagnostics; zero-copy ZIP entry views and reduced export payload copying. Enforced ZIP limits: 50 MiB archive, 150 MiB cumulative uncompressed data, 10,000 entries, nesting depth 3; STORE-only parsing. Android heap/performance measurement and real Obsidian Desktop/Android picker QA remain NOT VERIFIED. Full audit of criteria 7.1–7.7 is DEFERRED at owner request. Stage 7 OWNER ACCEPTANCE: PENDING; Stage 8 NOT STARTED / OUT OF SCOPE. Report: `STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md`.
+- **Stage 6:** FULL AUDIT 6.1–6.7 completed 2026-12-06; remains IN PROGRESS. Branch `feature/stage-6-2-to-6-6` HEAD `2888ae6aaced3951610e2d3c97d14f47f6fa6dfa`, CI #418 SUCCESS (22 files / 141 tests); integration branch `feature/stage-6-7-integration-qa` HEAD `48550143d09699f2059ad5811e64d21862952cc6`, CI #154 SUCCESS (145 tests). Branches diverged 10 ahead / 3 behind. Audit found success-returning no-op action scaffolds, incomplete editor undo/redo/reset-field behavior, host runtime/accessibility NOT VERIFIED, performance NOT MEASURED and virtualization NOT VERIFIED. No Stage 6 source or branch changes made. Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_FULL_AUDIT_2026-12-06.md`.
+- **Stage 7:** FULL AUDIT 7.1–7.7 completed 2026-12-06; remains IN PROGRESS, not fully closed. Working branch `feature/stage-7-persistence`, HEAD `aa3eb01a2a0a0a159db4e1c6b1d8d24c618b7fb8`; exact CI #439 SUCCESS: TypeScript, Lint, Prettier, 41 test files / 246 tests, Production Build. This pass fixed stale/demo catalog entries when the persisted library is empty and preserves unrelated root-level plugin data fields; regression tests added. Audit blockers: incomplete persisted preferences/provenance/hash/Trash schema; package integrity FNV-1a instead of SHA-256; STORE-only non-streaming ZIP path; durable generation-level restore and migration guarantees not fully proven. Desktop/Android file-picker QA NOT VERIFIED; Android heap/performance NOT MEASURED. Full report: `STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_FULL_AUDIT_2026-12-06.md`. Stage 8 NOT STARTED / OUT OF SCOPE.
 - **Автосохранение контекста:** документальный Этап 0. MCP-сервис и полноценный оркестратор ещё не реализованы.
 
-**Правило актуальности:** разделы 9.6–9.18 и датированные append-only дополнения — исторические снимки на дату создания. Для текущего состояния использовать последнюю запись 9.73 и свежие GitHub readback; более ранние записи — исторические снимки. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
+**Правило актуальности:** разделы 9.6–9.18 и датированные append-only дополнения — исторические снимки на дату создания. Для текущего состояния использовать последнюю запись 9.74 и свежие GitHub readback; более ранние записи — исторические снимки. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
 
 ## 2. Репозитории
 
@@ -1775,3 +1774,27 @@ The Stage 6.2–6.6 detour was caused by conflicting context. The owner explicit
 
 **Implementation commit:** https://github.com/MyFajr/2esds/commit/bb1206ad3276728e54b9d21d52d99904f7d530fa  
 **CI #433:** https://github.com/MyFajr/2esds/actions/runs/47579348720
+
+
+## 9.74 — Full Stage 7 and Stage 6 audit (2026-12-06)
+
+### Stage 7
+- Full audit of 7.1–7.7 completed on `feature/stage-7-persistence`.
+- Exact HEAD: `aa3eb01a2a0a0a159db4e1c6b1d8d24c618b7fb8`.
+- Exact CI #439 SUCCESS: TypeScript, Lint, Prettier, 41 test files / 246 tests, Production Build.
+- Fixed catalog projection for an empty authoritative library; fixed preservation of unrelated root-level plugin data fields. Both have regression coverage.
+- Stage 7 remains IN PROGRESS. Full audit identified schema gaps (preferences, provenance, hashes, reversible Trash), FNV-1a rather than SHA-256, STORE-only/non-streaming ZIP processing, and incomplete proof of durable generation-level restore/migration guarantees.
+- Desktop/Android file-picker QA NOT VERIFIED; Android heap/performance NOT MEASURED.
+- Report: [GROK_STAGE_7_FULL_AUDIT_2026-12-06.md](STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_FULL_AUDIT_2026-12-06.md).
+
+### Stage 6
+- Full audit of 6.1–6.7 completed. 6.2–6.6 HEAD `2888ae6aaced3951610e2d3c97d14f47f6fa6dfa` / CI #418 SUCCESS (22 files / 141 tests); 6.7 integration HEAD `48550143d09699f2059ad5811e64d21862952cc6` / CI #154 SUCCESS (145 tests).
+- Branches diverged 10 ahead / 3 behind; no merge performed.
+- Audit identified no-op action handlers that report success, incomplete editor undo/redo/reset-field behavior, and missing host runtime/accessibility/performance evidence. Stage 6 remains IN PROGRESS.
+- No Stage 6 source or branch changes made.
+- Report: [GROK_STAGE_6_FULL_AUDIT_2026-12-06.md](STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_FULL_AUDIT_2026-12-06.md).
+
+### Corrections and boundaries
+- Earlier checkpoint 9.73 mislabeled the workflow run at URL ID `47579348720` as CI #433; GitHub identifies it as run #435. The exact current Stage 7 CI is #439.
+- No PR, merge, release, default-branch code changes, live vault, notes, Obsidian settings or actual `data.json` access/modification.
+- Stage 8 remains NOT STARTED / OUT OF SCOPE.
