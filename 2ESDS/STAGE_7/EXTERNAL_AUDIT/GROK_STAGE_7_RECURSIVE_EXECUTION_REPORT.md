@@ -231,3 +231,54 @@ No PR/merge. Stage 7 incomplete until ZIP policy and residual PARTIAL items clos
 **Exact matching CI:** https://github.com/MyFajr/2esds/actions/runs/47530324013  
 **Implementation commit:** https://github.com/MyFajr/2esds/commit/fd72c8c4482118224b873aad2581b290c27a742a  
 **Next action:** implement best-effort per-object import with dependency/category grouping and per-object rollback/reporting.
+
+
+## Task 23 continuation checkpoint — best-effort object import and final report (2026-12-05)
+
+**Implementation branch:** `MyFajr/2esds:feature/stage-7-persistence`  
+**Latest implementation HEAD:** `6a3ce0b2009f1f0da79e87122a7006d9cc4223f4`  
+**Exact matching CI:** [#305](https://github.com/MyFajr/2esds/actions/runs/47531471322) — SUCCESS; Typecheck, Lint, Format, 39 test files / 222 tests and Build all passed.
+
+### Newly completed and verified
+
+- `LibraryRepository.importSnapshot` now returns stable ID remappings produced by duplicate resolution.
+- Added `importPreparedLibraryPackageBestEffort`: merge imports each Palette/Background object in its own repository transaction, grouping a missing/conflicting category with the item that depends on it.
+- A failed item group rolls back that item's category dependency and does not stop independent valid items from importing.
+- Duplicate category IDs are created once and reused by later item imports; duplicate item/category references are remapped.
+- Category cover links are restored in the same transaction as the cover item, preventing a partially updated cover relationship.
+- Recents are remapped after object imports.
+- Merge action now uses best-effort object transactions; whole-library Replace remains a separate atomic operation.
+- Added a paginated import report modal showing imported/skipped/failed counts, per-object failures, archive diagnostics and nested ZIP paths.
+- Added tests for independent-object success with a failed dependency group, category ID reuse, atomic category cover-link restoration and report-capable host actions.
+
+### Remaining limitations
+
+- Entry selection is not yet wired to `selectedKeys`; current import still selects all valid records from the decoded ESDS package.
+- Category destination mapping, generic nested ZIP-tree navigation and opening arbitrary non-ESDS nested ZIPs remain absent.
+- Export selection remains whole-library only.
+- Conflict preview still needs same-ID/same-content, same-ID/changed-content, different-ID/same-content and same-name/different-ID classification; update-after-diff, separately confirmed Replace and apply-to-all with exceptions remain absent.
+- The archive reader/writer still materializes bytes in memory; streaming/chunked processing is not implemented.
+- Actual Obsidian Desktop/Android picker/download runtime remains NOT VERIFIED.
+- Stage 7.6 durable generation-level restore and Stage 7.7 replayable journal recovery remain PARTIAL / NOT VERIFIED.
+
+### Updated READY queue — NOT EMPTY
+
+1. Add generic nested ZIP-tree inspection/navigation, entry selection, back flow and diagnostics with shared budgets.
+2. Wire per-entry selection and category destination mapping into import preview; pass selected keys to best-effort import.
+3. Add complete dry-run preview with all conflict classes, content-hash comparisons and object-level diffs.
+4. Implement update-after-diff, separately confirmed Replace and apply-to-all with per-item exceptions.
+5. Add export selection for individual objects, selected objects, categories and whole Palette/Background sections without mixing types.
+6. Implement streaming/chunked archive processing or document/test a defensible mobile-compatible memory bound.
+7. Continue Stage 7.6 generation-level restore and Stage 7.7 replay/recovery audit; rescan the full Stage 7.1–7.7 matrix.
+
+### Boundaries
+
+- No dependency or lockfile change; no PR, merge, release or default-branch implementation change.
+- No live vault, notes, user data, Obsidian settings or real `data.json` touched.
+- Stage 8 remains OUT OF SCOPE. Actual Android/Desktop QA is not claimed.
+- **Stage 7 OWNER ACCEPTANCE: PENDING.**
+
+**Latest implementation HEAD:** `6a3ce0b2009f1f0da79e87122a7006d9cc4223f4`  
+**Exact matching CI:** https://github.com/MyFajr/2esds/actions/runs/47531471322  
+**Implementation commit:** https://github.com/MyFajr/2esds/commit/6a3ce0b2009f1f0da79e87122a7006d9cc4223f4  
+**Next action:** wire per-entry selection and category destination mapping into the import preview, then feed selected keys into best-effort import.
