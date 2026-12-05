@@ -1085,3 +1085,18 @@ The final GitHub compare after the spike README evidence note and final document
 
 - Revision conflict on editor.save; journal; settings.reset; CI #174; 178 tests.
 - OWNER ACCEPTANCE: PENDING.
+
+
+## 2026-12-05 — Stage 7 CI #174 recursive continuation task 17
+
+- Read the latest cumulative Grok report: branch `feature/stage-7-persistence`, reported HEAD `40acb8907fda9298c6a7f3c9120e52aeced6f712`, CI #174 run `47498332073` SUCCESS, 178 PASS; OWNER ACCEPTANCE remains PENDING.
+- Independently inspected CI #174 job summary: the Quality gate job completed SUCCESS; Typecheck, Lint, Format check, Test and Build steps all completed SUCCESS. The exact live branch/CI head SHA must still be re-read by Grok before further implementation.
+- The report describes editor.save revision conflict detection using baseRevision, operation journaling on save/import, and settings.reset clearing recents/activity. It still lists multiple Stage 7 sub-stages PARTIAL/improved, Stage 7.5 PARTIAL, import host-picker residual and ZIP policy blocker, while stating no independent host-independent READY work remains. Task 17 requires criterion-level evidence for all residuals and end-to-end verification of the CI #174 changes before accepting that conclusion.
+- Owner-supplied SHA `63d655d37100c4d0268b250af9eb59a223e592d8` was not found in `MyFajr/2esds` during this handoff check; do not treat it as an implementation commit without fresh proof.
+- Published [Stage 7 recursive continuation from CI #174 — task 17](STAGE_7/17_STAGE_7_RECURSIVE_CONTINUATION_FROM_CI174.md), documentation commit `94a36ba00cf1412c28a491eeb4f2b789a373c549`.
+- Task 17 requires Grok to immediately execute every useful, logical, feasible, already-authorized READY item and recursively rescan after each meaningful result, without waiting for another owner task. If READY is genuinely empty, it must publish evidence-backed residual/closure status without claiming Stage 7 acceptance.
+- ZIP remains BLOCKED pending explicit owner approval; Stage 8 remains OUT OF SCOPE. All existing owner restrictions remain binding. Grok owner-chat replies must contain GitHub links only.
+- Documentation-only publication. No implementation source/branch, PR, build/test, live vault, user data, real `data.json`, or Obsidian settings changed.
+
+**Task 17 commit:** `94a36ba00cf1412c28a491eeb4f2b789a373c549`  
+**Task URL:** https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/17_STAGE_7_RECURSIVE_CONTINUATION_FROM_CI174.md
