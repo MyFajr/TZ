@@ -1402,3 +1402,49 @@ No further work beyond this authorized scope is to be started until the owner re
 **Exact matching CI:** [#222 — SUCCESS, 207 tests](https://github.com/MyFajr/2esds/actions/runs/47526530397)  
 **Implementation commit:** [4aa7888](https://github.com/MyFajr/2esds/commit/4aa788810dd867919a9b4e305fd4ecf641e28519)  
 **Next action:** owner review of the remaining ZIP/dependency decision and Stage 7 residual matrix; do not begin Stage 8.
+
+## 9.64 — Stage 7 continuation after explicit ZIP authorization (2026-12-05)
+
+**Implementation branch:** `MyFajr/2esds:feature/stage-7-persistence`  
+**Latest implementation HEAD:** `932a120d2d62aaa9846d23bd0e78c2ee5e3ef09c`  
+**Exact matching CI:** [CI #268 — SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47529690992). Typecheck, Lint, Format, 39 test files / 217 tests and Build passed.
+
+### Owner authorization and boundaries
+- The owner explicitly authorized binary ZIP work in this conversation.
+- ZIP was implemented without adding runtime dependencies, compression libraries or changing lockfiles.
+- No PR, merge, release or default-branch implementation change was made.
+- No live vault, notes, user data, Obsidian settings or actual `data.json` were touched.
+- Stage 8 remains OUT OF SCOPE. Real Android/Desktop QA is not claimed.
+
+### Work completed and verified by matching CI
+- Added a dependency-free binary ZIP STORE container with CRC32, SHA-256 integrity checks, UTF-8 path validation, archive size limits and local/central header consistency checks.
+- Added per-record import conflict strategies: skip, replace and duplicate; duplicate IDs are remapped across category/item references, and the staged reference graph is validated before commit.
+- Added read-only package conflict preview.
+- Added Obsidian host file input/download bridge, merge/replace choice, paginated per-record conflict modal, import/export actions and library-home entry points.
+- Import now persists the library mutation before finalizing its operation-journal state; persistence failures are reported.
+- Added integration tests for ZIP export/import actions, conflict preview, selective replacement, duplicate reference remapping, incompatible-resolution rollback and picker cancellation.
+
+### Current limitations — do not mark Stage 7 accepted
+- The current ZIP payload is still flat: `manifest.json` plus `library.json`. It is not yet a per-object payload archive.
+- Nested ZIP inspection/navigation to depth 3 and shared archive budgets are not implemented.
+- Archive-tree preview, entry selection, category destination mapping and export selection are not implemented.
+- Best-effort per-object import transactions and a complete per-object result report are not implemented.
+- Content-hash duplicate classification, update-after-diff, separate replace confirmation and apply-to-all with exceptions are not implemented.
+- The host bridge is covered through mocked action tests and CI; actual Obsidian Desktop/Android file picker/download behavior is NOT VERIFIED.
+- Stage 7.6 durable generation-level restore and Stage 7.7 replayable journal recovery remain PARTIAL / NOT VERIFIED.
+
+### READY queue — NOT EMPTY
+1. Implement versioned per-object ZIP manifest and payload entries with SHA-256 for each object.
+2. Implement nested ZIP inspection/navigation to depth 3 with shared limits: 50 MiB per archive, 150 MiB total uncompressed and 10,000 entries.
+3. Add archive dry-run diagnostics, selectable entries/categories and destination mapping.
+4. Implement best-effort per-object import with dependency/category grouping, rollback limited to the failed object and a final report.
+5. Add content-hash conflict classification, update-after-diff, separately confirmed replace and apply-to-all with exceptions.
+6. Add export selection for individual objects, selected objects, categories and whole Palette/Background sections without mixing types.
+7. Continue Stage 7.6 generation-level restore and Stage 7.7 replay/recovery audit; claim only guarantees demonstrated by tests.
+8. Rescan the full Stage 7.1–7.7 acceptance matrix after meaningful batches.
+
+**Cumulative execution report:** [GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md](https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md)  
+**Implementation branch:** [feature/stage-7-persistence](https://github.com/MyFajr/2esds/tree/feature/stage-7-persistence)  
+**Exact matching CI:** [#268](https://github.com/MyFajr/2esds/actions/runs/47529690992)  
+**Implementation HEAD:** `932a120d2d62aaa9846d23bd0e78c2ee5e3ef09c`  
+**Next action:** replace the flat ZIP payload with per-object manifest/payload entries and shared-budget archive inspection. Stage 7 owner acceptance remains PENDING.
