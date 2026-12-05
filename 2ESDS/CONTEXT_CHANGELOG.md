@@ -1107,3 +1107,16 @@ The final GitHub compare after the spike README evidence note and final document
 
 - Backup create/inspect/restore/cancel; CI #175; 179 tests.
 - OWNER ACCEPTANCE: PENDING.
+
+
+## 2026-12-05 — Stage 7 CI #175 verified; recursive continuation task 18
+
+- Independently verified GitHub Actions run #175 (`47498704131`): completed SUCCESS on branch `feature/stage-7-persistence`, exact `head_sha` `a085d398b9ea54655c07fe046248695f68afec47`. Quality gate steps Typecheck, Lint, Format check, Test and Build all completed SUCCESS. The cumulative report states 179 PASS; owner acceptance remains PENDING.
+- Independently fetched implementation commit `a085d398b9ea54655c07fe046248695f68afec47` and inspected `backup-restore.ts`, `package-format.ts`, and the backup action registration diff. Concrete gaps require criterion-level audit: backup artifact is held in an action-registration closure; backup creation passes snapshot records and recents to the package builder; `integrityHash` is FNV-1a 32-bit while manifest field is named `sha256`; restore calls `library.importSnapshot` and needs proof against the canonical staging/atomicity/recovery contract. These are source-level findings, not a declaration that every related requirement is already understood or that the only gaps are listed here.
+- Owner-supplied SHA `fae7a7e923b88df8e4cd39b97580691bbd9b0dc8` was not found in `MyFajr/2esds`; do not treat it as an implementation commit without fresh proof.
+- Published [Stage 7 recursive continuation from CI #175 — task 18](https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/18_STAGE_7_RECURSIVE_CONTINUATION_FROM_CI175_BACKUP_IMPORT_GAP_CLOSURE.md), documentation commit `8412bd19e0b8c03425e47f4ab4a8dfde5e1d2e54`; readback verified title and content (blob SHA `fb406caa894fc6715ad899cad5ec1319b4875dc1`). Task 18 requires recursive, evidence-driven closure of host-independent Stage 7.5/7.6 gaps and a fresh criterion-level scan of Stage 7.1–7.7. Binary ZIP/dependency policy remains blocked; Stage 8 remains out of scope.
+- Grok owner-chat response must contain GitHub links only. Detailed report, evidence, tests, blockers and next actions must be published to GitHub and read back.
+- Documentation-only changes by this assistant. No implementation source/branch, PR, build/test, live vault, user data, real `data.json`, or Obsidian settings changed.
+
+**Task 18 commit:** `8412bd19e0b8c03425e47f4ab4a8dfde5e1d2e54`  
+**Task URL:** https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/18_STAGE_7_RECURSIVE_CONTINUATION_FROM_CI175_BACKUP_IMPORT_GAP_CLOSURE.md
