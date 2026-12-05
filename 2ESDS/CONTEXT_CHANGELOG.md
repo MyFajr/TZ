@@ -1100,3 +1100,10 @@ The final GitHub compare after the spike README evidence note and final document
 
 **Task 17 commit:** `94a36ba00cf1412c28a491eeb4f2b789a373c549`  
 **Task URL:** https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/17_STAGE_7_RECURSIVE_CONTINUATION_FROM_CI174.md
+
+## 2026-12-05 — Stage 7 backup actions
+
+**Scope:** `feature/stage-7-persistence` @ `a085d398b9ea54655c07fe046248695f68afec47`.
+
+- Backup create/inspect/restore/cancel; CI #175; 179 tests.
+- OWNER ACCEPTANCE: PENDING.
