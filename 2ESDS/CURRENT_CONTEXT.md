@@ -1543,3 +1543,49 @@ No further work beyond this authorized scope is to be started until the owner re
 **Exact matching CI:** [#305](https://github.com/MyFajr/2esds/actions/runs/47531471322)  
 **Implementation HEAD:** `6a3ce0b2009f1f0da79e87122a7006d9cc4223f4`  
 **Next action:** wire per-entry selection and category destination mapping into the import preview and best-effort import.
+
+
+## 9.67 — Durable per-object import commits (2026-12-05)
+
+**Implementation branch:** `MyFajr/2esds:feature/stage-7-persistence`  
+**Latest implementation HEAD:** `73bc2338ee039a2332e0d6ae8b6382259bdf4ef4`  
+**Exact matching CI:** [CI #325 — SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47532563500). Typecheck, Lint, Format, 39 test files / 224 tests and Build passed.
+
+### Newly completed
+- Before import, persist a full pre-import recovery point and a started journal entry; abort if this checkpoint cannot be saved.
+- Merge import persists each successful item/category dependency transaction before continuing.
+- Operation journal stores total/completed/failed/skipped counts and the last record key.
+- Validation failures and skips update journal progress.
+- If an object's save fails, restore the pre-object in-memory snapshot; earlier successful object commits remain.
+- Whole-library Replace stays atomic; if its save fails, restore the pre-import snapshot and attempt to persist the rollback.
+- Added a simulated storage-failure test proving that only the failing object is rolled back.
+- CI #325 passed with 224 tests.
+
+### Remaining limitations
+- Journal progress is aggregate plus last key, not a complete replayable per-object status map.
+- Automatic startup recovery of an interrupted import is not implemented/verified.
+- Per-entry selection and category destination mapping exist in import-core options but are not yet wired to host UI.
+- Generic nested ZIP navigation, complete content-hash/name conflict classification, update/replace confirmation, apply-to-all, export selection and streaming/chunking remain absent.
+- Actual Obsidian Desktop/Android picker/download behavior remains NOT VERIFIED.
+- Stage 7.6 durable generation-level restore and Stage 7.7 replayable journal recovery remain PARTIAL / NOT VERIFIED.
+
+### READY queue — NOT EMPTY
+1. Wire per-entry selection and category destination mapping into import preview and host UI.
+2. Add generic nested ZIP-tree inspection/navigation, entry selection, back flow and diagnostics with shared budgets.
+3. Add complete dry-run preview with all conflict classes, content-hash comparisons and object-level diffs.
+4. Implement update-after-diff, separately confirmed Replace and apply-to-all with per-item exceptions.
+5. Add export selection for individual objects, selected objects, categories and whole Palette/Background sections without mixing types.
+6. Implement streaming/chunked ZIP processing or document/test a defensible mobile-compatible memory bound.
+7. Implement automatic interrupted-import recovery and a replayable per-object journal; continue Stage 7.6/7.7 and rescan the full Stage 7.1–7.7 matrix.
+
+### Boundaries
+- No dependency or lockfile change; no PR, merge, release or default-branch implementation change.
+- No live vault, notes, user data, Obsidian settings or actual `data.json` touched.
+- Stage 8 remains OUT OF SCOPE; actual Android/Desktop QA is not claimed.
+- Stage 7 OWNER ACCEPTANCE remains PENDING.
+
+**Cumulative execution report:** [GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md](https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md)  
+**Implementation branch:** [feature/stage-7-persistence](https://github.com/MyFajr/2esds/tree/feature/stage-7-persistence)  
+**Exact matching CI:** [#325](https://github.com/MyFajr/2esds/actions/runs/47532563500)  
+**Implementation HEAD:** `73bc2338ee039a2332e0d6ae8b6382259bdf4ef4`  
+**Next action:** wire per-entry selection and category destination mapping into the import preview and host UI.
