@@ -181,3 +181,53 @@ No PR/merge. Stage 7 incomplete until ZIP policy and residual PARTIAL items clos
 **Exact matching CI:** https://github.com/MyFajr/2esds/actions/runs/47529690992  
 **Implementation commit:** https://github.com/MyFajr/2esds/commit/932a120d2d62aaa9846d23bd0e78c2ee5e3ef09c  
 **Next action:** implement per-object ZIP manifest/payload entries and shared-budget archive inspection; do not treat the current ZIP container as complete.
+
+
+## Task 23 continuation checkpoint — per-object ZIP and nested budget (2026-12-05)
+
+**Implementation branch:** `MyFajr/2esds:feature/stage-7-persistence`  
+**Latest implementation HEAD:** `fd72c8c4482118224b873aad2581b290c27a742a`  
+**Exact matching CI:** [#278](https://github.com/MyFajr/2esds/actions/runs/47530324013) — SUCCESS; Typecheck, Lint, Format, 39 test files / 219 tests and Build all passed.
+
+### Newly completed and verified
+
+- ZIP now stores individual record payloads under `records/<kind>/<encoded-id>.json`, with per-record SHA-256, byte size, kind, stable ID and schema version in the outer manifest.
+- `recents.json` has its own SHA-256 and size metadata.
+- Decoder preserves valid records and emits diagnostics for malformed/missing/hash-mismatched record payloads; the package is rebuilt from validated records when partial payload diagnostics exist.
+- Added nested ESDS ZIP entry support and an explicit `openNestedLibraryZip` API. A shared mutable budget accounts for entries and uncompressed bytes across nested opens.
+- Enforced 50 MiB per archive, 150 MiB aggregate uncompressed bytes, 10,000 aggregate entries and maximum nesting depth 3.
+- Added symlink/special-file rejection, directory-entry handling, local/central header consistency, local-entry overlap checks, CRC32 and UTF-8 path validation.
+- Added tests for per-object payload entries, nested ZIP open, shared-budget growth and depth rejection.
+
+### Remaining limitations
+
+- The archive reader/writer currently materializes archive and entry bytes in memory; streaming/chunked processing is not implemented.
+- Nested open currently expects the nested ZIP to be an ESDS package; generic ZIP-tree browsing and selecting arbitrary nested entries are not implemented.
+- The host UI does not yet expose nested navigation, per-entry selection, category destination mapping or export selection.
+- Import still applies the prepared package as one repository transaction. Best-effort per-object transactions, dependency/category grouping and per-object rollback/reporting are not implemented.
+- The per-object SHA-256 is present in the archive manifest, but conflict preview still primarily classifies same-ID collisions. Same-content/different-ID and same-name/different-ID classification, update-after-diff, separately confirmed replace and apply-to-all with exceptions remain.
+- The host file bridge is CI-verified through mocked actions; actual Obsidian Desktop/Android picker/download behavior remains NOT VERIFIED.
+- Stage 7.6 durable generation-level restore and Stage 7.7 replayable journal recovery remain PARTIAL / NOT VERIFIED.
+
+### Updated READY queue — NOT EMPTY
+
+1. Add generic nested ZIP-tree inspection/navigation, back/selection flow and diagnostics while retaining shared depth/size/entry budgets.
+2. Add import preview with per-entry selection, category destination mapping and a final dry-run summary.
+3. Implement best-effort per-object import transactions with dependency/category grouping, rollback limited to the failed object and a detailed final report.
+4. Use per-object SHA-256 for content duplicate classification; add same-ID/same-content, same-ID/changed-content, different-ID/same-content and same-name/different-ID cases.
+5. Add update-after-diff, separately confirmed replace and apply-to-all with per-item exceptions.
+6. Add export selection for individual objects, selected objects, categories and whole Palette/Background sections without mixing types.
+7. Implement streaming/chunked archive processing or document and test a defensible memory bound compatible with the mobile target.
+8. Continue Stage 7.6 generation-level restore and Stage 7.7 replay/recovery audit; rescan the full Stage 7.1–7.7 matrix.
+
+### Boundaries
+
+- No dependency or lockfile change; no PR, merge, release or default-branch implementation change.
+- No live vault, notes, user data, Obsidian settings or real `data.json` touched.
+- Stage 8 remains OUT OF SCOPE. Actual Android/Desktop QA is not claimed.
+- **Stage 7 OWNER ACCEPTANCE: PENDING.**
+
+**Latest implementation HEAD:** `fd72c8c4482118224b873aad2581b290c27a742a`  
+**Exact matching CI:** https://github.com/MyFajr/2esds/actions/runs/47530324013  
+**Implementation commit:** https://github.com/MyFajr/2esds/commit/fd72c8c4482118224b873aad2581b290c27a742a  
+**Next action:** implement best-effort per-object import with dependency/category grouping and per-object rollback/reporting.
