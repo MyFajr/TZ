@@ -979,3 +979,16 @@ The final GitHub compare after the spike README evidence note and final document
 
 - Category pin/hide/cover fields and mutators; bulk favorite paths; CI #168; 175 tests.
 - OWNER ACCEPTANCE: PENDING.
+
+
+## 2026-12-05 — Stage 7 recursive continuation from CI #168 (task 12)
+
+- Verified implementation branch `feature/stage-7-persistence` HEAD `7ca8bf0bfb472b9f941373958227ac47d007b8aa` and CI #168 (`47494955184`) SUCCESS on the exact HEAD; latest cumulative report states 175 PASS.
+- Verified owner-supplied SHA `148e35501889795137847d1315038e473acc92c8` is the documentation-repository `MyFajr/TZ` main commit, not an implementation commit.
+- Reviewed task 11 and the cumulative report. Category pin/hide/show/cover and bulk favorite are marked VERIFIED; import host file-picker UX remains PARTIAL / host residual; ZIP remains owner-policy BLOCKED; host QA remains Stage 8 residual. The report's empty-READY statement and its Stage 7 incomplete statement require reconciliation against canonical Stage 7 criteria.
+- Published [Stage 7 recursive continuation from CI #168 — task 12](STAGE_7/12_STAGE_7_RECURSIVE_CONTINUATION_FROM_CI168.md), commit `4d8633abca73b1b95395b6f5132e067d8d050388`.
+- Updated CURRENT_CONTEXT and this changelog. Task 12 requires criterion-level review of all remaining PARTIAL/NOT VERIFIED Stage 7 requirements, exact treatment of import host-picker UX, recursive execution of every authorized READY item, and links-only Grok owner-chat responses.
+- Documentation-only publication; no implementation source, branch, PR, build/test, live user vault, user data, real `data.json`, or Obsidian settings changed.
+
+**Task 12 commit:** `4d8633abca73b1b95395b6f5132e067d8d050388`  
+**Task URL:** https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/12_STAGE_7_RECURSIVE_CONTINUATION_FROM_CI168.md
