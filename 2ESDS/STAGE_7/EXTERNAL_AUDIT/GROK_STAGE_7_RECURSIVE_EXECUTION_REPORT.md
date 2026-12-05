@@ -479,3 +479,47 @@ No PR/merge. Stage 7 incomplete until ZIP policy and residual PARTIAL items clos
 
 **Implementation commit:** https://github.com/MyFajr/2esds/commit/6ff2bcb54a8f05a01377ebda774f4f9ecb52ea62  
 **CI #382:** https://github.com/MyFajr/2esds/actions/runs/47561677735
+
+
+## Task 27 — selective export by section, object and category (2026-12-05)
+
+**Implementation branch:** `MyFajr/2esds:feature/stage-7-persistence`  
+**Implementation HEAD:** `a7c1689a5c2ae2623a9f918e4c9c9cd5772ef56d`  
+**Compare from last verified checkpoint:** 43 commits ahead / 0 behind `ab5518852486046707cc19a1fd8fde286e786694`.  
+**Exact matching CI:** [#408](https://github.com/MyFajr/2esds/actions/runs/47563328177) — SUCCESS.
+
+### Implemented
+
+- Added core `selectLibraryExportRecords` selection logic for one library owner kind at a time.
+- Export supports Palette or Background independently; records from the other section are excluded even if passed in the selection.
+- Individual objects and categories can be selected. Selecting an object automatically includes its referenced category when that category is present and not trashed.
+- Export copies clear dangling category/cover references without mutating source records. Trashed records are excluded.
+- Added paginated Obsidian export picker with separate Palette/Background section selector, per-record toggles, Select all, Clear and Export selected actions.
+- Current explicit object selection is preselected when it matches the chosen section; with no existing selection the current section is preselected in full.
+- ZIP filename identifies the selected section. Recent events are filtered to exported items in that same section.
+- Added unit/integration coverage for category dependencies, Palette/Background separation, cover-reference cleanup and end-to-end export action selection.
+
+### Verification
+
+- Exact HEAD CI #408: TypeScript PASS, Lint PASS, Prettier PASS, 41 test files PASS, 240 tests PASS, Production Build PASS.
+- GitHub readback confirms source and test files on the working branch.
+- Compare from `ab5518852486046707cc19a1fd8fde286e786694`: 43 commits ahead / 0 behind; eight source/test files changed in the aggregate comparison.
+- Temporary CI formatting diagnostics were removed; the final workflow file is unchanged relative to the baseline.
+
+### Remaining Stage 7 work
+
+1. Safe replay/resume of interrupted imports with idempotency and recovery across interrupted generations.
+2. Stage 7.6 generation-level durable restore and full Stage 7.7 replay/recovery audit.
+3. Generic nested ZIP-tree inspection/navigation, entry selection, back flow and diagnostics under shared budgets.
+4. Streaming/chunked ZIP processing or a measured and tested mobile-compatible memory bound.
+5. Full Stage 7.1–7.7 criteria rescan and owner acceptance only after all feasible criteria are verified or explicitly deferred.
+6. Real Obsidian Desktop/Android picker/download and file-operation QA remains unverified.
+
+### Boundaries
+
+- No dependency/lockfile change, PR, merge, release or default-branch implementation change.
+- No live vault, notes, user data, Obsidian settings or actual `data.json` touched.
+- **Stage 7 OWNER ACCEPTANCE: PENDING. Stage 8: NOT STARTED / OUT OF SCOPE.**
+
+**Implementation commit:** https://github.com/MyFajr/2esds/commit/a7c1689a5c2ae2623a9f918e4c9c9cd5772ef56d  
+**CI #408:** https://github.com/MyFajr/2esds/actions/runs/47563328177
