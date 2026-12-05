@@ -1078,3 +1078,10 @@ The final GitHub compare after the spike README evidence note and final document
 
 **Task 16 commit:** `cfddfd4da55268f803f6e61a365c9fbfebc8800a`  
 **Task URL:** https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/16_STAGE_7_RECURSIVE_CONTINUATION_FROM_CI173.md
+
+## 2026-12-05 — Stage 7 editor save conflict and settings.reset
+
+**Scope:** `feature/stage-7-persistence` @ `40acb8907fda9298c6a7f3c9120e52aeced6f712`.
+
+- Revision conflict on editor.save; journal; settings.reset; CI #174; 178 tests.
+- OWNER ACCEPTANCE: PENDING.

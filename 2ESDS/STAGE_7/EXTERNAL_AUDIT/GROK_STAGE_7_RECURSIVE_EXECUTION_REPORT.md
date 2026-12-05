@@ -2,18 +2,17 @@
 
 **Date:** 2026-12-05  
 **Branch:** `feature/stage-7-persistence`  
-**HEAD:** `4275d8177893c62763af2e7f0a47b43ead10e5c7`  
-**CI #173:** SUCCESS — https://github.com/MyFajr/2esds/actions/runs/47497572668  
-**Tests:** 177 PASS  
+**HEAD:** `40acb8907fda9298c6a7f3c9120e52aeced6f712`  
+**CI #174:** SUCCESS — https://github.com/MyFajr/2esds/actions/runs/47498332073  
+**Tests:** 178 PASS  
 **OWNER ACCEPTANCE: PENDING**
 
-## 1. Continuation from CI #172 (task 15)
+## 1. Continuation from CI #173 (task 16)
 
 | Item | Status |
 |---|---|
-| `object.edit` loads durable record into editor | VERIFIED code |
-| `editor.save-copy` creates library item | VERIFIED code |
-| Export journaled as committed operation | VERIFIED code |
+| editor.save revision conflict via baseRevision | VERIFIED integration |
+| Journal on save/import; settings.reset clears recents/activity | VERIFIED code |
 | Binary ZIP | **BLOCKED** (owner policy) |
 | Host file-picker import UX | PARTIAL / host residual |
 | Host Desktop/Android | Stage 8 residual |
@@ -28,11 +27,11 @@
 | 7.4 | PARTIAL→improved |
 | 7.5 | PARTIAL (logical package; ZIP blocked; host picker residual) |
 | 7.6 | PARTIAL→improved |
-| 7.7 | PARTIAL→improved |
+| 7.7 | PARTIAL→improved (conflict + journal) |
 
 ## 3. Commit chain
 
-… → `fb4b49b` → `4275d81`
+… → `4275d81` → `40acb89`
 
 ## 4. READY queue
 
