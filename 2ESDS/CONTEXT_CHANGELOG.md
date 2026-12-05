@@ -1371,3 +1371,16 @@ The final GitHub compare after the spike README evidence note and final document
 
 **Implementation commit:** https://github.com/MyFajr/2esds/commit/2888ae6aaced3951610e2d3c97d14f47f6fa6dfa  
 **CI #418:** https://github.com/MyFajr/2esds/actions/runs/47567387351
+
+## 2026-12-06 — Stage 7 recovery and nested ZIP continuation (checkpoint 9.73)
+
+- Owner corrected the conflicting Stage 6.2–6.6 detour and explicitly re-authorized Stage 7 continuation on `feature/stage-7-persistence`; full criteria audit 7.1–7.7 deferred.
+- Implemented durable startup rollback for interrupted imports and backup restores; interrupted import intent survives restart and can be explicitly continued via **Resume interrupted import**.
+- Added nested ZIP open/back/select navigation and diagnostics.
+- Reduced ZIP payload duplication: subarray views on decode and header/payload separation on export. Enforced 50 MiB archive, 150 MiB cumulative uncompressed, 10,000 entries and depth 3 limits.
+- Exact HEAD `bb1206ad3276728e54b9d21d52d99904f7d530fa`; CI #433 SUCCESS: TypeScript, Lint, Prettier, 41 files / 244 tests, Production Build.
+- Android memory profiling and real Obsidian Desktop/Android picker QA remain NOT VERIFIED. Stage 7 owner acceptance remains PENDING; Stage 8 not started.
+- No PR/merge/release, default-branch implementation, dependencies/lockfile, live vault, user data, settings or actual `data.json` changed.
+
+**Implementation commit:** https://github.com/MyFajr/2esds/commit/bb1206ad3276728e54b9d21d52d99904f7d530fa  
+**CI #433:** https://github.com/MyFajr/2esds/actions/runs/47579348720

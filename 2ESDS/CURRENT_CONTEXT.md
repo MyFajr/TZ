@@ -20,11 +20,11 @@
 - **G-11:** принято G11-C — раздельные surface-specific capabilities, полный исходный Background plan, отдельные Render Plans и диагностика исключённых слоёв.
 - **Device QA:** отложен на финальный QA, NOT VERIFIED; это не блокирует независимую разработку и не может объявляться PASS без фактических проверок.
 - **Stage 6:** OWNER ACCEPTED (2026-12-04). Host Desktop/Android QA remain NOT VERIFIED; performance NOT MEASURED (Stage 8 residual).
-- **Stage 6.2–6.6 recursive gap-closure continuation:** owner-authorized work continues on `feature/stage-6-2-to-6-6`; latest verified HEAD `2888ae6aaced3951610e2d3c97d14f47f6fa6dfa`. Exact matching CI #418 SUCCESS: TypeScript, Lint, Prettier, 22 test files / 141 tests, Production Build. This pass closed specific Stage 6.4/6.6 gaps: full query-snapshot selection beyond 10,000 records using 50-item pages; stale-snapshot invert rejection; fixture-backed bulk favorite add/remove with aggregate and per-item outcomes plus per-item exception isolation; dispatcher no longer reports success when a handler returns no outcome. Regression and action-integration tests added. Remaining: full 6.2–6.6 recursive audit/acceptance; host runtime NOT VERIFIED; catalog virtualization NOT VERIFIED and performance NOT MEASURED; other action experiences remain session-scaffold; G-07 OPEN; editor schema traceability PARTIAL. [01_STAGE_6_2_TO_6_6_RECURSIVE_GAP_CLOSURE.md](STAGE_6/WAVE_6/01_STAGE_6_2_TO_6_6_RECURSIVE_GAP_CLOSURE.md) remains the authorization. Stage 6.7 and new Stage 7 work remain prohibited until this continuation is closed; Stage 8 remains out of scope.
-- **Stage 7:** IN PROGRESS on `feature/stage-7-persistence`. Latest implementation HEAD/readback: `a7c1689a5c2ae2623a9f918e4c9c9cd5772ef56d`; 43 commits ahead / 0 behind from verified checkpoint `ab5518852486046707cc19a1fd8fde286e786694`. Latest completed block: conflict classification/resolution with before/after field diffs, owner-aware category matching, apply-to-all with per-item exceptions and separately confirmed same-ID replacement; plus selective export by independent Palette/Background section, individual objects and categories, automatic category dependency inclusion, dangling reference cleanup, trashed-record exclusion, filtered recents and paginated export UI. Exact CI #408 SUCCESS: TypeScript, Lint, Prettier, 41 test files / 240 tests, Production Build all PASS. Remaining: resumable replay and generation-level recovery; generic nested ZIP-tree navigation; bounded/streamed ZIP processing; full Stage 7.1–7.7 rescan. Real Obsidian Desktop/Android file-picker/download QA remains NOT VERIFIED. Stage 7 is NOT ACCEPTED; **OWNER ACCEPTANCE: PENDING.** Stage 8 is NOT STARTED / OUT OF SCOPE. Report: `STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md`.
+- **Stage 6.2–6.6 recursive gap-closure continuation:** owner-authorized work continues on `feature/stage-6-2-to-6-6`; latest verified HEAD `2888ae6aaced3951610e2d3c97d14f47f6fa6dfa`. Exact matching CI #418 SUCCESS: TypeScript, Lint, Prettier, 22 test files / 141 tests, Production Build. This pass closed specific Stage 6.4/6.6 gaps: full query-snapshot selection beyond 10,000 records using 50-item pages; stale-snapshot invert rejection; fixture-backed bulk favorite add/remove with aggregate and per-item outcomes plus per-item exception isolation; dispatcher no longer reports success when a handler returns no outcome. Regression and action-integration tests added. Remaining: full 6.2–6.6 recursive audit/acceptance; host runtime NOT VERIFIED; catalog virtualization NOT VERIFIED and performance NOT MEASURED; other action experiences remain session-scaffold; G-07 OPEN; editor schema traceability PARTIAL. [01_STAGE_6_2_TO_6_6_RECURSIVE_GAP_CLOSURE.md](STAGE_6/WAVE_6/01_STAGE_6_2_TO_6_6_RECURSIVE_GAP_CLOSURE.md) remains the authorization. This was the prior scope snapshot. Owner correction on 2026-12-06 re-authorized Stage 7 continuation only; Stage 6.2–6.6 remains unaccepted but is not the active workstream in this turn. Stage 8 remains out of scope.
+- **Stage 7:** ACTIVE / IN PROGRESS by explicit owner correction on 2026-12-06. Working branch `feature/stage-7-persistence`, verified HEAD `bb1206ad3276728e54b9d21d52d99904f7d530fa`; exact CI #433 SUCCESS (TypeScript, Lint, Prettier, 41 test files / 244 tests, Production Build). Completed this continuation: durable startup rollback for interrupted imports and backup restores; import intent retained across restarts with explicit `Resume interrupted import` command; nested ZIP navigation with open/back/current-archive selection and diagnostics; zero-copy ZIP entry views and reduced export payload copying. Enforced ZIP limits: 50 MiB archive, 150 MiB cumulative uncompressed data, 10,000 entries, nesting depth 3; STORE-only parsing. Android heap/performance measurement and real Obsidian Desktop/Android picker QA remain NOT VERIFIED. Full audit of criteria 7.1–7.7 is DEFERRED at owner request. Stage 7 OWNER ACCEPTANCE: PENDING; Stage 8 NOT STARTED / OUT OF SCOPE. Report: `STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md`.
 - **Автосохранение контекста:** документальный Этап 0. MCP-сервис и полноценный оркестратор ещё не реализованы.
 
-**Правило актуальности:** разделы 9.6–9.18 и датированные append-only дополнения — исторические снимки на дату создания. Для текущего состояния использовать последнюю запись 9.71 и свежие GitHub readback; более ранние записи — исторические снимки. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
+**Правило актуальности:** разделы 9.6–9.18 и датированные append-only дополнения — исторические снимки на дату создания. Для текущего состояния использовать последнюю запись 9.73 и свежие GitHub readback; более ранние записи — исторические снимки. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
 
 ## 2. Репозитории
 
@@ -1747,3 +1747,31 @@ No further work beyond this authorized scope is to be started until the owner re
 
 **Implementation commit:** https://github.com/MyFajr/2esds/commit/2888ae6aaced3951610e2d3c97d14f47f6fa6dfa  
 **CI #418:** https://github.com/MyFajr/2esds/actions/runs/47567387351
+
+## 9.73 — Stage 7 continuation: recovery, nested ZIP and memory bounds (2026-12-06)
+
+### Owner scope correction
+The Stage 6.2–6.6 detour was caused by conflicting context. The owner explicitly resumed Stage 7 on `feature/stage-7-persistence`. The full audit of criteria 7.1–7.7 is deferred and was not performed. This authorization does not start Stage 8.
+
+### Implemented
+- Startup recovery now rolls back interrupted `package.import`, `package.import.resume` and `backup.restore` operations to the durable pre-operation recovery point. Ambiguous multiple interrupted operations or a missing recovery point block automatic recovery rather than guessing.
+- An interrupted import's full intent remains in the journal after rollback. The owner can explicitly continue it through the Obsidian command palette command **Resume interrupted import**. The retry starts from the restored pre-import snapshot; if persistence fails during retry, the attempt is rolled back and remains resumable.
+- Added a nested ZIP browser with recursive open, back navigation, current-archive selection and per-archive diagnostics. Nested archives use the shared entry/byte budget and maximum depth.
+- ZIP decode now retains entry data as subarray views instead of copying payload bytes. ZIP export writes local headers separately from record payloads, avoiding an extra full payload copy.
+- Enforced limits: maximum archive 50 MiB; cumulative uncompressed budget 150 MiB; maximum 10,000 entries; maximum nesting depth 3. Parser remains STORE-only; no ZIP dependency or lockfile change.
+
+### Verification
+- Working branch: `MyFajr/2esds:feature/stage-7-persistence`.
+- Exact implementation HEAD: `bb1206ad3276728e54b9d21d52d99904f7d530fa`.
+- Exact matching CI #433 SUCCESS: TypeScript, Lint, Prettier, 41 test files / 244 tests, Production Build.
+- Added coverage for nested archive selection/import, shared-buffer ZIP decoding, durable resumable import intent after journal reload, and interrupted backup-restore rollback.
+- Final CI workflow was restored; temporary formatting diagnostics are not present in the committed workflow.
+
+### Deferred / boundaries
+- Full Stage 7.1–7.7 audit is explicitly deferred by the owner; this checkpoint is not a full criteria audit and does not claim Stage 7 acceptance.
+- Android heap/performance measurement and real Obsidian Desktop/Android file-picker/download QA remain NOT VERIFIED.
+- No PR, merge, release, default-branch implementation change, dependency/lockfile change, live vault, user data, Obsidian settings or actual `data.json` touched.
+- Stage 7 OWNER ACCEPTANCE: PENDING. Stage 8: NOT STARTED / OUT OF SCOPE.
+
+**Implementation commit:** https://github.com/MyFajr/2esds/commit/bb1206ad3276728e54b9d21d52d99904f7d530fa  
+**CI #433:** https://github.com/MyFajr/2esds/actions/runs/47579348720

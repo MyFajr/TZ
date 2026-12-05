@@ -523,3 +523,39 @@ No PR/merge. Stage 7 incomplete until ZIP policy and residual PARTIAL items clos
 
 **Implementation commit:** https://github.com/MyFajr/2esds/commit/a7c1689a5c2ae2623a9f918e4c9c9cd5772ef56d  
 **CI #408:** https://github.com/MyFajr/2esds/actions/runs/47563328177
+
+## 2026-12-06 — Stage 7 residual implementation update (not a full audit)
+
+Owner correction: the Stage 6.2–6.6 detour was a context error. Work resumed on `feature/stage-7-persistence`; the full Stage 7.1–7.7 audit is explicitly deferred.
+
+### Implemented in this continuation
+1. **Interrupted import recovery and safe continuation**
+   - Startup detects interrupted `package.import` and `package.import.resume` journal entries and restores the durable pre-import recovery point.
+   - The saved import intent (package snapshot, mode, selections, destinations and conflict resolutions) remains available after rollback and across subsequent restarts.
+   - The command **Resume interrupted import** starts a fresh journaled replay from the restored pre-import snapshot. A storage failure during replay causes a safe rollback and keeps the intent resumable.
+   - Missing recovery points or multiple ambiguous interrupted operations block automatic mutation.
+2. **Durable backup-restore recovery**
+   - Startup also detects interrupted `backup.restore` operations and restores the persisted pre-restore snapshot before normal actions are enabled.
+3. **Nested ZIP navigation**
+   - Added recursive nested archive open/back navigation, diagnostics, and selection of the current archive for import.
+   - Navigation uses the existing shared byte/entry budget and depth guard; no external ZIP dependency was added.
+4. **Memory bounds and copy reduction**
+   - Decode retains entry data as subarray views over the source archive, avoiding per-entry payload copies.
+   - Encode keeps payload buffers separate from local headers, avoiding an additional full-payload concatenation.
+   - Enforced caps: 50 MiB per archive, 150 MiB cumulative uncompressed bytes, 10,000 entries and depth 3. ZIP parser remains STORE-only.
+   - These are code-enforced bounds and regression-tested buffer behavior; Android heap usage/performance has **not** been measured.
+
+### Verification
+- Exact implementation HEAD: `bb1206ad3276728e54b9d21d52d99904f7d530fa`.
+- Exact matching CI #433 SUCCESS: TypeScript, Lint, Prettier, 41 test files / 244 tests, Production Build.
+- Added tests cover durable import intent across journal reload, interrupted backup restore rollback, nested ZIP selection/import and shared input-buffer views.
+- Final committed CI workflow contains no temporary formatting diagnostic steps.
+
+### Deferred / not claimed
+- Full audit of criteria 7.1–7.7 is deferred by owner request and has not been run.
+- Real Obsidian Desktop/Android picker/download QA and Android heap/performance measurement remain NOT VERIFIED.
+- Stage 7 owner acceptance remains PENDING. Stage 8 remains NOT STARTED / OUT OF SCOPE.
+- No PR, merge, release, default-branch implementation, dependency/lockfile, live vault, user data, Obsidian settings or actual `data.json` changed.
+
+**Implementation commit:** https://github.com/MyFajr/2esds/commit/bb1206ad3276728e54b9d21d52d99904f7d530fa  
+**CI #433:** https://github.com/MyFajr/2esds/actions/runs/47579348720
