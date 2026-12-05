@@ -1,8 +1,8 @@
 # 2ESDS — CURRENT_CONTEXT
 
 **Версия формата:** 1.4  
-**Обновлено:** 4 декабря 2026  
-**Последняя проверка GitHub:** 4 декабря 2026  
+**Обновлено:** 5 декабря 2026  
+**Последняя проверка GitHub:** 5 декабря 2026  
 **Назначение:** единственная краткая точка входа для нового чата по проекту 2ESDS.  
 **Подробная спецификация автосохранения:** [ТЗ_АВТОСОХРАНЕНИЕ_КОНТЕКСТА_ИИ.md](./ТЗ_АВТОСОХРАНЕНИЕ_КОНТЕКСТА_ИИ.md)
 
@@ -21,6 +21,7 @@
 - **Device QA:** отложен на финальный QA, NOT VERIFIED; это не блокирует независимую разработку и не может объявляться PASS без фактических проверок.
 - **Stage 6:** OWNER ACCEPTED (2026-12-04). Host Desktop/Android QA remain NOT VERIFIED; performance NOT MEASURED (Stage 8 residual).
 - **Stage 6.2–6.6 recursive gap-closure continuation:** owner supplied functional-depth report in TZ commit `bf8fac047c6ee7e277b712218c131fd06604014f`; report readback confirms implementation branch `feature/stage-6-2-to-6-6` HEAD `4b91762ae8823f7dc13772834b78633a96403405`, CI #143 SUCCESS (reported local check: 118 tests). Remaining gaps: host runtime NOT VERIFIED; catalog virtualization NOT VERIFIED/performance NOT MEASURED; several action experiences remain session-scaffold; G-07 OPEN; full accepted editor schema traceability PARTIAL; Stage 6.6 PARTIAL. Published [01_STAGE_6_2_TO_6_6_RECURSIVE_GAP_CLOSURE.md](STAGE_6/WAVE_6/01_STAGE_6_2_TO_6_6_RECURSIVE_GAP_CLOSURE.md), authorizing recursive completion of feasible, unambiguous, in-scope 6.2–6.6 work without waiting for another owner prompt. It preserves all existing exclusions; Stage 6.7 and Stage 7 remain prohibited. Task commit: `041a4182013f98de2b1763c6ab97cbc2d518ba6b`. Grok execution of Wave 6 is NOT YET VERIFIED.
+- **Stage 7:** Grok продолжил работу до CI #172. Live branch `feature/stage-7-persistence` HEAD `fb4b49bead131862083ca7aebbd212b1e394d68e`; CI #172 (`47497091420`) SUCCESS на exact HEAD; Quality gate Typecheck/Lint/Format check/Test/Build — SUCCESS. Cumulative report сообщает 177 PASS, но OWNER ACCEPTANCE остаётся PENDING. Stage 7.1/7.3/7.4/7.5/7.6/7.7 всё ещё обозначены PARTIAL/improved; ZIP BLOCKED до решения владельца; import host-picker требует точного разграничения host-independent и host-specific критериев. Это не означает, что Stage 7 принят или завершён. Task 15 опубликован для end-to-end аудита CI #172 и непрерывной рекурсивной работы по READY-критериям.
 - **Автосохранение контекста:** документальный Этап 0. MCP-сервис и полноценный оркестратор ещё не реализованы.
 
 **Правило актуальности:** разделы 9.6–9.18 и датированные append-only дополнения — исторические снимки на дату создания. Для текущего состояния использовать последнюю запись 9.37 и свежие GitHub readback; записи 9.35–9.36 — исторические снимки. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
@@ -1239,3 +1240,20 @@ No further work beyond this authorized scope is to be started until the owner re
 **Task URL:** https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/14_STAGE_7_RECURSIVE_CONTINUATION_FROM_CI171.md
 
 **Next action:** send Grok task 14; review its next cumulative report, live implementation HEAD, exact-HEAD CI and criterion-level READY queue.
+
+
+## 9.55. Stage 7 CI #172 verified; recursive continuation task 15 published — 5 December 2026
+
+- Independently verified live implementation branch `MyFajr/2esds:feature/stage-7-persistence` at HEAD `fb4b49bead131862083ca7aebbd212b1e394d68e`.
+- CI #172 (`47497091420`) completed SUCCESS on the exact same HEAD. The Quality gate job and Typecheck, Lint, Format check, Test and Build steps all completed successfully.
+- The cumulative report states 177 PASS and records durable `object.create`, `object.rename`, `object.create-from` and operation journal behavior. It still marks multiple Stage 7 sub-stages PARTIAL/improved, Stage 7.5 PARTIAL, import host-picker as a host residual, ZIP BLOCKED by owner policy, and OWNER ACCEPTANCE PENDING. The READY-empty/incomplete-stage contradiction is still not proven closed by the concise report.
+- GitHub could not find owner-supplied SHA `920fcaec011e89082c1a7ceac0890c50504f2409` in `MyFajr/2esds`; do not treat it as an implementation commit.
+- Published [Stage 7 recursive continuation from CI #172 — task 15](https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/15_STAGE_7_RECURSIVE_CONTINUATION_FROM_CI172.md), documentation commit `7dba7b863057d6fdb2b779ba09b92c39eac47134`. Task 15 requires an end-to-end audit of CI #172 changes, criterion-level reconciliation of all remaining Stage 7.1–7.7 residuals, immediate execution of every useful/logical/feasible/already-authorized READY item, and recursive continuation after every meaningful result without waiting for another owner task.
+- Task 15 preserves all owner boundaries: ZIP remains blocked pending explicit owner policy approval; Stage 8 remains out of scope; no live vault/user data/real `data.json`/Obsidian settings; no PR/merge/release/default-branch source changes; no Semantic ID/group changes; Palette/Background separation; no Light/Dark, table backgrounds, decorative Callouts, `:::` syntax or production parser before ADR-002 acceptance.
+- Grok owner-chat responses must contain GitHub links only. Detailed reports, evidence, logs, blockers and checkpoints belong on GitHub.
+- Documentation-only publication by this assistant. No implementation source/branch, PR, build/test, live vault, user data, real `data.json`, or Obsidian settings changed.
+
+**Task 15 commit:** `7dba7b863057d6fdb2b779ba09b92c39eac47134`  
+**Task URL:** https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/15_STAGE_7_RECURSIVE_CONTINUATION_FROM_CI172.md
+
+**Next action:** send Grok task 15; review its updated cumulative report, live implementation HEAD, exact-HEAD CI and criterion-level READY queue.
