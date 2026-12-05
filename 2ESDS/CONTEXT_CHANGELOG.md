@@ -1178,3 +1178,10 @@ The final GitHub compare after the spike README evidence note and final document
 - Task commit: `1f03a4f18a1ca0b29f0dbdd390e49dfeaf9c2c8b`.
 - ZIP/dependency policy remains owner-blocked; Stage 8 remains out of scope; all owner boundaries remain binding. Grok owner-chat response must contain GitHub links only.
 - Documentation-only update. No implementation source/branch, PR, build/test, live vault, user data, real `data.json`, or Obsidian settings changed.
+
+## 2026-12-05 — Stage 7 restore recovery and inspect-json
+
+**Scope:** `feature/stage-7-persistence` @ `12e48f5d66125ab3cc2f4ffec702275e13019fc1`.
+
+- Pre-restore recovery point; inspect-json; import merge test; CI #179; 185 tests.
+- OWNER ACCEPTANCE: PENDING.
