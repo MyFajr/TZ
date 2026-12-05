@@ -1263,3 +1263,16 @@ The final GitHub compare after the spike README evidence note and final document
 - Stage 7 remains PARTIAL / OWNER ACCEPTANCE PENDING. Per-entry selection, category destination mapping, generic nested ZIP UI, complete conflict classification/update/replace UX, export selection, streaming/chunking, generation-level restore and replayable recovery remain READY.
 - No dependencies/lockfiles changed; Stage 8, PR/merge/release and live vault/data.json changes remain outside authorization.
 - Detailed evidence and READY queue: [GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md](https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md).
+
+
+## 2026-12-05 — Durable per-object import commits (CURRENT_CONTEXT 9.67)
+
+- Import now persists a pre-import recovery point and started journal entry before mutation.
+- Merge imports persist each object/category dependency transaction and journal progress before continuing.
+- Storage failure rolls back only the current object; earlier successful commits remain. Whole-library Replace restores its pre-import snapshot if saving fails.
+- Journal progress tracks total/completed/failed/skipped and last record key.
+- Exact matching CI #325 passed: Typecheck, Lint, Format, 39 test files / 224 tests and Build.
+- Implementation HEAD: `73bc2338ee039a2332e0d6ae8b6382259bdf4ef4`.
+- Stage 7 remains PARTIAL / OWNER ACCEPTANCE PENDING. Automatic interrupted-import recovery, replayable per-object journal, import selection/category destination UI, generic nested ZIP UI, complete conflict UX, export selection and streaming remain READY.
+- No dependencies/lockfiles changed; Stage 8, PR/merge/release and live vault/data.json changes remain outside authorization.
+- Detailed evidence and READY queue: [GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md](https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md).
