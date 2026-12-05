@@ -1238,3 +1238,15 @@ The final GitHub compare after the spike README evidence note and final document
 - Stage 7 remains PARTIAL / OWNER ACCEPTANCE PENDING. Flat ZIP payload, nested archive navigation/budgets, per-object selection/export, best-effort per-object import, content-hash conflict classification, generation-level restore and replayable recovery remain READY.
 - Stage 8, dependency changes, PR/merge/release and live vault/data.json changes remain prohibited/not authorized.
 - Detailed evidence and READY queue: [GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md](https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md).
+
+
+## 2026-12-05 — Per-object ZIP and nested budget checkpoint (CURRENT_CONTEXT 9.65)
+
+- Replaced the flat ZIP payload with per-record JSON entries and per-object SHA-256 metadata; recents have separate integrity metadata.
+- Added nested ESDS ZIP opening with shared counters and limits: 50 MiB per archive, 150 MiB aggregate uncompressed bytes, 10,000 aggregate entries, depth 3.
+- Added per-entry diagnostics, CRC32/header/path/overlap/special-file validation and nested-depth tests.
+- Exact matching CI #278 passed: Typecheck, Lint, Format, 39 test files / 219 tests and Build.
+- Implementation HEAD: `fd72c8c4482118224b873aad2581b290c27a742a`.
+- Stage 7 remains PARTIAL / OWNER ACCEPTANCE PENDING. Generic nested ZIP-tree UI, entry selection, best-effort per-object import, content-hash conflict classification, update/replace confirmation, export selection, streaming/chunking, generation-level restore and replayable recovery remain READY.
+- No dependencies or lockfiles changed. Stage 8, PR/merge/release and live vault/data.json changes remain outside authorization.
+- Detailed evidence and READY queue: [GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md](https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md).
