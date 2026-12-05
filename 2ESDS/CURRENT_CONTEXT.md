@@ -21,10 +21,10 @@
 - **Device QA:** отложен на финальный QA, NOT VERIFIED; это не блокирует независимую разработку и не может объявляться PASS без фактических проверок.
 - **Stage 6:** OWNER ACCEPTED (2026-12-04). Host Desktop/Android QA remain NOT VERIFIED; performance NOT MEASURED (Stage 8 residual).
 - **Stage 6.2–6.6 recursive gap-closure continuation:** owner supplied functional-depth report in TZ commit `bf8fac047c6ee7e277b712218c131fd06604014f`; report readback confirms implementation branch `feature/stage-6-2-to-6-6` HEAD `4b91762ae8823f7dc13772834b78633a96403405`, CI #143 SUCCESS (reported local check: 118 tests). Remaining gaps: host runtime NOT VERIFIED; catalog virtualization NOT VERIFIED/performance NOT MEASURED; several action experiences remain session-scaffold; G-07 OPEN; full accepted editor schema traceability PARTIAL; Stage 6.6 PARTIAL. Published [01_STAGE_6_2_TO_6_6_RECURSIVE_GAP_CLOSURE.md](STAGE_6/WAVE_6/01_STAGE_6_2_TO_6_6_RECURSIVE_GAP_CLOSURE.md), authorizing recursive completion of feasible, unambiguous, in-scope 6.2–6.6 work without waiting for another owner prompt. It preserves all existing exclusions; Stage 6.7 and Stage 7 remain prohibited. Task commit: `041a4182013f98de2b1763c6ab97cbc2d518ba6b`. Grok execution of Wave 6 is NOT YET VERIFIED.
-- **Stage 7:** IN PROGRESS on `feature/stage-7-persistence`; verified HEAD `017a9fa350b0bd21d1d4c24f0b375da83bc7ab5a`. Exact matching [CI #340 — SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47546778576): Typecheck, Lint, Format, 40 test files / 229 tests and Build. Implemented automatic startup rollback for a single interrupted `package.import`: restore the durable pre-import recovery point, mark the journal `rolled_back`, and persist the restored library before re-enabling Stage 7. Missing/invalid/ambiguous recovery points or failed persistence keep Stage 7 actions disabled. Added a per-object journal status map (`committed` / `failed` / `skipped`) with record key and timestamp, wired into best-effort import callbacks and retained across progress updates. This is rollback recovery plus an object outcome ledger, **not full replay/resume**. Remaining: full replay/resume and generation-level recovery; complete conflict classification/resolution; wire per-entry selection/category mapping; nested ZIP navigation, export selection and bounded/streamed processing; verify real Obsidian Desktop/Android file picker/download and actual file operations. Stage 7 is NOT ACCEPTED; **OWNER ACCEPTANCE: PENDING.** Stage 8 is not started and remains OUT OF SCOPE. Report: `STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md`.
+- **Stage 7:** IN PROGRESS on `feature/stage-7-persistence`; verified HEAD `ab5518852486046707cc19a1fd8fde286e786694`. Exact matching [CI #365 — SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47560153182): Typecheck, Lint, Format, 40 test files / 231 tests and Build. Implemented startup rollback for one interrupted `package.import` with a durable pre-import recovery point and per-object journal outcomes (`committed` / `failed` / `skipped`); this is rollback recovery, **not full replay/resume**. Added paginated host UI for selecting individual Palette, Background and category records; selected items can retain the package category, be left uncategorized, or be assigned to an existing category of the matching owner kind. Conflict review is limited to selected records. Explicit no-category mapping is covered by tests. Remaining: replay/resume and generation-level recovery; generic nested ZIP navigation; complete conflict classification/diff/update/replace UX; export selection; bounded/streamed ZIP processing; real Obsidian Desktop/Android picker/download and file-operation verification. Stage 7 is NOT ACCEPTED; **OWNER ACCEPTANCE: PENDING.** Stage 8 is NOT STARTED / OUT OF SCOPE. Report: `STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md`.
 - **Автосохранение контекста:** документальный Этап 0. MCP-сервис и полноценный оркестратор ещё не реализованы.
 
-**Правило актуальности:** разделы 9.6–9.18 и датированные append-only дополнения — исторические снимки на дату создания. Для текущего состояния использовать последнюю запись 9.68 и свежие GitHub readback; более ранние записи — исторические снимки. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
+**Правило актуальности:** разделы 9.6–9.18 и датированные append-only дополнения — исторические снимки на дату создания. Для текущего состояния использовать последнюю запись 9.69 и свежие GitHub readback; более ранние записи — исторические снимки. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
 
 ## 2. Репозитории
 
@@ -1632,3 +1632,36 @@ No further work beyond this authorized scope is to be started until the owner re
 
 **Implementation commit:** https://github.com/MyFajr/2esds/commit/017a9fa350b0bd21d1d4c24f0b375da83bc7ab5a  
 **CI #340:** https://github.com/MyFajr/2esds/actions/runs/47546778576
+
+
+## 9.69 — Selective import review and category destination UI (2026-12-05)
+
+**Implementation branch:** `MyFajr/2esds:feature/stage-7-persistence`  
+**Latest implementation HEAD:** `ab5518852486046707cc19a1fd8fde286e786694`  
+**Exact matching CI:** [CI #365 — SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47560153182) — Typecheck, Lint, Format, 40 test files / 231 tests and Build all passed.
+
+### Newly completed and verified
+
+- Added a paginated Obsidian host modal for selecting individual incoming Palette, Background and category records (25 records per page).
+- Selected records are passed to the existing best-effort import pipeline. Unselected records are not imported, and conflict review is filtered to selected record keys.
+- Each selected Palette/Background item can keep its package category, be imported with no category, or be assigned to an existing category with the matching owner kind.
+- Package categories required by selected items are included automatically. Explicit `null` category destination remains “No category” and is not converted to the default package category.
+- Added integration tests for selected-only import and explicit uncategorized import.
+- Exact CI #365 passed: 40 test files / 231 tests.
+
+### Remaining limitations
+
+- This verifies compile, lint, formatting, unit/integration tests and production build only. The new modal has not been exercised in live Obsidian Desktop/Android; real picker/download and file operations remain NOT VERIFIED.
+- Safe replay/resume semantics and Stage 7.6 generation-level durable restore remain PARTIAL / NOT VERIFIED.
+- Generic nested ZIP-tree navigation, complete conflict classification/object diff/update/confirmed replace/apply-to-all UX, export selection and bounded/streamed ZIP processing remain incomplete.
+
+### Boundaries
+
+- No dependency/lockfile change; no PR, merge, release or default-branch implementation change.
+- No live vault, notes, user data, Obsidian settings or actual `data.json` touched.
+- Stage 8 remains NOT STARTED / OUT OF SCOPE.
+- **Stage 7 OWNER ACCEPTANCE: PENDING.**
+
+**Implementation commit:** https://github.com/MyFajr/2esds/commit/ab5518852486046707cc19a1fd8fde286e786694  
+**CI #365:** https://github.com/MyFajr/2esds/actions/runs/47560153182  
+**Cumulative execution report:** [GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md](STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md)
