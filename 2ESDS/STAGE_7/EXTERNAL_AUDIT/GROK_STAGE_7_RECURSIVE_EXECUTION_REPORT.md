@@ -2,18 +2,18 @@
 
 **Date:** 2026-12-05  
 **Branch:** `feature/stage-7-persistence`  
-**HEAD:** `fb4b49bead131862083ca7aebbd212b1e394d68e`  
-**CI #172:** SUCCESS — https://github.com/MyFajr/2esds/actions/runs/47497091420  
+**HEAD:** `4275d8177893c62763af2e7f0a47b43ead10e5c7`  
+**CI #173:** SUCCESS — https://github.com/MyFajr/2esds/actions/runs/47497572668  
 **Tests:** 177 PASS  
 **OWNER ACCEPTANCE: PENDING**
 
-## 1. Continuation from CI #171 (task 14)
+## 1. Continuation from CI #172 (task 15)
 
 | Item | Status |
 |---|---|
-| Durable `object.create` → library record | VERIFIED code |
-| `object.rename` / `object.create-from` | VERIFIED code |
-| Operation journal (started/committed/failed) | VERIFIED unit |
+| `object.edit` loads durable record into editor | VERIFIED code |
+| `editor.save-copy` creates library item | VERIFIED code |
+| Export journaled as committed operation | VERIFIED code |
 | Binary ZIP | **BLOCKED** (owner policy) |
 | Host file-picker import UX | PARTIAL / host residual |
 | Host Desktop/Android | Stage 8 residual |
@@ -24,15 +24,15 @@
 |---|---|
 | 7.1 | PARTIAL→improved |
 | 7.2 | VERIFIED unit |
-| 7.3 | PARTIAL→improved (create/rename) |
+| 7.3 | PARTIAL→improved |
 | 7.4 | PARTIAL→improved |
 | 7.5 | PARTIAL (logical package; ZIP blocked; host picker residual) |
 | 7.6 | PARTIAL→improved |
-| 7.7 | PARTIAL→improved (operation journal) |
+| 7.7 | PARTIAL→improved |
 
 ## 3. Commit chain
 
-… → `5c9ea4b` → `fb4b49b`
+… → `fb4b49b` → `4275d81`
 
 ## 4. READY queue
 
