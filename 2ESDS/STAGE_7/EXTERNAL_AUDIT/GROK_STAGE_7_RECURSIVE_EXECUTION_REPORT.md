@@ -117,3 +117,67 @@ No PR/merge. Stage 7 incomplete until ZIP policy and residual PARTIAL items clos
 - No additional independent host-agnostic READY item was identified in this pass. This does not prove Stage 7 acceptance and does not close the PARTIAL criteria.
 
 **OWNER ACCEPTANCE: PENDING. STAGE 8: OUT OF SCOPE.**
+
+## Task 23 continuation checkpoint — owner ZIP authorization and CI #268
+
+**Date:** 5 December 2026  
+**Implementation branch:** `MyFajr/2esds:feature/stage-7-persistence`  
+**Latest implementation HEAD:** `932a120d2d62aaa9846d23bd0e78c2ee5e3ef09c`  
+**Exact matching CI:** [#268](https://github.com/MyFajr/2esds/actions/runs/47529690992) — SUCCESS; Typecheck, Lint, Format, 39 test files / 217 tests, Build all passed.
+
+### Owner decision and dependency boundary
+
+- Owner explicitly authorized binary ZIP work in the current conversation.
+- No runtime dependency, compression library, lockfile or package-policy change was made. ZIP uses an in-tree STORE-only implementation.
+- This approval is not treated as approval for adding dependencies or beginning Stage 8.
+
+### Implemented and verified in source/CI
+
+- `src/features/persistence/zip-container.ts`: binary ZIP STORE container, CRC32, SHA-256 payload integrity, local/central header consistency checks, bounded archive size, UTF-8 paths, duplicate/path traversal rejection and corruption tests.
+- `src/features/persistence/library-repository.ts`: per-record `skip / replace / duplicate` conflict strategies, duplicate-ID remapping for category/item references, staged reference-graph validation and atomic in-memory swap.
+- `src/features/persistence/package-import.ts`: package preparation and read-only conflict preview.
+- `src/platform/obsidian/persistence/package-file-io.ts`: Obsidian host file input, ZIP download bridge, merge/replace choice and paginated per-record conflict modal.
+- `src/features/navigation/register-actions.ts`: reachable ZIP import/export actions; import persists library state before journal finalization and reports persistence failures.
+- `src/app/lifecycle/plugin.ts` and `src/platform/obsidian/view/esds-main-view.ts`: host adapter wiring and library-home import/export entry points.
+- Integration coverage verifies ZIP export/import action paths, conflict preview, selective replacement, duplicate reference remapping, incompatible-resolution rollback and cancellation. The tests use a mocked file bridge; they do not prove actual Obsidian Desktop/Android picker behavior.
+
+### Updated Stage 7.1–7.7 evidence matrix
+
+| Clause area | Current status | Evidence / remaining gap |
+|---|---|---|
+| 7.1 plugin-data/session persistence | PARTIAL | Existing session envelope, awaited mutation persistence, failure feedback and unload persistence remain CI-covered. Actual Obsidian restart/runtime persistence is NOT VERIFIED. |
+| 7.1 schema/corruption | PARTIAL | Existing validation/corruption tests remain. Migration chain remains limited; complete version migration matrix is not present. |
+| 7.2 revision/repository lifecycle | PARTIAL | Existing revision-conflict tests and staged repository import remain. Host-backed lifecycle and durable generation switch are NOT VERIFIED. |
+| 7.3 CRUD/categories/Trash/bulk/reference integrity | PARTIAL | Existing handlers plus new import reference-graph validation. Full bulk/Trash lifecycle matrix remains incomplete. |
+| 7.4 favorites/recents/tags | PARTIAL | Existing persistence and handler tests remain. Reload/restart UI behavior is NOT VERIFIED. |
+| 7.5 binary ZIP container | PARTIAL | Binary ZIP STORE and SHA-256/CRC32 checks are CI-covered. Current archive contains a flat `manifest.json` + `library.json`; per-object payload entries, nested ZIP navigation, shared nested budgets, streaming/chunked processing and full ZIP-tree diagnostics are not implemented. |
+| 7.5 import preview/selection | PARTIAL | ID-based conflict preview exists. Archive-tree inspection, per-entry selection, category destination choice, nested archive open/back flow and final detailed report remain absent. |
+| 7.5 conflicts | PARTIAL | Per-record skip/replace/duplicate and reference remapping are tested. Content-hash duplicate classification, same-name/different-ID classification, update-after-diff, separate confirmation for replace, apply-to-all with exceptions and best-effort per-object transactions remain absent. |
+| 7.5 host file bridge | PARTIAL / HOST-ONLY | File input, Blob download, actions and conflict modal are implemented and type/lint/test/build checked. Real Obsidian host picker/download behavior remains unverified; device QA remains Stage 8. |
+| 7.6 backup/pre-restore recovery | PARTIAL | Prior CI #222 recoveryPoint durability/restore tests remain. Durable generation staging/pointer switch and real restart recovery remain NOT VERIFIED. |
+| 7.6 restore preview/atomicity | PARTIAL | Preview and in-memory staged replacement remain. Full persistent generation-level atomic commit/rollback is NOT VERIFIED. |
+| 7.7 migration/journal/restart | PARTIAL | Journal persistence and import finalization ordering are present. Replayable operation payload, idempotent replay and restart rollback proof remain absent. |
+| 7.7 corruption protection | VERIFIED unit/code; host runtime NOT VERIFIED | Existing corrupt-load protection remains CI-covered; actual host runtime is not tested. |
+
+### READY queue — NOT EMPTY
+
+1. Replace the flat `library.json` ZIP payload with a versioned per-object manifest and per-object SHA-256 payload entries.
+2. Implement explicit nested ZIP inspection/navigation to depth 3 with shared 50 MiB per-archive, 150 MiB total uncompressed and 10,000-entry budgets.
+3. Add archive dry-run diagnostics and selectable entries/categories/destination mapping.
+4. Implement best-effort import with per-object staging, dependency/category grouping, rollback of only the failed object and a complete final report.
+5. Add content-hash conflict classification, update-after-diff, separately confirmed replace and apply-to-all with per-item exceptions.
+6. Add export selection for single objects, selected objects, categories and whole Palette/Background sections without mixing types.
+7. Continue the Stage 7.6 generation-level restore and Stage 7.7 replay/recovery audit; close only where the actual storage guarantees can be demonstrated.
+8. Rescan the full Stage 7.1–7.7 matrix after each meaningful batch.
+
+### Boundaries
+
+- No dependency or lockfile change; no PR, merge, release or default-branch implementation change.
+- No live vault, notes, user data, Obsidian settings or real `data.json` touched.
+- Stage 8 remains OUT OF SCOPE. Actual Android/Desktop QA is not claimed.
+- **Stage 7 OWNER ACCEPTANCE: PENDING.**
+
+**Latest implementation HEAD:** `932a120d2d62aaa9846d23bd0e78c2ee5e3ef09c`  
+**Exact matching CI:** https://github.com/MyFajr/2esds/actions/runs/47529690992  
+**Implementation commit:** https://github.com/MyFajr/2esds/commit/932a120d2d62aaa9846d23bd0e78c2ee5e3ef09c  
+**Next action:** implement per-object ZIP manifest/payload entries and shared-budget archive inspection; do not treat the current ZIP container as complete.
