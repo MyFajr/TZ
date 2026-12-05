@@ -1140,3 +1140,10 @@ The final GitHub compare after the spike README evidence note and final document
 
 **Task 19 commit:** `490e9cf1327abd24213d165ccfced439d33e89f3`  
 **Task URL:** https://github.com/MyFajr/TZ/blob/main/2ESDS/STAGE_7/19_STAGE_7_RECURSIVE_CONTINUATION_FROM_CI176_CRITERION_CLOSURE.md
+
+## 2026-12-05 — Stage 7 integrityToken and durable journal
+
+**Scope:** `feature/stage-7-persistence` @ `ca63a7eee327863896332e548fa1d49550fe357d`.
+
+- Honest integrityToken; journal hydrate/persist; CI #177; 181 tests.
+- OWNER ACCEPTANCE: PENDING.

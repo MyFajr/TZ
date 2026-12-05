@@ -2,18 +2,17 @@
 
 **Date:** 2026-12-05  
 **Branch:** `feature/stage-7-persistence`  
-**HEAD:** `2e465cdb01339d8b5bb907005e4b9b00a27d4828`  
-**CI #176:** SUCCESS — https://github.com/MyFajr/2esds/actions/runs/47499348310  
+**HEAD:** `ca63a7eee327863896332e548fa1d49550fe357d`  
+**CI #177:** SUCCESS — https://github.com/MyFajr/2esds/actions/runs/47520186635  
 **Tests:** 181 PASS  
 **OWNER ACCEPTANCE: PENDING**
 
-## 1. Continuation from CI #175 (task 18)
+## 1. Continuation from CI #176 (task 19)
 
 | Item | Status |
 |---|---|
-| Durable `lastBackup` in plugin-data envelope | VERIFIED unit |
-| Backup survives reload path (load → setLastBackup) | VERIFIED code |
-| Package/backup includes categories | VERIFIED unit |
+| Package integrity field honesty (`integrityToken` FNV-1a, not SHA-256) | VERIFIED code |
+| Durable operation journal in plugin-data envelope + hydrate | VERIFIED code |
 | Binary ZIP | **BLOCKED** (owner policy) |
 | Host file-picker import UX | PARTIAL / host residual |
 | Host Desktop/Android | Stage 8 residual |
@@ -26,13 +25,13 @@
 | 7.2 | VERIFIED unit |
 | 7.3 | PARTIAL→improved |
 | 7.4 | PARTIAL→improved |
-| 7.5 | PARTIAL (logical package; ZIP blocked; host picker residual) |
-| 7.6 | PARTIAL→improved (durable backup) |
-| 7.7 | PARTIAL→improved |
+| 7.5 | PARTIAL (logical package; ZIP blocked; honest integrity token) |
+| 7.6 | PARTIAL→improved |
+| 7.7 | PARTIAL→improved (durable journal) |
 
 ## 3. Commit chain
 
-… → `a085d39` → `2e465cd`
+… → `2e465cd` → `ca63a7e`
 
 ## 4. READY queue
 
