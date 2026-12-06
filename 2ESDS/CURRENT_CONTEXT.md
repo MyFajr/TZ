@@ -1841,3 +1841,33 @@ On 2026-12-06 the owner explicitly instructed continuation of Stage 6/7, source/
 
 - Full consolidated report: [STAGE_1_7_REAUDIT_2026-12-06.md](INTEGRATION_AUDIT/STAGE_1_7_REAUDIT_2026-12-06.md).
 - Next priority: complete Stage 7 persistent schema/payload/provenance/Trash with backup-before-migration and durable generation guarantees; then wire UI apply, close G-11-C per-surface plans, and run Desktop/Android runtime/accessibility/performance QA before repeating the 6.1–6.7 and 7.1–7.7 acceptance matrices.
+
+## 9.76 — Stage 7 implementation continuation (2026-12-06; no audit)
+
+Owner scope for this continuation: **Stage 7 implementation only**. Stage 6, the Stage 7 audit and Stage 8 were not touched or started. This is an implementation checkpoint, not a criteria re-audit or owner acceptance.
+
+### Stage 7 implementation changes
+
+- Plugin-data envelope v2: SHA-256 generation hash, serialized per-host writes, expected-generation checks and readback validation. Future envelope versions and malformed backup metadata fail closed; unrelated root-level plugin fields are preserved.
+- Library records retain complete Palette/Background payloads, revisions and content hashes. Package state carries Palette/Background preferences, Trash records, activity events and import provenance.
+- ZIP import is a durable write action. Import intent, progress and recovery point are persisted; failed writes roll back both the library snapshot and the operation-journal snapshot.
+- Backup restore is a two-phase journaled commit: persist the pre-restore recovery point, apply and persist the restored snapshot, then persist the commit marker. A failed commit-marker write triggers rollback.
+- Obsidian external-settings-change notification marks the active persistence session unhealthy/read-only until reload. The catalog is projected from the persisted library; production startup no longer seeds demo records.
+- ZIP packages preserve preferences, Trash, activity and recents; use per-record SHA-256 and STORE/DEFLATE; support nested archive navigation; decode entries sequentially and build output through a bounded growable buffer.
+- ZIP limits: 50 MiB per archive, 150 MiB total expanded content across the nested tree, 16 MiB per entry, 32 MiB retained nested ZIP payloads, 10,000 entries and nesting depth 3. These are code-enforced byte ceilings, not a measured Android JavaScript-heap benchmark.
+
+### Verification
+
+- Implementation branch: `MyFajr/2esds:feature/stage-7-persistence`.
+- Exact branch HEAD: `a107757755cea4372f4628e0ad33f0e70cb661e5`.
+- Exact matching CI #595: TypeScript, ESLint, Prettier, 42 test files / 290 tests and Production Build — **PASS**.
+- CI: https://github.com/MyFajr/2esds/actions/runs/47661049397
+- `main` in MyFajr/2esds was not changed. No PR, merge or release was created.
+
+### Boundaries and remaining acceptance
+
+- Obsidian Desktop/Android runtime checks for picker/download, nested ZIP flows, backup restore and external-settings-change handling have not been run.
+- Android heap/performance has not been measured. ZIP memory limits are enforced and tested in CI, but do not constitute a device benchmark.
+- Stage 7 owner acceptance remains PENDING until runtime checks are completed.
+- The Stage 7 audit was not performed. Stage 6 was not touched. Stage 8 remains NOT STARTED / OUT OF SCOPE.
+- No live vault, user notes, Obsidian settings or actual `data.json` were modified; no dependencies or lockfile were added.
