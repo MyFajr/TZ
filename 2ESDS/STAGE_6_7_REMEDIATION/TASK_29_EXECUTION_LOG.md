@@ -268,3 +268,44 @@ Batch: 5 of 7. Scope: §9 — independent verification of «durable readback ver
 - CI: deferred to Batch 7 (feature/* mirror with the same exact commit per §11).
 - Blockers: none.
 - Next READY action: Batch 6 — scroll virtualization / catalog paging: inspect `src/features/catalogs/lazy-window.ts`, renderer paging and product-spec Stage 6 contracts; determine the required contract (pagination vs viewport virtualization), measure the upper bound of DOM nodes; if the contract is owner-only/undefined, leave OPEN with options and acceptance criteria. Stage 8 remains out of scope.
+
+## Checkpoint 007 — Batch 6 (Stage 6 scroll virtualization: boundary measured, contract kept OPEN) complete
+
+Batch: 6 of 7. Code commit: `a8bd83b` (branch `work/task-29-post-task28-gaps`). Per §10.5 nothing was invented: the accepted contract does not settle viewport virtualization vs pagination, so the finding stays OPEN with options and decision criteria; Stage 8 was not started and no new Stage 5–7 feature was added.
+
+### Contract analysis (§10.1–10.2)
+
+- `src/features/catalogs/lazy-window.ts` (23 lines): pure `computeLazyWindow(totalCount, pageIndex, pageSize)` windowing helper with an honest header comment «Does not claim virtualization performance; only bounds DOM-bound page slices». Grep across `src/`: it is NOT referenced by any production module (only by `tests/unit/lazy-window.test.ts`) — a dormant helper, not an implementation.
+- Actual catalog rendering (`main-view-renderer.ts:336–337, 441–455`): fixed `pageSize: 12`, explicit `Previous page`/`Next page` buttons wired to `navigation.setPageIndex`; `MemoryCatalogRepository.query` clamps the page index into range. Grep for `scroll|resize` in `main-view-renderer.ts` and `esds-main-view.ts`: no scroll/resize listeners — the renderer is a full-redraw model with no scroll-driven loading.
+- Product spec sources: line 281 (Stage 5 rules) «Карточки рендерить лениво: видимые элементы и небольшой диапазон рядом с viewport, а не всю библиотеку в DOM»; line 1267 «Ленивая отрисовка/виртуализация больших списков и сеток, если объём это оправдывает» (conditional); line 2558 (Stage 6/7) «Для крупных библиотек: pagination/virtualization, lazy category loading, debounced search…» (disjunctive); line 2651 «Для больших библиотек — виртуализация, порционная загрузка…»; rule 11 (line 69) — no artificial total limits, lazy/portioned handling for large libraries.
+- Stage 6 audit (`INTEGRATION_AUDIT/DETAILED_STAGE_AUDITS/STAGE_6_AUDIT_2026-12-06.md`, items 16, 53, 245, 266): «DOM scroll-виртуализация НЕ подтверждена… пагинация тоже не является доказательством», decision assigned to the owner («подтвердить требование или снять»). Task 28 final report (line 119) kept it OPEN for the same reason.
+
+Verdict: the two candidate contracts conflict — a scroll-driven viewport virtualization (spec:281, literal reading) vs pagination/virtualization as alternatives for large libraries (spec:2558). The implemented explicit pagination already keeps DOM bounded and library-size-independent, but it is button-driven, not viewport-driven; the Stage 6 audit explicitly rules out counting pagination as proof of scroll virtualization, and the owner decision required to pick (or drop) the viewport requirement has not been made. Therefore §10.4 does not apply and §10.5 does.
+
+### Measurement (§10.3) — new `tests/unit/stage6-catalog-dom-bound.test.ts` (2 tests)
+
+- 10000-item catalog rendered via the real renderer/harness: summary card shows `10000 items · page 1/834`; exactly **12** item cards in the DOM (`[data-esds-item-id]`), independent of library size. DOM upper bound ≈ 12 item cards + fixed chrome (search, filter panel, action buttons) per render.
+- Behavior across interactions: Next/Previous page keep the count at 12; `action.search.query` resets `pageIndex` to 0 (navigation-controller.ts:127–139) and narrows the DOM to the matching cards; a Next click on a 1-item result is clamped by the query (page index 1 → clamped page, still 1 card, no empty viewport); `action.filter.set favoritesOnly` yields 12 cards from 1000 favorites (page 1/84); empty query renders 0 cards plus «No items match this query.»; the maximum observed item-card count across all recorded states is ≤ 12.
+- Scroll/resize behavior: no scroll- or resize-driven loading exists (code fact above); every state change is a full redraw bounded by the same page slice.
+
+### Gate on Batch 6 HEAD
+
+- `npm run check` — EXIT=0: typecheck, lint (0 errors), format:check, **53 test files / 408 tests passed** (406 + 2 new), production build OK.
+
+### Commands and exit codes
+
+- `npx vitest run tests/unit/stage6-catalog-dom-bound.test.ts` — 2 passed.
+- `npm run check` — EXIT=0 (408 tests).
+- `git add -A && git commit` — `a8bd83b`.
+
+### OPEN item — options and decision criteria (for the owner, not implemented)
+
+- Option A — accept explicit pagination as the contract: spec:2558 allows «pagination/virtualization» for large libraries; DOM bound (12 cards) is already measured and library-size-independent. Criterion: owner confirms that button-driven paging satisfies «рендерить лениво… не всю библиотеку в DOM» (spec:281) and that scroll-driven loading is not required. Effort: none (status becomes CLOSED as satisfied-by-pagination with the measurement as evidence).
+- Option B — require viewport-based virtualization (spec:281 literal): replace/augment paging with scroll-position windowing (visible range + buffer), reusing or removing the dormant `computeLazyWindow`. Criterion: owner confirms scroll-driven lazy rendering is required; measurable acceptance — DOM item-card count stays bounded while a synthetic scroll position advances, no full-library DOM at any scroll offset. Effort: renderer + navigation state changes (viewport source in real Obsidian host is HOST-ONLY verifiable). Not started here to avoid inventing an owner decision and new Stage 5–7 scope.
+- Option C — drop the requirement as not justified by volume (spec:1267 «если объём это оправдывает»). Criterion: owner declares expected library sizes and accepts the measured pagination bound.
+
+### CI / readback / blockers
+
+- CI: deferred to Batch 7 (feature/* mirror with the same exact commit per §11).
+- Blockers: none.
+- Next READY action: Batch 7 — full gate at the final code SHA, re-audit of the 27 Action IDs + AUD-007/008/009, Task 28 test-count discrepancy (8 vs 9), Evidence Matrix, CI via feature/* mirror.
