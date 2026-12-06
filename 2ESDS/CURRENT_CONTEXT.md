@@ -2120,3 +2120,20 @@ Prepare a bounded remediation task for AUD-006…009 (Stage 6/7 action coverage 
 - **Документация (append-only, docs branch `work/task-31-stage-6-7-finalization`):** [Execution Log](STAGE_6_7_REMEDIATION/TASK_31_EXECUTION_LOG.md) (checkpoints 000–007 + readback addendum), [Evidence Matrix](STAGE_6_7_REMEDIATION/TASK_31_EVIDENCE_MATRIX.md) (T31-01…T31-17 — все CLOSED с доказательствами), [Final Report](STAGE_6_7_REMEDIATION/TASK_31_FINAL_REPORT.md) (CLOSED), настоящая запись §9.89. После push выполнен GitHub readback каждого изменённого документа и code branch HEAD.
 - **Ограничения соблюдены:** Semantic IDs/Palette-Background/Light-Dark/таблицы/Callouts/`:::`/ADR-002/`data.json`/vault не менялись; `main` и ветки Task 28/29 не тронуты; merge/rebase/force-push не выполнялись; новых storage-зависимостей нет; пользовательские проверки устройства и perf-измерения исключены из DoD и не заявляются.
 - **Следующий шаг:** OWNER ACCEPTANCE Task 31 владельцем; решение о merge/PR — за владельцем. Scroll virtualization НЕ реализована — Option A (pagination) остаётся принятым контрактом.
+
+
+
+## 9.90 Task 32 — независимый аудит Stage 1–7 (2026-12-06)
+
+- **Статус:** SPECIFICATION PUBLISHED / READY FOR AUTONOMOUS EXECUTION. Аудит и изменения code repository ещё не начаты.
+- **ТЗ:** [TASK_32_STAGE_1_7_INDEPENDENT_AUDIT_AND_CLOSURE.md](STAGE_1_7_AUDIT/TASK_32_STAGE_1_7_INDEPENDENT_AUDIT_AND_CLOSURE.md).
+- **Execution Log:** [TASK_32_EXECUTION_LOG.md](STAGE_1_7_AUDIT/TASK_32_EXECUTION_LOG.md).
+- **Evidence Matrix:** [TASK_32_EVIDENCE_MATRIX.md](STAGE_1_7_AUDIT/TASK_32_EVIDENCE_MATRIX.md).
+- **Final Report template:** [TASK_32_FINAL_REPORT.md](STAGE_1_7_AUDIT/TASK_32_FINAL_REPORT.md).
+- **Docs branch:** `work/task-32-stage-1-7-independent-audit-closure`, создана от `work/task-31-stage-6-7-finalization`.
+- **Задача:** независимо проверить каждый применимый пункт DoD Stage 1–7 по первичным ТЗ/ADR, фактическому коду, тестам, CI и межэтапным потокам; исправить все технические дефекты в утверждённом scope; опубликовать общий audit ledger и доказательства.
+- **Разделение статусов:** техническое выполнение этапа, owner acceptance и owner gates фиксируются отдельно. Task 31 CLOSED не означает автоматическую приёмку Stage 6/7 или завершение всех этапов.
+- **Owner gates:** ADR-002 не утверждать от имени владельца; production parser/CM6 semantic decorations запрещены до принятия ADR. DRAFT/PROPOSED требования Stage 5 не превращать в обязательные без решения владельца. Все независимые задачи продолжать без пауз.
+- **Исключения:** device/host QA, проверки на телефоне/компьютере и performance/heap measurements полностью исключены из Task 32 DoD и не являются остатками или блокерами.
+- **Ограничения:** 30 Semantic IDs/5 групп неизменны; Palette/Background раздельны; без Light/Dark, table cell/row/column backgrounds, 32 декоративных Callout, `:::`, пользовательского vault, `data.json`, настроек Obsidian, PR/merge/default branch и Stage 8.
+- **Следующий шаг:** исполнитель начинает Batch 0, выбирает live-verified code base по ancestry, затем выполняет полный аудит и remediation до DoD без рутинных вопросов владельцу.
