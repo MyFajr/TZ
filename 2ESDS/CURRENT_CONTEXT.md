@@ -2007,7 +2007,7 @@ Prepare a bounded remediation task for AUD-006…009 (Stage 6/7 action coverage 
 - **Попутные исправления (реальные дефекты, вскрытые новыми полями):** `parseSnapshot` passthrough `objectVersions/undoEntries/redoEntries` (иначе durable readback падал `OUTCOME_UNKNOWN`); `stripHistory` в сравнении backup (`BACKUP_SNAPSHOT_MISMATCH`).
 - **Документы Task 28:** [Final Report](STAGE_6_7_REMEDIATION/TASK_28_FINAL_REPORT.md), [Execution Log](STAGE_6_7_REMEDIATION/TASK_28_EXECUTION_LOG.md) (checkpoints 000–006), [Evidence Matrix](STAGE_6_7_REMEDIATION/TASK_28_ACTION_TRACEABILITY_AND_EVIDENCE.md) (27/27 IMPLEMENTED, §3 CLOSED).
 - **Остатки:** Obsidian Desktop/Android — NOT VERIFIED, performance — NOT MEASURED (owner-accepted deferral до после Stage 8); scroll-виртуализация NOT VERIFIED; известные ограничения ADR-003 (moveToCategory/updateTags в обход capture; retention отбрасывает старейшие данные).
-- **Docs:** ветка `work/aud-006-009-autonomous-closure`; закрывающий коммит Batch 6/7 — см. checkpoint 006 Execution Log; GitHub readback каждого изменённого документа выполнен после push.
+- **Docs:** ветка `work/aud-006-009-autonomous-closure`; закрывающий коммит Batch 6/7 `1e564f3237aa52645cf5e4556885c15a06b31aef` (см. checkpoint 006 Execution Log); GitHub readback после push — VERIFIED 9/9 изменённых документов.
 - Stage 8: NOT STARTED; начало — только после отдельного разрешения владельца.
 
 **Next step:** owner review ветки `work/aud-006-009-closure` и merge-решение владельца; затем Stage 8 по отдельному разрешению.

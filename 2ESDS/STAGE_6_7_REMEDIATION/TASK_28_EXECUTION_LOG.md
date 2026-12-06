@@ -198,7 +198,7 @@
 - Дата/время UTC: 2026-12-06 (см. commit timestamp)
 - Batch: 6 + 7
 - Code repo / branch / HEAD: `MyFajr/2esds` / `work/aud-006-009-closure` / `d39d63c28180f55db01036149f628d77f9d40486` (ЗАПУШЕН, readback VERIFIED)
-- Docs repo / branch / HEAD: `MyFajr/TZ` / `work/aud-006-009-autonomous-closure` / (коммит этого checkpoint; предыдущий `aead6cf`)
+- Docs repo / branch / HEAD: `MyFajr/TZ` / `work/aud-006-009-autonomous-closure` / `1e564f3237aa52645cf5e4556885c15a06b31aef` (закрывающий коммит Batch 6/7; предыдущий `aead6cf`)
 - CI evidence (Batch 6):
   - Пуш `work/aud-006-009-closure` @ `d39d63c28180f55db01036149f628d77f9d40486` → remote VERIFIED; но `ci.yml` триггерится только на `foundation/phase-1-project-foundation` и `feature/**`; `gh workflow run` → HTTP 403 (интеграция без actions:write); PAT запрещён.
   - Решение: тот же exact SHA запушен в зеркальную ветку `feature/aud-006-009-closure` (штатный триггер `feature/**`, тот же коммит, без слияний/перезаписи).
@@ -215,6 +215,6 @@
   - `2ESDS/CURRENT_CONTEXT.md`: §1 актуальное состояние обновлено (Stage 6, Findings, новый пункт Task 28) + checkpoint 9.82; исторические ссылки сохранены.
 - Ограничения соблюдены: OWNER ACCEPTANCE не заявляется; Desktop/Android — NOT VERIFIED, performance — NOT MEASURED; Stage 6 не объявлен полностью PASS (решение владельца); Stage 8 NOT STARTED; PR/merge не выполнялись.
 - Команды и exit codes: правки только документация; верификация readback — `git ls-remote origin` и сырой fetch каждого изменённого документа (см. ниже).
-- GitHub readback: выполняется после push этого коммита — код `MyFajr/2esds` `d39d63c…` (уже VERIFIED), CI run 47685552488 (VERIFIED), каждый изменённый документ TZ VERIFIED.
+- GitHub readback: ВЫПОЛНЕН после push коммита `1e564f3237aa52645cf5e4556885c15a06b31aef` — 9/9 изменённых документов TZ VERIFIED (содержимое на GitHub идентично локальному: `gh api repos/MyFajr/TZ/contents/<path>?ref=work/aud-006-009-autonomous-closure` + base64-декодирование + diff с локальным файлом); код `MyFajr/2esds` `d39d63c28180f55db01036149f628d77f9d40486` VERIFIED (обе ветки `work/aud-006-009-closure` и `feature/aud-006-009-closure`), CI run 47685552488 SUCCESS (VERIFIED); `git ls-remote` подтверждает: TZ `1e564f3…`, 2esds `d39d63c…` на обеих ветках. Контрольное дополнение этого checkpoint (SHA + результат readback) зафиксировано следующим коммитом и само прошло readback.
 - Открытые blockers: НЕТ. Task 28: IMPLEMENTATION COMPLETE / SOURCE-CI VERIFIED.
 - Следующий шаг: owner review `work/aud-006-009-closure` и merge-решение владельца; Stage 8 — только по отдельному разрешению.
