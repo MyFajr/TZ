@@ -35,10 +35,13 @@
 | ADR-002 (markup) | File in code repo states ACCEPTED (Task 32 addendum); CURRENT_CONTEXT historically said PROPOSED — **owner should confirm** whether production parser/CM6 work is unlocked |
 | Semantic IDs / groups | 30 IDs, 5 groups — unchanged |
 | Stage 1–7 code | integrated on default branch |
+| Branch integration audit (BRANCH-INTEGRATION-RELEASE-01) | **DONE 7 декабря 2026** — все ветки классифицированы по ancestry; `feature/stage-6-2-to-6-6` (10 commits / 9 файлов) полностью присутствует/устарел в default → **NO MERGE**; отчёт: [GROK_BRANCH_INTEGRATION_AND_RELEASE_REPORT.md](./GROK_BRANCH_INTEGRATION_AND_RELEASE_REPORT.md); backup: `backup/default-before-stage6-integration-2026-12-07` @ `427689db…` |
+| npm audit | **FAIL (dev-only)** — 10 уязвимостей (8 moderate, 2 critical tinypool/vitest) в devDependencies; `--omit=dev` → 0; remediation = отдельная задача по зависимостям (Dependabot #5–#9, новый пункт B6) |
 | User vault / data.json | never opened or modified by Grok |
 
 **Отчёты:**
 - Release: [GROK_RELEASE_READINESS_EXECUTION_REPORT.md](./GROK_RELEASE_READINESS_EXECUTION_REPORT.md)
+- Branch integration: [GROK_BRANCH_INTEGRATION_AND_RELEASE_REPORT.md](./GROK_BRANCH_INTEGRATION_AND_RELEASE_REPORT.md)
 - Recursive meta: [GROK_AUTONOMOUS_RECURSIVE_EXECUTION_REPORT.md](./GROK_AUTONOMOUS_RECURSIVE_EXECUTION_REPORT.md)
 - This follow-up: [GROK_FOLLOWUP_02_RECONCILE_AND_BACKLOG_REPORT.md](./GROK_FOLLOWUP_02_RECONCILE_AND_BACKLOG_REPORT.md)
 - Backlog register: [OWNER_DECISION_AND_BACKLOG_REGISTER.md](./OWNER_DECISION_AND_BACKLOG_REGISTER.md)

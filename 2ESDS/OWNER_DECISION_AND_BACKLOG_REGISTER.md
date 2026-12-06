@@ -32,6 +32,7 @@ Statuses: **DONE** | **VERIFIED** | **NOT VERIFIED** | **NOT MEASURED** | **OWNE
 | B3 | **Authorize post-release Desktop smoke** | E-RT-DESKTOP NOT VERIFIED | Owner runs or authorizes Desktop checklist and records results | LICENSE |
 | B4 | **Authorize Android / phone smoke** | E-RT-ANDROID NOT VERIFIED; prior TZ deferred phone until after release (release now published) | Owner runs phone checklist and records results | LICENSE |
 | B5 | **Any new Stage / product scope** | Stages beyond integrated 1–7 need explicit authorization | Written owner authorization for the specific stage | — |
+| B6 | **Authorize dev-dependency remediation** | npm audit FAIL (dev-only): 2 critical (tinypool RCE gadgets via vitest), 8 moderate; fix requires vitest@3.2.7 outside stated range = Dependabot PRs #5–#9 | Owner authorizes a dedicated dependency-update task (merge/rebase Dependabot PRs or manual bump + full quality gate) | — |
 
 ---
 
@@ -43,7 +44,8 @@ Statuses: **DONE** | **VERIFIED** | **NOT VERIFIED** | **NOT MEASURED** | **OWNE
 | C2 | Obsidian Android runtime QA | NOT VERIFIED | Evidence ledger E-RT-ANDROID: not run | C3 + B4 |
 | C3 | Accessibility host QA | NOT VERIFIED | E-A11Y: not run | Host access |
 | C4 | Performance measurements | NOT MEASURED | E-PERF: not run | Host + fixtures |
-| C5 | npm audit on public registry | INCOMPLETE at release time | Environment registry 404 for audit API | Re-run `npm audit` on registry.npmjs.org |
+| C5 | ~~npm audit on public registry~~ | **CLOSED 2026-12-07**: audit выполнен на registry.npmjs.org — **FAIL** (10 уязвимостей: 8 moderate, 2 critical tinypool через vitest dev-цепочку); `--omit=dev` → 0 (runtime чист) | Полный вывод в [GROK_BRANCH_INTEGRATION_AND_RELEASE_REPORT.md §8](./GROK_BRANCH_INTEGRATION_AND_RELEASE_REPORT.md) | Заменён на B6 |
+| C6 | Dev-dependency vulnerability remediation (vitest 3.x / tinypool / minimatch / moment) | Обновления вне заявленных диапазонов; пересекается с Dependabot PR #5–#9 | Owner authorization to handle dependency updates in a dedicated task (B6) | — |
 
 ---
 
