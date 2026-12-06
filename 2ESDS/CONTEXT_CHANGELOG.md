@@ -1511,3 +1511,6 @@ The final GitHub compare after the spike README evidence note and final document
 **Merge commit:** https://github.com/MyFajr/2esds/commit/138a46d89dd62a16996f4c14ec5232a3cd16c3e2
 **Integration head / CI #603:** https://github.com/MyFajr/2esds/commit/451a1d22b8154d347686611d21012abb3187d5fd
 **CURRENT_CONTEXT:** https://github.com/MyFajr/TZ/blob/main/2ESDS/CURRENT_CONTEXT.md
+
+
+**Контрольная точка публикации:** CURRENT_CONTEXT commit `597fd5c6a3b800521b32dc991c71d53a51521ee0` (blob `a6eccb35992a73f430f93345ec2e5ad833f0743a`), повторный GitHub readback подтвердил версию 1.10 и merge commit `138a46d89dd62a16996f4c14ec5232a3cd16c3e2`.
