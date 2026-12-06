@@ -46,3 +46,7 @@
 
 ## Readback Addendum
 Append only after final documentation push. Record the final docs commit SHA and readback result for every file.
+
+## Owner decision delegation
+
+Owner has explicitly delegated all Stage 1–7 technical, architectural and acceptance decisions to the executor. Do not pause for owner approval on ADR-002, Stage 5 conditions or stage acceptance. Research authoritative current sources, record rationale/trade-offs and implement the chosen solution. Device/host checks on phone and computer are considered completed by the owner; they are closed and excluded from this task's remaining work.
