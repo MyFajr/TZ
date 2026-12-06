@@ -159,7 +159,7 @@ Correction to Checkpoint 002: the Batch 1 gate was 48 test files / 354 tests (ba
 - Blockers: none.
 - Next READY action: Batch 3 (AUD-006) — real export cancellation, import background/bundle kind scoping, open actions (versions/report) as views, full 22-ID matrix.
 
-## Checkpoint 004 — Batch 3 (AUD-006) — 2026-02-XX
+## Checkpoint 004 — Batch 3 (AUD-006) complete
 
 Batch: 3 of 7. Findings closed: AUD-006 (export cancellation, import kind scoping, open actions as views). Commit: code `b061b72` (branch `work/task-29-post-task28-gaps`).
 
