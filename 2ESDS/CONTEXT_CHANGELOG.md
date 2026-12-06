@@ -1400,3 +1400,15 @@ The final GitHub compare after the spike README evidence note and final document
 
 **Stage 7 implementation HEAD:** https://github.com/MyFajr/2esds/commit/aa3eb01a2a0a0a159db4e1c6b1d8d24c618b7fb8  
 **Stage 7 CI #439:** https://github.com/MyFajr/2esds/actions/runs/47582709608
+
+
+## 2026-12-06 — Stage 1–7 re-audit and Stage 6/7 integration (checkpoint 9.75)
+
+- Owner explicitly authorized Stage 6/7 remediation, branch/source integration and context publication for this task; this supersedes the older Stage 5–7 prohibition only for the authorized work.
+- Stage 6 selected fixes were ported into the Stage 7 integration line. Stage 7 fixes include SHA-256 with legacy FNV read compatibility, DEFLATE, fail-closed durable-write gating and rollback after failed saves.
+- Independent Palette/Background core sessions and CONTEXTUAL semantic-pair handling were corrected.
+- PR #15 merged only into `feature/stage-7-persistence`; merge commit `bc0ca3ad99a08b1351fb23985b4d1579137cf35e`. main/default branch unchanged.
+- Exact post-merge CI #503 SUCCESS: TypeScript, Lint, Prettier, 42 test files / 261 tests, Production Build.
+- Stage 6 and Stage 7 remain IN PROGRESS due the remaining action, schema, atomic migration, host runtime, Android/Desktop, accessibility and performance gaps listed in the consolidated report.
+- No live vault or data.json was available or modified. Stage 8 remains NOT STARTED.
+- Report: [STAGE_1_7_REAUDIT_2026-12-06.md](INTEGRATION_AUDIT/STAGE_1_7_REAUDIT_2026-12-06.md).

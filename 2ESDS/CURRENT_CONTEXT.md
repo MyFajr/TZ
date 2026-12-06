@@ -1798,3 +1798,46 @@ The Stage 6.2–6.6 detour was caused by conflicting context. The owner explicit
 - Earlier checkpoint 9.73 mislabeled the workflow run at URL ID `47579348720` as CI #433; GitHub identifies it as run #435. The exact current Stage 7 CI is #439.
 - No PR, merge, release, default-branch code changes, live vault, notes, Obsidian settings or actual `data.json` access/modification.
 - Stage 8 remains NOT STARTED / OUT OF SCOPE.
+
+
+## 9.75 — Stage 1–7 re-audit and Stage 6/7 integration (2026-12-06)
+
+### Owner authorization
+
+On 2026-12-06 the owner explicitly instructed continuation of Stage 6/7, source/branch remediation, integration, and context publication; user data and `data.json` may be touched if genuinely required. This supersedes earlier statements in 9.74 and the older Project copy that Stage 5–7 work was prohibited. It does not authorize changing main/default branch, starting Stage 8, or violating the stable semantic/design constraints below.
+
+### Stage 1–5 verification
+
+- Stage 1: `foundation/phase-1-project-foundation` HEAD `cede595549bf617fd1ea77ed744bc0f9dcbffa33`; PR #3 MERGED; CI #35 SUCCESS.
+- Stage 2: `feature/phase-2-semantic-classes` HEAD `b3692a2f1bc6355f914b684a9bf21c7f53d4dba7`; PR #10 OPEN; CI #97 SUCCESS. 30 approved semantic IDs / 5 groups; matrix 32 ALLOWED, 12 DISALLOWED, 39 CONTEXTUAL, 352 UNDECIDED.
+- Stage 3: PBE01–PBE25 documentation is recorded as 25/25; explicit owner acceptance is not evidenced. ADR-002 remains PROPOSED; no production parser or ::: syntax.
+- Stage 4: `feature/phase-4-rendering-engine` HEAD `ebe4123ec8003caf8aea5d7c176b6c1a9c9bd8ec`; PR #14 OPEN / DRAFT; CI #107 SUCCESS. Integration branch now rejects automatic styling of CONTEXTUAL semantic pairs and supports independent Palette/Background core sessions.
+- Stage 5: `STAGE_5/08_COMPLETENESS_AUDIT.md` still has open G-07 (owner approval of 121 visual records), G-11-C (per-surface Render Plan/capability resolution), and runtime evidence gates.
+
+### Stage 6 re-audit and remediation
+
+- Original 6.2–6.6 line: HEAD `2888ae6aaced3951610e2d3c97d14f47f6fa6dfa`, CI #418 SUCCESS (22 files / 141 tests).
+- 6.7 integration line: HEAD `48550143d09699f2059ad5811e64d21862952cc6`, CI #154 SUCCESS (145 tests).
+- Selected missing behavior was ported into the Stage 7 integration line: no synthetic dispatcher success, search query/focus, editor Undo/Redo, complete 50-item paged Select All, stale-query-safe Invert, bulk exception isolation, and explicit confirmation/input gates.
+- Full original Stage 6 branch-line merge was not performed. Stage 6 remains IN PROGRESS because some action scaffolds, DOM virtualization, host runtime, accessibility and performance evidence remain open.
+
+### Stage 7 re-audit and remediation
+
+- Stage 7 integration branch HEAD: `bc0ca3ad99a08b1351fb23985b4d1579137cf35e`.
+- PR #15 merged into `feature/stage-7-persistence` (feature branch only; not main).
+- Post-merge CI #503 SUCCESS: TypeScript, Lint, Prettier, 42 test files / 261 tests, Production Build.
+- Added SHA-256 integrity for new packages with legacy FNV-1a read compatibility; DEFLATE with bounded chunk processing and STORE compatibility; fail-closed persistent-write gate when no durable host exists; in-memory snapshot rollback on failed saves.
+- Added independent Palette/Background core render-plan/session set/clear and corrected CONTEXTUAL pair auto-styling.
+- Stage 7 remains IN PROGRESS: full persisted Palette/Background payload, preferences, import provenance, content hashes/last-used metadata and reversible Trash model remain incomplete; host-level atomic generation guarantees and full migration matrix remain unproven; ActivityLog remains in-memory; real Desktop/Android file picker and heap/performance QA are NOT VERIFIED / NOT MEASURED.
+- Core independent style controller is not yet a complete UI apply path: LibraryRecord does not yet retain the full validated PaletteV2/BackgroundV1 payload needed to connect actions to the controller.
+
+### Data and branch boundaries
+
+- main/default branch was not changed. PR #10 and PR #14 remain open; PR #3 remains merged.
+- Owner allowed data.json changes if required, but no live Obsidian vault/data.json was available or needed. No user notes, settings or data.json were modified.
+- Stage 8 remains NOT STARTED / OUT OF SCOPE.
+
+### Report and next action
+
+- Full consolidated report: [STAGE_1_7_REAUDIT_2026-12-06.md](INTEGRATION_AUDIT/STAGE_1_7_REAUDIT_2026-12-06.md).
+- Next priority: complete Stage 7 persistent schema/payload/provenance/Trash with backup-before-migration and durable generation guarantees; then wire UI apply, close G-11-C per-surface plans, and run Desktop/Android runtime/accessibility/performance QA before repeating the 6.1–6.7 and 7.1–7.7 acceptance matrices.
