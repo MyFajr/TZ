@@ -1990,7 +1990,7 @@ Prepare a bounded remediation task for AUD-006…009 (Stage 6/7 action coverage 
 - Append-only work journal: [TASK_28_EXECUTION_LOG.md](STAGE_6_7_REMEDIATION/TASK_28_EXECUTION_LOG.md).
 - 27-action evidence matrix: [TASK_28_ACTION_TRACEABILITY_AND_EVIDENCE.md](STAGE_6_7_REMEDIATION/TASK_28_ACTION_TRACEABILITY_AND_EVIDENCE.md).
 - Final report template: [TASK_28_FINAL_REPORT.md](STAGE_6_7_REMEDIATION/TASK_28_FINAL_REPORT.md).
-- Latest documentation commit at checkpoint: `d0baa91fb9dec1ca190689eb3131aec11d46f85d`.
+- Latest documentation commit at checkpoint (including this CURRENT_CONTEXT update): `e582582ea3632cd5c0a8a058c57262f006c69359`.
 - Code repository was not modified while preparing this task. Executor must re-read live Stage 7 branch HEAD and CI before creating a separate implementation branch.
 - AUD-006…009 remain OPEN until implementation, regression evidence, exact-SHA CI and audit readback prove closure. No merge/default-branch changes are authorized. Stage 8 remains NOT STARTED.
 
