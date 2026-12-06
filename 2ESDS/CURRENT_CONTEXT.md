@@ -12,19 +12,23 @@
 
 2ESDS — Obsidian-плагин English Study Design Studio.
 
-**Актуальное состояние на 7 декабря 2026 (GitHub live readback):**
-- **Task 32:** опубликован и заявлен COMPLETED. Code branch `work/task-32-stage-1-7-independent-audit-closure` @ `c5745cfb47a17529dcf2867cf1fda27252caf5a2`; CI run [47701038475](https://github.com/MyFajr/2esds/actions/runs/47701038475) — completed/success на exact SHA. Feature-зеркало указывает на тот же SHA. Это подтверждает quality gate, но не заменяет независимую функциональную проверку.
-- **Stage 1–7:** Task 32 заявляет PASS по 23 строкам T32-001…T32-023. Статус пока помечен **REPORTED / CI-VERIFIED, INDEPENDENT DEEP RE-AUDIT PENDING** до Task 33. Не заявлять, что все функциональные дефекты исключены.
-- **Task 32 code diff:** финальный коммит меняет ADR-002, синхронизирует комментарии и переименовывает тест; функциональная реализация основана на предшествующем Task 31 HEAD `fe2a4487a2b5ec0f11097da337388db2e5a81fde`.
-- **ADR-002:** в документе обнаружена неоднозначность: заголовок ACCEPTED и addendum сосуществуют с оставшимся в основном тексте утверждением PROPOSED и первоначальными критериями прототипных испытаний. Требуется устранить противоречие и чётко разделить принятие формата и acceptance будущей реализации. См. Task 33.
-- **Stage 7:** Task 32 заявляет повторную проверку persistence и 69 integration tests; независимая глубокая проверка production paths, negative paths, data integrity, ZIP boundaries и undo/redo назначена Task 33.
-- **Default branch:** репозиторий 2esds сообщает default branch `foundation/phase-1-project-foundation`; Task 32 не менял default branch и не сливал PR. Не выполнять merge/PR/default-branch операции.
-- **Task 33:** спецификация создана в отдельной docs branch `work/task-33-independent-deep-audit-stage-1-7`; кодовый аудит ещё не начат. Следующий исполнитель должен начать с live baseline, создать отдельную code branch и непрерывно выполнить аудит, исправления, тесты и публикацию.
-- **Ограничения:** 30 Semantic IDs/5 групп неизменны; Palette/Background раздельны; без Light/Dark, table cell/row/column backgrounds, 32 декоративных Callout, `:::`, пользовательского vault, `data.json`, настроек Obsidian и Stage 8. Не менять main/default, не merge/rebase/force-push.
-- **Устройства:** владелец ранее закрыл/принял проверки телефона и компьютера для целей текущей приёмки. Не останавливать работу ради повторного запроса. Не выдумывать device/performance evidence; отдельно обозначать owner-closed, deferred и not measured.
-- **CURRENT_CONTEXT:** текущий GitHub-файл исторически разросся до примерно 322 KB. Task 33 должен оценить возможность безопасно сохранить краткую точку входа, перенеся архивные подробности в CONTEXT_CHANGELOG без потери истории.
+**Текущее состояние на 7 декабря 2026 — Task 33 выполнена по опубликованным артефактам; независимая перепроверка настоящего чата подтверждает GitHub commit и CI, но не заменяет запуск всего проекта локально.**
 
-**Правило актуальности:** Task 32 — предыдущий отчёт, а не окончательное независимое доказательство. До завершения Task 33 использовать актуальные GitHub HEAD/CI и первичные спецификации. Исторические разделы ниже сохраняются как история и не должны трактоваться как текущее состояние.
+- **Task 32:** базовый code SHA `c5745cfb47a17529dcf2867cf1fda27252caf5a2`; CI run 47701038475 — success.
+- **Task 33:** code branch `work/task-33-independent-deep-audit-stage-1-7`, финальный SHA `451a1d22b8154d347686611d21012abb3187d5fd`. Изменения: удалены два P3 hygiene-дефекта; добавлены regression-тесты; production-функциональность Stage 1–7 намеренно не расширялась.
+- **CI Task 33:** run [47705411881](https://github.com/MyFajr/2esds/actions/runs/47705411881) — completed/success; workflow run привязан к заявленному exact SHA.
+- **Quality gate по отчёту:** `npm ci` и `npm run check` EXIT=0; 55 файлов / 428 тестов; 0 lint errors / 43 baseline warnings; build OK. В этом чате GitHub commit diff и CI проверены; локальные команды повторно не запускались.
+- **Stage 1–7:** Task 33 Final Report заявляет PASS по 23 требованиям Task 32 и 29 строкам Evidence Matrix. Это подтверждено документами/CI как отчётный результат, но не является гарантией отсутствия любых скрытых дефектов.
+- **Stage 7:** отчёт заявляет полный разбор 14 persistence-модулей, integration 69 tests и persistence unit 91 tests. Не заявлять device runtime QA или performance measurement.
+- **Оставшиеся ограничения:** device/host QA — OWNER-CLOSED; performance — NOT MEASURED; 10 npm advisories в devDependencies (production audit — 0); per-class scope — отдельный gate будущей inline-реализации; merge/release — решение владельца.
+- **Документация Task 33:** [Final Report](DEEP_AUDIT/TASK_33_FINAL_REPORT.md), [Evidence Matrix](DEEP_AUDIT/TASK_33_EVIDENCE_MATRIX.md), [Findings](DEEP_AUDIT/TASK_33_FINDINGS_AND_REMEDIATION.md), [Execution Log](DEEP_AUDIT/TASK_33_EXECUTION_LOG.md).
+- **Проверенная проблема контекста:** предыдущая версия CURRENT_CONTEXT имела устаревшую верхнюю сводку «Task 33 ещё не начата» при наличии §9.94 о завершении, а файл разросся до ~274 KB. Верхняя сводка исправлена этим checkpoint; архивные исторические разделы ниже сохранены, не удалены.
+- **Следующий шаг:** не начинать Stage 8. Сначала владелец решает, нужен ли отдельный performance/security maintenance пакет и когда разрешать merge/release. Не менять default branch, не выполнять merge/PR-операции без отдельного разрешения.
+
+**Постоянные ограничения:** 30 Semantic IDs/определения/5 групп неизменны; Palette/Background раздельны; без Light/Dark, table cell/row/column backgrounds, 32 декоративных Callout, `:::`, production parser до отдельного implementation gate, пользовательского vault, `data.json` и настроек Obsidian. Не менять default branch и не сливать PR без отдельного разрешения.
+
+**Статусы:** VERIFIED = проверено напрямую в текущей сессии; REPORTED = указано в опубликованном отчёте; NOT MEASURED = не измерялось; OWNER-CLOSED = владелец закрыл без выполнения проверки в этой сессии.
+
 
 ## 2. Репозитории
 
