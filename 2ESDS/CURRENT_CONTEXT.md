@@ -1,6 +1,6 @@
 # 2ESDS — CURRENT_CONTEXT
 
-**Версия формата:** 1.10  
+**Версия формата:** 1.11  
 **Обновлено:** 7 декабря 2026  
 **Последняя проверка GitHub:** 7 декабря 2026  
 **Назначение:** единственная краткая точка входа для нового чата по проекту 2ESDS.  
@@ -27,6 +27,23 @@
 - **Данные пользователя:** vault, заметки, настройки Obsidian и data.json не открывались и не изменялись.
 
 **Правило актуальности:** эта запись заменяет прежнюю верхнюю сводку и checkpoint 9.80 только в части текущего состояния интеграции/PR. Исторические разделы и отчёты ниже сохранены; для актуальных веток, merge и CI использовать checkpoint 9.81 и свежий GitHub readback.
+
+## 1.1. Активная задача — финальная релизная готовность
+
+**Статус:** OWNER-AUTHORIZED / EXECUTION HANDED OFF TO GROK. Это разрешение относится только к подготовке и выпуску текущего релиза, не к произвольной новой разработке.
+
+- Полное ТЗ: [TZ_FINAL_RELEASE_READINESS_AND_PUBLICATION_GROK.md](./TZ_FINAL_RELEASE_READINESS_AND_PUBLICATION_GROK.md).
+- Grok обязан выполнить технический аудит, исправления, версионирование, manifest, чистую production build, CI, package validation, ZIP, security/dependency audit, release notes, GitHub Release и опубликовать отчёт [GROK_RELEASE_READINESS_EXECUTION_REPORT.md](./GROK_RELEASE_READINESS_EXECUTION_REPORT.md).
+- Предварительно проверенные значения default branch: foundation/phase-1-project-foundation; merge commit Stage 1–7: 138a46d89dd62a16996f4c14ec5232a3cd16c3e2. Перед работой исполнитель обязан перепроверить актуальный HEAD.
+- Предварительный manifest.json и package.json содержат version 0.1.0; id 2esds; minAppVersion 1.5.0; isDesktopOnly false. Это не подтверждение правильности значений — требуется аудит.
+- Предварительно GitHub Releases пуст; отдельный release workflow и versions.json не обнаружены при просмотре. Проверить полный tree и текущее состояние заново.
+- README сообщает, что решение о лицензии требуется до public release. Не добавлять лицензию и не предоставлять права третьим лицам без документированного решения владельца. Техническую подготовку и draft release при этом продолжать.
+- В docs/stage-6/STAGE_6_7_EVIDENCE_LEDGER.md Desktop/Android runtime QA — NOT VERIFIED; accessibility host QA — NOT VERIFIED; performance — NOT MEASURED. Телефон владельца проверяется только после опубликованного релиза.
+- Владелец разрешил Grok создавать feature/backup branches, менять код/тесты/build/manifest/release workflow/документацию, создавать PR, объединять релизные изменения после CI и публиковать GitHub Release в пределах указанного ТЗ.
+- Пользовательские vault, заметки, .obsidian, настройки и реальный data.json остаются вне доступа и изменений.
+- Обязательные ограничения Semantic IDs, Palette/Background, Light/Dark, table fills, 32 Callouts, ::: и ADR-002 остаются неизменными.
+
+**Проверка внешних требований:** предварительно изучены официальные Obsidian docs по submission, manifest, requirements и release workflow; они требуют согласованного SemVer/tag и release assets main.js + manifest.json (+ styles.css, если используется). Grok обязан повторно проверить актуальные официальные требования непосредственно перед выпуском.
 
 ## 2. Репозитории
 
