@@ -110,13 +110,16 @@
 
 ## Readback Addendum
 
-Readback выполнялся через `gh api repos/MyFajr/TZ/contents/<path>?ref=work/task-33-independent-deep-audit-stage-1-7` после docs push (см. SHA ниже). Blob SHA из ответов API на момент readback:
+Readback выполнялся через `gh api repos/MyFajr/TZ/contents/<path>?ref=work/task-33-independent-deep-audit-stage-1-7` после docs push `c046d19fe7ff0a02c2b42bbb233b320e24c42b07` (публикация 7 файлов: 5 документов Task 33 + CURRENT_CONTEXT §9.94 + CONTEXT_CHANGELOG, 2026-12-07). Blob SHA из ответов API на момент readback:
 
 | Файл | Path | Blob SHA (readback) | Readback |
 |---|---|---|---|
-| Deep Audit Spec | `2ESDS/DEEP_AUDIT/TASK_33_DEEP_AUDIT_SPEC.md` | (заполняется при readback) | — |
-| Execution Log | `2ESDS/DEEP_AUDIT/TASK_33_EXECUTION_LOG.md` | (заполняется при readback) | — |
-| Evidence Matrix | `2ESDS/DEEP_AUDIT/TASK_33_EVIDENCE_MATRIX.md` | (заполняется при readback) | — |
-| Findings & Remediation | `2ESDS/DEEP_AUDIT/TASK_33_FINDINGS_AND_REMEDIATION.md` | (заполняется при readback) | — |
-| Final Report | `2ESDS/DEEP_AUDIT/TASK_33_FINAL_REPORT.md` | (заполняется при readback) | — |
-| Current Context | `2ESDS/CURRENT_CONTEXT.md` | (заполняется при readback) | — |
+| Deep Audit Spec | `2ESDS/DEEP_AUDIT/TASK_33_DEEP_AUDIT_SPEC.md` | `0e62fe1538f24d544690b92bfdf658151ea94061` (size 44318) | OK — копия ТЗ (626 строк) прочитана с GitHub |
+| Execution Log | `2ESDS/DEEP_AUDIT/TASK_33_EXECUTION_LOG.md` | `58c736bbc0aa1d8cbd280af67d603c4987b3f625` (size 18194) | OK — контрольные точки 000–012 прочитаны с GitHub |
+| Evidence Matrix | `2ESDS/DEEP_AUDIT/TASK_33_EVIDENCE_MATRIX.md` | `788f2e7b4f46385694f0e3bd4bc47efac3995828` (size 9165) | OK — T33-001…T33-029 прочитаны с GitHub |
+| Findings & Remediation | `2ESDS/DEEP_AUDIT/TASK_33_FINDINGS_AND_REMEDIATION.md` | `dd2dc4f1b8b3f4ff39f1ae38fc2530d8a5c51b9d` (size 7119) | OK — F-001/F-002/L-001 прочитаны с GitHub |
+| Final Report | `2ESDS/DEEP_AUDIT/TASK_33_FINAL_REPORT.md` | `53b4eded3cd814f6b1088d85f715d90ee05fbdc9` (size 9933) | OK — статус COMPLETED и code SHA `451a1d22…` подтверждены в прочитанном содержимом (2 вхождения) |
+| Current Context | `2ESDS/CURRENT_CONTEXT.md` | `8ff49c7ffdb291aef4a760092c9c8cc15ebe0470` (size 329906) | OK — §9.94 подтверждён в прочитанном содержимом (5 вхождений) |
+| Context Changelog | `2ESDS/CONTEXT_CHANGELOG.md` | `3577b7105ea30750f44e0b8ccd6f953cb84ea636` (size 153051) | OK — запись 2026-12-07 (checkpoint 9.94) прочитана с GitHub |
+
+Настоящий Addendum добавлен append-only коммитом следом за публикацией; после его push файл Execution Log перечитан с GitHub повторно (см. ниже).
