@@ -17,7 +17,9 @@
 
 - Репозиторий: `MyFajr/TZ`
 - Ветка: `work/task-33-independent-deep-audit-stage-1-7`
-- Docs commit: см. Readback Addendum [TASK_33_EXECUTION_LOG.md](TASK_33_EXECUTION_LOG.md) (SHA зафиксирован при readback; база docs-ветки — `188f471cdd0ee56f2ebf56aa305433b3831f290e`)
+- Docs commit (публикация 7 файлов): `c046d19fe7ff0a02c2b42bbb233b320e24c42b07` — прочитан обратно с GitHub (blob SHA в Readback Addendum)
+- Append-only коммит Readback Addendum: `f8bf2f5ba8c9b909aa048e8cbbb79d60b06f4ca5` — Execution Log перечитан с GitHub после push (blob `6e6a6b8ba5c9cbbad899f25d7b2b25e7dcd8d654`, содержимое подтверждено)
+- База docs-ветки: `188f471cdd0ee56f2ebf56aa305433b3831f290e`
 - Опубликованные файлы: `2ESDS/DEEP_AUDIT/TASK_33_DEEP_AUDIT_SPEC.md`, `TASK_33_EXECUTION_LOG.md`, `TASK_33_EVIDENCE_MATRIX.md`, `TASK_33_FINDINGS_AND_REMEDIATION.md`, `TASK_33_FINAL_REPORT.md` (настоящий документ), обновлён `2ESDS/CURRENT_CONTEXT.md` (§9.94)
 
 ## 4. CI на exact SHA
