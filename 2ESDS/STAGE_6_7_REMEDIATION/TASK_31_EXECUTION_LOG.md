@@ -130,4 +130,14 @@
 
 ## Readback Addendum (после push)
 
-_Заполняется после push и GitHub readback._
+- **Дата/время UTC:** 2026-12-06 (≈20:40 UTC).
+- **Docs commit:** `46f9b020ab2f78b3af7a88bc30767f0d57699473` — «docs(task-31): execution checkpoints 000-007, evidence matrix T31-01..17 CLOSED, final report and context 9.89» (4 файла, +180/−67); push `bb9e17a…` → `46f9b02…` подтверждён.
+- **GitHub readback изменённых документов (`gh api repos/MyFajr/TZ/contents/...?ref=work/task-31-stage-6-7-finalization`):**
+  - `2ESDS/STAGE_6_7_REMEDIATION/TASK_31_EXECUTION_LOG.md` — blob `57d073a2e4d97506b61acd49ed32fa6edea2149f`, 19542 байта, статус «EXECUTED — все checkpoints 000–007 выполнены»;
+  - `2ESDS/STAGE_6_7_REMEDIATION/TASK_31_EVIDENCE_MATRIX.md` — blob `b120ab4a518dfed24df08a11b59c1067ccaeacd4`, 9733 байта, статус «EXECUTED — все применимые критерии закрыты доказательствами»;
+  - `2ESDS/STAGE_6_7_REMEDIATION/TASK_31_FINAL_REPORT.md` — blob `43e55660749bf877bc7233405e13c0ace5e7d10b`, 9666 байт, статус «CLOSED»;
+  - `2ESDS/CURRENT_CONTEXT.md` — blob `752c7516040f1f90827b32f1adcc20d67bce5279`, 310012 байт, содержит запись «## 9.89 Task 31 — исполнение завершено…».
+- **GitHub readback code branch HEAD (`gh api repos/MyFajr/2esds/branches/...`):** `work/task-31-stage-6-7-finalization` → `fe2a4487a2b5ec0f11097da337388db2e5a81fde`; CI-mirror `feature/task-31-stage-6-7-finalization` → `fe2a4487a2b5ec0f11097da337388db2e5a81fde` (exact совпадение с CI run 47698087281 headSha).
+- **Docs branch HEAD (`gh api repos/MyFajr/TZ/branches/work/task-31-stage-6-7-finalization`):** `46f9b020ab2f78b3af7a88bc30767f0d57699473`.
+- **Все обязательные checkpoints 000–007 закрыты доказательствами. DoD Task 31 выполнен.**
+- **Незакрытые пункты:** нет (пользовательские проверки устройства и perf-измерения исключены из DoD). Следующий шаг: OWNER ACCEPTANCE владельцем.
