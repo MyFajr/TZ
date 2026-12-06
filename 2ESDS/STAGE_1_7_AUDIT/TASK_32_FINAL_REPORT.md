@@ -66,3 +66,7 @@
 - Next owner action (only if genuinely required):
 
 Do not label Stage 1–7 fully complete if any approved requirement or owner gate remains open.
+
+## Delegated authority
+
+The owner delegated all technical/architectural decisions and Stage 1–7 acceptance to the executor. Final report must show the decisions made and their evidence; do not ask for subsequent owner approval. Phone/computer device checks are owner-confirmed CLOSED and are not remaining work.
