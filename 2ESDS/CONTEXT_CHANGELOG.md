@@ -12,7 +12,7 @@
 
 **Not performed:** no changes to MyFajr/2esds (strictly read-only); no source/test/manifest/lockfile/workflow changes, PRs, merges, releases, tags, `data.json`/vault access, license selection, ADR-002 acceptance, Stage 8/production parser start, or Semantic ID changes.
 
-**Checkpoint (GitHub readback 2026-12-07):** publication commit `d16a231` (full SHA `d16a2316ee42ea5ee6f7561f7c36a4fcd0b35f47`… see `git rev-parse` in repo); blob SHAs after readback — report `9cb0f3ea7f94af0d043df4fc3780e937f7877638`, backlog `4493015fa28c80d997e05ba482ac43e662bea653`, register `3b798537ecd0c3bea03a2fc2b776cfb04e7e3cae`, CURRENT_CONTEXT `7591c05fc51c641b204d9d72254410104aa0fbce`, findings addendum file `daf2f6027616658c3f3dc736121dc6d8ed41c1de`, this changelog `a0ccf212868a77b2bc47b273b7f309e124689ebc` — all identical local vs GitHub (readback PASS).
+**Checkpoint (GitHub readback 2026-12-07):** publication commit `d16a2312aab936156551c301043ae10cf6cc2af5`; blob SHAs after readback — report `9cb0f3ea7f94af0d043df4fc3780e937f7877638`, backlog `4493015fa28c80d997e05ba482ac43e662bea653`, register `3b798537ecd0c3bea03a2fc2b776cfb04e7e3cae`, CURRENT_CONTEXT `7591c05fc51c641b204d9d72254410104aa0fbce`, findings addendum file `daf2f6027616658c3f3dc736121dc6d8ed41c1de`, changelog at that commit `a0ccf212868a77b2bc47b273b7f309e124689ebc` — all identical local vs GitHub (readback PASS); final commit of this entry: `36b83f8fdc64f1a7df5360aff98f87a59e5a123f`.
 
 ## 2026-12-03 — Stage 5 follow-up audit
 
