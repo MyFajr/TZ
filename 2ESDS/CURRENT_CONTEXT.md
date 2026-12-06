@@ -1,8 +1,8 @@
 # 2ESDS — CURRENT_CONTEXT
 
-**Версия формата:** 1.9  
-**Обновлено:** 6 декабря 2026  
-**Последняя проверка GitHub:** 6 декабря 2026  
+**Версия формата:** 2.0  
+**Обновлено:** 7 декабря 2026  
+**Последняя проверка GitHub:** 7 декабря 2026  
 **Назначение:** единственная краткая точка входа для нового чата по проекту 2ESDS.  
 **Подробная спецификация автосохранения:** [ТЗ_АВТОСОХРАНЕНИЕ_КОНТЕКСТА_ИИ.md](./ТЗ_АВТОСОХРАНЕНИЕ_КОНТЕКСТА_ИИ.md)
 
@@ -12,20 +12,19 @@
 
 2ESDS — Obsidian-плагин English Study Design Studio.
 
-**Актуальное состояние на 6 декабря 2026 (GitHub readback + решение владельца):**
-- **Stage 1–4:** независимый аудит Task 27 подтвердил CI/mock-часть; Desktop/Android runtime и performance не проверены. Владелец перенёс все host/device/performance проверки на период после Stage 8; это принятое отложение, не технический PASS.
-- **Stage 2:** 30 утверждённых Semantic ID, 5 групп, 435 пар (32/12/39/352); определения и группы не менять.
-- **Stage 3:** ADR-002 остаётся PROPOSED; production parser, CM6 semantic decorations и `:::` не реализовывать до принятия ADR.
-- **Stage 4:** Palette и Background независимы; таблицы без cell/row/column backgrounds; host runtime QA отложен после Stage 8.
-- **Stage 5:** ACCEPT WITH CONDITIONS; host/device проверки отложены после Stage 8, остальные owner-условия не считать автоматически закрытыми.
-- **Stage 6:** wiring-остатки AUD-006…009 устранены Task 28 (2026-12-06, см. 9.82); scroll-виртуализация NOT VERIFIED. Финальное решение о статусе Stage 6 (был PARTIAL) — за владельцем.
-- **Stage 7:** OWNER ACCEPTED 2026-12-06 для persistence scope 7.1–7.7. Implementation branch `feature/stage-7-persistence` @ `4a1ce1bb203970a4b7dd2a8f0df642cd176023cd`; matching CI run `47667183262` SUCCESS; full gate 42 files / 293 tests; persistence contour 18 files / 135 tests. Desktop/Android host QA и heap/performance measurements приняты как deferred until after Stage 8; evidence remains NOT VERIFIED / NOT MEASURED.
-- **Findings:** AUD-002/003 закрыты решением владельца об отложении (не как выполненные проверки); AUD-005 закрыт после обновления контекста; AUD-006…009 закрыты Task 28 (2026-12-06) — implementation + regression evidence @ `d39d63c28180f55db01036149f628d77f9d40486`, CI run 47685552488 SUCCESS; OWNER ACCEPTANCE не заявляется.
-- **Task 28 (remediation AUD-006…009):** IMPLEMENTATION COMPLETE / SOURCE-CI VERIFIED. Code branch `work/aud-006-009-closure` @ `d39d63c28180f55db01036149f628d77f9d40486` (от baseline `4a1ce1bb203970a4b7dd2a8f0df642cd176023cd`); matching CI run [47685552488 SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47685552488) на том же SHA (зеркальная ветка `feature/aud-006-009-closure` — штатный триггер `feature/**`); полный gate 47 файлов / 340 тестов EXIT=0; ADR-003. Отчёты: [Final Report](STAGE_6_7_REMEDIATION/TASK_28_FINAL_REPORT.md), [Execution Log](STAGE_6_7_REMEDIATION/TASK_28_EXECUTION_LOG.md), [Evidence Matrix](STAGE_6_7_REMEDIATION/TASK_28_ACTION_TRACEABILITY_AND_EVIDENCE.md). PR не создавался; merge-решение за владельцем.
-- **Stage 8:** NOT STARTED. Не начинать без отдельного разрешения владельца.
-- **Границы:** никаких изменений пользовательского vault, заметок, settings или `data.json`; PR/merge/default branch не менять без отдельного разрешения.
+**Актуальное состояние на 7 декабря 2026 (GitHub live readback):**
+- **Task 32:** опубликован и заявлен COMPLETED. Code branch `work/task-32-stage-1-7-independent-audit-closure` @ `c5745cfb47a17529dcf2867cf1fda27252caf5a2`; CI run [47701038475](https://github.com/MyFajr/2esds/actions/runs/47701038475) — completed/success на exact SHA. Feature-зеркало указывает на тот же SHA. Это подтверждает quality gate, но не заменяет независимую функциональную проверку.
+- **Stage 1–7:** Task 32 заявляет PASS по 23 строкам T32-001…T32-023. Статус пока помечен **REPORTED / CI-VERIFIED, INDEPENDENT DEEP RE-AUDIT PENDING** до Task 33. Не заявлять, что все функциональные дефекты исключены.
+- **Task 32 code diff:** финальный коммит меняет ADR-002, синхронизирует комментарии и переименовывает тест; функциональная реализация основана на предшествующем Task 31 HEAD `fe2a4487a2b5ec0f11097da337388db2e5a81fde`.
+- **ADR-002:** в документе обнаружена неоднозначность: заголовок ACCEPTED и addendum сосуществуют с оставшимся в основном тексте утверждением PROPOSED и первоначальными критериями прототипных испытаний. Требуется устранить противоречие и чётко разделить принятие формата и acceptance будущей реализации. См. Task 33.
+- **Stage 7:** Task 32 заявляет повторную проверку persistence и 69 integration tests; независимая глубокая проверка production paths, negative paths, data integrity, ZIP boundaries и undo/redo назначена Task 33.
+- **Default branch:** репозиторий 2esds сообщает default branch `foundation/phase-1-project-foundation`; Task 32 не менял default branch и не сливал PR. Не выполнять merge/PR/default-branch операции.
+- **Task 33:** спецификация создана в отдельной docs branch `work/task-33-independent-deep-audit-stage-1-7`; кодовый аудит ещё не начат. Следующий исполнитель должен начать с live baseline, создать отдельную code branch и непрерывно выполнить аудит, исправления, тесты и публикацию.
+- **Ограничения:** 30 Semantic IDs/5 групп неизменны; Palette/Background раздельны; без Light/Dark, table cell/row/column backgrounds, 32 декоративных Callout, `:::`, пользовательского vault, `data.json`, настроек Obsidian и Stage 8. Не менять main/default, не merge/rebase/force-push.
+- **Устройства:** владелец ранее закрыл/принял проверки телефона и компьютера для целей текущей приёмки. Не останавливать работу ради повторного запроса. Не выдумывать device/performance evidence; отдельно обозначать owner-closed, deferred и not measured.
+- **CURRENT_CONTEXT:** текущий GitHub-файл исторически разросся до примерно 322 KB. Task 33 должен оценить возможность безопасно сохранить краткую точку входа, перенеся архивные подробности в CONTEXT_CHANGELOG без потери истории.
 
-**Правило актуальности:** разделы 9.6–9.18 и датированные append-only дополнения — исторические снимки на дату создания. Для текущего состояния использовать последнюю запись 9.80 и свежие GitHub readback; более ранние записи — исторические снимки. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
+**Правило актуальности:** Task 32 — предыдущий отчёт, а не окончательное независимое доказательство. До завершения Task 33 использовать актуальные GitHub HEAD/CI и первичные спецификации. Исторические разделы ниже сохраняются как история и не должны трактоваться как текущее состояние.
 
 ## 2. Репозитории
 
@@ -2160,3 +2159,17 @@ Prepare a bounded remediation task for AUD-006…009 (Stage 6/7 action coverage 
 - **Документация (append-only, docs branch `work/task-32-stage-1-7-independent-audit-closure` репозитория TZ):** [Execution Log](STAGE_1_7_AUDIT/TASK_32_EXECUTION_LOG.md) (checkpoints 000–010 + Readback Addendum + decision records), [Evidence Matrix](STAGE_1_7_AUDIT/TASK_32_EVIDENCE_MATRIX.md) (T32-001…T32-023 + ledger находок + решения D1/D2), [Final Report](STAGE_1_7_AUDIT/TASK_32_FINAL_REPORT.md) (COMPLETED), настоящая запись §9.92. После push выполнен GitHub readback каждого опубликованного файла через `gh api` (SHA зафиксированы в Readback Addendum).
 - **Ограничения соблюдены:** Semantic IDs/определения/5 групп не менялись; Palette/Background раздельны; без Light/Dark, table cell/row/column backgrounds, 32 декоративных Callout, `:::`; production parser/CM6 semantic decorations НЕ реализованы; device/host QA и performance-измерения исключены и не фигурируют как remaining work; `main`/default branch не тронуты; merge/rebase/force-push/закрытие-ретаргетинг PR не выполнялись; новых storage-зависимостей нет; Stage 8 не затронут.
 - **Оставшиеся gates вне Task 32:** per-class применимость семантических scope (inline/block/both для каждого из 30 классов) — требует отдельного утверждённого перечня при будущей реализации inline-разметки (разблокирована D1); реализация inline-декораций — будущая работа. Технических блокеров Stage 1–7 нет; решение о merge/релизе — за владельцем.
+
+## 9.93 Task 33 — независимый глубокий аудит Stage 1–7 (2026-12-07)
+
+- **Статус:** SPECIFICATION PUBLISHED / READY FOR AUTONOMOUS EXECUTION. Сам кодовый аудит и remediation ещё не начаты.
+- **ТЗ:** [TASK_33_INDEPENDENT_DEEP_AUDIT_AND_CLOSURE.md](DEEP_AUDIT/TASK_33_INDEPENDENT_DEEP_AUDIT_AND_CLOSURE.md).
+- **Docs branch:** `work/task-33-independent-deep-audit-stage-1-7`.
+- **Docs commit при создании ТЗ:** `7488b21094dd53bc267b48efbd9c6013109bc821`.
+- **Назначение:** независимая проверка всех 23 требований Task 32, детальная трассировка Stage 1–7, глубокий аудит Stage 6/7 production paths, исправление всех подтверждённых дефектов в scope, regression tests, полный gate и exact-SHA CI.
+- **Исходный code SHA:** `c5745cfb47a17529dcf2867cf1fda27252caf5a2` — live подтверждён как HEAD Task 32 code branch; Task 32 CI run 47701038475 — completed/success на exact SHA.
+- **Предварительная находка:** ADR-002 содержит конфликтующие формулировки ACCEPTED/PROPOSED и требует однозначного разделения принятия формата и acceptance будущей реализации.
+- **Дополнительная проверка:** проверить, что Task 32 Evidence Matrix подтверждается исходниками и реальными production-path tests, а не только агрегированными отчётами.
+- **Делегирование:** исполнитель самостоятельно принимает технические решения, исследует официальные современные источники, выбирает гибкий и поддерживаемый вариант, исправляет найденные дефекты и продолжает работу без ожидания подтверждения владельца.
+- **Ограничения:** все постоянные ограничения проекта сохраняются; main/default, PR merge, пользовательские данные, data.json, vault, Obsidian settings и Stage 8 не трогать.
+- **Следующий шаг:** исполнитель начинает Task 33 с live baseline в новой code branch и работает до DoD без остановок на промежуточных отчётах.
