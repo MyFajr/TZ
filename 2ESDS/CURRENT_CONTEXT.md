@@ -2011,3 +2011,20 @@ Prepare a bounded remediation task for AUD-006…009 (Stage 6/7 action coverage 
 - Stage 8: NOT STARTED; начало — только после отдельного разрешения владельца.
 
 **Next step:** owner review ветки `work/aud-006-009-closure` и merge-решение владельца; затем Stage 8 по отдельному разрешению.
+
+
+## 9.83 Task 29 — independent re-audit of Task 28 residuals (2026-12-06)
+
+- **Статус:** SPECIFICATION PUBLISHED / IMPLEMENTATION NOT STARTED.
+- Создана отдельная docs-ветка: `work/task-29-post-task28-gap-closure`.
+- Task 29: [TASK_29_INDEPENDENT_REAUDIT_AND_REMAINING_GAPS.md](STAGE_6_7_REMEDIATION/TASK_29_INDEPENDENT_REAUDIT_AND_REMAINING_GAPS.md).
+- Execution Log: [TASK_29_EXECUTION_LOG.md](STAGE_6_7_REMEDIATION/TASK_29_EXECUTION_LOG.md).
+- Evidence Matrix: [TASK_29_EVIDENCE_MATRIX.md](STAGE_6_7_REMEDIATION/TASK_29_EVIDENCE_MATRIX.md).
+- Final Report template: [TASK_29_FINAL_REPORT.md](STAGE_6_7_REMEDIATION/TASK_29_FINAL_REPORT.md).
+- Независимая source-проверка Task 28 code HEAD `d39d63c28180f55db01036149f628d77f9d40486` выявила признаки неполного end-to-end поведения: AUD-007 state fields не используются в main view; Activity History UI route/view не найден, связанные open/filter handlers возвращают toast/count; export.cancel всегда warning; versions/report open handlers возвращают toast; import.background/import.bundle делегируют import.palette; ADR-003 признаёт отсутствие Undo/Redo capture для moveToCategory/updateTags.
+- Эти наблюдения требуют повторной сверки с live HEAD и утверждёнными product contracts. Task 28 findings AUD-006…009 не считать безусловно закрытыми до результата Task 29 independent re-audit; статусы в canonical ledger должны быть приведены к фактическим доказательствам.
+- Task 28 остатки Stage 6 scroll virtualization остаются OPEN / NOT VERIFIED. Desktop/Android host QA остаётся NOT VERIFIED, performance/heap — NOT MEASURED; mock tests не заменяют host/device checks.
+- Базовые ссылки Task 28: code branch `work/aud-006-009-closure` @ `d39d63c28180f55db01036149f628d77f9d40486`; docs branch `work/aud-006-009-autonomous-closure` @ `0dbdba49e7ea2149de699d9f72a72623c7c2b6a8`. Executor обязан проверить актуальные refs заново.
+- Task 29 code changes не разрешают merge, Stage 8, изменение default branch, пользовательского vault, data.json или Obsidian settings.
+
+**Next action:** Task 29 Batch 0 — live baseline verification; затем закрывать только подтверждённые gaps с regression evidence и matching CI. Stage 8 остаётся NOT STARTED.
