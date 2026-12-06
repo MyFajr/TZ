@@ -30,7 +30,7 @@
 | Effects (E-01…E-06) | все 6 | PASS 6 |
 | Rendering (R-01…R-10) | все 10 | PASS 7, PARTIAL 1 (адаптеры), NOT VERIFIED/NOT MEASURED 2 |
 | Stage 5 (5.1–5.8) | все 8 | PASS 7, PARTIAL 1 (owner conditions) |
-| Stage 6 (6.1–6.7 + 121 Action ID) | все 7 + полный реестр | PASS 6, PARTIAL 1 (6.6: wiring 22 actions, virtualization) |
+| Stage 6 (6.1–6.7 + 121 Action ID) | все 7 + полный реестр | PARTIAL: 22 Stage 7 IDs без handlers, 5 Stage 6 placeholders, Activity Log mismatch, Undo/Redo/version restore gaps, virtualization (AUD-006…009) |
 | Stage 7 (7.1–7.7) | все 7 + полный путь action→persistence→readback | PASS 8 (host-остатки отдельно) |
 | Host/device/performance | все Stage | HOST-ONLY / NOT MEASURED (AUD-002, AUD-003) |
 
@@ -41,8 +41,8 @@
 | Stage 1 → все слои | направление зависимостей, чистое core, composition root | **PASS** | S1 §4 F-01…F-04; 0 импортов Obsidian/DOM/Node/storage в `src/core` |
 | Stage 2 → Stage 3 → Stage 4 | semantic catalog потребляется эффектами и планом рендера; UNDECIDED не повышаются | **PASS** | S2 §6; S3 §4 E-04; S4 §4 R-03 |
 | Stage 4 → Stage 5 | Palette/Background независимы на уровне движков И контрактов UI; нет смешения, нет Light/Dark, нет фонов таблиц | **PASS** | S4 §4 R-02/R-07/R-08; S5 §6; тест «independent palette/background replacement» |
-| Stage 5 → Stage 6 | продуктовые контракты → реальные handlers; G-07 (121 ID/13 профилей) | **PASS** | S5 §4; S6 §4.1/§9; тест «retains 30 semantic IDs, 121 actions, 13 profiles, and G-07 completeness» |
-| Stage 6 → Stage 7 durable boundary | UI обновляется только после подтверждённого durable outcome; mutation без persistence host → warning, не success | **PASS** | S6 §4 (6.7), `PERSISTENT_WRITE_ACTION_IDS` guard; S7 §4 (7.2); `stage7-handler-wiring.test.ts` |
+| Stage 5 → Stage 6 | продуктовые контракты → registered handlers; G-07 (121 ID/13 профилей) | **PARTIAL** | регистрация подтверждена, но 5 Stage 6 actions — placeholder handlers (AUD-007); функциональная полнота не доказана |
+| Stage 6 → Stage 7 durable boundary | проверенные mutation flows обновляют UI только после durable outcome; mutation без host → warning | **PARTIAL** | подтверждено для покрытых flows; непровязанные actions и Undo/Redo/version restore остаются AUD-006/009 |
 | Shared IDs / schema / typed outcomes | 30 Semantic ID неизменны; schema v2; typed outcomes (ok/warn/danger, LibraryOutcome, GENERATION_CONFLICT/SAVE_FAILED) сквозные | **PASS** | S2 §4; S7 §4; dispatcher/void→warning тест |
 | Branch divergence Stage 6 | `2888ae6` (CI #418) и `4855014` (CI #154) — параллельные линии, авто-merge не выполнялся; функциональные эквиваленты подтверждены на HEAD тестами | **PASS (с оговоркой)** | S6 §2/§9; ручное слияние — решение владельца |
 | Отсутствие duplicate/conflicting contracts | единственный registry, единственный dispatcher, единственный реестр эффектов, единственная storage-граница | **PASS** | S1 §5; S3 §5; S6 §5 |
@@ -70,7 +70,7 @@
 | Реальный Obsidian Desktop: загрузка плагина, view/leaf flows, Reading/Live Preview, системные диалоги, `onExternalSettingsChange`, reload | HOST-ONLY / NOT VERIFIED (AUD-002) | Владелец принял перенос на период после Stage 8; сейчас не блокирует Stage 7 |
 | Android: runtime, JS heap/CPU | HOST-ONLY / NOT MEASURED (AUD-003) | Владелец принял перенос на период после Stage 8; измерения не выполнены |
 | Performance (все этапы) | NOT MEASURED (AUD-003) | Принято владельцем как отложенное до завершения Stage 8; не является текущим блокером |
-| Crash/power-loss на реальном устройстве | HOST-ONLY | Владелец |
+| Crash/power-loss на реальном устройстве | HOST-ONLY | Владелец принял перенос на период после Stage 8; тест не выполнен |
 | DOM scroll-виртуализация | NOT VERIFIED | Решение владельца: подтвердить требование или снять |
 | Условия приёмки Stage 5 (ACCEPT WITH CONDITIONS) | OPEN (owner) | Явное решение владельца |
 | Wiring 22 Stage 7-действий | OPEN (AUD-006) | Отдельная задача, не Stage 8 |

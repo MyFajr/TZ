@@ -193,7 +193,7 @@ Stage 6 реализует UI-слой поверх контрактов Stage 5
 | Deprecated alias | 1 | `action.library.open.trash` → `action.trash.open` (G-09) |
 | minStage=7 без handler-а | 22 | dispatcher → warning «No handler registered» — без false-success; операции этих действий реализованы на persistence-слое Stage 7 и покрыты integration-тестами напрямую (см. Stage 7) |
 | ID с прямыми тест-референсами | 27 | остальные покрыты инвариантами реестра/покрытия |
-| `PERSISTENT_WRITE_ACTION_IDS` | 47 | guard от mutation без persistence host |
+| `PERSISTENT_WRITE_ACTION_IDS` | 47 строк / 46 canonical IDs | одна orphan-строка `action.category.unpin` не входит в canonical registry |
 | Success-returning no-op | 0 | dispatcher + тесты |
 
 ## 5. Architecture review
@@ -269,7 +269,7 @@ Stage 6 реализует UI-слой поверх контрактов Stage 5
 
 ## 13. Stage conclusion
 
-Доказано: полный реестр 121 ID/13 профилей, 100% покрытие handler-ами minStage≤6, отсутствие success-returning no-op, persistent write guard, bulk-изоляция, snapshots, foundation/navigation/catalog/editors контракты — на exact HEAD с matching CI.
+Доказано: полный реестр 121 ID/13 профилей и 100% регистрационное покрытие minStage≤6 (это не равно функциональному покрытию); отсутствие success-returning no-op, bulk-изоляция и проверенные persistence guards — на exact HEAD с matching CI. Пять зарегистрированных placeholder actions остаются незавершёнными (AUD-007).
 Частично: 22 Stage 7 actions без handlers (AUD-006), пять Stage 6 placeholder handlers (AUD-007), неверная привязка Activity Log UI (AUD-008), отсутствие user-level Undo/Redo/version restore (AUD-009), scroll-виртуализация и live accessibility.
 Не доказано: runtime в реальном Obsidian, performance.
 Статус Stage 6: **PARTIAL** — функциональное ядро подтверждено; wiring-остаток и host-проверки честно не возводятся в PASS.
