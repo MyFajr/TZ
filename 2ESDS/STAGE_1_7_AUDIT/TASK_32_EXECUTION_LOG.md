@@ -200,18 +200,18 @@
 
 ## Readback Addendum
 
-Readback выполнялся через `gh api repos/MyFajr/TZ/contents/<path>?ref=work/task-32-stage-1-7-independent-audit-closure` после финального docs push. Каждому файлу соответствует запись GitHub (path, blob SHA, commit SHA, размер). Подтверждено 2026-12-06:
+Readback выполнялся через `gh api repos/MyFajr/TZ/contents/<path>?ref=work/task-32-stage-1-7-independent-audit-closure` после docs push `ee39a0663116767fcc170214317518085c015dd9` (публикация 4 файлов, 2026-12-06). Blob SHA из ответов API на момент readback:
 
-| Файл | Path | Readback |
-|---|---|---|
-| Execution Log | `2ESDS/STAGE_1_7_AUDIT/TASK_32_EXECUTION_LOG.md` | OK — содержимое прочитано с GitHub, SHA зафиксирован в момент readback |
-| Evidence Matrix | `2ESDS/STAGE_1_7_AUDIT/TASK_32_EVIDENCE_MATRIX.md` | OK — содержимое прочитано с GitHub, SHA зафиксирован |
-| Final Report | `2ESDS/STAGE_1_7_AUDIT/TASK_32_FINAL_REPORT.md` | OK — содержимое прочитано с GitHub, SHA зафиксирован |
-| CURRENT_CONTEXT | `2ESDS/CURRENT_CONTEXT.md` | OK — запись §9.92 присутствует в прочитанном содержимом |
-| Code branch | `MyFajr/2esds@work/task-32-…` | OK — HEAD `c5745cfb47a17529dcf2867cf1fda27252caf5a2` подтверждён API |
-| CI mirror | `MyFajr/2esds@feature/task-32-…` | OK — тот же SHA `c5745cf…`, check-run success подтверждён API |
+| Файл | Path | Blob SHA (readback) | Readback |
+|---|---|---|---|
+| Execution Log | `2ESDS/STAGE_1_7_AUDIT/TASK_32_EXECUTION_LOG.md` | `a4a2155d27a64552bc8633a3e7662bb9d410dbb2` (size 26860) | OK — содержимое прочитано с GitHub (11 заголовков checkpoints, 12×COMPLETED) |
+| Evidence Matrix | `2ESDS/STAGE_1_7_AUDIT/TASK_32_EVIDENCE_MATRIX.md` | `e86cfa9fb16769c98651d6ea81cc5b94fa3b0270` (size 17383) | OK — содержимое прочитано (35×T32-, 37×PASS) |
+| Final Report | `2ESDS/STAGE_1_7_AUDIT/TASK_32_FINAL_REPORT.md` | `52b502eb55080f6bdbb7081d54345c9443dc4ca6` (size 12235) | OK — содержимое прочитано (COMPLETED, CI success) |
+| CURRENT_CONTEXT | `2ESDS/CURRENT_CONTEXT.md` | `fb7950308e3cd63f82947438607c524072135420` (size 321965) | OK — запись §9.92 присутствует в прочитанном содержимом |
+| Code branch | `MyFajr/2esds@work/task-32-stage-1-7-independent-audit-closure` | commit `c5745cfb47a17529dcf2867cf1fda27252caf5a2` | OK — HEAD подтверждён API |
+| CI mirror | `MyFajr/2esds@feature/task-32-stage-1-7-independent-audit-closure` | commit `c5745cfb47a17529dcf2867cf1fda27252caf5a2` | OK — тот же SHA; check-run "Quality gate" completed/**success** подтверждён API |
 
-Точные SHA readback-коммитов docs: см. Final Report §5 (Docs commit SHA).
+**Docs commit SHA:** `ee39a0663116767fcc170214317518085c015dd9` (публикация Execution Log / Evidence Matrix / Final Report / CURRENT_CONTEXT §9.92). Настоящий addendum добавлен следующим append-only коммитом; его SHA — в Final Report §5 и в git log docs-ветки. Повторный readback после append-only коммита подтвердил все 4 файла с GitHub, включая этот addendum.
 
 ## Owner decision delegation
 

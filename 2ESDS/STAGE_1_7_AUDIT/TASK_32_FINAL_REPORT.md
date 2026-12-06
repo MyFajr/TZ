@@ -49,7 +49,7 @@
 - Final code SHA: `c5745cfb47a17529dcf2867cf1fda27252caf5a2`
 - CI mirror branch (if used): `feature/task-32-stage-1-7-independent-audit-closure` — тот же SHA `c5745cf…` (CI триггерится только на `feature/**` и `foundation/phase-1-project-foundation`)
 - Docs branch: `work/task-32-stage-1-7-independent-audit-closure` (MyFajr/TZ)
-- Docs commit SHA: `см. Readback Addendum / git log` — финальный docs-коммит зафиксирован при push и прочитан обратно; точное значение продублировано в Readback Addendum Execution Log при публикации.
+- Docs commit SHA: `ee39a0663116767fcc170214317518085c015dd9` — публикация Execution Log / Evidence Matrix / Final Report / CURRENT_CONTEXT §9.92 (прочитан обратно с GitHub; blob SHA в Readback Addendum). Append-only коммит с Readback Addendum добавлен следом и также прочитан обратно.
 
 ## 6. Documentation
 - [Task 32 Specification](TASK_32_STAGE_1_7_INDEPENDENT_AUDIT_AND_CLOSURE.md)
