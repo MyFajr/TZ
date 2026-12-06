@@ -1,8 +1,8 @@
 # 2ESDS — CURRENT_CONTEXT
 
-**Версия формата:** 1.12  
-**Обновлено:** 7 декабря 2026 (post-release 0.1.0)  
-**Последняя проверка GitHub:** 7 декабря 2026  
+**Версия формата:** 1.13  
+**Обновлено:** 7 декабря 2026 (post TZ_GROK_AUTONOMOUS_RECURSIVE_EXECUTION)  
+**Последняя проверка GitHub:** 7 декабря 2026 (fresh readback after recursive TZ)  
 **Назначение:** единственная краткая точка входа для нового чата по проекту 2ESDS.  
 **Подробная спецификация автосохранения:** [ТЗ_АВТОСОХРАНЕНИЕ_КОНТЕКСТА_ИИ.md](./ТЗ_АВТОСОХРАНЕНИЕ_КОНТЕКСТА_ИИ.md)
 
@@ -12,13 +12,16 @@
 
 ### Release 0.1.0 (Grok, 6–7 Dec 2026) — TECHNICAL RELEASE PUBLISHED
 
-- **Default HEAD:** `427689db308ea70772d24e8c976bd7d477f9d648` on `foundation/phase-1-project-foundation`
-- **Tag / Release:** [0.1.0](https://github.com/MyFajr/2esds/releases/tag/0.1.0) — assets: `main.js`, `manifest.json`, `styles.css`, `versions.json`
+- **Default HEAD (verified):** `427689db308ea70772d24e8c976bd7d477f9d648` on `foundation/phase-1-project-foundation`
+- **Tag / Release (published, not draft):** [0.1.0](https://github.com/MyFajr/2esds/releases/tag/0.1.0) — assets: `main.js`, `manifest.json`, `styles.css`, `versions.json`
 - **CI:** SUCCESS on release candidate and on merge commit; Release workflow SUCCESS with attestation
 - **Report:** [GROK_RELEASE_READINESS_EXECUTION_REPORT.md](./GROK_RELEASE_READINESS_EXECUTION_REPORT.md)
 - **License:** still **UNLICENSED** — blocks Obsidian Community directory submission until owner adds LICENSE
 - **Host runtime (Desktop/Android):** still **NOT VERIFIED** (phone check deferred post-release per TZ)
 - **Backup before release work:** `backup/default-before-release-readiness-2026-12-06-138a46d`
+- **Open owner decisions:** LICENSE; post-release Desktop/Android smoke; ADR-002; any new Stage authorization
+- **Recursive meta-TZ:** [TZ_GROK_AUTONOMOUS_RECURSIVE_EXECUTION.md](./TZ_GROK_AUTONOMOUS_RECURSIVE_EXECUTION.md) — documentation contradictions in active status cleaned; no further code/release action without owner decision
+
 
 
 2ESDS — Obsidian-плагин English Study Design Studio.
@@ -27,7 +30,7 @@
 - **Интеграция Stage 1–7:** Task 33 branch feature/task-33-independent-deep-audit-stage-1-7 fast-forward интегрирована в feature/stage-7-persistence; обе ветки теперь указывают на 451a1d22b8154d347686611d21012abb3187d5fd.
 - **Default branch:** foundation/phase-1-project-foundation обновлена через PR [#16](https://github.com/MyFajr/2esds/pull/16). PR MERGED; merge commit 138a46d89dd62a16996f4c14ec5232a3cd16c3e2.
 - **Резервные точки:** backup/stage-7-pre-task33-merge-2026-12-07 сохраняет прежний Stage 7 HEAD 4a1ce1bb203970a4b7dd2a8f0df642cd176023cd; backup/default-before-stage7-integration-2026-12-07 сохраняет прежний default HEAD cede595549bf617fd1ea77ed744bc0f9dcbffa33.
-- **Автоматическая проверка:** CI #603 на исходном интеграционном HEAD 451a1d22… завершился SUCCESS; TypeScript, lint, format check, tests и production build — успешны. На merge commit 138a46d… отдельный CI run пока не найден; не приписывать ему отдельный CI PASS.
+- **Автоматическая проверка:** CI #603 на исходном интеграционном HEAD 451a1d22… завершился SUCCESS; TypeScript, lint, format check, tests и production build — успешны. Merge commit 138a46d был промежуточным; актуальный default HEAD после release readiness — `427689d` с CI SUCCESS на merge commit и Release workflow SUCCESS. Не использовать 138a46d как текущий HEAD.
 - **PR:** #15 ранее слит в Stage 7; #10 отображается MERGED после интеграции; #14 закрыт как superseded (не merged отдельно); #16 MERGED.
 - **Stage 2 / ADR-002:** 30 утверждённых Semantic IDs и 5 групп не менять. ADR-002 остаётся PROPOSED; production parser и CM6 semantic decorations не создавать до принятия ADR.
 - **Stage 4:** Palette и Background независимы; таблицы без фонов ячеек/строк/колонок.
