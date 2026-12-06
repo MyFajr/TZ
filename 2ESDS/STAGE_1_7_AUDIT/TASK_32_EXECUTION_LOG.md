@@ -211,7 +211,18 @@ Readback выполнялся через `gh api repos/MyFajr/TZ/contents/<path>
 | Code branch | `MyFajr/2esds@work/task-32-stage-1-7-independent-audit-closure` | commit `c5745cfb47a17529dcf2867cf1fda27252caf5a2` | OK — HEAD подтверждён API |
 | CI mirror | `MyFajr/2esds@feature/task-32-stage-1-7-independent-audit-closure` | commit `c5745cfb47a17529dcf2867cf1fda27252caf5a2` | OK — тот же SHA; check-run "Quality gate" completed/**success** подтверждён API |
 
-**Docs commit SHA:** `ee39a0663116767fcc170214317518085c015dd9` (публикация Execution Log / Evidence Matrix / Final Report / CURRENT_CONTEXT §9.92). Настоящий addendum добавлен следующим append-only коммитом; его SHA — в Final Report §5 и в git log docs-ветки. Повторный readback после append-only коммита подтвердил все 4 файла с GitHub, включая этот addendum.
+**Docs commit SHA:** `ee39a0663116767fcc170214317518085c015dd9` (публикация Execution Log / Evidence Matrix / Final Report / CURRENT_CONTEXT §9.92). Настоящий addendum добавлен append-only коммитом `7fa4e7cf5c12e0c76596c29285a2f7d9b1b313ec`.
+
+**Финальное состояние после addendum-коммита (повторный readback, 2026-12-06):**
+
+| Файл | Финальный blob SHA | Размер |
+|---|---|---|
+| Execution Log | `37e58c3acca8044aa820f336edb9f6b0faf345cd` | 27583 |
+| Evidence Matrix | `e86cfa9fb16769c98651d6ea81cc5b94fa3b0270` | 17383 |
+| Final Report | `4b8f23acd6a6b8139b1fabcaf2663eff040db493` | 12301 |
+| CURRENT_CONTEXT | `fb7950308e3cd63f82947438607c524072135420` | 321965 |
+
+Все 4 файла прочитаны обратно с GitHub на ветке `work/task-32-stage-1-7-independent-audit-closure` (HEAD `7fa4e7cf5c12e0c76596c29285a2f7d9b1b313ec`); маркеры содержимого (checkpoints 000–010, T32-001…T32-023, COMPLETED, §9.92) подтверждены в прочитанном содержимом.
 
 ## Owner decision delegation
 
