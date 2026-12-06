@@ -1904,3 +1904,10 @@ Owner scope: task [24_STAGE_7_FINAL_RECURSIVE_CLOSURE_AND_STAGES_1_7_AUDIT.md](S
 ### Next step
 
 Owner runtime QA on Desktop and Android (AUD-002) and heap/performance measurement (AUD-003); owner decision on Stage 6.2–6.6 branch integration (AUD-001); owner acceptance decision for Stage 7.
+
+
+## 2026-12-06 — Task 25 independent evidence review
+
+- Added [Task 25](INTEGRATION_AUDIT/TASK_25_INDEPENDENT_EVIDENCE_REVIEW.md) to independently verify Task 24 evidence and reconcile report contradictions.
+- Specific review points: Stage 7.7 marked CLOSED while malformed-input matrix remains PARTIAL; Stage 1–6 PASS needs clause-level traceability; AUD-001 branch ancestry must not be equated automatically with a functional defect; «no reproducible defects» conflicts with OPEN P2 finding.
+- Task 24 results are published but are not independently validated until Task 25 is completed. Stage 1–6 remain read-only; Stage 8 remains out of scope; owner acceptance remains PENDING.
