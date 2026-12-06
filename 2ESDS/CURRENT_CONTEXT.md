@@ -2061,3 +2061,16 @@ Prepare a bounded remediation task for AUD-006…009 (Stage 6/7 action coverage 
 - Кодовые ветки, PR, merge, default branch, пользовательские данные и Stage 8 не затрагивать.
 
 **Next action:** выполнить Task 30 Batch 0–2, опубликовать decision memo и запросить у владельца явный выбор A/B/C.
+
+## 9.86 Task 30 — Batches 0–2 complete: decision packet A/B/C ready, waiting for owner (2026-12-06)
+
+- **Статус:** DECISION PACKET READY / WAITING FOR OWNER (не CLOSED — Task 30 §11 запрещает закрывать задачу до выбора владельца).
+- **Независимая проверка Task 29 (Batch 0):** code-ветки `work/task-29-post-task28-gaps` и `feature/task-29-post-task28-gaps` live-перечитаны через `gh api` — обе @ exact `a8bd83bc7ac1611bda10aea52366156b9eb23c61`; CI run [47692748732](https://github.com/MyFajr/2esds/actions/runs/47692748732) — completed/success, headSha совпадает, все 12 шагов job `Quality gate` success; base-ветка `feature/stage-7-persistence` (@ `4a1ce1bb…`, предок baseline `d39d63c`), default branch и PR-состояние не изменены Task 29; документы Task 29 (Final Report, Matrix, Execution Log, §9.84) взаимно согласованы. Выборочная перепроверка на live HEAD: 5 ключевых тестовых файлов → 66/66 passed, DOM-bound тест → 2 passed.
+- **Расхождение default branch:** CURRENT_CONTEXT на `main` заканчивается на §9.80 — §9.81–§9.84 отсутствуют (publication/navigation gap). Default branch не исправлялся (нужно отдельное разрешение владельца); актуальные точки входа — docs-ветки Task 29/30.
+- **Независимый анализ (Batch 1):** пагинация — единственная реализованная стратегия (`pageSize: 12`, 12 карточек в DOM при 10000 объектах, bound не зависит от размера библиотеки); viewport-виртуализация отсутствует (0 scroll/resize/IntersectionObserver листенеров в `src/`); `computeLazyWindow` — мёртвый код (используется только собственным тестом); lazy-загрузка категорий/данных отсутствует, debounce в `src/` нет. Первоисточники прочитаны (spec:69, 281, 1267, 2558, 2651); три чтения контракта (pagination ИЛИ virtualization / viewport как отдельное обязательное поведение / условная рекомендация) сосуществуют — интерпретация не изобретается.
+- **Decision packet (Batch 2):** варианты A (pagination принимается как достаточный контракт — без изменений кода), B (viewport-виртуализация — новая ветка, failing tests → реализация → полный gate + CI + readback; host-особенности HOST-ONLY), C (требование снимается как не оправданное объёмами — decision record append-only, без изменений кода) опубликованы в [Final Report §3](STAGE_6_7_REMEDIATION/TASK_30_FINAL_REPORT.md), [Execution Log Checkpoint 002](STAGE_6_7_REMEDIATION/TASK_30_EXECUTION_LOG.md) и [Evidence Matrix](STAGE_6_7_REMEDIATION/TASK_30_EVIDENCE_MATRIX.md).
+- **Обязательная остановка:** выбор A/B/C — единственный owner gate Task 30. Молчание, продолжение чата или общее «продолжай» выбором не считаются (§6). Batch 3 выполняется только после явного выбора.
+- Production code не менялся; новый CI run не заявляется (Task 29 CI используется только как подтверждение неизменённого exact SHA, §9).
+- OWNER ACCEPTANCE, merge, PR, Stage 8 — не заявляются и не выполнялись. Stage 8: NOT STARTED. Desktop/Android QA — NOT VERIFIED, performance — NOT MEASURED.
+
+**Next step:** явный выбор владельцем варианта A/B/C; затем Batch 3 строго в рамках выбранного варианта.
