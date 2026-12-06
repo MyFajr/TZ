@@ -123,3 +123,38 @@ Date: 2026-12-06. Code branch: `work/task-29-post-task28-gaps`, HEAD after Batch
 - Blockers: none.
 - §5.3 Desktop/Android layout QA and clipping/overflow measurement remain NOT VERIFIED (no host environment) — carried to the final report as-is, not claimed.
 - Next READY action: Batch 2 (AUD-008) — `activity-history` destination, Activity History screen from `listActivity()`, nav-backed filters, event details overlay, host-backed readback tests.
+
+## Checkpoint 003 — Batch 2 (AUD-008) complete
+
+Date: 2026-12-06. Code branch: `work/task-29-post-task28-gaps`, HEAD after Batch 2: `8629c1f`.
+
+Correction to Checkpoint 002: the Batch 1 gate was 48 test files / 354 tests (baseline 47/340 + 1 new file), not "52 files" as written there; the test count 354 was correct.
+
+### Implementation (code commit `8629c1f`)
+
+- `NavigationDestination` extended with `"activity-history"` (13 destinations); new `NavigationState` fields `activityResultFilter`/`activitySourceFilter`/`activityOperationFilter`/`activityRecordKindFilter`/`activityPeriodFilter`/`activityEventId` with `"all"`/`""`/`null` defaults. Literal unions mirror persistence `ActivityEvent` without an import cycle.
+- `NavigationController`: new `setOverlay(id | null)`, `setActivityFilters(patch)`, `setActivityEventId(id)` — all bump `renderGeneration` and emit; `navigate()`/`goBack()` still reset `overlayId`.
+- `register-actions.ts`: `action.library.open.activity-log` now navigates to the screen (message text unchanged); `action.activity-log.filter` validates result/source/operation/recordKind/period (`"all"` clears), writes nav filters and reports `N of M events` from the effective state; `action.activity-log.event.open` navigates (if needed) and sets `activityEventId` before returning the same message text.
+- Renderer: new `activity-history` case — screen built from `library.listActivity()` (newest-first) with ISO date/time, operation, object kind/name/id, result, source per B10; filter controls (result/source/record-kind/period selects + operation text input + Reset); rotate select [50,100,250,500] → `action.activity-log.rotate`; clear with renderer-level two-step arming (`Clear history` → armed `Confirm clear history` → `action.activity-log.clear {confirmed:true}`); event details overlay `data-esds-activity-event-details` (or not-found warning for unknown ids); empty-history and filtered-empty messages; home screen gained an `Activity history` entry button. Diagnostics Log remains a separate volatile buffer (§6.11).
+- Test harness extracted to `tests/helpers/ui-harness.ts` (shared by Batch 1 and Batch 2 suites).
+
+### Tests
+
+- New `tests/unit/aud008-activity-history-ui.test.ts` (18 tests): home entry opens screen; newest-first list matches `listActivity()` ids; result filter changes displayed list + nav state (`1 of 2 events`); reset restores; operation substring filter; record-kind and period filters; event details overlay open/close with durable fields; unknown eventId warning; empty history; filtered-empty; two-step clear (arm → confirm → `durable readback verified`, only `activity.clear` meta-event remains); rotate select shrinks list (`6 removed, 4 retained`); **host-backed readback** write → `session.persist()` → recreate `MemoryLibraryRepository` via `importSnapshot` → new session → identical list (§6.9 independent reload, not in-memory readback); corrupted persisted `activityEvents` do not crash the screen; host write failure during clear returns typed `Storage write failed` failure with data intact; stale async response after navigating away renders the current destination only; diagnostics log separation; rotation boundaries limit=1 and limit=500.
+- Batch 1 suite refactored to the shared harness (14 tests unchanged in behavior).
+
+### Gate on Batch 2 HEAD
+
+- `npm run check` — EXIT=0: typecheck, lint (0 errors), format, **49 test files / 372 tests passed** (354 + 18 new), production build OK.
+
+### Commands and exit codes
+
+- `npx vitest run tests/unit/aud008-activity-history-ui.test.ts` — 18 passed.
+- `npm run check` — EXIT=0 (372 tests).
+- `git add -A && git commit` — `8629c1f`.
+
+### CI / readback / blockers
+
+- CI: deferred to Batch 7 (feature/* mirror with the same exact commit per §11).
+- Blockers: none.
+- Next READY action: Batch 3 (AUD-006) — real export cancellation, import background/bundle kind scoping, open actions (versions/report) as views, full 22-ID matrix.
