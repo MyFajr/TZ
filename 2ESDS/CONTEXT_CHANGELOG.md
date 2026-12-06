@@ -1491,3 +1491,23 @@ The final GitHub compare after the spike README evidence note and final document
 - No implementation source, branch, PR, user vault, settings or `data.json` changed in this documentation update.
 
 **CURRENT_CONTEXT:** checkpoint 9.80 published in the same commit as this changelog entry; exact commit SHA will be reported after GitHub readback.
+
+
+## 2026-12-07 — Stage 1–7 integration merge (checkpoint 9.81)
+
+- Owner explicitly instructed to perform the merge. Created pre-merge backups:
+  - code integration branch: backup/stage-7-pre-task33-merge-2026-12-07 at 4a1ce1bb203970a4b7dd2a8f0df642cd176023cd;
+  - default branch: backup/default-before-stage7-integration-2026-12-07 at cede595549bf617fd1ea77ed744bc0f9dcbffa33.
+- Fast-forwarded feature/stage-7-persistence from 4a1ce1bb203970a4b7dd2a8f0df642cd176023cd to Task 33 HEAD 451a1d22b8154d347686611d21012abb3187d5fd. Compare confirmed the branches identical after the update.
+- Created and merged PR #16 from feature/stage-7-persistence into the repository default branch foundation/phase-1-project-foundation.
+- Merge commit: 138a46d89dd62a16996f4c14ec5232a3cd16c3e2. PR #16 state: MERGED.
+- PR #10 is reported MERGED after integration; PR #14 was closed as superseded by PR #16 (not merged separately). PR #15 had already been merged into the Stage 7 integration line.
+- Exact pre-merge source HEAD 451a1d22b8154d347686611d21012abb3187d5fd has CI #603 SUCCESS. Jobs confirmed: TypeScript, lint, format check, tests and production build. No separate workflow run was found for merge commit 138a46d89dd62a16996f4c14ec5232a3cd16c3e2; do not claim a CI run on that merge commit.
+- Desktop/Android runtime and phone checks remain NOT VERIFIED and are deferred until after release per owner instruction. Performance remains NOT MEASURED. No release was created or published.
+- No user vault, notes, Obsidian settings or actual data.json were accessed or modified.
+- CURRENT_CONTEXT updated to checkpoint 9.81; readback and exact docs commit are recorded after publication.
+
+**Code merge:** https://github.com/MyFajr/2esds/pull/16
+**Merge commit:** https://github.com/MyFajr/2esds/commit/138a46d89dd62a16996f4c14ec5232a3cd16c3e2
+**Integration head / CI #603:** https://github.com/MyFajr/2esds/commit/451a1d22b8154d347686611d21012abb3187d5fd
+**CURRENT_CONTEXT:** https://github.com/MyFajr/TZ/blob/main/2ESDS/CURRENT_CONTEXT.md
