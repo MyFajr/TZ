@@ -230,3 +230,41 @@ Batch: 4 of 7. Finding closed: AUD-009 (`moveToCategory`/`updateTags` bypass of 
 - CI: deferred to Batch 7 (feature/* mirror with the same exact commit per §11).
 - Blockers: none.
 - Next READY action: Batch 5 — host-backed persistence fault injection (save rejection, malformed envelope, stale generation, interrupted save, concurrent mutation, rollback failure) and write → recreate → load tests.
+
+## Checkpoint 006 — Batch 5 (persistence, readback, failure semantics) complete
+
+Batch: 5 of 7. Scope: §9 — independent verification of «durable readback verified», dispatcher no-false-success and fail-closed semantics, host-backed write → recreate → load round trip, fault injection (save rejection, rollback failure, malformed envelope, stale generation, concurrent mutation, interrupted save). Code commit: `a4e74ef` (branch `work/task-29-post-task28-gaps`). No production code changed — audit + tests only.
+
+### Independent verification of the persistence claims
+
+- Read `library-session.ts` in full: `persist()` chains `pendingPersistence` (each new save waits for the previous), `persistNow()` calls `saveLibraryToPluginData(host, library, lastBackup, journal.list(), recoveryPoint, null, undefined, this.generation)`, updates `this.generation` only on a verified successful save, and post-save checks `persistenceHealthy` → `GENERATION_CONFLICT`.
+- Read `plugin-data-adapter.ts` in full: `saveLibraryToPluginDataUnlocked` (a) validates backup/journal shapes before writing, (b) re-reads the existing envelope via `host.loadData()`, validates it (BACKUP_SHAPE / ENVELOPE_VERSION / GENERATION_INVALID / JOURNAL_SHAPE), (c) compares `expectedGeneration !== currentGeneration` → `GENERATION_CONFLICT` BEFORE any write, (d) writes `schemaVersion=2` envelope with `generation: currentGeneration + 1` and `generationHash: integrityHash(body)`, (e) performs an independent post-save readback (`host.loadData()`) and compares generation, generationHash, `serializeSnapshot` of the library, backups and journal → any mismatch returns `OUTCOME_UNKNOWN` («Save returned, but the committed generation did not pass readback verification»); success message is `Library generation saved and verified by readback`. Per-host write queue serializes concurrent saves.
+- Read the `reg()` wrapper (register-actions.ts:119–183): persistent-write actions capture a before-snapshot, and on persistence failure roll back via `importSnapshot(before, "replace")` + catalog resync; `GENERATION_CONFLICT`/`GENERATION_INVALID`/`OUTCOME_UNKNOWN` mark the session unhealthy without attempting a rollback save (external change suspected); other codes attempt a rollback save, and if that also fails → `markUnhealthy` + «could not be verified» message. Every failure returns typed warning `Storage write failed: …`, never success.
+- Conclusion: the adapter-level durable readback DOES exist (readback verification after every save) and the dispatcher does not report success before the durable write completes. These claims were confirmed by code and are now pinned by tests. `library.get()`/`listActivity()` immediately after a mutation are not treated as durable readback anywhere in the new tests; the round-trip test loads through a fresh repository from the host instead.
+
+### New integration coverage (`tests/integration/stage7-persistence-faults.test.ts`, 10 tests, all on fake in-memory hosts; user `data.json` untouched)
+
+- Round trip: library with create/update/updateTags/moveToCategory/trash + activity event + journal entry persisted via `session.persist()` → fresh `MemoryLibraryRepository` + `loadLibraryFromPluginData` → restored snapshot equals the baseline snapshot normalized through `importSnapshot(..., "replace")` (contentHash is a derived in-memory field and is compared via the same hydration path); restored journal equals `journal.list()`; undo entries restored and `undoLast()` works in the restored repo; a fresh session seeded with `load.generation` persists as generation 2. This is the write → dispose/recreate → load comparison required by §9.
+- Transient save failure (dispatcher level): first `saveData` call throws → typed warning `Storage write failed: quota exceeded. The pre-action snapshot was restored and persisted.`, snapshot equals the before-state, session stays healthy, retry succeeds (`Tags add bulk: 1 updated`) and the third `saveData` lands in the host.
+- Permanent save failure (rollback unverifiable): `saveData` always throws → `Storage write failed: disk offline. The in-memory snapshot was restored, but the rollback could not be verified: disk offline. Reload the plugin before editing.`, `session.isHealthy === false`, `healthFailureReason === "disk offline"`, snapshot restored; a subsequent persistent write is refused with `Persistent storage is unsafe; reload the plugin before editing. disk offline` and no data change.
+- Concurrent mutation from another session (dispatcher level): host pre-seeded with a foreign library (generation 1), UI session starts at generation 0 → persistent write returns `GENERATION_CONFLICT`, warning includes «durable state may have changed externally», session marked unhealthy, foreign data survives untouched in the host.
+- Stale generation (adapter/session level): session A persists (gen 1), an external writer saves a different library (gen 2), session A's next save returns `GENERATION_CONFLICT` with the exact adapter message; external writer's data is preserved.
+- Malformed envelope: tampered `generationHash` → `loadLibraryFromPluginData` returns `GENERATION_INVALID` without touching the existing repository, and a healthy session's `persist()` over the corrupted host returns `GENERATION_INVALID` refusing to overwrite (stored bytes unchanged); `schemaVersion: 99` → `ENVELOPE_VERSION`.
+- Interrupted save: `loadData` throws on the post-save readback → `OUTCOME_UNKNOWN` «Save completed but readback failed: readback boom» while the bytes were in fact written (honest unknown, no false success); readback returning a re-signed foreign envelope with a different generation → `OUTCOME_UNKNOWN` «Save returned, but the committed generation did not pass readback verification».
+- No false success ordering: host call log for a successful persistent action is exactly `["loadData", "saveData", "loadData", "resolved"]` — the dispatcher resolves success only after the durable write AND its readback completed.
+
+### Gate on Batch 5 HEAD
+
+- `npm run check` — EXIT=0: typecheck, lint (0 errors, warnings only), format:check, **52 test files / 406 tests passed** (396 + 10 new), production build OK.
+
+### Commands and exit codes
+
+- `npx vitest run tests/integration/stage7-persistence-faults.test.ts` — 10 passed (after fixing the missing `operationId` in the appendActivity fixture, which `SCHEMA_V2_FIELDS` validation correctly rejected).
+- `npm run check` — EXIT=0 (406 tests).
+- `git add -A && git commit` — `a4e74ef`.
+
+### CI / readback / blockers
+
+- CI: deferred to Batch 7 (feature/* mirror with the same exact commit per §11).
+- Blockers: none.
+- Next READY action: Batch 6 — scroll virtualization / catalog paging: inspect `src/features/catalogs/lazy-window.ts`, renderer paging and product-spec Stage 6 contracts; determine the required contract (pagination vs viewport virtualization), measure the upper bound of DOM nodes; if the contract is owner-only/undefined, leave OPEN with options and acceptance criteria. Stage 8 remains out of scope.
