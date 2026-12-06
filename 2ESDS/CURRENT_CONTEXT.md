@@ -20,10 +20,10 @@
 - **G-11:** принято G11-C — раздельные surface-specific capabilities, полный исходный Background plan, отдельные Render Plans и диагностика исключённых слоёв.
 - **Device QA:** отложен на финальный QA, NOT VERIFIED; это не блокирует независимую разработку и не может объявляться PASS без фактических проверок.
 - **Stage 6:** FULL AUDIT 6.1–6.7 completed 2026-12-06; remains IN PROGRESS. Branch `feature/stage-6-2-to-6-6` HEAD `2888ae6aaced3951610e2d3c97d14f47f6fa6dfa`, CI #418 SUCCESS (22 files / 141 tests); integration branch `feature/stage-6-7-integration-qa` HEAD `48550143d09699f2059ad5811e64d21862952cc6`, CI #154 SUCCESS (145 tests). Branches diverged 10 ahead / 3 behind. Audit found success-returning no-op action scaffolds, incomplete editor undo/redo/reset-field behavior, host runtime/accessibility NOT VERIFIED, performance NOT MEASURED and virtualization NOT VERIFIED. No Stage 6 source or branch changes made. Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_FULL_AUDIT_2026-12-06.md`.
-- **Stage 7:** continuation authorized by owner under [Task 24](STAGE_7/24_STAGE_7_FINAL_RECURSIVE_CLOSURE_AND_STAGES_1_7_AUDIT.md): complete residual Stage 7 work recursively on `feature/stage-7-persistence`, then perform a fresh read-only audit of Stages 1–7. Current verified HEAD `a107757755cea4372f4628e0ad33f0e70cb661e5`; exact CI #595 SUCCESS (TypeScript, ESLint, Prettier, 42 test files / 290 tests, Production Build). Stage 1–6 source changes are not authorized by this task; record findings in `INTEGRATION_AUDIT/STAGE_1_7_FINAL_AUDIT_FINDINGS.md`. Desktop/Android runtime and Android heap checks remain NOT VERIFIED / NOT MEASURED; Stage 7 owner acceptance remains PENDING. Stage 8 NOT STARTED / OUT OF SCOPE. No main/default branch, PR, merge, release, dependency/lockfile, live vault, notes, settings or actual `data.json` changes.
+- **Stage 7:** continuation authorized by owner under [Task 24](STAGE_7/24_STAGE_7_FINAL_RECURSIVE_CLOSURE_AND_STAGES_1_7_AUDIT.md); final closure + full independent Stage 1–7 audit under [Task 27](INTEGRATION_AUDIT/TASK_27_STAGE_7_FINAL_CLOSURE_AND_FULL_STAGE_1_7_AUDIT.md). Current verified HEAD `4a1ce1bb203970a4b7dd2a8f0df642cd176023cd`; exact CI run 47667183262 SUCCESS (TypeScript, ESLint, Prettier, 42 test files / 293 tests, Production Build); Stage 7 technically closed, owner acceptance PENDING. Stage 1–6 source changes are not authorized; findings recorded in `INTEGRATION_AUDIT/STAGE_1_7_FINAL_AUDIT_FINDINGS.md` (AUD-001…006). Desktop/Android runtime and Android heap checks remain NOT VERIFIED / NOT MEASURED; AUD-006 (wiring of 22 Stage 7 actions) P3 OPEN — separate task, not Stage 8. Stage 8 NOT STARTED / OUT OF SCOPE. No main/default branch, PR, merge, release, dependency/lockfile, live vault, notes, settings or actual `data.json` changes.
 - **Автосохранение контекста:** документальный Этап 0. MCP-сервис и полноценный оркестратор ещё не реализованы.
 
-**Правило актуальности:** разделы 9.6–9.18 и датированные append-only дополнения — исторические снимки на дату создания. Для текущего состояния использовать последнюю запись 9.76 и свежие GitHub readback; более ранние записи — исторические снимки. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
+**Правило актуальности:** разделы 9.6–9.18 и датированные append-only дополнения — исторические снимки на дату создания. Для текущего состояния использовать последнюю запись 9.79 и свежие GitHub readback; более ранние записи — исторические снимки. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
 
 ## 2. Репозитории
 
@@ -1945,3 +1945,21 @@ Owner scope: task [TASK_25_INDEPENDENT_EVIDENCE_REVIEW.md](INTEGRATION_AUDIT/TAS
 ### Next step
 
 Owner runtime QA on Desktop/Android for the narrowed host/device residuals (real dialogs, reload, device streams, crash/power-loss), Android heap measurement (AUD-003), owner decision on parallel 6.2–6.6 line integration, owner acceptance decision for Stage 7.
+
+## 9.79 — Task 27 Stage 7 final closure + full independent Stage 1–7 audit (2026-12-06)
+
+Owner scope: task [TASK_27_STAGE_7_FINAL_CLOSURE_AND_FULL_STAGE_1_7_AUDIT.md](INTEGRATION_AUDIT/TASK_27_STAGE_7_FINAL_CLOSURE_AND_FULL_STAGE_1_7_AUDIT.md) — final technical closure of Stage 7 and a fresh independent full audit of Stages 1–7 with seven separate per-stage reports. Technical checkpoint only, not owner acceptance.
+
+### Result
+
+- Baseline re-verified: exact HEAD `4a1ce1bb203970a4b7dd2a8f0df642cd176023cd` (`feature/stage-7-persistence`), exact CI [run 47667183262 — SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47667183262); local full quality gate `npm run check` EXIT 0 (42 test files / 293 tests, matches CI). No Stage 1–7 code changed in Task 27.
+- Stage 7 Part A: preflight clean (clean trees both repos); 7.1–7.7 re-verified on exact HEAD; persistence contour 18 files / 135 tests EXIT 0; only READY-defect fixing allowed — none required. Stage 7 technically closed; OWNER ACCEPTANCE PENDING.
+- Part B published: 7 separate reports in [INTEGRATION_AUDIT/DETAILED_STAGE_AUDITS/](INTEGRATION_AUDIT/DETAILED_STAGE_AUDITS/) (Stage 1–7, each with the 13 mandatory sections and only the allowed statuses), plus [STAGE_1_7_MASTER_AUDIT_2026-12-06.md](INTEGRATION_AUDIT/STAGE_1_7_MASTER_AUDIT_2026-12-06.md) and [STAGE_1_7_EVIDENCE_INDEX_2026-12-06.md](INTEGRATION_AUDIT/STAGE_1_7_EVIDENCE_INDEX_2026-12-06.md).
+- Stage 6 audit covers 6.1–6.7 and the full mapping of all 121 canonical Action IDs (87 minStage≤6 all with explicit handlers; 34 minStage=7; 98 explicit registrations; 1 deprecated alias `action.library.open.trash`; 47 persistent-write IDs).
+- Findings register updated with Task 27 recheck of AUD-001…004 plus two new findings: **AUD-005 (P3 CLOSED, documentation)** — stale CURRENT_CONTEXT top section (HEAD `a107757`/CI #595/9.76), fixed by this publication; **AUD-006 (P3 OPEN, wiring)** — 22 Stage 7 action IDs registered without explicit handlers (dispatcher degrades safely with warnings, no false success; persistence operations themselves implemented and tested). Separate wiring task later; not Stage 8.
+- Master verdict: Stage 7 technically closed (yes), OWNER ACCEPTANCE PENDING, Stage 8 NOT STARTED. Open residuals: AUD-002 HOST-ONLY, AUD-003 NOT MEASURED, AUD-006 wiring, owner decision on the parallel 6.2–6.6 line (AUD-001, INFO).
+- Boundaries kept: no Stage 1–6 code/test/config changes, no 30 Semantic ID changes, no new dependencies, no new dev branches, no PR/merge/rebase/reset/force-push/release, no Stage 8 start, no owner acceptance claims. No secrets requested, stored or used.
+
+### Next step
+
+Owner host-smoke on Desktop/Android (real dialogs, reload, device streams, crash/power-loss) → owner acceptance decision for Stage 7; then a separate wiring task for AUD-006. Stage 8 remains NOT STARTED / OUT OF SCOPE until explicitly authorized.

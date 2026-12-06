@@ -232,3 +232,26 @@ Runtime в реальном Obsidian — вне Stage 1 контракта; host
 - Каждый PASS/CLOSED имеет клауза-уровень доказательств (source symbol + тест + CI) либо честно понижен до PARTIAL/NOT VERIFIED/NOT MEASURED.
 - Stage 1–6 исходники не изменялись. Единственное изменение кода — 3 теста Stage 7 (commit `4a1ce1b`, CI 47667183262 SUCCESS).
 - OPEN пункты: runtime QA на реальном host (AUD-002, сужен), Android-измерения (AUD-003), решение владельца о слиянии параллельной линии 6.2–6.6 (AUD-001, INFO), OWNER ACCEPTANCE (PENDING).
+
+---
+
+# Task 27 — финальное закрытие Stage 7 и полный независимый аудит Stage 1–7 (2026-12-06)
+
+Spec: [TASK_27_STAGE_7_FINAL_CLOSURE_AND_FULL_STAGE_1_7_AUDIT.md](TASK_27_STAGE_7_FINAL_CLOSURE_AND_FULL_STAGE_1_7_AUDIT.md). Базовая линия: exact HEAD `4a1ce1bb203970a4b7dd2a8f0df642cd176023cd` (`feature/stage-7-persistence`), exact CI [run 47667183262 — SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47667183262); локальный полный quality gate `npm run check` (typecheck → ESLint → Prettier → vitest → production build) — EXIT 0, 42 test files / 293 tests, совпадает с CI. Код Stage 1–7 в Task 27 не менялся.
+
+## Перепроверка ранее зарегистрированных findings на `4a1ce1b`
+
+| ID | Статус после Task 27 | Обоснование |
+|---|---|---|
+| AUD-001 | INFO (закрыт как дефект) | Подтверждено на `4a1ce1b`: ветка 6.2–6.6 — параллельная feature-линия (merge-base `cff2b379`); ключевой фикс присутствует на HEAD через предка `52af955` (`dispatcher.ts:57-59`); решение о merge — за владельцем. |
+| AUD-002 | PARTIAL (HOST-ONLY, сужен) | Подтверждено: CI/mock-покрытые пункты названы с точными тестами; реальные остатки — только host/device (системные диалоги, live `onExternalSettingsChange`, reload, share/storage streams, crash/power-loss). |
+| AUD-003 | NOT MEASURED | Подтверждено: кодовые бюджеты CI-проверены (`zip-container.test.ts`); фактические Android JS-heap/CPU-измерения не выполнялись. |
+| AUD-004 | P3 CLOSED | Подтверждено: 3 теста Stage 7 в `4a1ce1b`, 7.7 CLOSED с полной картой кейсов. |
+| AUD-005 | **P3 CLOSED (документация)** — добавлен Task 27 | Устаревший top-раздел CURRENT_CONTEXT §1 (Stage 7 bullet: HEAD `a107757`, CI #595, 42 files / 290 tests, правило актуальности → 9.76). Исправлен на `4a1ce1b` / run 47667183262 / 42 files / 293 tests / правило → 9.79 и закрыт публикацией в TZ main + GitHub readback. Не влияет на код. |
+| AUD-006 | **P3 OPEN (wiring)** — добавлен Task 27 | 22 canonical Action ID с `minStage ≤ 7` зарегистрированы в реестре/профиле, но не имеют явного handler-а в `register-actions.ts` (98 явных регистраций из 121 ID; 87 minStage≤6 — все с handler-ами). Dispatcher на unknown-handler-safe пути возвращает warning («No handler registered»), false-success нет — безопасная деградация. Сами persistence-операции (import/export/trash/migration/activity-log) реализованы и протестированы на уровне use cases/adapters; отсутствует только UI-действие-обвязка. Полный список 22 ID — в [Stage 6 отчёте, §11](DETAILED_STAGE_AUDITS/STAGE_6_AUDIT_2026-12-06.md). Рекомендация: отдельная задача wiring после owner acceptance Stage 7; не Stage 8. |
+
+## Сводный вердикт Task 27
+
+- Stage 7 технически закрыт: 7.1–7.7 перепроверены на exact HEAD `4a1ce1b`, persistence-контур 18 файлов / 135 тестов EXIT 0; Stage 7 OWNER ACCEPTANCE — PENDING (только владелец).
+- Полный независимый аудит Stage 1–7 опубликован: 7 отдельных отчётов в [DETAILED_STAGE_AUDITS/](DETAILED_STAGE_AUDITS/), [master report](STAGE_1_7_MASTER_AUDIT_2026-12-06.md) и [evidence index](STAGE_1_7_EVIDENCE_INDEX_2026-12-06.md).
+- Открытые пункты после Task 27: AUD-006 (P3 OPEN, wiring), AUD-002 HOST-ONLY, AUD-003 NOT MEASURED, owner-решение по параллельной линии 6.2–6.6 (AUD-001, INFO), OWNER ACCEPTANCE Stage 7.
