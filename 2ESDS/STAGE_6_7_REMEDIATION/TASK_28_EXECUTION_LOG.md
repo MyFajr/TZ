@@ -84,3 +84,30 @@
 - Остаток READY queue: Batch 1 (coverage map 27 команд), затем Batches 2–7.
 - Следующий конкретный шаг: Batch 1 — заполнить `TASK_28_ACTION_TRACEABILITY_AND_EVIDENCE.md` для 27 команд (22 AUD-006 + 5 AUD-007), сверив семантику со Stage 5–7 product spec (§25.1.3, B8, B15) и текущим canonical registry.
 - GitHub readback: NOT VERIFIED (будет выполнен после push docs-коммита).
+
+### Checkpoint 002 — Batch 2: AUD-007 (5 placeholder-обработчиков реализованы)
+
+- Дата/время UTC: 2026-12-06 18:00
+- Batch: 2
+- Code repo / branch / HEAD: `MyFajr/2esds` / `work/aud-006-009-closure` / `b99dc4e` (1 коммит поверх baseline `4a1ce1b`)
+- Docs repo / branch / HEAD: `MyFajr/TZ` / `work/aud-006-009-autonomous-closure` / (коммит этого checkpoint; предыдущий `d94019e` — Batch 1)
+- Изучённые источники: `catalogs/types.ts` (CatalogQuery реально поддерживает favoritesOnly/recentsOnly), `esds-main-view.ts:241` (catalog-запрос view), `tests/unit/stage6-handler-coverage.test.ts` (паттерн runtime), `navigation/types.ts`, `navigation-controller.ts`, `register-actions.ts:219-221,661,685,1095`.
+- Изменённые файлы / символы:
+  - `src/features/navigation/types.ts`: +`CatalogFilterField`, +`PREVIEW_SCALES`/`PreviewScale`, NavigationState +`filterPanelOpen`/`filterFavoritesOnly`/`filterRecentsOnly`/`validationDetailsOpen`/`previewScale` (initial: false/false/false/false/1).
+  - `src/features/navigation/navigation-controller.ts`: +`toggleFilterPanel`/`setFilter`/`resetFilters`/`toggleValidationDetails`/`setPreviewScale` (каждый — renderGeneration bump + emit).
+  - `src/features/navigation/register-actions.ts`: заменены 6 placeholder-ов — `action.filter.open`, `action.filter.set`, `action.filter.reset` (бонус за пределами 27: с реальным state старый warn стал бы ложью), `action.editor.validation.toggle-details`, `action.preview.scale.set`, `action.diagnostics.copy-report` (sanitized counts-only отчёт, schemaVersion, clipboard bridge как в `action.object.copy-id`).
+  - `src/platform/obsidian/view/esds-main-view.ts`: catalog-запрос view учитывает `state.filterFavoritesOnly`/`state.filterRecentsOnly` — фильтр реальный end-to-end.
+  - `tests/unit/aud007-placeholder-behavior.test.ts`: НОВЫЙ, 9 тестов.
+- Root cause: placeholder-ы были заглушками-предупреждениями без state; catalog уже поддерживал favoritesOnly/recentsOnly, но UI не имел filter state.
+- Решение и обоснование: filter state на реально поддерживаемых catalog-полях (никаких фиктивных фильтров); preview scale — дискретный консервативный набор [0.5, 0.75, 1, 1.5, 2]; diagnostics copy-report — только счётчики/версии/коды, без путей, ID и секретов; clipboard недоступен → typed warn (без false-success).
+- Команды и exit codes:
+  - `npx vitest run tests/unit/aud007-placeholder-behavior.test.ts` → 9 passed.
+  - `npm run check` → EXIT=0; Test Files 43 passed (43); Tests 302 passed (302); lint 0 errors (36 pre-existing warnings); build ok. (Первый прогон EXIT=2 — TS-типизация ActionContext в новом тесте; исправлено до gate.)
+- Тесты / точные test names: см. матрицу §2 (`tests/unit/aud007-placeholder-behavior.test.ts`: 9 имён, включая «action.filter.set applies a supported filter and the catalog honors it», «copies a sanitized counts-only report through the clipboard bridge»).
+- CI URL + exact SHA: pending (будет собран на final HEAD в Batch 6).
+- Commit(s): `b99dc4e` (код).
+- Findings status changes: AUD-007 — 5/5 placeholder-ов реализованы в коде с regression-тестами; статус остаётся OPEN до CI на exact final HEAD (правило evidence).
+- Открытые blockers: НЕТ.
+- Остаток READY queue: Batch 3 (AUD-008 durable Activity History).
+- Следующий конкретный шаг: Batch 3 — durable Activity History из `LibraryRepository.listActivity()`, handlers activity-log.filter/open(event)/clear/rotate/library.open.activity-log.
+- GitHub readback: VERIFIED (TZ-коммиты f775838, d94019e запушены; readback выполнен после следующего checkpoint).
