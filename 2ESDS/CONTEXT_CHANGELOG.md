@@ -1450,3 +1450,11 @@ The final GitHub compare after the spike README evidence note and final document
 - Updated: [GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md](STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md) (final audit section, matrix 7.1–7.7), [CURRENT_CONTEXT.md](CURRENT_CONTEXT.md) (checkpoint 9.77).
 - READY queue of reproducible in-scope defects is empty; residuals are explicit (HOST-ONLY / NOT MEASURED / OPEN owner decision).
 - Stage 7 OWNER ACCEPTANCE: PENDING. Stage 8: NOT STARTED / OUT OF SCOPE. No PR, merge, release, main-branch implementation, dependency/lockfile, live vault, notes, settings or actual `data.json` change.
+
+
+## 2026-12-06 — Task 25 independent evidence review
+
+- Added [Task 25](INTEGRATION_AUDIT/TASK_25_INDEPENDENT_EVIDENCE_REVIEW.md) to independently verify Task 24 evidence and reconcile report contradictions.
+- Specific review points: Stage 7.7 marked CLOSED while malformed-input matrix remains PARTIAL; Stage 1–6 PASS needs clause-level traceability; AUD-001 branch ancestry must not be equated automatically with a functional defect; «no reproducible defects» conflicts with OPEN P2 finding.
+- No implementation source, feature branch, PR, merge, release, user data or `data.json` changed.
+- CURRENT_CONTEXT update commit: ba2670e9086719581cec5b1590756abd0cfaf0af.
