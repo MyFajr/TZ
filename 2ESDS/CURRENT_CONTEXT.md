@@ -37,6 +37,7 @@
 | Stage 1–7 code | integrated on default branch |
 | Branch integration audit (BRANCH-INTEGRATION-RELEASE-01) | **DONE 7 декабря 2026** — все ветки классифицированы по ancestry; `feature/stage-6-2-to-6-6` (10 commits / 9 файлов) полностью присутствует/устарел в default → **NO MERGE**; отчёт: [GROK_BRANCH_INTEGRATION_AND_RELEASE_REPORT.md](./GROK_BRANCH_INTEGRATION_AND_RELEASE_REPORT.md); backup: `backup/default-before-stage6-integration-2026-12-07` @ `427689db…` |
 | npm audit | **FAIL (dev-only)** — 10 уязвимостей (8 moderate, 2 critical tinypool/vitest) в devDependencies; `--omit=dev` → 0; remediation = отдельная задача по зависимостям (Dependabot #5–#9, новый пункт B6) |
+| AUD-006–009 | **CLOSED 7 декабря 2026** — подтверждены по исходникам, тестам (90 AUD-тестов PASS, полный `check:full` EXIT 0 / 428 тестов) и UI-обвязке на default HEAD `427689db…`; доставка через PR #16 merge `138a46d8…`; PR #14 — CLOSED, не слит; отчёт: [AUTONOMOUS_REMAINDER_AUDIT_REPORT.md](./AUTONOMOUS_REMAINDER_AUDIT_REPORT.md); остаток работ: [AUTONOMOUS_REMAINDER_BACKLOG.md](./AUTONOMOUS_REMAINDER_BACKLOG.md) |
 | User vault / data.json | never opened or modified by Grok |
 
 **Отчёты:**
@@ -44,9 +45,10 @@
 - Branch integration: [GROK_BRANCH_INTEGRATION_AND_RELEASE_REPORT.md](./GROK_BRANCH_INTEGRATION_AND_RELEASE_REPORT.md)
 - Recursive meta: [GROK_AUTONOMOUS_RECURSIVE_EXECUTION_REPORT.md](./GROK_AUTONOMOUS_RECURSIVE_EXECUTION_REPORT.md)
 - This follow-up: [GROK_FOLLOWUP_02_RECONCILE_AND_BACKLOG_REPORT.md](./GROK_FOLLOWUP_02_RECONCILE_AND_BACKLOG_REPORT.md)
+- Remainder audit (2ESDS-AUTONOMOUS-REMAINDER-01): [AUTONOMOUS_REMAINDER_AUDIT_REPORT.md](./AUTONOMOUS_REMAINDER_AUDIT_REPORT.md) + [AUTONOMOUS_REMAINDER_BACKLOG.md](./AUTONOMOUS_REMAINDER_BACKLOG.md)
 - Backlog register: [OWNER_DECISION_AND_BACKLOG_REGISTER.md](./OWNER_DECISION_AND_BACKLOG_REGISTER.md)
 
-**Открытые решения владельца (кратко):** LICENSE; post-release Desktop/Android smoke; подтверждение статуса ADR-002; любое начало нового Stage сверх уже интегрированного.
+**Открытые решения владельца (кратко):** LICENSE; dev-dependency remediation (Dependabot PR #5–#9, см. B6/C6); post-release Desktop/Android smoke; подтверждение статуса ADR-002; scroll-виртуализация и условия приёмки Stage 5; любое начало нового Stage сверх уже интегрированного.
 
 ### 1.1 Историческая запись (до публикации 0.1.0) — не использовать как текущий статус
 

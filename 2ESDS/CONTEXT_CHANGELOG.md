@@ -1,5 +1,19 @@
 # 2ESDS — Context changelog
 
+## 2026-12-07 — Autonomous remainder audit (2ESDS-AUTONOMOUS-REMAINDER-01)
+
+**Scope:** documentation-only updates in `MyFajr/TZ`, branch `main`.
+
+- Published [2ESDS/AUTONOMOUS_REMAINDER_AUDIT_REPORT.md](2ESDS/AUTONOMOUS_REMAINDER_AUDIT_REPORT.md) and [2ESDS/AUTONOMOUS_REMAINDER_BACKLOG.md](2ESDS/AUTONOMOUS_REMAINDER_BACKLOG.md).
+- Re-verified all previously reported integration facts against GitHub primary data: default `foundation/phase-1-project-foundation` @ `427689db`; PR #10 MERGED (`ca156a79…`), PR #14 **CLOSED not merged**, PR #15 MERGED (`bc0ca3ad…`), PR #16 MERGED (`138a46d8…`); Release 0.1.0 published (id 471611601); CI SUCCESS.
+- Verified AUD-006–009 **CLOSED** on default HEAD by sources, tests (90 AUD tests PASS; full `check:full` EXIT 0 / 428 tests) and UI wiring; all 8 AUD commits ancestry-proven, delivered via PR #16 merge `138a46d8`.
+- Fixed documentary drift: register B6/C6 annotated with current Dependabot versions (#5 eslint 10.16.0, #6 typescript 7.0.2 unstable, #7 vitest 5.1.2, #8 eslint-plugin-obsidianmd 0.6.0, #9 @types/node 26.6.11); dated addendum appended to `INTEGRATION_AUDIT/STAGE_1_7_FINAL_AUDIT_FINDINGS.md`; register row A8 added; CURRENT_CONTEXT §1.0 updated (AUD-006–009 row, report list, open owner decisions).
+- Remaining work: 11 owner-only items in the backlog matrix (P1: B6/C6 dev-deps remediation, B1 LICENSE; P2: B2 ADR-002, B3/C1 Desktop, B4/C2 Android; P3: C3 a11y, C4 perf, scroll virtualization, Stage 5 conditions, B5, documentation follow-ups).
+
+**Not performed:** no changes to MyFajr/2esds (strictly read-only); no source/test/manifest/lockfile/workflow changes, PRs, merges, releases, tags, `data.json`/vault access, license selection, ADR-002 acceptance, Stage 8/production parser start, or Semantic ID changes.
+
+**Checkpoint:** commit SHA and blob SHAs of the published files are recorded in [2ESDS/AUTONOMOUS_REMAINDER_AUDIT_REPORT.md](2ESDS/AUTONOMOUS_REMAINDER_AUDIT_REPORT.md) §7 readback (see also the GitHub readback in this entry's companion report).
+
 ## 2026-12-03 — Stage 5 follow-up audit
 
 **Scope:** documentation-only updates in `MyFajr/TZ`, branch `main`.

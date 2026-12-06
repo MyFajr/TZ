@@ -301,3 +301,18 @@ Spec: [TASK_27_STAGE_7_FINAL_CLOSURE_AND_FULL_STAGE_1_7_AUDIT.md](TASK_27_STAGE_
 - AUD-006: **OPEN** (22 Stage 7 IDs without handlers; not all are wiring-only).
 - AUD-007, AUD-008, AUD-009: **OPEN P2**.
 - Stage 7 persistence scope: **OWNER ACCEPTED 2026-12-06**. Stage 6 remains **PARTIAL**.
+
+---
+
+## Addendum 2026-12-07 — AUD-006–009 closure verified on default HEAD (2ESDS-AUTONOMOUS-REMAINDER-01)
+
+This addendum is appended; the findings above are preserved as historical record and are not rewritten.
+
+- **AUD-006: CLOSED.** `register-actions.ts` on default HEAD `427689db` contains 121 `reg()` calls with real handlers; 0 minStage=7 records without a handler. G-09 alias `action.library.open.trash` → `action.trash.open` resolved before dispatch. Tests: `aud006-action-registry.test.ts` 12/12, `action-registry.test.ts` alias test.
+- **AUD-007: CLOSED.** The five previously flagged handlers are now real implementations at `register-actions.ts:239` (filter.open), `:243` (filter.set), `:701` (editor.validation.toggle-details), `:726` (preview.scale.set), `:1149` (diagnostics.copy-report). Grep for «not implemented / not assembled» in `src/` returns only 2 doc-comments in adapters. Tests: `aud007-placeholder-audit.test.ts` 9/9, `aud007-view-renderer.test.ts` 14/14.
+- **AUD-008: CLOSED.** Activity history actions are wired to the durable `LibraryRepository.listActivity/clearActivity/rotateActivity` (handlers `register-actions.ts:2349/2436/2456/2481`) with read-back verification and confirmed-guard; `activity-history` screen at `main-view-renderer.ts:190`, filters at `navigation-controller.ts:239–263`. Tests: `aud008-activity-history.test.ts` 18/18.
+- **AUD-009: CLOSED.** Durable undo/redo implemented (`library-repository.ts:78–79` `undoLast()/redoNext()`, bounded stacks `:363–391`, objectVersions with retention `:327–347`; handlers `register-actions.ts:2161/2182/2217/2229`; ADR `003-durable-undo-redo-and-object-versions.md`); object-versions overlay `main-view-renderer.ts:217/949/974`. Tests: `aud009-*.test.ts` 12/12, `stage7-undo-redo.test.ts` 9/9, `stage7-object-versions.test.ts` 10/10.
+- **Test run:** full `npm run check:full` EXIT 0 — 55 files / 428 tests PASS, Package OK.
+- **Delivery chain:** commits `165a75d`, `b061b72` (AUD-006), `b99dc4e`, `5ca13ad` (AUD-007), `3c42809`, `8629c1f` (AUD-008), `d39d63c`, `2aeb7ed` (AUD-009) — all ancestors of default HEAD; delivered via `feature/aud-006-009-closure` → `feature/stage-7-persistence` → **PR #16 merge `138a46d8`** → default.
+- **Correction to this document's OPEN statuses above:** AUD-006, AUD-007, AUD-008, AUD-009 are CLOSED as of 2026-12-07; the historical sections are retained for the record.
+- Evidence and the remaining 11 owner-only items: [../AUTONOMOUS_REMAINDER_AUDIT_REPORT.md](../AUTONOMOUS_REMAINDER_AUDIT_REPORT.md), [../AUTONOMOUS_REMAINDER_BACKLOG.md](../AUTONOMOUS_REMAINDER_BACKLOG.md).

@@ -20,6 +20,7 @@ Statuses: **DONE** | **VERIFIED** | **NOT VERIFIED** | **NOT MEASURED** | **OWNE
 | A5 | versions.json / CHANGELOG / release workflow | DONE | Present on default branch |
 | A6 | Unit/integration automated tests | VERIFIED | 428 tests PASS at release time (see release report) |
 | A7 | CURRENT_CONTEXT release contradictions | DONE | Fixed in v1.14 under FOLLOWUP-02 |
+| A8 | AUD-006–009 closure verified on default HEAD `427689db` | **CLOSED 2026-12-07** | Verified by sources + UI wiring (not commit titles): 121 `reg()` handlers, AUD-007 handlers at `register-actions.ts:239/243/701/726/1149`, durable activity history (`library-repository.ts` + handlers 2349/2436/2456/2481), durable undo/redo + object versions (`undoLast/redoNext`, handlers 2161/2182/2217/2229); 90 AUD tests PASS; full `check:full` EXIT 0 (428 tests); delivery chain `feature/aud-006-009-closure` → PR #16 merge `138a46d8` → default; PR #14 confirmed CLOSED-not-merged; report: [AUTONOMOUS_REMAINDER_AUDIT_REPORT.md](./AUTONOMOUS_REMAINDER_AUDIT_REPORT.md) |
 
 ---
 
@@ -32,7 +33,7 @@ Statuses: **DONE** | **VERIFIED** | **NOT VERIFIED** | **NOT MEASURED** | **OWNE
 | B3 | **Authorize post-release Desktop smoke** | E-RT-DESKTOP NOT VERIFIED | Owner runs or authorizes Desktop checklist and records results | LICENSE |
 | B4 | **Authorize Android / phone smoke** | E-RT-ANDROID NOT VERIFIED; prior TZ deferred phone until after release (release now published) | Owner runs phone checklist and records results | LICENSE |
 | B5 | **Any new Stage / product scope** | Stages beyond integrated 1–7 need explicit authorization | Written owner authorization for the specific stage | — |
-| B6 | **Authorize dev-dependency remediation** | npm audit FAIL (dev-only): 2 critical (tinypool RCE gadgets via vitest), 8 moderate; fix requires vitest@3.2.7 outside stated range = Dependabot PRs #5–#9 | Owner authorizes a dedicated dependency-update task (merge/rebase Dependabot PRs or manual bump + full quality gate) | — |
+| B6 | **Authorize dev-dependency remediation** | npm audit FAIL (dev-only): 2 critical (tinypool RCE gadgets via vitest), 8 moderate; fix requires vitest@3.2.7 outside stated range = Dependabot PRs #5–#9. **Update 2026-12-07 (remainder audit):** Dependabot rebased — current proposals: #5 eslint 10.16.0 (clean), #6 typescript 7.0.2 (**unstable**, CI FAIL), #7 **vitest 5.1.2** (clean; no longer 3.2.7), #8 eslint-plugin-obsidianmd 0.6.0 (clean), #9 @types/node 26.6.11 (clean) | Owner authorizes a dedicated dependency-update task (merge/rebase Dependabot PRs or manual bump + full quality gate) | — |
 
 ---
 
@@ -45,7 +46,7 @@ Statuses: **DONE** | **VERIFIED** | **NOT VERIFIED** | **NOT MEASURED** | **OWNE
 | C3 | Accessibility host QA | NOT VERIFIED | E-A11Y: not run | Host access |
 | C4 | Performance measurements | NOT MEASURED | E-PERF: not run | Host + fixtures |
 | C5 | ~~npm audit on public registry~~ | **CLOSED 2026-12-07**: audit выполнен на registry.npmjs.org — **FAIL** (10 уязвимостей: 8 moderate, 2 critical tinypool через vitest dev-цепочку); `--omit=dev` → 0 (runtime чист) | Полный вывод в [GROK_BRANCH_INTEGRATION_AND_RELEASE_REPORT.md §8](./GROK_BRANCH_INTEGRATION_AND_RELEASE_REPORT.md) | Заменён на B6 |
-| C6 | Dev-dependency vulnerability remediation (vitest 3.x / tinypool / minimatch / moment) | Обновления вне заявленных диапазонов; пересекается с Dependabot PR #5–#9 | Owner authorization to handle dependency updates in a dedicated task (B6) | — |
+| C6 | Dev-dependency vulnerability remediation (vitest 3.x / tinypool / minimatch / moment) | Обновления вне заявленных диапазонов; пересекается с Dependabot PR #5–#9. **Update 2026-12-07:** актуальные предложения — #7 vitest 5.1.2, #6 typescript 7.0.2 (unstable), #5 eslint 10.16.0, #8 eslint-plugin-obsidianmd 0.6.0, #9 @types/node 26.6.11; остаток отслеживается в [AUTONOMOUS_REMAINDER_BACKLOG.md](./AUTONOMOUS_REMAINDER_BACKLOG.md) (R1) | Owner authorization to handle dependency updates in a dedicated task (B6) | — |
 
 ---
 
