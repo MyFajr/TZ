@@ -1549,3 +1549,11 @@ The final GitHub compare after the spike README evidence note and final document
 - No code changes in MyFajr/2esds (not authorized by this meta-TZ alone).
 - Next productive steps require owner decisions: LICENSE; post-release host/runtime QA; ADR-002; new Stage authorization.
 - Report: `2ESDS/GROK_AUTONOMOUS_RECURSIVE_EXECUTION_REPORT.md`.
+
+## 2026-12-07 — FOLLOWUP-02 reconcile and backlog (Grok)
+
+- Full-text CURRENT_CONTEXT audit; residual false active claims about unpublished release removed from active status.
+- CURRENT_CONTEXT v1.14: canonical §1.0; historical §1.1–1.2; closed release task.
+- Added OWNER_DECISION_AND_BACKLOG_REGISTER.md (evidence-based).
+- Added GROK_FOLLOWUP_02_RECONCILE_AND_BACKLOG_REPORT.md.
+- No plugin source changes.

@@ -1,8 +1,8 @@
 # 2ESDS — CURRENT_CONTEXT
 
-**Версия формата:** 1.13  
-**Обновлено:** 7 декабря 2026 (post TZ_GROK_AUTONOMOUS_RECURSIVE_EXECUTION)  
-**Последняя проверка GitHub:** 7 декабря 2026 (fresh readback after recursive TZ)  
+**Версия формата:** 1.14  
+**Обновлено:** 7 декабря 2026 (FOLLOWUP-02 full reconcile)  
+**Последняя проверка GitHub:** 7 декабря 2026 (FOLLOWUP-02 full readback)  
 **Назначение:** единственная краткая точка входа для нового чата по проекту 2ESDS.  
 **Подробная спецификация автосохранения:** [ТЗ_АВТОСОХРАНЕНИЕ_КОНТЕКСТА_ИИ.md](./ТЗ_АВТОСОХРАНЕНИЕ_КОНТЕКСТА_ИИ.md)
 
@@ -10,54 +10,57 @@
 
 ## 1. Краткое состояние
 
-### Release 0.1.0 (Grok, 6–7 Dec 2026) — TECHNICAL RELEASE PUBLISHED
+### 1.0 Канонический статус (единственный актуальный блок)
 
-- **Default HEAD (verified):** `427689db308ea70772d24e8c976bd7d477f9d648` on `foundation/phase-1-project-foundation`
-- **Tag / Release (published, not draft):** [0.1.0](https://github.com/MyFajr/2esds/releases/tag/0.1.0) — assets: `main.js`, `manifest.json`, `styles.css`, `versions.json`
-- **CI:** SUCCESS on release candidate and on merge commit; Release workflow SUCCESS with attestation
-- **Report:** [GROK_RELEASE_READINESS_EXECUTION_REPORT.md](./GROK_RELEASE_READINESS_EXECUTION_REPORT.md)
-- **License:** still **UNLICENSED** — blocks Obsidian Community directory submission until owner adds LICENSE
-- **Host runtime (Desktop/Android):** still **NOT VERIFIED** (phone check deferred post-release per TZ)
-- **Backup before release work:** `backup/default-before-release-readiness-2026-12-06-138a46d`
-- **Open owner decisions:** LICENSE; post-release Desktop/Android smoke; ADR-002; any new Stage authorization
-- **Recursive meta-TZ:** [TZ_GROK_AUTONOMOUS_RECURSIVE_EXECUTION.md](./TZ_GROK_AUTONOMOUS_RECURSIVE_EXECUTION.md) — documentation contradictions in active status cleaned; no further code/release action without owner decision
+> Все факты ниже перепроверены GitHub readback 7 декабря 2026 в рамках 2ESDS-GROK-FOLLOWUP-02.  
+> Любые более старые утверждения в этом файле о «релизе не создавался», пустых Releases, отсутствии versions.json или «активной задаче на выпуск релиза» — **исторические** и не описывают текущее состояние.
 
+| Поле | Значение |
+|------|----------|
+| Default branch | `foundation/phase-1-project-foundation` |
+| Default HEAD | `427689db308ea70772d24e8c976bd7d477f9d648` |
+| GitHub Release | **[0.1.0 published](https://github.com/MyFajr/2esds/releases/tag/0.1.0)** (not draft) |
+| Assets | `main.js` (416897), `manifest.json` (374), `styles.css` (6176), `versions.json` (22) |
+| Tag | `0.1.0` annotated |
+| Release workflow | present (`.github/workflows/release.yml`); run SUCCESS |
+| versions.json | present on default branch |
+| CHANGELOG.md | present |
+| LICENSE file | **absent** |
+| package.json license | `UNLICENSED` |
+| Community directory | **blocked** until owner adds LICENSE |
+| Desktop runtime QA | **NOT VERIFIED** |
+| Android runtime QA | **NOT VERIFIED** |
+| Accessibility host QA | **NOT VERIFIED** |
+| Performance | **NOT MEASURED** |
+| ADR-002 (markup) | File in code repo states ACCEPTED (Task 32 addendum); CURRENT_CONTEXT historically said PROPOSED — **owner should confirm** whether production parser/CM6 work is unlocked |
+| Semantic IDs / groups | 30 IDs, 5 groups — unchanged |
+| Stage 1–7 code | integrated on default branch |
+| User vault / data.json | never opened or modified by Grok |
 
+**Отчёты:**
+- Release: [GROK_RELEASE_READINESS_EXECUTION_REPORT.md](./GROK_RELEASE_READINESS_EXECUTION_REPORT.md)
+- Recursive meta: [GROK_AUTONOMOUS_RECURSIVE_EXECUTION_REPORT.md](./GROK_AUTONOMOUS_RECURSIVE_EXECUTION_REPORT.md)
+- This follow-up: [GROK_FOLLOWUP_02_RECONCILE_AND_BACKLOG_REPORT.md](./GROK_FOLLOWUP_02_RECONCILE_AND_BACKLOG_REPORT.md)
+- Backlog register: [OWNER_DECISION_AND_BACKLOG_REGISTER.md](./OWNER_DECISION_AND_BACKLOG_REGISTER.md)
 
-2ESDS — Obsidian-плагин English Study Design Studio.
+**Открытые решения владельца (кратко):** LICENSE; post-release Desktop/Android smoke; подтверждение статуса ADR-002; любое начало нового Stage сверх уже интегрированного.
 
-**Актуальное состояние на 7 декабря 2026 (GitHub readback):**
-- **Интеграция Stage 1–7:** Task 33 branch feature/task-33-independent-deep-audit-stage-1-7 fast-forward интегрирована в feature/stage-7-persistence; обе ветки теперь указывают на 451a1d22b8154d347686611d21012abb3187d5fd.
-- **Default branch:** foundation/phase-1-project-foundation обновлена через PR [#16](https://github.com/MyFajr/2esds/pull/16). PR MERGED; merge commit 138a46d89dd62a16996f4c14ec5232a3cd16c3e2.
-- **Резервные точки:** backup/stage-7-pre-task33-merge-2026-12-07 сохраняет прежний Stage 7 HEAD 4a1ce1bb203970a4b7dd2a8f0df642cd176023cd; backup/default-before-stage7-integration-2026-12-07 сохраняет прежний default HEAD cede595549bf617fd1ea77ed744bc0f9dcbffa33.
-- **Автоматическая проверка:** CI #603 на исходном интеграционном HEAD 451a1d22… завершился SUCCESS; TypeScript, lint, format check, tests и production build — успешны. Merge commit 138a46d был промежуточным; актуальный default HEAD после release readiness — `427689d` с CI SUCCESS на merge commit и Release workflow SUCCESS. Не использовать 138a46d как текущий HEAD.
-- **PR:** #15 ранее слит в Stage 7; #10 отображается MERGED после интеграции; #14 закрыт как superseded (не merged отдельно); #16 MERGED.
-- **Stage 2 / ADR-002:** 30 утверждённых Semantic IDs и 5 групп не менять. ADR-002 остаётся PROPOSED; production parser и CM6 semantic decorations не создавать до принятия ADR.
-- **Stage 4:** Palette и Background независимы; таблицы без фонов ячеек/строк/колонок.
-- **Ограничения оформления:** без Light/Dark вариантов, 32 декоративных Callout и ::: как синтаксиса 2ESDS.
-- **Device QA:** Desktop/Android runtime и телефонная проверка отложены по решению владельца до этапа после релиза; это NOT VERIFIED, не PASS.
-- **Performance:** NOT MEASURED.
-- **Release:** не создавался и не публиковался. Слияние кода не означает релиз.
-- **Данные пользователя:** vault, заметки, настройки Obsidian и data.json не открывались и не изменялись.
+### 1.1 Историческая запись (до публикации 0.1.0) — не использовать как текущий статус
 
-**Правило актуальности:** эта запись заменяет прежнюю верхнюю сводку и checkpoint 9.80 только в части текущего состояния интеграции/PR. Исторические разделы и отчёты ниже сохранены; для актуальных веток, merge и CI использовать checkpoint 9.81 и свежий GitHub readback.
+Следующий абзац сохранён только как след интеграции Stage 1–7 **до** release readiness. Актуальный HEAD и релиз — в §1.0.
 
-## 1.1. Активная задача — финальная релизная готовность
+- Интеграция Task 33 → `feature/stage-7-persistence` @ `451a1d22…`; PR #16 MERGED; промежуточный merge commit `138a46d…` (не текущий HEAD).
+- Backup: `backup/stage-7-pre-task33-merge-2026-12-07`, `backup/default-before-stage7-integration-2026-12-07`, `backup/default-before-release-readiness-2026-12-06-138a46d`.
+- Device QA / performance оставались NOT VERIFIED / NOT MEASURED (и остаются такими после релиза до фактических измерений).
+- ~~Release: не создавался и не публиковался~~ → **опровергнуто:** Release 0.1.0 опубликован 6–7 декабря 2026.
+- ~~Активная задача — финальная релизная готовность~~ → **закрыта:** TZ-RELEASE-01 выполнен; см. release report.
 
-**Статус:** OWNER-AUTHORIZED / EXECUTION HANDED OFF TO GROK. Это разрешение относится только к подготовке и выпуску текущего релиза, не к произвольной новой разработке.
+### 1.2 Закрытая задача — финальная релизная готовность (было §1.1)
 
-- Полное ТЗ: [TZ_FINAL_RELEASE_READINESS_AND_PUBLICATION_GROK.md](./TZ_FINAL_RELEASE_READINESS_AND_PUBLICATION_GROK.md).
-- Grok обязан выполнить технический аудит, исправления, версионирование, manifest, чистую production build, CI, package validation, ZIP, security/dependency audit, release notes, GitHub Release и опубликовать отчёт [GROK_RELEASE_READINESS_EXECUTION_REPORT.md](./GROK_RELEASE_READINESS_EXECUTION_REPORT.md).
-- Предварительно проверенные значения default branch: foundation/phase-1-project-foundation; merge commit Stage 1–7: 138a46d89dd62a16996f4c14ec5232a3cd16c3e2. Перед работой исполнитель обязан перепроверить актуальный HEAD.
-- Предварительный manifest.json и package.json содержат version 0.1.0; id 2esds; minAppVersion 1.5.0; isDesktopOnly false. Это не подтверждение правильности значений — требуется аудит.
-- Предварительно GitHub Releases пуст; отдельный release workflow и versions.json не обнаружены при просмотре. Проверить полный tree и текущее состояние заново.
-- README сообщает, что решение о лицензии требуется до public release. Не добавлять лицензию и не предоставлять права третьим лицам без документированного решения владельца. Техническую подготовку и draft release при этом продолжать.
-- В docs/stage-6/STAGE_6_7_EVIDENCE_LEDGER.md Desktop/Android runtime QA — NOT VERIFIED; accessibility host QA — NOT VERIFIED; performance — NOT MEASURED. Телефон владельца проверяется только после опубликованного релиза.
-- Владелец разрешил Grok создавать feature/backup branches, менять код/тесты/build/manifest/release workflow/документацию, создавать PR, объединять релизные изменения после CI и публиковать GitHub Release в пределах указанного ТЗ.
-- Пользовательские vault, заметки, .obsidian, настройки и реальный data.json остаются вне доступа и изменений.
-- Обязательные ограничения Semantic IDs, Palette/Background, Light/Dark, table fills, 32 Callouts, ::: и ADR-002 остаются неизменными.
+**Статус:** DONE (technical GitHub Release). Community submission still blocked by LICENSE.
 
-**Проверка внешних требований:** предварительно изучены официальные Obsidian docs по submission, manifest, requirements и release workflow; они требуют согласованного SemVer/tag и release assets main.js + manifest.json (+ styles.css, если используется). Grok обязан повторно проверить актуальные официальные требования непосредственно перед выпуском.
+Бывший подраздел «Активная задача — финальная релизная готовность» с утверждениями о пустых Releases и отсутствии versions.json **переведён в историю**. Не читать как план работ.
+
 
 ## 2. Репозитории
 
