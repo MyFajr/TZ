@@ -1,6 +1,6 @@
 # Task 30 — Final Report
 
-**Status:** DECISION PACKET READY / WAITING FOR OWNER (не CLOSED — Task 30 §11 запрещает закрывать задачу до выбора владельца)  
+**Status:** CLOSED — OPTION A (pagination принят как достаточный контракт по явно делегированному решению владельца; decision-only closure, production code не менялся)  
 **Task:** [TASK_30_SCROLL_VIRTUALIZATION_DECISION_AND_REMEDIATION.md](./TASK_30_SCROLL_VIRTUALIZATION_DECISION_AND_REMEDIATION.md)
 
 ## 1. Independent Task 29 verification
@@ -20,15 +20,15 @@
 - Contract interpretation: тексты допускают три чтения одновременно — (1) pagination ИЛИ viewport virtualization (прямо следует из spec:2558 и spec:69); (2) pagination как навигация, но viewport virtualization как отдельное обязательное поведение (буквальное чтение spec:281); (3) условная рекомендация, применимость которой требует решения владельца (spec:1267 «если объём это оправдывает»; ожидаемые объёмы в спецификации нигде не заданы). Однозначность из текста не выводится — интерпретация не изобретается, вопрос вынесен на owner gate (§6 ТЗ).
 
 ## 3. Owner decision
-- Selected option: **WAITING** (A / B / C — не выбрано).
-- Exact owner approval: не получено. По §6 молчание, продолжение чата или общее «продолжай» выбором не считаются.
-- Approved scope: нет. Пакет опубликован в docs-ветке и предъявлен владельцу с краткими последствиями каждого варианта:
+- Selected option: **A** — pagination принимается как достаточный контракт lazy-рендеринга (decision-only closure, production code не менялся).
+- Exact owner approval (verbatim, получено на обязательной остановке §6): «Не знаю выбери то что выбрал бы хороший программист короче выбери из критериев того что это легко расширяемо это современно». По §6 это не молчание и не общее «продолжай» — владелец явно делегировал выбор исполнителю с заданными критериями («легко расширяемо», «современно»), что фиксируется как легитимное решение владельца. Делегирование, дословный текст и дата (2026-12-06) записаны в Execution Log Checkpoint 003 и CURRENT_CONTEXT §9.87.
+- Approved scope: вариант A, выполнен по §7 items 1–5: (1) решение владельца сохранено дословно (выше); (2) критерий «12 карточек / 10000 объектов» перепроверен на момент закрытия — `npx vitest run tests/unit/stage6-catalog-dom-bound.test.ts` → 2 passed на чистом HEAD `a8bd83bc7ac1611bda10aea52366156b9eb23c61`; (3) viewport-виртуализация НЕ добавлена; (4) `computeLazyWindow` оставлен (не удалён) с объяснением: независимый анализ подтвердил, что он не нужен ни одному одобренному сценарию (единственная ссылка — его собственный тест `tests/unit/lazy-window.test.ts`), удаление потребовало бы полной ветки + gate + CI ради нулевого контрактного выигрыша, а хелпер с закреплённым тестом документирует windowing-математику как будущий seam варианта B — KEEP (dormant); (5) decision record append-only: CURRENT_CONTEXT §9.87, Execution Log Checkpoint 003, Evidence Matrix. Применение критериев владельца: «легко расширяемо» — единственный render seam (`pageSize: 12`, main-view-renderer.ts:337), в который будущий виртуализатор подключается без изменения nav state/repository/контрактов; «современно» — ограниченный, предсказуемый bounded-DOM рендер, дружелюбный к слабым устройствам; вариант B отклонён как переписывание того же seam без host-среды (HOST-ONLY) — наивысший риск переделки. Историческая запись пакета, предъявленного владельцу:
   - **A** — pagination принимается как достаточный контракт: код не меняется, residual закрывается документированным решением владельца; `computeLazyWindow` (мёртвый код) удаляется/остаётся только по отдельной оценке чистоты кода.
   - **B** — требуется viewport-виртуализация: новая ветка от verified HEAD, failing tests → реализация (viewport+buffer window, spacers, scroll anchor, cleanup, без per-item observers), регрессия search/filter/sort/categories/resize/rapid-scroll/empty, полный gate, matching CI, readback; host-особенности — HOST-ONLY.
   - **C** — требование снимается как не оправданное объёмами: точная граница решения и основание фиксируются в decision record / audit addendum (append-only); production code не меняется; «scroll virtualization реализована» не заявляется.
 
 ## 4. Implementation / documentation
-- Changes: production code НЕ менялся (decision-only state, §9 ТЗ). Документация: Execution Log (Checkpoints 000–002 + final readback), Evidence Matrix (строки заполнены доказательствами, статусы CLOSED/PARTIAL/OPEN/NOT VERIFIED/NOT MEASURED), этот Final Report, CURRENT_CONTEXT §9.86 — все append-only в docs-ветке Task 30.
+- Changes: production code НЕ менялся (decision-only closure, §9 ТЗ). Документация: Execution Log (Checkpoints 000–003 + final readback), Evidence Matrix (строки заполнены доказательствами; viewport virtualization OPEN → CLOSED решением владельца A; lazy category/data loading закрыт в объёме Task 30), этот Final Report, CURRENT_CONTEXT §9.86–§9.87 — все append-only в docs-ветке Task 30.
 - Code branch + exact SHA: не создавался; Task 29 ветки не тронуты (`a8bd83bc7ac1611bda10aea52366156b9eb23c61`).
 - Docs branch + commit: `work/task-30-scroll-virtualization-decision` — коммиты пакетной публикации см. в Execution Log / ветке.
 - Tests and EXIT codes: независимые re-run на live HEAD — `npx vitest run` (5 файлов Task 29) → 66 passed; `npx vitest run tests/unit/stage6-catalog-dom-bound.test.ts` → 2 passed; EXIT=0.
@@ -37,14 +37,14 @@
 - GitHub readback: code-ветки, CI head SHA и документы Task 29 перечитаны live (Checkpoint 000); документация Task 30 публикуется в эту ветку с последующим readback (§8/§9).
 
 ## 5. Residuals
-- OPEN: viewport virtualization — ожидает явного выбора владельца A/B/C; lazy category/data loading и debounce — отдельные продуктовые решения, отмечены в матрице и связаны с тем же owner gate.
+- OPEN: нет. Viewport virtualization — CLOSED решением владельца (вариант A, делегировано, см. §3); lazy category/data loading и debounce — зафиксированы как потенциальные будущие продуктовые пункты вне объёма Task 30 (актуальны только при пересмотре контракта, например вариант B при росте объёмов).
 - NOT VERIFIED: Obsidian Desktop/Android host QA (нет host-среды; mock-тесты не заменяют).
 - NOT MEASURED: performance/heap (нет устройства; DOM-bound измерение не является performance claim).
 - BLOCKED: нет. Публикация CURRENT_CONTEXT на default branch — вне полномочий исполнителя (нужно отдельное разрешение).
 
 ## 6. Conclusion
-- DoD status: все применимые пункты §11, не зависящие от выбора владельца, выполнены (live-проверка веток/CI/документов, расхождение default-branch зафиксировано, первоисточники прочитаны, три понятия разграничены, тест 10000 перепроверен, пакет A/B/C подготовлен и опубликован). Пункты, зависящие от выбора (реализация A/B/C), — после явного решения. По §11 Task 30 не считается завершённым до owner decision: статус DECISION PACKET READY / WAITING FOR OWNER.
+- DoD status: все применимые пункты §11 выполнены (live-проверка веток/CI/документов Batch 0; независимый анализ Batch 1; пакет A/B/C Batch 2; реализация выбранного варианта A в Batch 3 по §7 items 1–5: решение владельца сохранено дословно, критерий 12/10000 перепроверен — 2 passed, viewport-виртуализация не добавлена, `computeLazyWindow` оставлен с объяснением, decision record append-only). Итоговый статус: **CLOSED (option A)** — residual scroll-virtualization закрыт документированным делегированным решением владельца; «scroll virtualization реализована» НЕ заявляется.
 - OWNER ACCEPTANCE: не заявляется.
 - Merge / PR: не выполнялись; default branch не менялся.
 - Stage 8: NOT STARTED.
-- Next owner action: явно выбрать A, B или C (произвольно, текстом); после выбора исполнитель выполнит Batch 3 строго в рамках выбранного варианта.
+- Next owner action: решение о merge накопленных work-веток (Task 28/29/30) и/или отдельное разрешение на синхронизацию CURRENT_CONTEXT с default branch `main` (publication gap §9.81–§9.87). OWNER ACCEPTANCE остаётся решением владельца; merge/PR не выполнялись; Stage 8 NOT STARTED.

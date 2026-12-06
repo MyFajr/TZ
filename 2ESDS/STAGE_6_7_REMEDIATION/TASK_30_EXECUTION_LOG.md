@@ -63,25 +63,28 @@
 - Approved scope: none yet (B not started; A/C closures not applied).
 - Next READY action: publish packet to the docs branch, commit, push, GitHub readback, then STOP and present A/B/C to the owner (§6 «Обязательная остановка»). Batch 3 only after an explicit owner choice.
 
-## Checkpoint 003 — selected option execution
+## Checkpoint 003 — Batch 3 complete: option A executed (decision-only closure)
 
-- Selected option:
-- Code/docs branch:
-- Exact baseline SHA:
-- Changes:
-- Tests and EXIT codes:
-- Full gate and counts:
-- CI URL + exact head SHA:
-- GitHub readback:
-- Remaining limitations:
-- Next READY action:
+- UTC: 2026-12-06T20:05:31Z.
+- Selected option: **A — pagination accepted as the sufficient lazy-rendering contract.**
+- Exact owner decision (verbatim, received at the §6 mandatory stop): «Не знаю выбери то что выбрал бы хороший программист короче выбери из критериев того что это легко расширяемо это современно» — an explicit delegation of the A/B/C choice to the executor with stated criteria (easy extensibility, modern approach). This is NOT silence and NOT a generic «продолжай»: the owner explicitly authorized the executor to decide using these criteria. The delegation, the verbatim text and the date are recorded here; the choice below applies the stated criteria.
+- Choice rationale against the owner's criteria:
+  - «легко расширяемо»: the current architecture has exactly one seam — the renderer renders a page slice of the filtered query (`pageSize: 12`, `main-view-renderer.ts:337`). If volumes ever grow beyond the accepted bound, a viewport virtualizer plugs into this same seam without touching navigation state, repository, action contracts, persistence or tests structure. Option A adds zero coupling; option B would rewrite the seam NOW without any host environment to verify real scroll behavior (viewport source and real scroll handling are HOST-ONLY verifiable per §6 B), which is the highest future-rework risk, not the extensible one.
+  - «современно»: modern is bounded, predictable, accessible, Android-friendly rendering — not more machinery. Pagination is explicitly sanctioned by the approved product contract (spec:2558 lists «pagination/virtualization» as alternatives; spec:69 requires portioned processing and no artificial caps — pagination is portioning with a measured bound of 12 cards at 10000 items). The measured evidence already exists and is test-pinned.
+- Criterion verification (§7 A item 2): `npx vitest run tests/unit/stage6-catalog-dom-bound.test.ts` re-run at the moment of closure on exact code HEAD `a8bd83bc7ac1611bda10aea52366156b9eb23c61`, working tree clean — **2 passed**: 12 cards at a 10000-item catalog, `page 1/834`, bound ≤12 across paging/search/filter/empty, search resets pageIndex, clamp correct. Criterion «12 карточек/10 000 объектов» СООТВЕТСТВУЕТ.
+- Viewport virtualization: NOT added (§7 A item 3). Production code unchanged — decision-only closure (§9). No new CI run claimed; Task 29 CI run [47692748732](https://github.com/MyFajr/2esds/actions/runs/47692748732) SUCCESS (re-verified in Checkpoint 000 with all job steps) serves as confirmation of the unchanged exact code SHA.
+- `computeLazyWindow` (§7 A item 4): independent analysis confirms it is NOT needed by any approved scenario under the accepted pagination contract (it implements window computation for a viewport-driven renderer, which is not in the accepted contract; its only reference is its own test `tests/unit/lazy-window.test.ts`). Removal is therefore permitted but NOT performed: under option A «никаких ненужных изменений production-кода», a cosmetic dead-code removal would require a full code branch + gate + CI + readback pipeline for zero contract benefit, and the kept helper with its pinned test documents the windowing math as the natural future seam if the owner later revisits option B. Decision: KEEP (dormant, documented here).
+- Code/docs branch: no code branch created; documentation on `work/task-30-scroll-virtualization-decision`.
+- Changes: append-only decision record (this checkpoint + Final Report §3 + CURRENT_CONTEXT §9.87); Evidence Matrix statuses updated (viewport virtualization OPEN → CLOSED by owner-delegated decision A; lazy category/data loading row scoped to the accepted contract).
+- Remaining limitations: Desktop/Android host QA NOT VERIFIED; performance/heap NOT MEASURED (unchanged); default-branch CURRENT_CONTEXT staleness publication gap unchanged (owner approval required to fix).
+- Next READY action: final readback + closing report to the owner.
 
 ## Final readback
 
-- Code branch + exact SHA: none created — decision-only state (Task 30 §9 «если production code не менялся»); Task 29 code branches unchanged: `work/task-29-post-task28-gaps` / `feature/task-29-post-task28-gaps` @ `a8bd83bc7ac1611bda10aea52366156b9eb23c61` (re-verified live in Checkpoint 000); Task 29 CI [47692748732](https://github.com/MyFajr/2esds/actions/runs/47692748732) SUCCESS used only as confirmation of the unchanged exact code SHA.
+- Code branch + exact SHA: none created — decision-only closure under option A (Task 30 §9 «если production code не менялся»); Task 29 code branches unchanged: `work/task-29-post-task28-gaps` / `feature/task-29-post-task28-gaps` @ `a8bd83bc7ac1611bda10aea52366156b9eb23c61` (re-verified live in Checkpoint 000 and again at closure in Checkpoint 003); Task 29 CI [47692748732](https://github.com/MyFajr/2esds/actions/runs/47692748732) SUCCESS used only as confirmation of the unchanged exact code SHA.
 - CI run + exact SHA: no new CI run claimed (no production code change).
-- Docs branch + final commit: `work/task-30-scroll-virtualization-decision` — see Checkpoint 002 published commits and the branch head after push.
-- Files re-read: see Checkpoint 000 docs readback.
-- Working-tree status: clean.
-- Final status: DECISION PACKET READY / WAITING FOR OWNER (Task 30 §11 — not CLOSED before the owner decision).
-- CURRENT_CONTEXT URL: `2ESDS/CURRENT_CONTEXT.md` on branch `work/task-30-scroll-virtualization-decision` (entry §9.86).
+- Docs branch + final commit: `work/task-30-scroll-virtualization-decision` — decision-packet commit `36e55b9d31d268bfa010ef6c4b69f5e085b09d10` + closing decision-record commit (SHA = branch head after push, see branch).
+- Files re-read: Task 29 Final Report / Evidence Matrix / Execution Log / CURRENT_CONTEXT §9.84 (Checkpoint 000); Task 30 spec, Execution Log, Evidence Matrix, Final Report, CURRENT_CONTEXT §9.85–§9.87 (this task).
+- Working-tree status: clean in both repos.
+- Final status: **CLOSED (option A)** — pagination accepted as the sufficient lazy-rendering contract by explicitly delegated owner decision; residual scroll virtualization closed by documented decision; no production code change; Stage 6 residual no longer OPEN.
+- CURRENT_CONTEXT URL: `2ESDS/CURRENT_CONTEXT.md` on branch `work/task-30-scroll-virtualization-decision` (entries §9.86, §9.87).
