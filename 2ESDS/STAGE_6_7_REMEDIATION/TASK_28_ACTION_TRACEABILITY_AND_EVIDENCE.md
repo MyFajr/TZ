@@ -1,54 +1,56 @@
 # Task 28 — Action Traceability and Evidence Matrix
 
-**Статус:** начальный baseline; implementation evidence пока отсутствует.  
+**Статус:** Batch 1 — coverage map заполнена (ожидаемая семантика + фактическое baseline-состояние handlers); final статусы обновляются по мере появления код+тест+CI evidence.  
 **Основное ТЗ:** [Task 28](./TASK_28_AUD_006_009_AUTONOMOUS_IMPLEMENTATION_AND_CLOSEOUT.md)  
-**Execution log:** [TASK_28_EXECUTION_LOG.md](./TASK_28_EXECUTION_LOG.md)
+**Execution log:** [TASK_28_EXECUTION_LOG.md](./TASK_28_EXECUTION_LOG.md)  
+**Источники семантики:** `STAGE_5_7_UX_UI_PRODUCT_SPEC.md` §25.1.3 (реестр команд), §29.2 (модель cancel/commit), B8 (безопасность действий и восстановление), B15/§29.1 (activity log, saved filters, version snapshots — P1, Stage 6 + Stage 7).  
+**Baseline кода:** `MyFajr/2esds` @ `4a1ce1bb203970a4b7dd2a8f0df642cd176023cd`, `src/features/navigation/register-actions.ts` (handlers), `src/features/actions/canonical-registry.ts` (121 ID, все 22 AUD-006 ID имеют minStage=7).
 
 ## 1. Canonical action matrix — 22 AUD-006 IDs
 
 | Action ID | Initial finding | Expected behavior / source | Handler/use case | Durable? | Regression test | Final status |
 |---|---|---|---|---|---|---|
-| action.activity-log.event.open | no handler | open selected durable ActivityEvent | TBD | read | TBD | NOT STARTED |
-| action.activity-log.rotate | no handler | bounded durable history rotation | TBD | mutation | TBD | NOT STARTED |
-| action.category.export | no handler | export category package | TBD | read/export | TBD | NOT STARTED |
-| action.export.cancel | no handler | cancel active export safely | TBD | operation state | TBD | NOT STARTED |
-| action.import.background | no handler | import Background package | TBD | mutation | TBD | NOT STARTED |
-| action.import.bundle | no handler | import supported bundle | TBD | mutation | TBD | NOT STARTED |
-| action.import.cancel | no handler | cancel import before durable commit | TBD | operation state | TBD | NOT STARTED |
-| action.import.choose-entries | no handler | choose inspected entries | TBD | session state | TBD | NOT STARTED |
-| action.import.commit | no handler | commit validated import exactly once | TBD | mutation | TBD | NOT STARTED |
-| action.import.inspect | no handler | inspect/preflight without mutation | TBD | read | TBD | NOT STARTED |
-| action.import.resolve-conflict | no handler | apply supported conflict resolution | TBD | session state | TBD | NOT STARTED |
-| action.library.open.activity-log | no handler | open durable Activity History | TBD | read | TBD | NOT STARTED |
-| action.migration.run | no handler | safe, idempotent supported migration | TBD | mutation | TBD | NOT STARTED |
-| action.object.export | no handler | export one object | TBD | read/export | TBD | NOT STARTED |
-| action.object.version.restore | no handler | restore retained object version as new revision | TBD | mutation | TBD | NOT STARTED |
-| action.object.versions.open | no handler | list/open retained object versions | TBD | read | TBD | NOT STARTED |
-| action.operation.redo | no handler | redo eligible operation with revision guard | TBD | mutation | TBD | NOT STARTED |
-| action.operation.report.copy | no handler | copy operation report safely | TBD | host clipboard | TBD | NOT STARTED |
-| action.operation.report.open | no handler | open operation report | TBD | read | TBD | NOT STARTED |
-| action.operation.undo | no handler | undo eligible operation with revision guard | TBD | mutation | TBD | NOT STARTED |
-| action.selection.export | no handler | export immutable selection snapshot | TBD | read/export | TBD | NOT STARTED |
-| action.trash.empty | no handler | permanently delete only eligible Trash records | TBD | mutation | TBD | NOT STARTED |
+| action.activity-log.event.open | no handler | §25.1.3: открыть выбранную запись durable журнала операций; B15: activity log P1 | plan: показать read-only сводку выбранного durable ActivityEvent (id/actionId/code/message/ok/at) из `LibraryRepository.listActivity()`; отсутствие/невалидный id → typed warn, без самогенерации мета-событий | read | plan: tests/unit/stage7-activity-history.test.ts — открытие события по id; неизвестный id → warn; событие не записывается в журнал | NOT STARTED |
+| action.activity-log.rotate | no handler | §25.1.3: ротация журнала по политике хранения, DESTRUCTIVE; B15 | plan: bounded-ротация durable Activity History через repository (консервативный лимит из ADR политики retention), атомарно, с readback; не трогает records/categories/favorites/trash/journal | mutation | plan: tests/unit/stage7-activity-history.test.ts — rotate обрезает до лимита, сохраняя новейшие; readback после persist; прочие данные нетронуты | NOT STARTED |
+| action.category.export | no handler | §25.1.3: экспортировать категорию/набор, EXPORT, Stage 7; B15/C: multi-item/category export P0 | plan: переиспользовать Stage 7 package-export use case (buildLibraryPackage/encodeLibraryZip) для записей категории; отмена/пустой выбор → typed warn, без записи | read/export | plan: tests/integration/stage7-export-category.test.ts — ZIP собирается из записей категории; пустая категория → warn | NOT STARTED |
+| action.export.cancel | no handler | §25.1.3 + §29.2: отменить экспорт и удалить временный файл, LONG; безопасная граница | plan: если активного экспорта нет → typed warn «no active export, nothing changed» (по образцу `action.backup.cancel`); при активной операции — отмена на безопасной границе без частичной записи | operation state | plan: tests/unit/stage7-operation-cancel.test.ts — cancel без активного экспорта → warn без побочных эффектов | NOT STARTED |
+| action.import.background | no handler | §25.1.3: импортировать Background package, Stage 7 | plan: тот же import-pipeline use case, что `action.import.palette`, с ownerKind=background (fileIO.pickZipFile + decode + preview + journal intent + importPrepared…) | mutation | plan: tests/integration/stage7-import-flow.test.ts — merge/replace для background; rollback при SAVE_FAILED; journal complete | NOT STARTED |
+| action.import.bundle | no handler | §25.1.3: импортировать пакет с раздельными типами (bundle), Stage 7 | plan: тот же pipeline; пакет содержит palette+background записи — импорт обеих kinds согласно selectedKeys | mutation | plan: tests/integration/stage7-import-flow.test.ts — bundle-пакет импортирует записи обоих типов | NOT STARTED |
+| action.import.cancel | no handler | §25.1.3: отменить импорт на безопасной границе, LONG; примечание §25.1.3: это отмена процесса, не транзакция записи; §29.2.10 | plan: отмена активного intent до durable commit (journal failIncomplete/cancel, memory не мутирована); нет активного импорта → typed warn без побочных эффектов | operation state | plan: tests/unit/stage7-import-cancel.test.ts — cancel до commit не меняет durable state; повторный cancel → warn | NOT STARTED |
+| action.import.choose-entries | no handler | §25.1.3: выбрать объекты/ветки для импорта, Stage 7, VIEW | plan: session-state шаг между inspect и commit — фиксировать выбранные ключи записей в import session state; до inspect → typed warn (commit не появляется до preflight+validation) | session state | plan: tests/unit/stage7-import-state-machine.test.ts — choose-entries после inspect фиксирует selectedKeys; без inspect → warn | NOT STARTED |
+| action.import.commit | no handler | §25.1.3: подтвердить и выполнить commit импорта; примечание §25.1.3: не появляется до preflight, validation и разрешения обязательных конфликтов | plan: идемпотентный durable commit выбранного prepared-пакета через Stage 7 use case; повторный commit той же операции → без двойной записи; без prepared операции → typed warn | mutation | plan: tests/integration/stage7-import-flow.test.ts — commit ровно один раз; повторный commit идемпотентен; commit без inspect → warn | NOT STARTED |
+| action.import.inspect | no handler | §25.1.3: открыть архив и выполнить preflight/dry-run без мутации | plan: fileIO.pickZipFile + decodeLibraryZip + previewLibraryPackage (conflicts/diagnostics) без library-мутации; результат фиксируется в import session state для последующих choose/resolve/commit | read | plan: tests/unit/stage7-import-state-machine.test.ts — inspect валидирует пакет и НЕ мутирует library; повреждённый ZIP → typed reject | NOT STARTED |
+| action.import.resolve-conflict | no handler | §25.1.3: применить выбранную стратегию конфликта, CONFLICT | plan: session-state фиксация resolutions (keep-existing/replace/rename) для prepared конфликтов; до inspect/без конфликтов → typed warn | session state | plan: tests/unit/stage7-import-state-machine.test.ts — resolve-conflict сохраняет стратегию; неизвестная стратегия → warn | NOT STARTED |
+| action.library.open.activity-log | no handler | §25.1.3: открыть журнал операций, NAV, Stage 7; B15: activity log P1; AUD-008: это durable Activity History, не diagnostics | plan: навигация на destination activity-log + вывод durable истории из `LibraryRepository.listActivity()` (с фильтром), не in-memory ActivityLog | read | plan: tests/unit/stage7-activity-history.test.ts — open activity-log читает durable список; результат фильтра отображает количество | NOT STARTED |
+| action.migration.run | no handler | §25.1.3: выполнить миграцию данных, Maintenance, RESTORE-профиль | plan: идемпотентная миграция на поддерживаемую версию схемы через существующие migrations (v1→v2→v3) с backup-точкой, readback и fail-closed на неизвестной будущей версии; «already current» → typed ok без записи | mutation | plan: tests/unit/persistence/migrations.test.ts + integration — run на текущей версии не меняет данные; на старой — мигрирует с readback; unknown future → fail-closed | NOT STARTED |
+| action.object.export | no handler | §25.1.3: экспортировать один объект, Stage 7 | plan: package-export use case для focused/заданного объекта (+его категории-привязки по правилам B15/C); нет объекта → typed warn | read/export | plan: tests/integration/stage7-export-object.test.ts — ZIP содержит ровно выбранный объект; отсутствие объекта → warn | NOT STARTED |
+| action.object.version.restore | no handler | §25.1.3: восстановить выбранную версию объекта после сравнения, RESTORE; AUD-009: restore = новая ревизия, не перезапись истории | plan: восстановление retained версии как НОВОЙ ревизии через repository (CAS по текущей revision), запись durable ActivityEvent reversible; версии до restore сохраняются | mutation | plan: tests/unit/stage7-undo-redo.test.ts + object-versions — restore создаёт новую ревизию с содержимым версии; предыдущие версии остаются; CAS-конфликт → typed fail | NOT STARTED |
+| action.object.versions.open | no handler | §25.1.3: открыть доступные версии/снимки объекта, READ | plan: read-only список retained версий объекта (номер/время/источник) из durable version storage; нет объекта/версий → typed ok-empty/warn | read | plan: tests/unit/stage7-object-versions.test.ts — список версий после N изменений; отсутствие версий → пустой список без мутации | NOT STARTED |
+| action.operation.redo | no handler | §25.1.3: повторить отменённую операцию библиотеки, DESTRUCTIVE; AUD-009: revision guard обязателен | plan: redo верхней redo-записи durable operation history через repository с CAS по revision; инвалидация redo-хвоста при новой мутации; не применимо → typed warn | mutation | plan: tests/unit/stage7-undo-redo.test.ts — undo→redo восстанавливает состояние; новая мутация очищает redo-хвост; revision-конфликт → typed fail | NOT STARTED |
+| action.operation.report.copy | no handler | §25.1.3: скопировать безопасный отчёт операции, READ; host clipboard bridge | plan: сборка sanitized отчёта последней операции (id, actionId, code, счётчики, время) через host clipboard bridge; недоступен clipboard → typed warn, ничего не копируется | host clipboard | plan: tests/unit/stage7-operation-report.test.ts — copy пишет sanitized текст (без секретов/полных путей); clipboard недоступен → warn | NOT STARTED |
+| action.operation.report.open | no handler | §25.1.3: открыть итог операции, READ | plan: read-only сводка последней durable операции (по ActivityEvent/operation history); нет операций → typed warn | read | plan: tests/unit/stage7-operation-report.test.ts — open показывает последнюю операцию; на пустой истории → warn | NOT STARTED |
+| action.operation.undo | no handler | §25.1.3: отменить последнюю подтверждённо обратимую операцию, DESTRUCTIVE; AUD-009: revision guard | plan: undo последней reversible durable операции через repository (CAS по revision; snapshot-восстановление затронутых записей как новая ревизия); нет обратимых операций → typed warn | mutation | plan: tests/unit/stage7-undo-redo.test.ts — undo обратной favorite/rename/trash операции; не-reversible → warn; reload/restart сохраняет history | NOT STARTED |
+| action.selection.export | no handler | §25.1.3: экспортировать выбранные объекты, Stage 7; B15/C P0 | plan: package-export use case для immutable selection snapshot (explicitIds на момент операции); пустая selection → typed warn | read/export | plan: tests/integration/stage7-export-selection.test.ts (расширить) — экспорт ровно выбранных; пустая selection → warn | NOT STARTED |
+| action.trash.empty | no handler | §25.1.3: очистить Trash, DESTRUCTIVE; B8: confirmation + recoverability | plan: только при `input.confirmed === true` — permanent delete всех eligible TrashRecords через repository, durable ActivityEvent, afterMutation; без подтверждения → typed warn | mutation | plan: tests/integration/stage7-trash-flow.test.ts (расширить) — empty удаляет eligible записи навсегда; без confirmed → warn; journal/backup нетронуты | NOT STARTED |
 
 ## 2. Stage 6 placeholder matrix — 5 AUD-007 IDs
 
 | Action ID | Initial behavior | Required result | Regression test | Final status |
 |---|---|---|---|---|
-| action.filter.open | placeholder warning | open real filter UI/state or unavailable | TBD | NOT STARTED |
-| action.filter.set | placeholder warning | validate and apply filter | TBD | NOT STARTED |
-| action.editor.validation.toggle-details | placeholder warning | toggle validation details | TBD | NOT STARTED |
-| action.preview.scale.set | placeholder warning | validate/apply preview scale | TBD | NOT STARTED |
-| action.diagnostics.copy-report | placeholder warning | copy sanitized real diagnostics report or unavailable | TBD | NOT STARTED |
+| action.filter.open | placeholder warning (`register-actions.ts:219` — «Filter panel is not implemented yet») | §25.1.3: открыть панель фильтров (VIEW). Решение Batch 2: реализовать реальный filter state в NavigationState (открытие/закрытие панели как state) | plan: tests/unit/navigation-controller.test.ts (расширить) + stage6-handler-coverage — filter.open переключает panel state; повторное открытие закрывает | NOT STARTED |
+| action.filter.set | placeholder warning (`register-actions.ts:220`) | §25.1.3: применить фильтр (VIEW). Решение Batch 2: валидация допустимых filter-полей и применение к NavigationState; query пересчитывается каталогом | plan: tests/unit/navigation-controller.test.ts — filter.set валидирует и применяет; неизвестное поле → warn; filter.reset очищает | NOT STARTED |
+| action.editor.validation.toggle-details | placeholder warning (`register-actions.ts:661`) | §25.1.3: показать/скрыть детали валидации (VIEW). Решение Batch 2: boolean state validationDetailsOpen в EditorSession | plan: tests/unit/editor-session.test.ts (расширить) — toggle переключает state в обе стороны | NOT STARTED |
+| action.preview.scale.set | placeholder warning (`register-actions.ts:685`) | §25.1.3: изменить масштаб preview (VIEW). Решение Batch 2: валидация допустимых значений scale (консервативный набор из кода UI) и установка preview state | plan: tests/unit/navigation-controller.test.ts — scale.set применяет допустимое значение; недопустимое → warn без изменения | NOT STARTED |
+| action.diagnostics.copy-report | placeholder warning (`register-actions.ts:1095`) | §25.1.3: скопировать безопасную диагностику (READ). Решение Batch 2: сборка sanitized отчёта (app version, schema version, счётчики записи, коды последних ошибок без содержимого) через host clipboard bridge; недоступен → typed warn | plan: tests/unit/stage7-operation-report.test.ts — отчёт не содержит секретов/путей; clipboard недоступен → warn | NOT STARTED |
 
 ## 3. Finding-to-fix evidence
 
 | Finding | Baseline | Fix commit | Regression evidence | Matching CI | Final status |
 |---|---|---|---|---|---|
-| AUD-006 | OPEN / 22 actions without handlers | TBD | TBD | TBD | OPEN |
-| AUD-007 | OPEN / 5 placeholder handlers | TBD | TBD | TBD | OPEN |
-| AUD-008 | OPEN / UI uses volatile diagnostics | TBD | TBD | TBD | OPEN |
-| AUD-009 | OPEN / no user undo/version restore | TBD | TBD | TBD | OPEN |
+| AUD-006 | OPEN / 22 actions without handlers (verify: scaffold-guard `register-actions.ts:1672–1680` НЕ добавляет Stage 7 handlers; canonical-registry minStage=7) | TBD | TBD | TBD | OPEN |
+| AUD-007 | OPEN / 5 placeholder handlers (`register-actions.ts:219,220,661,685,1095`) | TBD | TBD | TBD | OPEN |
+| AUD-008 | OPEN / UI использует volatile diagnostics (`activityLog.list()` в `action.activity-log.filter` `:1661`; `ActivityLog.clear()` `:1665–1669`; in-memory ActivityLog capacity 100) | TBD | TBD | TBD | OPEN |
+| AUD-009 | OPEN / нет user undo/redo и version restore (draft-level undo/redo только в EditorSession; ActivityEvent.undoRef не используется; crash-recovery journal ≠ user Undo/Redo) | TBD | TBD | TBD | OPEN |
 
 ## 4. Evidence rules
 
