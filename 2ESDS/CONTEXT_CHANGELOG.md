@@ -1530,3 +1530,13 @@ The final GitHub compare after the spike README evidence note and final document
 **Task:** https://github.com/MyFajr/TZ/blob/main/2ESDS/TZ_FINAL_RELEASE_READINESS_AND_PUBLICATION_GROK.md  
 **CURRENT_CONTEXT:** https://github.com/MyFajr/TZ/blob/main/2ESDS/CURRENT_CONTEXT.md  
 **Project instructions:** https://github.com/MyFajr/TZ/blob/main/2ESDS/CHATGPT_PROJECT_INSTRUCTIONS.md  
+
+## 2026-12-07 — Release 0.1.0 (Grok)
+
+- Executed TZ-RELEASE-01 fully within available permissions.
+- Default branch advanced: `138a46d` → `427689d` (release readiness).
+- Published GitHub Release **0.1.0** with main.js, manifest.json, styles.css, versions.json.
+- Added release workflow, CHANGELOG, package validator; updated README/manifest description.
+- Full report: `2ESDS/GROK_RELEASE_READINESS_EXECUTION_REPORT.md`.
+- License remains UNLICENSED (owner decision required for community submission).
+- Desktop/Android host runtime still NOT VERIFIED.

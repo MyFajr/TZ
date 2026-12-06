@@ -1,7 +1,7 @@
 # 2ESDS — CURRENT_CONTEXT
 
-**Версия формата:** 1.11  
-**Обновлено:** 7 декабря 2026  
+**Версия формата:** 1.12  
+**Обновлено:** 7 декабря 2026 (post-release 0.1.0)  
 **Последняя проверка GitHub:** 7 декабря 2026  
 **Назначение:** единственная краткая точка входа для нового чата по проекту 2ESDS.  
 **Подробная спецификация автосохранения:** [ТЗ_АВТОСОХРАНЕНИЕ_КОНТЕКСТА_ИИ.md](./ТЗ_АВТОСОХРАНЕНИЕ_КОНТЕКСТА_ИИ.md)
@@ -9,6 +9,17 @@
 > Этот файл — рабочая карта, а не замена первичных ТЗ и ADR. Факты разделены по статусам. Предлагаемая дорожная карта Stage 5–8 не является разрешением начинать разработку.
 
 ## 1. Краткое состояние
+
+### Release 0.1.0 (Grok, 6–7 Dec 2026) — TECHNICAL RELEASE PUBLISHED
+
+- **Default HEAD:** `427689db308ea70772d24e8c976bd7d477f9d648` on `foundation/phase-1-project-foundation`
+- **Tag / Release:** [0.1.0](https://github.com/MyFajr/2esds/releases/tag/0.1.0) — assets: `main.js`, `manifest.json`, `styles.css`, `versions.json`
+- **CI:** SUCCESS on release candidate and on merge commit; Release workflow SUCCESS with attestation
+- **Report:** [GROK_RELEASE_READINESS_EXECUTION_REPORT.md](./GROK_RELEASE_READINESS_EXECUTION_REPORT.md)
+- **License:** still **UNLICENSED** — blocks Obsidian Community directory submission until owner adds LICENSE
+- **Host runtime (Desktop/Android):** still **NOT VERIFIED** (phone check deferred post-release per TZ)
+- **Backup before release work:** `backup/default-before-release-readiness-2026-12-06-138a46d`
+
 
 2ESDS — Obsidian-плагин English Study Design Studio.
 

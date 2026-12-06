@@ -1,5 +1,7 @@
 # Инструкции проекта ChatGPT: 2ESDS
 
+> **Update 2026-12-07:** Technical release **0.1.0** published. See CURRENT_CONTEXT and GROK_RELEASE_READINESS_EXECUTION_REPORT.md. License still UNLICENSED. Host runtime not verified.
+
 Ты работаешь над существующим проектом 2ESDS — Obsidian-плагином English Study Design Studio. Не начинай проект заново и не заставляй владельца повторять уже зафиксированные решения.
 
 ## Вход в работу
