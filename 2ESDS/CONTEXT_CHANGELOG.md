@@ -1514,3 +1514,19 @@ The final GitHub compare after the spike README evidence note and final document
 
 
 **Контрольная точка публикации:** CURRENT_CONTEXT commit `597fd5c6a3b800521b32dc991c71d53a51521ee0` (blob `a6eccb35992a73f430f93345ec2e5ad833f0743a`), повторный GitHub readback подтвердил версию 1.10 и merge commit `138a46d89dd62a16996f4c14ec5232a3cd16c3e2`.
+
+
+## 2026-12-07 — Autonomous final release readiness handoff to Grok (TZ-RELEASE-01)
+
+- Owner authorized a scoped autonomous release task covering audit, necessary code/test/build/manifest/release workflow/documentation changes, PR/merge after CI, package creation, ZIP validation, release notes, and GitHub Release where objective gates and legal conditions permit.
+- Created [TZ_FINAL_RELEASE_READINESS_AND_PUBLICATION_GROK.md](TZ_FINAL_RELEASE_READINESS_AND_PUBLICATION_GROK.md), commit `97ca95b05392865a3bdb35d821c79e962aa07911`.
+- Updated [CHATGPT_PROJECT_INSTRUCTIONS.md](CHATGPT_PROJECT_INSTRUCTIONS.md) with scoped authorization and unchanged user-data/semantic constraints; commit `c07719808116beafc5943cdd073fefb532ca3d29`.
+- Updated [CURRENT_CONTEXT.md](CURRENT_CONTEXT.md) with release task, baseline findings and handoff; commit `2338f4154546f6b9b2c79c9ed4f4bd04d4abaed5`.
+- Preliminary code-repo baseline: default branch foundation/phase-1-project-foundation; Stage 1–7 merge commit 138a46d89dd62a16996f4c14ec5232a3cd16c3e2; manifest/package version 0.1.0, plugin id 2esds, minAppVersion 1.5.0, isDesktopOnly false; no GitHub releases were found; release workflow and versions.json were not found in the initial inspection. All must be rechecked by Grok on fresh HEAD.
+- Existing README says license decision is required before public release. Grok must research and recommend, but must not grant third-party rights by choosing/adding a license without documented owner decision. Continue technical preparation and draft release if this is the only blocker.
+- Device QA on owner's phone is explicitly deferred until after published release. Desktop/Android runtime remain NOT VERIFIED and performance NOT MEASURED until actual evidence exists.
+- No plugin source, development branch, PR, tag, release, user vault, notes, Obsidian settings or actual data.json were changed during this handoff. Only MyFajr/TZ documentation was updated.
+
+**Task:** https://github.com/MyFajr/TZ/blob/main/2ESDS/TZ_FINAL_RELEASE_READINESS_AND_PUBLICATION_GROK.md  
+**CURRENT_CONTEXT:** https://github.com/MyFajr/TZ/blob/main/2ESDS/CURRENT_CONTEXT.md  
+**Project instructions:** https://github.com/MyFajr/TZ/blob/main/2ESDS/CHATGPT_PROJECT_INSTRUCTIONS.md  
