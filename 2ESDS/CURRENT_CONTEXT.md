@@ -12,19 +12,21 @@
 
 2ESDS — Obsidian-плагин English Study Design Studio.
 
-**Актуальное состояние на 6 декабря 2026 (GitHub readback + решение владельца):**
-- **Stage 1–4:** независимый аудит Task 27 подтвердил CI/mock-часть; Desktop/Android runtime и performance не проверены. Владелец перенёс все host/device/performance проверки на период после Stage 8; это принятое отложение, не технический PASS.
-- **Stage 2:** 30 утверждённых Semantic ID, 5 групп, 435 пар (32/12/39/352); определения и группы не менять.
-- **Stage 3:** ADR-002 остаётся PROPOSED; production parser, CM6 semantic decorations и `:::` не реализовывать до принятия ADR.
-- **Stage 4:** Palette и Background независимы; таблицы без cell/row/column backgrounds; host runtime QA отложен после Stage 8.
-- **Stage 5:** ACCEPT WITH CONDITIONS; host/device проверки отложены после Stage 8, остальные owner-условия не считать автоматически закрытыми.
-- **Stage 6:** PARTIAL. Реестр 121 Action ID; 22 Stage 7 ID без handlers (AUD-006); пять Stage 6 placeholder handlers (AUD-007); Activity Log UI miswire (AUD-008); Undo/Redo/version restore не реализованы (AUD-009); scroll-виртуализация NOT VERIFIED.
-- **Stage 7:** OWNER ACCEPTED 2026-12-06 для persistence scope 7.1–7.7. Implementation branch `feature/stage-7-persistence` @ `4a1ce1bb203970a4b7dd2a8f0df642cd176023cd`; matching CI run `47667183262` SUCCESS; full gate 42 files / 293 tests; persistence contour 18 files / 135 tests. Desktop/Android host QA и heap/performance measurements приняты как deferred until after Stage 8; evidence remains NOT VERIFIED / NOT MEASURED.
-- **Findings:** AUD-002/003 закрыты решением владельца об отложении (не как выполненные проверки); AUD-005 закрыт после обновления контекста; AUD-006…009 остаются открытыми.
-- **Stage 8:** NOT STARTED. Не начинать без отдельного разрешения владельца.
-- **Границы:** никаких изменений пользовательского vault, заметок, settings или `data.json`; PR/merge/default branch не менять без отдельного разрешения.
+**Актуальное состояние на 7 декабря 2026 (GitHub readback):**
+- **Интеграция Stage 1–7:** Task 33 branch feature/task-33-independent-deep-audit-stage-1-7 fast-forward интегрирована в feature/stage-7-persistence; обе ветки теперь указывают на 451a1d22b8154d347686611d21012abb3187d5fd.
+- **Default branch:** foundation/phase-1-project-foundation обновлена через PR [#16](https://github.com/MyFajr/2esds/pull/16). PR MERGED; merge commit 138a46d89dd62a16996f4c14ec5232a3cd16c3e2.
+- **Резервные точки:** backup/stage-7-pre-task33-merge-2026-12-07 сохраняет прежний Stage 7 HEAD 4a1ce1bb203970a4b7dd2a8f0df642cd176023cd; backup/default-before-stage7-integration-2026-12-07 сохраняет прежний default HEAD cede595549bf617fd1ea77ed744bc0f9dcbffa33.
+- **Автоматическая проверка:** CI #603 на исходном интеграционном HEAD 451a1d22… завершился SUCCESS; TypeScript, lint, format check, tests и production build — успешны. На merge commit 138a46d… отдельный CI run пока не найден; не приписывать ему отдельный CI PASS.
+- **PR:** #15 ранее слит в Stage 7; #10 отображается MERGED после интеграции; #14 закрыт как superseded (не merged отдельно); #16 MERGED.
+- **Stage 2 / ADR-002:** 30 утверждённых Semantic IDs и 5 групп не менять. ADR-002 остаётся PROPOSED; production parser и CM6 semantic decorations не создавать до принятия ADR.
+- **Stage 4:** Palette и Background независимы; таблицы без фонов ячеек/строк/колонок.
+- **Ограничения оформления:** без Light/Dark вариантов, 32 декоративных Callout и ::: как синтаксиса 2ESDS.
+- **Device QA:** Desktop/Android runtime и телефонная проверка отложены по решению владельца до этапа после релиза; это NOT VERIFIED, не PASS.
+- **Performance:** NOT MEASURED.
+- **Release:** не создавался и не публиковался. Слияние кода не означает релиз.
+- **Данные пользователя:** vault, заметки, настройки Obsidian и data.json не открывались и не изменялись.
 
-**Правило актуальности:** разделы 9.6–9.18 и датированные append-only дополнения — исторические снимки на дату создания. Для текущего состояния использовать последнюю запись 9.80 и свежие GitHub readback; более ранние записи — исторические снимки. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
+**Правило актуальности:** эта запись заменяет прежнюю верхнюю сводку и checkpoint 9.80 только в части текущего состояния интеграции/PR. Исторические разделы и отчёты ниже сохранены; для актуальных веток, merge и CI использовать checkpoint 9.81 и свежий GitHub readback.
 
 ## 2. Репозитории
 
