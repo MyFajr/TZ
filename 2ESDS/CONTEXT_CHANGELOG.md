@@ -1499,3 +1499,13 @@ The final GitHub compare after the spike README evidence note and final document
 - Findings: P0–P2 none; P3×2 fixed with regression tests (T33-F-001 stale trigger comment in `apply.ts` @ `674f448…`; T33-F-002 no-op block in `style-injector.ts` @ `7b5cdec…`); Task 33 lint delta (+3) cleared @ `451a1d2…`; informational: 10 npm advisories dev-only (production 0), ADR-002 ACCEPTED/PROPOSED wording confirmed as two distinct decisions (no contradiction).
 - Published in [DEEP_AUDIT/](DEEP_AUDIT/): [Execution Log](DEEP_AUDIT/TASK_33_EXECUTION_LOG.md) (checkpoints 000–012 + Readback Addendum), [Evidence Matrix](DEEP_AUDIT/TASK_33_EVIDENCE_MATRIX.md), [Findings and Remediation](DEEP_AUDIT/TASK_33_FINDINGS_AND_REMEDIATION.md), [Final Report](DEEP_AUDIT/TASK_33_FINAL_REPORT.md); CURRENT_CONTEXT checkpoint 9.94; per-file GitHub readback via `gh api` (blob SHAs in Readback Addendum).
 - No 30-ID/definition/group change, no Palette/Background mixing, no Light/Dark, no table backgrounds, no 32 decorative Callouts, no `:::`, no production parser, no user data/data.json/vault/settings change, no main/default branch change, no PR merge/rebase/force-push. Device/host QA OWNER-CLOSED; performance NOT MEASURED. Stage 8: NOT STARTED / OUT OF SCOPE.
+
+
+## 2026-12-07 — Task 33 independent readback and CURRENT_CONTEXT correction
+
+- Re-read Task 33 Final Report, Evidence Matrix, Findings and Remediation, Execution Log, Task 33 specification, and CURRENT_CONTEXT from the Task 33 docs branch.
+- Confirmed code commit `451a1d22b8154d347686611d21012abb3187d5fd`, its final diff, and CI run `47705411881` (completed/success). Reviewed remediation commits `674f448a0ff4e32706a35ca6a63071c2765a16dd` and `7b5cdec93c5e6848a8a39c75687a5653d200176a`.
+- Found a documentation inconsistency: CURRENT_CONTEXT §1 still said Task 33 had not started, while §9.94 recorded completion. Replaced the stale top summary with a concise, status-labelled current summary; preserved historical sections below.
+- CURRENT_CONTEXT remains a large historical archive (~274 KB before this correction); archival compaction was not performed, and is not claimed complete.
+- Device/host QA remains OWNER-CLOSED; performance remains NOT MEASURED; dev dependency advisories remain informational/deferred; merge/release remains owner-controlled.
+- No code, development branches, PRs, user vault, data.json, or Obsidian settings changed in this checkpoint.
