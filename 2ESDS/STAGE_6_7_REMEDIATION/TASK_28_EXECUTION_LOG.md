@@ -111,3 +111,27 @@
 - Остаток READY queue: Batch 3 (AUD-008 durable Activity History).
 - Следующий конкретный шаг: Batch 3 — durable Activity History из `LibraryRepository.listActivity()`, handlers activity-log.filter/open(event)/clear/rotate/library.open.activity-log.
 - GitHub readback: VERIFIED (TZ-коммиты f775838, d94019e запушены; readback выполнен после следующего checkpoint).
+
+### Checkpoint 003 — Batch 3: AUD-008 (durable Activity History)
+
+- Дата/время UTC: 2026-12-06 18:05
+- Batch: 3
+- Code repo / branch / HEAD: `MyFajr/2esds` / `work/aud-006-009-closure` / `3c42809`
+- Docs repo / branch / HEAD: `MyFajr/TZ` / `work/aud-006-009-autonomous-closure` / (коммит этого checkpoint; предыдущий `5900b9f`)
+- Изучённые источники: `persistence/library-repository.ts` (listActivity/clearActivity/appendActivity, retention 500, newest-first), `persistence/types.ts` (ActivityEvent: result/source/reversible/undoRef), `persistence/library-session.ts` (persistNow → saveLibraryToPluginData), `persistence/plugin-data-adapter.ts` (ENVELOPE_KEYS, envelope.library = snapshot), `register-actions.ts:1661-1669` (старые volatile handlers).
+- Изменённые файлы / символы:
+  - `src/features/persistence/library-repository.ts`: интерфейс +`rotateActivity(limit): number`; реализация — хранит новейшие `limit`, возвращает число удалённых.
+  - `src/features/navigation/register-actions.ts`: `action.activity-log.filter` — ПЕРЕПИСАН с in-memory `activityLog.list()` на durable `library.listActivity()` с валидацией result/source (read, без мутаций); `action.activity-log.clear` — теперь DESTRUCTIVE с `input.confirmed`, чистит durable history + диагностику, оставляет ровно 1 bounded meta-событие (activity.clear), НЕ трогает records/categories/favorites/trash/recents/recovery, durable readback; НОВЫЕ `action.library.open.activity-log` (read-only сводка durable истории) и `action.activity-log.event.open` (read-only детали по id); НОВЫЙ `action.activity-log.rotate` (bounded-ротация 1..500, дефолт 500 = существующий repository retention); `action.activity-log.clear` и `rotate` добавлены в PERSISTENT_WRITE_ACTION_IDS (durable change + persist guard/rollback).
+- Root cause: AUD-008 — activity-log handlers читали/чистили volatile in-memory ActivityLog (capacity 100), а durable ActivityEvent-ы существовали только для crash-recovery.
+- Решение и обоснование: разделение Activity History (durable, repository) и Diagnostics Log (volatile, ActivityLog) проведено явно; clear/rotate — только по подтверждению, с durable readback; meta-события — ровно 1 на clear (не самогенерируются: повторные clear дают снова 1); rotate-лимит 500 — не произвольное число, а действующий retention-лимит `appendActivity` (консервативно, без изменения существующего bounded-поведения).
+- Команды и exit codes:
+  - `npx vitest run tests/unit/stage7-activity-history.test.ts` → 8 passed (после правок теста: учтено, что CRUD-операции repository сами пишут activity-события, и что listActivity() newest-first).
+  - `npm run check` → EXIT=0; Test Files 44 passed (44); Tests 310 passed (310); lint 0 errors (36 pre-existing warnings). (Промежуточно EXIT=1: eslint no-base-to-string на `String(unknown)` в фильтре — исправлено typeof-проверками.)
+- Тесты / точные test names: tests/unit/stage7-activity-history.test.ts — 8 тестов, включая «clear requires confirmation and never touches library records, favorites, trash or journal data», «clear meta-event does not self-generate across repeated clears», «rotate survives a reload: persisted snapshot readback in a fresh repository».
+- CI URL + exact SHA: pending (Batch 6 на final HEAD).
+- Commit(s): `3c42809` (код).
+- Findings status changes: AUD-008 — volatile-использование в 4 activity handlers устранено (durable источник + readback + guards); статус OPEN до CI на final HEAD.
+- Открытые blockers: НЕТ.
+- Остаток READY queue: Batch 4 (AUD-006 — 22 Stage 7 handlers), Batch 5 (AUD-009 undo/redo/versions + ADR), Batch 6 (full gate + CI + финальный аудит).
+- Следующий конкретный шаг: Batch 4 — реализовать handlers для 22 Stage 7 canonical ID (кроме уже сделанных activity-log.* — по матрице сверить фактический остаток).
+- GitHub readback: VERIFIED ранее (f775838, d94019e, 5900b9f запушены; readback будет повторён на финальном checkpoint).
