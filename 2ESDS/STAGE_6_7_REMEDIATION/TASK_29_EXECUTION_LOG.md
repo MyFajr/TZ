@@ -29,3 +29,97 @@ Append each checkpoint with:
 - GitHub readback result;
 - blockers/residuals;
 - next READY action.
+
+## Checkpoint 001 — Batch 0 complete: baseline verified, §4.6 behavior map, code branch created
+
+- UTC: 2026-12-06T18:50:10Z
+- Batch: 0 (baseline, behavior map, branch creation, checkpoint).
+
+### Live refs verified
+
+- Code repo `MyFajr/2esds`, branch `work/aud-006-009-closure`, local HEAD = `d39d63c28180f55db01036149f628d77f9d40486` = remote (same SHA on both `work/aud-006-009-closure` and mirror `feature/aud-006-009-closure`), working tree clean. Matches §4 expected baseline.
+- Docs repo `MyFajr/TZ`, branch `work/task-29-post-task28-gap-closure`, local HEAD = `70cd99ad65814f5e068f79d78432439d2a69cbea` (spec commit `19ae3c1058d7297460421514b12c18070cd9eb7b`), working tree clean; parent = `0dbdba49e7ea2149de699d9f72a72623c7c2b6a8` (Task 28 final docs SHA).
+- Baseline `npm run check` re-run at baseline SHA before any changes: command `npm run check` in `MyFajr/2esds`, EXIT=0; vitest: 47 test files passed (47), 340 tests passed (340); typecheck/lint/format:check/build all passed. Matches Task 28 reported gate (47 files / 340 tests).
+
+### Code branch created
+
+- `work/task-29-post-task28-gaps` created from verified exact `d39d63c28180f55db01036149f628d77f9d40486` (per §4.7). No commits yet at this checkpoint.
+
+### §4.6 behavior map — canonical contract → registered action → handler → state/repository → view → test → actual outcome
+
+Sources read: `src/features/navigation/types.ts` (84 lines, full), `src/platform/obsidian/view/esds-main-view.ts` (577 lines, full), `src/features/navigation/register-actions.ts` (2364 lines, full), product spec `2ESDS/STAGE_5_7_UX_UI_PRODUCT_SPEC.md` (contract tables lines 1093–1209, feedback profiles 25.1.2 lines 1068–1082, traceability 25.1.4 lines 1230–1245, section B10 lines 2513–2520), AGENTS.md, package.json.
+
+| # | Lead | Contract (product spec) | Handler (register-actions.ts) | State/repository | View (esds-main-view.ts) | Test (Task 28) | Actual outcome at `d39d63c` |
+|---|------|--------------------------|-------------------------------|------------------|--------------------------|----------------|------------------------------|
+| 1 | AUD-007 filter panel | View profile: filter controls visible and state-driven | `action.catalog.filter.*` mutate `filterPanelOpen`/`filterFavoritesOnly`/`filterRecentsOnly` in NavigationState | Navigation state only | `renderCatalog` reads only `filterFavoritesOnly`/`filterRecentsOnly`; `filterPanelOpen` never referenced; no visible filter panel | State-value tests only | CONFIRMED GAP: state fields consumed by view? NO (`filterPanelOpen` unused) |
+| 2 | AUD-007 validation details | Editor shows validation issues | handlers set `validationDetailsOpen` | Navigation state only | `renderEditor` shows `issues=${draft.issues.length}` count only; `validationDetailsOpen` never referenced | State-value tests only | CONFIRMED GAP: no details surface |
+| 3 | AUD-007 preview scale | `PREVIEW_SCALES = [0.5, 0.75, 1, 1.5, 2]`; preview controls | handlers set `previewScale` | Navigation state only | no preview surface; `previewScale` never referenced | State-value tests only | CONFIRMED GAP: no preview surface consumes scale |
+| 4 | AUD-008 activity history | B10 (lines 2513–2520): журнал действий (дата/время, тип действия, тип объекта, название/ID, результат); фильтры по периоду, операции, типу объекта | `action.library.open.activity-log` → toast со счётчиком; `action.activity-log.filter` → вычисляет число; `action.activity-log.event.open` → toast по `listActivity().find(id===eventId)`; clear/rotate handlers с readback работают | `library.listActivity()` durable data, rotation limit 500 | NO destination in `types.ts` (12 destinations), no screen in view switch | stage7-activity-history.test.ts (Task 28 report: 8 vs 9 tests discrepancy) | CONFIRMED GAP: data + handlers exist, UI screen does not; 3 actions return notifications instead of opening views |
+| 5 | AUD-006 export cancel | 25.1.2 EXPORT profile: cancel = удалить временный файл, до commit | `action.export.cancel` → always warn «No active export operation to cancel»; `exportRecordsToZip` uses `fileIO.saveZipFile` without cancel token | no export operation state | none | integration test asserts warning only | CONFIRMED GAP: no cancellable export state; handler cannot cancel anything |
+| 6 | AUD-006 versions/report open | 25.1.3: `action.object.versions.open` = «Открыть доступные версии/снимки объекта»; `action.operation.report.open` = открыть отчёт | both return toast text summaries (`listObjectVersions` / `listActivity()[0]`) | repository read APIs exist | no versions/report screen in view switch | toast-level tests | CONFIRMED GAP: READ actions do not open views |
+| 7 | AUD-006 import background/bundle | 25.1.3 separate Action IDs | `action.import.background` and `action.import.bundle` both `dispatcher.dispatch("action.import.palette", ctx)` | full palette pipeline (pickZipFile→…→commitPreparedImport→report) | shared | palette-level tests only | TO VERIFY in Batch 3: whether shared pipeline preserves kind/bundle semantics per manifest contracts |
+| 8 | AUD-009 moveToCategory/updateTags capture | ADR-003: durable undo/redo via capture; DESTRUCTIVE undo only if reversibility confirmed | `action.object.move-category` → `library.moveToCategory(...)`; `action.selection.tags.add/remove` → `library.updateTags(...)` — both bypass capture; `action.category.move-items` loops `moveToCategory` | ADR-003 documents bypass | n/a | existing AUD-009 tests cover undo of captured ops only | CONFIRMED: bypass exists; Batch 4 must decide reversible → capture, or document exclusion in ADR-003 addendum |
+| 9 | Scroll virtualization | Stage 6 contract TBD | n/a | `lazy-window.ts` + catalog paging (pageSize 12) | `renderCatalog` pages | lazy-window tests (2) | OPEN carried from Task 28; Batch 6 re-verification |
+| 10 | Test count discrepancy 8/9 | n/a | n/a | n/a | n/a | Task 28 report inconsistency | To recount by actual run in Batch 7 |
+
+### Decisions
+
+- All 8 evidence leads from §0 confirmed by direct source reading at live baseline HEAD; none contradicted. They remain leads until Batch evidence is produced.
+- Batch 1 will first survey the existing test infrastructure (`tests/` tree) to determine how view-level rendering can be tested before modifying `esds-main-view.ts`.
+- Baseline gate result recorded above; no CI re-run for the unchanged baseline commit (Task 28 CI run 47685552488 SUCCESS already covers exact `d39d63c…`).
+
+### Commands and exit codes
+
+- `git rev-parse HEAD` in both repos — verified SHAs above.
+- `npm run check` — EXIT=0 (47 test files / 340 tests, build production OK).
+- `git checkout -b work/task-29-post-task28-gaps` — EXIT=0, HEAD `d39d63c28180f55db01036149f628d77f9d40486`.
+
+### CI / readback / blockers
+
+- CI: none new this checkpoint (baseline unchanged; Task 28 run 47685552488 SUCCESS covers exact baseline SHA).
+- Readback: baseline SHAs verified against remotes via git fetch; no new pushes.
+- Blockers: none.
+- Next READY action: read remaining §3 sources (product spec §12.1–12.6/A10/B8/B15, ADR-003, Task 28 final report 8/9 discrepancy locations, stage audits 6/7), then start Batch 1 (AUD-007) with a survey of `tests/` infrastructure.
+
+## Checkpoint 002 — Batch 1 (AUD-007) complete
+
+Date: 2026-12-06. Code branch: `work/task-29-post-task28-gaps`, HEAD after Batch 1: `5ca13ad` (code repo).
+
+### Sources read this batch
+
+- `src/platform/obsidian/view/esds-main-view.ts` (577 lines, full), `src/features/navigation/types.ts` (full), `src/features/navigation/navigation-controller.ts` (full), `src/features/shared-ui/components.ts` + `contracts.ts` (component signatures), `src/features/editors/types.ts` (draft + validator shape), `tests/shared-ui-components.test.ts` (FakeEl harness), `tests/unit/aud007-placeholder-behavior.test.ts`, `tests/unit/stage7-activity-history.test.ts` (full), register-actions handler bodies for `action.filter.*`, `action.editor.validation.toggle-details`, `action.preview.scale.set`, `action.diagnostics.copy-report`.
+
+### Infrastructure finding
+
+- The `obsidian` npm package declares `"main": ""`, so importing `esds-main-view.ts` (which value-imports `ItemView`) is impossible under the node vitest environment. Decision: extract the full render surface into a new framework-free module `src/features/navigation/main-view-renderer.ts` (injected `Document` + `UiLifecycleOwner` + services), leaving `EsdsMainView` as a thin ItemView adapter. This makes the real render/interaction path unit-testable per §5.5.
+
+### Implementation (code commit `5ca13ad`)
+
+- New `src/features/navigation/main-view-renderer.ts`: full render switch (home/catalog/editor/details/categories/selection/settings-help) ported from the view; Obsidian DOM helpers replaced with `document.createElement` + `append` + manual child clearing; focus-restore preserved defensively (`isHTMLElement`/`isHTMLInputElement` guards for non-DOM test environments).
+- AUD-007 filter panel (§5.1): `Filters` button → `action.filter.open`; panel with `data-esds-filter-panel` + `data-esds-filter-state` attributes, checkboxes `esds-filter-favorites`/`esds-filter-recents` → `action.filter.set`, `Reset filters` → `action.filter.reset`, `Close filters`. Checkboxes render from state; favoritesOnly/recentsOnly already feed `catalogs.query`, so the visible result set changes.
+- AUD-007 validation details (§5.2): `Show/Hide validation details` button → `action.editor.validation.toggle-details`; block `data-esds-validation-details` renders `draft.issues` (severity · code · fieldPath · messageKey) or `No validation issues.` when empty.
+- AUD-007 preview scale (§5.3): `esds-preview-scale` select with exactly the contract scales `PREVIEW_SCALES` → `action.preview.scale.set`; preview surface `data-esds-preview-scale` with width `Math.round(48*scale)px` and role/base swatches, so the scale really resizes the rendered surface.
+- AUD-007 diagnostics (§5.4): settings-help screen now has `Copy diagnostics report` button → `action.diagnostics.copy-report` (handler unchanged: sanitized counts-only report, three clipboard outcome branches).
+- `EsdsViewServices` extended with optional `library?: LibraryRepository`; `plugin.ts` passes `this.library` (needed by Batch 2/3 screens, wired once here).
+
+### Tests
+
+- New `tests/unit/aud007-view-renderer.test.ts`: extended FakeEl harness (textContent aggregation, firstChild/removeChild/contains, id lookup, aggregated append) + real NavigationController/MemoryCatalogRepository/EditorSession/SelectionModel/ActionDispatcher + real `registerNavigationActions` handlers. 14 tests: panel open/close, checkbox apply changing visible results (12→4 cards), reset, empty result message, validation details with issues / empty state / toggle-back, preview scale options + real surface resize 48px→96px, diagnostics copy success / unavailable clipboard / rejected clipboard promise / counts-only line format, chrome Home/Back regression, search focus revision.
+
+### Gate on Batch 1 HEAD
+
+- `npm run check` — EXIT=0: typecheck, lint (0 errors), format, **52 test files / 354 tests passed** (baseline 340 + 14 new), production build OK.
+
+### Commands and exit codes
+
+- `npx vitest run tests/unit/aud007-view-renderer.test.ts` — 14 passed.
+- `npm run check` — EXIT=0 (354 tests).
+- `git add -A && git commit` — `5ca13ad` on `work/task-29-post-task28-gaps`.
+
+### CI / readback / blockers
+
+- CI: not run yet for `5ca13ad` (will run via the feature/* trigger-branch mirror at Batch 7 with the same exact commit, per §11).
+- Readback: not pushed yet.
+- Blockers: none.
+- §5.3 Desktop/Android layout QA and clipping/overflow measurement remain NOT VERIFIED (no host environment) — carried to the final report as-is, not claimed.
+- Next READY action: Batch 2 (AUD-008) — `activity-history` destination, Activity History screen from `listActivity()`, nav-backed filters, event details overlay, host-backed readback tests.
