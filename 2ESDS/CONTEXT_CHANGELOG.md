@@ -1412,3 +1412,19 @@ The final GitHub compare after the spike README evidence note and final document
 - Stage 6 and Stage 7 remain IN PROGRESS due the remaining action, schema, atomic migration, host runtime, Android/Desktop, accessibility and performance gaps listed in the consolidated report.
 - No live vault or data.json was available or modified. Stage 8 remains NOT STARTED.
 - Report: [STAGE_1_7_REAUDIT_2026-12-06.md](INTEGRATION_AUDIT/STAGE_1_7_REAUDIT_2026-12-06.md).
+
+## 2026-12-06 — Stage 7 implementation continuation (checkpoint 9.76)
+
+- Scope narrowed by owner to Stage 7 implementation only; Stage 6, the Stage 7 audit and Stage 8 were not touched.
+- Completed the v2 persistence envelope with SHA-256 generation validation, serialized writes, expected-generation checks and readback verification.
+- Persisted full Palette/Background payloads, preferences, Trash records, activity events, import provenance and content hashes.
+- Made ZIP import a durable action; journal and library state roll back together when persistence fails.
+- Changed backup restore to a two-phase journaled commit with a persisted pre-restore recovery point and commit marker.
+- Added sequential ZIP decoding, bounded ZIP writing, nested archive byte limits and per-entry limits; ZIP packages now preserve full library state.
+- Removed production demo-catalog seeding; catalog state is projected from the persisted library.
+- Exact matching CI #595 PASS: TypeScript, ESLint, Prettier, 42 test files / 290 tests, Production Build.
+- Desktop/Android runtime checks and Android heap measurement remain NOT VERIFIED; Stage 7 owner acceptance remains PENDING. No Stage 7 audit was run.
+- No main-branch implementation, PR, merge, release, dependency/lockfile, live vault, user notes, settings or actual `data.json` changed. Stage 8 remains NOT STARTED.
+
+**Implementation branch HEAD:** https://github.com/MyFajr/2esds/commit/a107757755cea4372f4628e0ad33f0e70cb661e5  
+**CI #595:** https://github.com/MyFajr/2esds/actions/runs/47661049397
