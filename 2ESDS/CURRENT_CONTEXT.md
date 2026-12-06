@@ -2043,3 +2043,21 @@ Prepare a bounded remediation task for AUD-006…009 (Stage 6/7 action coverage 
 - OWNER ACCEPTANCE, merge, PR и Stage 8 не заявляются и не выполнялись — решения владельца. Stage 8: NOT STARTED.
 
 **Next step:** owner review ветки `work/task-29-post-task28-gaps` (+ зеркало `feature/task-29-post-task28-gaps`), решение владельца по scroll-виртуализации (варианты A/B/C), затем Stage 8 только по отдельному разрешению владельца.
+
+
+## 9.85 Task 30 — independent Task 29 verification and scroll-virtualization decision gate (2026-12-06)
+
+- **Статус:** SPECIFICATION PUBLISHED / IMPLEMENTATION NOT STARTED / WAITING FOR OWNER DECISION A/B/C.
+- Создана docs-ветка: `work/task-30-scroll-virtualization-decision`, основана на Task 29 docs branch `work/task-29-post-task28-gap-closure`.
+- Task 30: [TASK_30_SCROLL_VIRTUALIZATION_DECISION_AND_REMEDIATION.md](STAGE_6_7_REMEDIATION/TASK_30_SCROLL_VIRTUALIZATION_DECISION_AND_REMEDIATION.md).
+- Execution Log: [TASK_30_EXECUTION_LOG.md](STAGE_6_7_REMEDIATION/TASK_30_EXECUTION_LOG.md).
+- Evidence Matrix: [TASK_30_EVIDENCE_MATRIX.md](STAGE_6_7_REMEDIATION/TASK_30_EVIDENCE_MATRIX.md).
+- Final Report template: [TASK_30_FINAL_REPORT.md](STAGE_6_7_REMEDIATION/TASK_30_FINAL_REPORT.md).
+- Задача требует live re-audit Task 29 branches/CI/docs, независимую проверку pagination/viewport/lazy category loading и evidence теста 10 000 объектов.
+- Единственный owner gate: выбрать A (принять pagination), B (потребовать viewport virtualization) или C (снять требование). До явного выбора production code не менять и OPEN residual не закрывать.
+- Task 29 source/CI результат в предыдущем разделе 9.84 остаётся REPORTED до независимого Batch 0 readback Task 30; Task 30 не объявляет его повторно VERIFIED заранее.
+- Default branch CURRENT_CONTEXT может отставать от Task 29 work branch; Task 30 обязан зафиксировать расхождение, но не изменять main и не выполнять merge.
+- Desktop/Android QA остаётся NOT VERIFIED, performance/heap — NOT MEASURED; это не Task 29 DoD при отсутствии host/device среды и не разрешение имитировать проверки.
+- Кодовые ветки, PR, merge, default branch, пользовательские данные и Stage 8 не затрагивать.
+
+**Next action:** выполнить Task 30 Batch 0–2, опубликовать decision memo и запросить у владельца явный выбор A/B/C.
