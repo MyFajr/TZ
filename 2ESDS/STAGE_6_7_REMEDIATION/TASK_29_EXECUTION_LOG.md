@@ -358,3 +358,18 @@ Batch: 7 of 7 (final). Code: `work/task-29-post-task28-gaps` @ `a8bd83bc7ac1611b
 
 - Blockers: none.
 - Next: owner review of `work/task-29-post-task28-gaps` (+ `feature/…` mirror), owner decision on scroll-virtualization options A/B/C, then Stage 8 by separate approval.
+
+## Checkpoint 008 — readback addendum (append after push, §11/§13)
+
+- UTC: 2026-12-06
+- Closing documentation commit `1c397e4` («docs(task-29): fill final report with actual values and append CURRENT_CONTEXT 9.84 checkpoint») pushed to `work/task-29-post-task28-gap-closure` (remote range `cbd3579..1c397e4`); this commit introduced the filled `TASK_29_FINAL_REPORT.md` and `CURRENT_CONTEXT.md` §9.84. This readback addendum itself is a follow-up append-only commit (its SHA is reported in the Task 29 closing summary).
+- Code branches via `gh api repos/MyFajr/2esds/branches/...`: `work/task-29-post-task28-gaps` @ `a8bd83bc7ac1611bda10aea52366156b9eb23c61`, `feature/task-29-post-task28-gaps` @ `a8bd83bc7ac1611bda10aea52366156b9eb23c61` — both VERIFIED, same exact commit.
+- CI re-check via `gh run view 47692748732`: status `completed`, conclusion `success`, headSha `a8bd83bc7ac1611bda10aea52366156b9eb23c61` — VERIFIED.
+- Changed TZ documents vs docs baseline `0dbdba49e7ea2149de699d9f72a72623c7c2b6a8` (5 files), read from GitHub at ref `work/task-29-post-task28-gap-closure` and compared by git blob SHA with local HEAD — all 5/5 VERIFIED identical:
+  - `2ESDS/CURRENT_CONTEXT.md` — blob `3e21fe6faf179c83eec3ba01b29b375b06848fe0`;
+  - `2ESDS/STAGE_6_7_REMEDIATION/TASK_29_EVIDENCE_MATRIX.md` — blob `76378d4b9cb063aafc08ed433932e759f3cace7f`;
+  - `2ESDS/STAGE_6_7_REMEDIATION/TASK_29_EXECUTION_LOG.md` — blob `0c25bc2b742a5f085edfa23093d365826214724a`;
+  - `2ESDS/STAGE_6_7_REMEDIATION/TASK_29_FINAL_REPORT.md` — blob `d8c56a44e9c0d92f24f63874b591a4cf606dc6c2`;
+  - `2ESDS/STAGE_6_7_REMEDIATION/TASK_29_INDEPENDENT_REAUDIT_AND_REMAINING_GAPS.md` — blob `0a78bf9cde9e24e8c2eaaa4acac6ac2ef0e15378`.
+- Result: GitHub readback VERIFIED — code branches, CI head SHA and all 5 changed documents confirmed on the remote. §11/§13 readback requirement satisfied.
+- Blockers: none. Next: owner review (code branch + mirror), owner decision on scroll virtualization (options A/B/C), Stage 8 only by separate owner approval.
