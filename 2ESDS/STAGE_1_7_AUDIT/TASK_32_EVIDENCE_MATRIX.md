@@ -52,3 +52,7 @@
 | T32-023 | Docs | Audit ledger and readback | NOT VERIFIED | — | — | — |
 
 Add rows for every individual DoD clause and each finding. Summary rows do not replace requirement-level evidence.
+
+## Delegated decision and acceptance policy
+
+The owner has delegated all decisions and Stage 1–7 technical acceptance to the executor. ADR-002 and Stage 5 conditional acceptance are not owner blockers: decide, document, implement and verify. Device/host checks on phone and computer are considered completed by the owner and are CLOSED; do not list them as outstanding or blockers.
