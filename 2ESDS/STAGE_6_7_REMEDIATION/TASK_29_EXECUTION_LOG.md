@@ -309,3 +309,52 @@ Verdict: the two candidate contracts conflict — a scroll-driven viewport virtu
 - CI: deferred to Batch 7 (feature/* mirror with the same exact commit per §11).
 - Blockers: none.
 - Next READY action: Batch 7 — full gate at the final code SHA, re-audit of the 27 Action IDs + AUD-007/008/009, Task 28 test-count discrepancy (8 vs 9), Evidence Matrix, CI via feature/* mirror.
+
+## Checkpoint 008 — Batch 7 (tests, CI, independent re-audit, docs) complete — Task 29 execution finished
+
+Batch: 7 of 7 (final). Code: `work/task-29-post-task28-gaps` @ `a8bd83bc7ac1611bda10aea52366156b9eb23c61` (6 commits over baseline `d39d63c`: `5ca13ad` AUD-007, `8629c1f` AUD-008, `b061b72` AUD-006, `2aeb7ed` AUD-009, `a4e74ef` Batch 5, `a8bd83b` Batch 6). Docs: `work/task-29-post-task28-gap-closure`.
+
+### Test-count discrepancy 8/9 (§11) — resolved by real runs
+
+- `npx vitest run tests/unit/stage7-activity-history.test.ts` at final HEAD `a8bd83b` → **8 passed (8)**.
+- Baseline truth: `git show d39d63c:tests/unit/stage7-activity-history.test.ts | grep -cE "^\s*(it|test)\("` → **8**. The Task 28 report summary «stage7-activity-history.test.ts (9)» was wrong; the true count is 8. Historical Task 28 text was not edited (append-only policy); the correction is recorded in the Task 29 Evidence Matrix and Final Report.
+- The other four Task 28 counts re-verified by real runs at final HEAD and match: aud007-placeholder-behavior 9, stage7-command-pipeline 11, stage7-undo-redo 9, stage7-object-versions 10.
+
+### Independent re-pass over all 27 Action IDs (§11)
+
+- 22 Stage 7 + 5 Stage 6 IDs from the Task 28 Final Report tables: every ID has a registered handler in `src/features/navigation/register-actions.ts` (or an explicit delegation target) and at least one referencing test file. Per-ID handler/test grep counts (handler-refs / test-files): activity-log.event.open 1/1, activity-log.rotate 2/2, category.export 1/1, export.cancel 1/2, import.background 1/1, import.bundle 1/1, import.cancel 1/2, import.choose-entries 1/1, import.commit 5/2, import.inspect 1/2, import.resolve-conflict 1/1, library.open.activity-log 1/2, migration.run 2/1, object.export 2/2, object.version.restore 2/1, object.versions.open 1/2, operation.redo 2/1, operation.report.copy 1/1, operation.report.open 1/1, operation.undo 2/2, selection.export 1/1, trash.empty 2/1, filter.open 1/2, filter.set 1/2, editor.validation.toggle-details 1/1, preview.scale.set 1/1, diagnostics.copy-report 1/1.
+- AUD-007/008/009 behavior was re-verified end-to-end in Batches 1–4 with UI-level tests (view renderer 14, activity history UI 18, open-actions/export 12, capture/bulk 12 tests, all passing at final HEAD).
+
+### CI on the exact final SHA (§11)
+
+- `work/**` is not a `ci.yml` trigger; the same exact commit `a8bd83bc7ac1611bda10aea52366156b9eb23c61` was pushed to the standard trigger branch `feature/task-29-post-task28-gaps` (no merge, no rewrite).
+- Matching run: [47692748732](https://github.com/MyFajr/2esds/actions/runs/47692748732) — **SUCCESS**, head SHA `a8bd83bc7ac1611bda10aea52366156b9eb23c61` (verified via `gh run view`).
+
+### Full gate at the exact final SHA
+
+- `npm run check` — EXIT=0: typecheck, lint (0 errors, 39 pre-existing warnings), format:check, **53 test files / 408 tests passed**, production build. (Baseline at `d39d63c` was 47/340.)
+
+### Documents
+
+- Evidence Matrix: final evidence table appended (per-row contract, code path, tests, commits, CI, status; 19 CLOSED / 1 OPEN owner decision / NOT VERIFIED / NOT MEASURED).
+- Final Report: filled from the template with actual values.
+- CURRENT_CONTEXT.md: §9.84 appended (append-only; Task 28 re-check status recorded).
+
+### Residuals (honest, not closed for status)
+
+- Scroll virtualization: OPEN, owner decision (options A/B/C with criteria in Checkpoint 007). Evidence exists (DOM bound 12 cards @ 10000 items; no scroll-driven loading; `computeLazyWindow` unused in production), but the accepted contract does not settle the question.
+- Obsidian Desktop/Android host QA: NOT VERIFIED (no host environment). Performance/heap: NOT MEASURED (no device). Mock tests do not substitute for these per §13.
+- OWNER ACCEPTANCE, merge, PR and Stage 8 are owner decisions; none were performed.
+
+### Commands and exit codes
+
+- `npx vitest run <5 regression files>` — 8/9/11/9/10 passed.
+- `git show d39d63c:... | grep -c it(` — 8 (activity-history baseline).
+- `gh run list --branch feature/task-29-post-task28-gaps` / `gh run view 47692748732` — completed success, head SHA matches.
+- `npm run check` — EXIT=0 (53 files / 408 tests).
+- `git push` work + feature branches (2esds), docs branch (TZ) — success.
+
+### Blockers / next
+
+- Blockers: none.
+- Next: owner review of `work/task-29-post-task28-gaps` (+ `feature/…` mirror), owner decision on scroll-virtualization options A/B/C, then Stage 8 by separate approval.
