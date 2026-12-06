@@ -190,3 +190,43 @@ Batch: 3 of 7. Findings closed: AUD-006 (export cancellation, import kind scopin
 - CI: deferred to Batch 7 (feature/* mirror with the same exact commit per §11).
 - Blockers: none.
 - Next READY action: Batch 4 (AUD-009) — capture `moveToCategory`/`updateTags` object versions with durable activity `reversible`, bulk operation atomicity, retention indication, ADR-003 addendum.
+
+## Checkpoint 005 — Batch 4 (AUD-009) complete
+
+Batch: 4 of 7. Finding closed: AUD-009 (`moveToCategory`/`updateTags` bypass of version/undo capture, bulk atomicity, retention indication). Commit: code `2aeb7ed` (branch `work/task-29-post-task28-gaps`).
+
+### Independent verification of the AUD-009 claim
+
+- Read ADR-003 (`docs/architecture/decisions/003-durable-undo-redo-and-object-versions.md`) and the repository implementation: `MemoryLibraryRepository.moveToCategory` (library-repository.ts:1275) and `updateTags` (library-repository.ts:1307) mutated records directly — no `captureObjectMutation`, no `recordActivity`, no `contentHash` recompute. The Task 28 ADR statement "перемещение между категориями и массовое изменение тегов … должны подключаться к capture явно" was therefore still unfulfilled. Finding confirmed (not protected).
+- Contract analysis: both operations are reversible in-place content mutations (category and tags are part of the before/after payload; tags are part of `libraryRecordContentHash`), so per §8.3 they must be captured, not documented as non-reversible.
+
+### Implementation (code commit `2aeb7ed`)
+
+- `moveToCategory` and `updateTags` now recompute `contentHash`, call `captureObjectMutation(..., "edit")` (object version + undo entry with before/after payload, CAS revision, per-record redo invalidation via the existing `(kind, recordId)` filter) and `recordActivity(..., reversible=true)` with operations `move-category` / `update-tags`. Undo/redo of both flows create new revisions; redo of other records is untouched.
+- Rejections stay capture-free: `REVISION_CONFLICT`, `NOT_FOUND` (trashed), `CATEGORY_NOT_FOUND`, `KIND_MISMATCH` return before any mutation — no versions, no undo entries, no activity events.
+- Retention indication: `captureObjectMutation` now appends durable meta-events (`operation: "retention"`, `source: "system"`, `reversible: false`) when history is dropped by the limits — `retention: N oldest version(s) dropped for {kind}: {name}` (20-per-record cap) and `retention: N oldest undo operation(s) discarded` (50-entry undo cap). Historical records are never rewritten; the events are visible in Activity History UI.
+- Bulk honesty: `action.category.move-items` keeps the message text `Moved N, failed M` but returns warning tone when `failCount > 0` (previously unconditional success tone — a false-success risk per §8.5). `action.selection.tags.add/remove` already used warning tone with per-item results; each succeeded item carries its own undo entry, failed items none (no dangling undo entries).
+- ADR-003 addendum appended (append-only, original decision text unchanged) documenting items 1–5 above.
+
+### Tests
+
+- New `tests/unit/aud009-capture-and-bulk.test.ts` (12 tests): move-category capture (version source `edit`, undo before/after categoryIds, reversible activity with `undoRef`); undo→redo round trip of a move (revisions 3/4); updateTags capture + undo/redo; stale revision / missing category / kind mismatch / trashed record rejected without any capture; palette/background history independence; retention events at both limits (20 versions kept, 50 undo entries kept); snapshot round trip preserves capture and undo (restart); `action.object.move-category` + `action.operation.undo` end-to-end; bulk `action.category.move-items` with a missing record → warning `Moved 2, failed 1`, undo entries only for the 2 succeeded, partial undo works; bulk tags add with a missing record → warning `Tags add bulk: 2 updated, 1 failed`, only reversible `update-tags` activity for succeeded items; successful bulk tags add → success tone, undoable; retention meta-event rendered on the Activity History screen.
+- Existing `tests/unit/stage7-undo-redo.test.ts` "undo refuses a stale revision" test updated: it previously relied on `updateTags` NOT creating an undo entry (the audited gap itself) to make the top entry stale; staleness is now produced by `trash()` (revision bump without undo entry), preserving the tested invariant (REVISION_CONFLICT + stale entry discarded + no data change). Harness `UiRuntime` now exposes `selection` (previously internal).
+- Harness: `UiRuntime` gained `selection: SelectionModel`.
+
+### Gate on Batch 4 HEAD
+
+- `npm run check` — EXIT=0: typecheck, lint (0 errors), format, **51 test files / 396 tests passed** (384 + 12 new), production build OK.
+
+### Commands and exit codes
+
+- `npx tsc --noEmit` — 0 errors after each sub-step.
+- `npx vitest run tests/unit/aud009-capture-and-bulk.test.ts` — 12 passed.
+- `npm run check` — EXIT=0 (396 tests).
+- `git add -A && git commit` — `2aeb7ed`.
+
+### CI / readback / blockers
+
+- CI: deferred to Batch 7 (feature/* mirror with the same exact commit per §11).
+- Blockers: none.
+- Next READY action: Batch 5 — host-backed persistence fault injection (save rejection, malformed envelope, stale generation, interrupted save, concurrent mutation, rollback failure) and write → recreate → load tests.
