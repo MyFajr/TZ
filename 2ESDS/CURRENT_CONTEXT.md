@@ -1980,3 +1980,18 @@ Owner host-smoke on Desktop/Android (real dialogs, reload, device streams, crash
 ### Next step
 
 Prepare a bounded remediation task for AUD-006…009 (Stage 6/7 action coverage and durable history semantics) before any Stage 8 work; keep all owner host/device checks deferred until after Stage 8.
+
+
+## 9.81 Task 28 — remediation specification published (2026-12-06)
+
+- **Status:** SPECIFICATION PUBLISHED / IMPLEMENTATION NOT STARTED.
+- Created dedicated documentation branch: `work/aud-006-009-autonomous-closure`.
+- Task: [TASK_28_AUD_006_009_AUTONOMOUS_IMPLEMENTATION_AND_CLOSEOUT.md](STAGE_6_7_REMEDIATION/TASK_28_AUD_006_009_AUTONOMOUS_IMPLEMENTATION_AND_CLOSEOUT.md).
+- Append-only work journal: [TASK_28_EXECUTION_LOG.md](STAGE_6_7_REMEDIATION/TASK_28_EXECUTION_LOG.md).
+- 27-action evidence matrix: [TASK_28_ACTION_TRACEABILITY_AND_EVIDENCE.md](STAGE_6_7_REMEDIATION/TASK_28_ACTION_TRACEABILITY_AND_EVIDENCE.md).
+- Final report template: [TASK_28_FINAL_REPORT.md](STAGE_6_7_REMEDIATION/TASK_28_FINAL_REPORT.md).
+- Latest documentation commit at checkpoint: `d0baa91fb9dec1ca190689eb3131aec11d46f85d`.
+- Code repository was not modified while preparing this task. Executor must re-read live Stage 7 branch HEAD and CI before creating a separate implementation branch.
+- AUD-006…009 remain OPEN until implementation, regression evidence, exact-SHA CI and audit readback prove closure. No merge/default-branch changes are authorized. Stage 8 remains NOT STARTED.
+
+**Next action:** execute Task 28 Batch 0 (baseline verification), then continue through all READY batches without waiting for routine owner decisions.
