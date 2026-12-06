@@ -12,16 +12,17 @@
 
 2ESDS — Obsidian-плагин English Study Design Studio.
 
-**Актуальное состояние на 6 декабря 2026:**
-- **Stage 2:** PR #10 открыт, не слит; текущий HEAD и CI подтверждены ниже.
-- **Stage 4:** владелец принял этап; автоматический CI успешен, но Desktop/Android runtime QA остаётся NOT VERIFIED, performance — NOT MEASURED. Live Preview runtime не объявляется готовым только на основании scaffold/CI.
-- **Stage 2 → Stage 4:** синхронизация подтверждена merge-коммитом `ca156a79a0dc54c341814a851a4b5641eb9d5b93`; сравнение веток показывает Stage 4 ahead 38 / behind 0 относительно Stage 2.
-- **Stage 5:** владелец принял пакет **ACCEPT WITH CONDITIONS** (3 декабря 2026). Условия и решения внесены в четыре канонических Stage 5 документа на `main`; см. раздел 9.19 и CONTEXT_CHANGELOG.
-- **G-11:** принято G11-C — раздельные surface-specific capabilities, полный исходный Background plan, отдельные Render Plans и диагностика исключённых слоёв.
-- **Device QA:** отложен на финальный QA, NOT VERIFIED; это не блокирует независимую разработку и не может объявляться PASS без фактических проверок.
-- **Stage 6:** FULL AUDIT 6.1–6.7 completed 2026-12-06; remains IN PROGRESS. Branch `feature/stage-6-2-to-6-6` HEAD `2888ae6aaced3951610e2d3c97d14f47f6fa6dfa`, CI #418 SUCCESS (22 files / 141 tests); integration branch `feature/stage-6-7-integration-qa` HEAD `48550143d09699f2059ad5811e64d21862952cc6`, CI #154 SUCCESS (145 tests). Branches diverged 10 ahead / 3 behind. Audit found success-returning no-op action scaffolds, incomplete editor undo/redo/reset-field behavior, host runtime/accessibility NOT VERIFIED, performance NOT MEASURED and virtualization NOT VERIFIED. No Stage 6 source or branch changes made. Report: `STAGE_6/EXTERNAL_AUDIT/GROK_STAGE_6_FULL_AUDIT_2026-12-06.md`.
-- **Stage 7:** continuation authorized by owner under [Task 24](STAGE_7/24_STAGE_7_FINAL_RECURSIVE_CLOSURE_AND_STAGES_1_7_AUDIT.md); final closure + full independent Stage 1–7 audit under [Task 27](INTEGRATION_AUDIT/TASK_27_STAGE_7_FINAL_CLOSURE_AND_FULL_STAGE_1_7_AUDIT.md). Current verified HEAD `4a1ce1bb203970a4b7dd2a8f0df642cd176023cd`; exact CI run 47667183262 SUCCESS (TypeScript, ESLint, Prettier, 42 test files / 293 tests, Production Build); Stage 7 technically closed, owner acceptance PENDING. Stage 1–6 source changes are not authorized; findings recorded in `INTEGRATION_AUDIT/STAGE_1_7_FINAL_AUDIT_FINDINGS.md` (AUD-001…006). Desktop/Android runtime and Android heap checks remain NOT VERIFIED / NOT MEASURED; AUD-006 (wiring of 22 Stage 7 actions) P3 OPEN — separate task, not Stage 8. Stage 8 NOT STARTED / OUT OF SCOPE. No main/default branch, PR, merge, release, dependency/lockfile, live vault, notes, settings or actual `data.json` changes.
-- **Автосохранение контекста:** документальный Этап 0. MCP-сервис и полноценный оркестратор ещё не реализованы.
+**Актуальное состояние на 6 декабря 2026 (GitHub readback + решение владельца):**
+- **Stage 1–4:** независимый аудит Task 27 подтвердил CI/mock-часть; Desktop/Android runtime и performance не проверены. Владелец перенёс все host/device/performance проверки на период после Stage 8; это принятое отложение, не технический PASS.
+- **Stage 2:** 30 утверждённых Semantic ID, 5 групп, 435 пар (32/12/39/352); определения и группы не менять.
+- **Stage 3:** ADR-002 остаётся PROPOSED; production parser, CM6 semantic decorations и `:::` не реализовывать до принятия ADR.
+- **Stage 4:** Palette и Background независимы; таблицы без cell/row/column backgrounds; host runtime QA отложен после Stage 8.
+- **Stage 5:** ACCEPT WITH CONDITIONS; host/device проверки отложены после Stage 8, остальные owner-условия не считать автоматически закрытыми.
+- **Stage 6:** PARTIAL. Реестр 121 Action ID; 22 Stage 7 ID без handlers (AUD-006); пять Stage 6 placeholder handlers (AUD-007); Activity Log UI miswire (AUD-008); Undo/Redo/version restore не реализованы (AUD-009); scroll-виртуализация NOT VERIFIED.
+- **Stage 7:** OWNER ACCEPTED 2026-12-06 для persistence scope 7.1–7.7. Implementation branch `feature/stage-7-persistence` @ `4a1ce1bb203970a4b7dd2a8f0df642cd176023cd`; matching CI run `47667183262` SUCCESS; full gate 42 files / 293 tests; persistence contour 18 files / 135 tests. Desktop/Android host QA и heap/performance measurements приняты как deferred until after Stage 8; evidence remains NOT VERIFIED / NOT MEASURED.
+- **Findings:** AUD-002/003 закрыты решением владельца об отложении (не как выполненные проверки); AUD-005 закрыт после обновления контекста; AUD-006…009 остаются открытыми.
+- **Stage 8:** NOT STARTED. Не начинать без отдельного разрешения владельца.
+- **Границы:** никаких изменений пользовательского vault, заметок, settings или `data.json`; PR/merge/default branch не менять без отдельного разрешения.
 
 **Правило актуальности:** разделы 9.6–9.18 и датированные append-only дополнения — исторические снимки на дату создания. Для текущего состояния использовать последнюю запись 9.79 и свежие GitHub readback; более ранние записи — исторические снимки. Отчёты #53/#54 не переписывать: они остаются историческими ledger/handoff.
 
@@ -31,7 +32,9 @@
 - ТЗ/контекст: https://github.com/MyFajr/TZ
 - Канонический контекст: https://github.com/MyFajr/TZ/blob/main/2ESDS/CURRENT_CONTEXT.md
 
-## 3. Ветки, PR, CI (проверено через GitHub 3 декабря 2026)
+## 3. Исторический снимок веток, PR, CI (проверено 3 декабря 2026; не использовать как текущее состояние)
+
+> Таблица ниже сохранена как исторический снимок. Текущее состояние реализации — Stage 7 branch/HEAD и CI, указанные в §1 и checkpoint 9.80.
 
 | Поток | Ветка / PR | HEAD | PR | CI |
 |---|---|---|---|---|
@@ -1963,3 +1966,17 @@ Owner scope: task [TASK_27_STAGE_7_FINAL_CLOSURE_AND_FULL_STAGE_1_7_AUDIT.md](IN
 ### Next step
 
 Owner host-smoke on Desktop/Android (real dialogs, reload, device streams, crash/power-loss) → owner acceptance decision for Stage 7; then a separate wiring task for AUD-006. Stage 8 remains NOT STARTED / OUT OF SCOPE until explicitly authorized.
+
+
+## 9.80 — Owner acceptance Stage 7 + supplemental audit corrections (2026-12-06)
+
+- Владелец явно принял Stage 7 persistence scope (7.1–7.7). Все Desktop/Android host QA, системные диалоги, reload, device streams, crash/power-loss и Android heap/CPU/performance проверки перенесены на период после Stage 8. Они не блокируют текущую приёмку, но остаются NOT VERIFIED / NOT MEASURED.
+- Проверен exact implementation HEAD `4a1ce1bb203970a4b7dd2a8f0df642cd176023cd` и CI run `47667183262` SUCCESS; лог подтверждает TypeScript, lint, Prettier, 42 files / 293 tests, production build. Persistence suite: 18 files / 135 tests.
+- Исправлены ошибки evidence counts Stage 3/4: правильное значение — 6 files / 53 tests (а не 5 / 50); расширенный прогон 11 / 83 и полный CI 42 / 293 подтверждены.
+- Supplemental source/spec review: AUD-007 (5 Stage 6 placeholder handlers), AUD-008 (Activity Log UI uses volatile diagnostics rather than durable ActivityEvent), AUD-009 (no user-level Undo/Redo or object-version snapshot/restore). Stage 6 remains PARTIAL; AUD-006…009 open.
+- Owner-accepted deferrals: AUD-002/AUD-003 closed as deferred, while technical evidence remains HOST-ONLY / NOT VERIFIED / NOT MEASURED. No source code or user data changed in this documentation correction.
+- Stage 8 remains NOT STARTED / OUT OF SCOPE.
+
+### Next step
+
+Prepare a bounded remediation task for AUD-006…009 (Stage 6/7 action coverage and durable history semantics) before any Stage 8 work; keep all owner host/device checks deferred until after Stage 8.

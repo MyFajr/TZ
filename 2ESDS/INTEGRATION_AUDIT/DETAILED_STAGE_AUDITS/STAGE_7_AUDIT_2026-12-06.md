@@ -38,7 +38,7 @@
 | 7.1 schema v2 + миграции | **PASS** | `src/features/persistence/types.ts:140` — `CURRENT_SCHEMA_VERSION = 2`; `migrations.ts:19` (реестр цепочки), `migrations.ts:95` (пошаговый from→to), `migrations.ts:126`; тесты `tests/unit/persistence/migrations.test.ts` (в т.ч. regression-тесты Task 25: v1→v2, unknown fields) |
 | 7.2 durable writes + CAS + readback | **PASS** | `plugin-data-adapter.ts:483–486` — expectedGeneration / GENERATION_CONFLICT (stale snapshot rejection); `:405`, `:526` — SAVE_FAILED; `:531–533` — readback после записи; serialized writes в `library-session.ts`; тесты `plugin-data-adapter.test.ts`, `library-session.test.ts`, integration `stage7-editor-save.test.ts` |
 | 7.3 CRUD/categories/trash/references | **PASS** | `library-repository.ts` (typed outcomes на все мутации); `tests/unit/persistence/library-repository.test.ts`; integration `stage7-library.test.ts` |
-| 7.4 favorites/preferences/recents/activity | **PASS** | `activity-log.ts` + `tests/unit/persistence/activity-log.test.ts`; preferences/recents в repository/session; wiring `stage7-handler-wiring.test.ts` |
+| 7.4 favorites/preferences/recents/activity events | **PASS на data-layer** | Durable `ActivityEvent` хранится в `LibraryRepository` (`listActivity`, `appendActivity`, `exportSnapshot`); `tests/unit/persistence/library-repository.test.ts` проверяет перенос activityEvents через snapshot/import. `activity-log.ts` и `activity-log.test.ts` — отдельный in-memory diagnostics log, не доказательство durable history. UI actions filter/clear не подключены к durable ActivityEvent (AUD-008) |
 | 7.5 ZIP integrity/safety/budgets/journal | **PASS** | `zip-container.ts:286–295` — safeName (path traversal protection); `zip-container.ts:15–20` — MAX_ARCHIVE_BYTES 50 MiB, MAX_UNCOMPRESSED 150 MiB, MAX_ENTRIES 10 000, MAX_NESTING_DEPTH 3; `package-format.ts` — SHA-256 + legacy FNV-1a; `operation-journal.ts`; тесты `zip-container.test.ts`, `package-format.test.ts`, `operation-journal.test.ts`; integration `stage7-import-pipeline.test.ts`, `stage7-export-selection.test.ts`, `stage7-package-actions.test.ts` |
 | 7.6 backup/restore/atomicity/recovery | **PASS** | `backup-restore.ts` (createBackup/restoreBackup), `startup-recovery.ts`; integration `stage7-backup.test.ts` — в т.ч. «rolls back a restore when its durable commit marker cannot be saved» (dispatcher-level, `stage7-package-actions.test.ts:60–104`) |
 | 7.7 полная карта кейсов миграций/unknown fields/crash recovery | **PASS** | Карта кейсов закрыта Task 25 (коммит `4a1ce1b…` добавил 3 regression-теста: v1 migration, unknown fields, save failure); перепроверено: тесты присутствуют и проходят на HEAD |
@@ -49,7 +49,8 @@
 
 - Единственная граница storage: всё записи идут через `LibraryRepository`/`LibrarySession` → `plugin-data-adapter` → host persistence; UI/прямых обращений к `data.json`/Vault нет (см. Stage 1 F-03, Stage 6 §8).
 - Typed outcomes на каждом уровне: repository возвращает `LibraryOutcome`, adapter — GENERATION_CONFLICT/SAVE_FAILED, actions — typed feedback; silent fallback на память запрещён и отсутствует.
-- Journal + recovery: `operation-journal.ts` пишет намерение до мутации; `startup-recovery.ts` восстанавливает консистентность при старте; backup/restore атомарны с маркером durable commit.
+- Journal + recovery: `operation-journal.ts` пишет намерение до мутации; `startup-recovery.ts` восстанавливает консистентность при старте; backup/restore атомарны с маркером durable commit. Этот journal не является пользовательским Undo/Redo stack (AUD-009).
+- Activity history: `LibraryRepository` сохраняет `ActivityEvent` в snapshot; отдельный `ActivityLog` — volatile diagnostics buffer. Не смешивать эти два контракта (AUD-008).
 
 ## 6. Functional review
 
@@ -59,6 +60,7 @@
 3. Export: buildLibraryPackage → validated ZIP (бюджеты) → host file; экспорт только reviewed Palette-записей и их зависимостей.
 4. Backup/restore: createBackup → restoreBackup с откатом при невозможности сохранить commit marker.
 5. Startup recovery: journal replay/очистка незавершённых операций.
+6. Data-layer activity events включаются в `LibrarySnapshot`; пользовательские UI-команды Activity Log пока используют другой, in-memory diagnostics buffer (AUD-008).
 
 ## 7. Error and recovery review
 
@@ -107,8 +109,10 @@
 - AUD-002 — HOST-ONLY/NOT VERIFIED (host-остатки, подтверждены в §10).
 - AUD-003 — NOT MEASURED (performance, подтверждено в §10).
 - AUD-004 — P3 CLOSED (Task 25): 7.7 кейс-карта + 3 regression-теста на HEAD, matching CI.
-- AUD-006 — P3 OPEN (wiring 22 Stage 7-действий, см. Stage 6 §11); persistence-операции реализованы, wiring отсутствует.
-- Новых READY-дефектов Stage 7 в разрешённом scope не найдено. Реестр: `../STAGE_1_7_FINAL_AUDIT_FINDINGS.md`.
+- AUD-006 — P3 OPEN (22 Stage 7 action IDs без handlers; часть underlying capabilities требует отдельной реализации).
+- AUD-008 — P2 OPEN (Activity Log UI использует volatile diagnostics log вместо persistent ActivityEvent).
+- AUD-009 — P2 OPEN (user-level Undo/Redo и version restore не реализованы; recovery journal не заменяет их).
+- Новых READY-дефектов в исходном Task 27 scope не было; AUD-008/009 обнаружены дополнительной проверкой соответствия action semantics первичной спецификации. Реестр: `../STAGE_1_7_FINAL_AUDIT_FINDINGS.md`.
 
 ## 12. Unverified / residual items
 
@@ -117,9 +121,16 @@
 | Системные диалоги, external settings change, reload, device streams, реальный crash | HOST-ONLY | Владелец на реальном Obsidian |
 | Android heap/CPU/perf | NOT MEASURED | Владелец / отдельная задача |
 | Wiring 22 действий | AUD-006 OPEN | Отдельная задача |
+| Persistent Activity Log UI | AUD-008 OPEN | Подключить actions к `LibraryRepository.listActivity/clearActivity` и тестировать durable save |
+| User-level Undo/Redo/version restore | AUD-009 OPEN | Отдельная задача по snapshot/history model |
 
 ## 13. Stage conclusion
 
 Доказано на финальном SHA: schema v2 + миграции, CAS/readback/rollback, CRUD/trash/references, favorites/recents/activity, ZIP-безопасность/бюджеты/журнал, backup/recovery, действие → persistence → reload — 135/135 persistence-тестов, полный gate 293/293, matching CI SUCCESS.
-Частично/не доказано: host/device остатки (HOST-ONLY), performance (NOT MEASURED), wiring 22 действий (AUD-006).
-Статус Stage 7: **технически закрыт (CI/mock-level)**; owner acceptance — **PENDING** до явного решения владельца; Stage 8 — NOT STARTED / OUT OF SCOPE.
+Частично/не доказано: host/device runtime (owner accepted deferral after Stage 8), performance (owner accepted deferral; NOT MEASURED), UI wiring 22 actions (AUD-006), persistent Activity Log UI (AUD-008), user-level Undo/Redo/version restore (AUD-009).
+Статус Stage 7 persistence core: **технически закрыт (CI/mock-level)**. Owner acceptance от 2026-12-06 получен для persistence scope; host/device/performance проверки приняты владельцем как отложенные до завершения Stage 8, но не объявляются технически выполненными. AUD-006/008/009 остаются открытыми.
+
+
+## Owner decision after Task 27 audit — 2026-12-06
+
+Владелец принял Stage 7 persistence scope. Все проверки, требующие участия владельца, Obsidian Desktop/Android, реального устройства, host dialogs/reload/device streams/crash-power-loss и Android heap/CPU/performance, перенесены на период после Stage 8 и больше не блокируют текущую приёмку. Их evidence-статусы остаются HOST-ONLY / NOT VERIFIED / NOT MEASURED; это не утверждение, что проверки уже выполнены. AUD-006, AUD-008 и AUD-009 остаются отдельными техническими остатками.

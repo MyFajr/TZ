@@ -7,7 +7,7 @@
 
 ## 1. Executive result
 
-Слой рендеринга соответствует Stage 4-контракту: валидаторы Palette и Background раздельны, движки независимы, план рендера иммутабелен и детерминирован, CSS скоупится под plugin-owned root, глобальные переопределения темы и фоны ячеек/строк/колонок таблиц отсутствуют. unsafe-CSS отклоняется. 50 целевых тестов зелёные на exact HEAD; matching CI SUCCESS.
+Слой рендеринга соответствует Stage 4-контракту: валидаторы Palette и Background раздельны, движки независимы, план рендера иммутабелен и детерминирован, CSS скоупится под plugin-owned root, глобальные переопределения темы и фоны ячеек/строк/колонок таблиц отсутствуют. unsafe-CSS отклоняется. 53 целевых теста зелёные на exact HEAD; matching CI SUCCESS.
 
 ## 2. Scope and baseline
 
@@ -76,7 +76,7 @@
 
 | Проверка | Команда | Результат |
 |---|---|---|
-| Ядро Stage 4 | `npx vitest run tests/render-plan.test.ts tests/engines-and-session.test.ts tests/contrast-structural.test.ts tests/palette-validate.test.ts tests/background-validate.test.ts tests/styling-controller.test.ts --reporter=dot` | EXIT 0; 5 files / 50 tests (лог `/tmp/stage4-tests.log`) |
+| Ядро Stage 4 | `npx vitest run tests/render-plan.test.ts tests/engines-and-session.test.ts tests/contrast-structural.test.ts tests/palette-validate.test.ts tests/background-validate.test.ts tests/styling-controller.test.ts --reporter=dot` | EXIT 0; 6 files / 53 tests (лог `/tmp/stage4-tests.log`) |
 | Расширенный прогон (включая shared-ui/lazy-window/stage6 pipeline) | те же + `tests/shared-ui-*.test.ts tests/unit/lazy-window.test.ts tests/integration/stage6-pipeline.test.ts` | EXIT 0; 11 files / 83 tests (лог `/tmp/stage4-5-6-tests.log`) |
 | Полный gate + CI | `npm run check` EXIT 0 (42 files / 293 tests); CI [47667183262](https://github.com/MyFajr/2esds/actions/runs/47667183262) SUCCESS | SHA `4a1ce1b…` |
 
@@ -105,7 +105,7 @@
 
 ## 13. Stage conclusion
 
-Доказано: раздельные валидаторы/движки, детерминированный иммутабельный план, бюджет и отсечение unsafe CSS, scoping без глобальных переопределений и без фонов таблиц, cleanup/повторное применение — 50/50 тестов зелёные на exact HEAD и matching CI.
+Доказано: раздельные валидаторы/движки, детерминированный иммутабельный план, бюджет и отсечение unsafe CSS, scoping без глобальных переопределений и без фонов таблиц, cleanup/повторное применение — 53/53 тестов зелёные на exact HEAD и matching CI.
 Частично: адаптеры Reading/Live Preview (контракты есть, host-поведение NOT VERIFIED).
 Не доказано: runtime-платформы, performance.
 Статус Stage 4: **PASS (CI/mock-level)**; следующий разрешённый шаг — host-проверки владельцем, без изменения стилевого слоя.

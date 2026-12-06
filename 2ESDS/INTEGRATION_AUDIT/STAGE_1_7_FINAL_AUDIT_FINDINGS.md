@@ -3,8 +3,8 @@
 **Статус:** ВЫПОЛНЕНО 2026-12-06 — свежий read-only аудит по заданию 24.  
 **Задание:** [Stage 7 residual closure + Stage 1–7 final audit](../STAGE_7/24_STAGE_7_FINAL_RECURSIVE_CLOSURE_AND_STAGES_1_7_AUDIT.md).  
 **Кодовый репозиторий:** https://github.com/MyFajr/2esds  
-**Аудируемая ветка/HEAD:** `feature/stage-7-persistence` @ `a107757755cea4372f4628e0ad33f0e70cb661e5`  
-**Точный CI для этого HEAD:** [CI #595 — SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47661049397) (TypeScript, ESLint, Prettier, 42 test files / 290 tests, Production Build).  
+**Начальный baseline Task 24 (исторический, superseded Task 27):** `feature/stage-7-persistence` @ `a107757755cea4372f4628e0ad33f0e70cb661e5`  
+**Точный CI начального baseline:** [run 47661049397 — SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47661049397) (42 test files / 290 tests); актуальная Task 27 база — `4a1ce1bb203970a4b7dd2a8f0df642cd176023cd`, run `47667183262` SUCCESS (42 / 293).  
 **Документация:** https://github.com/MyFajr/TZ
 
 > Этот файл — реестр конкретных проверяемых дефектов. Он не заменяет полный recursive report и CURRENT_CONTEXT. Исторические findings из предыдущих аудитов переносились только после повторной проверки на текущем HEAD.
@@ -255,3 +255,49 @@ Spec: [TASK_27_STAGE_7_FINAL_CLOSURE_AND_FULL_STAGE_1_7_AUDIT.md](TASK_27_STAGE_
 - Stage 7 технически закрыт: 7.1–7.7 перепроверены на exact HEAD `4a1ce1b`, persistence-контур 18 файлов / 135 тестов EXIT 0; Stage 7 OWNER ACCEPTANCE — PENDING (только владелец).
 - Полный независимый аудит Stage 1–7 опубликован: 7 отдельных отчётов в [DETAILED_STAGE_AUDITS/](DETAILED_STAGE_AUDITS/), [master report](STAGE_1_7_MASTER_AUDIT_2026-12-06.md) и [evidence index](STAGE_1_7_EVIDENCE_INDEX_2026-12-06.md).
 - Открытые пункты после Task 27: AUD-006 (P3 OPEN, wiring), AUD-002 HOST-ONLY, AUD-003 NOT MEASURED, owner-решение по параллельной линии 6.2–6.6 (AUD-001, INFO), OWNER ACCEPTANCE Stage 7.
+
+
+---
+
+# Owner acceptance and supplemental source review — 2026-12-06
+
+## Owner acceptance disposition
+
+Владелец принял Stage 7 persistence scope. Все проверки, требующие участия владельца, реального Obsidian Desktop/Android, host dialogs/reload/device streams/crash-power-loss и Android heap/CPU/performance, отложены до периода после Stage 8. Для текущей приёмки Stage 7 эти owner-only пункты закрыты решением о переносе; технические evidence-статусы остаются HOST-ONLY / NOT VERIFIED / NOT MEASURED. AUD-002 и AUD-003 закрыты как owner-accepted deferrals, а не как выполненные проверки.
+
+## Supplemental findings from source/spec cross-check
+
+### AUD-007 — Stage 6 placeholder handlers are registered as if available
+
+- **Severity:** P2. **Status:** OPEN.
+- **Expected:** Stage 6 commands perform the specified operation, or remain unavailable/hidden until implemented.
+- **Actual:** `register-actions.ts` registers handlers for `action.filter.open` (line 219), `action.filter.set` (220), `action.editor.validation.toggle-details` (662), `action.preview.scale.set` (685), and `action.diagnostics.copy-report` (1096); each returns an explicit «not implemented» / «not assembled» warning. Because a handler exists, `availabilityFor` can expose the command as enabled.
+- **Evidence:** source at `feature/stage-7-persistence` HEAD `4a1ce1bb203970a4b7dd2a8f0df642cd176023cd`; primary action semantics in `STAGE_5_7_UX_UI_PRODUCT_SPEC.md` §25.1.3. No behavior tests prove these actions work.
+- **Impact:** five Stage 6 commands are visibly wired but do not perform their advertised functions.
+- **Required fix:** implement each action and regression tests, or keep it disabled/hidden until implementation.
+
+### AUD-008 — Activity Log UI is wired to volatile diagnostics, not durable activity history
+
+- **Severity:** P2. **Status:** OPEN.
+- **Expected:** Activity Log filter/open/clear operates on persisted library `ActivityEvent` history.
+- **Actual:** `action.activity-log.filter` only returns `activityLog.list().length`; `action.activity-log.clear` calls `ActivityLog.clear()`. `ActivityLog` is an in-memory diagnostics buffer recreated at plugin startup. Durable `ActivityEvent` records live in `LibraryRepository.listActivity()` and `LibrarySnapshot.activityEvents`; current handlers do not use that durable source.
+- **Evidence:** `src/features/persistence/activity-log.ts`; `src/features/navigation/register-actions.ts` around lines 1661–1668; `src/features/persistence/library-repository.ts` (`listActivity`, `appendActivity`, `exportSnapshot`); `tests/unit/persistence/library-repository.test.ts` snapshot round-trip. `tests/unit/persistence/activity-log.test.ts` tests only the in-memory diagnostics buffer.
+- **Impact:** UI filtering/clearing does not operate on the persisted operation history promised by the product contract.
+- **Required fix:** wire the Activity Log actions to `LibraryRepository`/durable session, add filtering/open/clear semantics, and test that the durable history is updated/read back.
+
+### AUD-009 — User-level Undo/Redo and object version restore are not implemented
+
+- **Severity:** P2. **Status:** OPEN.
+- **Expected:** `action.operation.undo/redo` reverses/reapplies a confirmed reversible library operation; object version restore uses a retained version snapshot.
+- **Actual:** `OperationJournal` stores operation intents/progress for crash recovery; it exposes no undo/redo API. `LibraryRepository` exposes no undo/redo methods. `ActivityEvent` retains hashes and `undoRef`, but not the prior record payload. No object-version snapshot store or restore use case was found. The corresponding canonical Stage 7 action handlers are also absent (part of AUD-006).
+- **Evidence:** `src/features/persistence/operation-journal.ts`; `src/features/persistence/library-repository.ts`; `src/features/persistence/types.ts` `ActivityEvent`; primary semantics in `STAGE_5_7_UX_UI_PRODUCT_SPEC.md` §25.1.3 and B8/B15.
+- **Impact:** Undo/Redo and version restore are not available despite the canonical action contracts.
+- **Required fix:** design a durable, bounded snapshot/history model with revision/CAS, rollback and recovery semantics; implement use cases, handlers and tests.
+
+### Updated disposition
+
+- AUD-002: **CLOSED — owner-accepted deferral** (host/device checks remain NOT VERIFIED).
+- AUD-003: **CLOSED — owner-accepted deferral** (heap/performance remain NOT MEASURED).
+- AUD-006: **OPEN** (22 Stage 7 IDs without handlers; not all are wiring-only).
+- AUD-007, AUD-008, AUD-009: **OPEN P2**.
+- Stage 7 persistence scope: **OWNER ACCEPTED 2026-12-06**. Stage 6 remains **PARTIAL**.

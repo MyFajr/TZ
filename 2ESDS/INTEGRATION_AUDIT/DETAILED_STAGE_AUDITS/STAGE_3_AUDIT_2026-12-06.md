@@ -67,7 +67,7 @@
 
 | Проверка | Команда | Результат |
 |---|---|---|
-| Stage 3/4 связанные тесты | `npx vitest run tests/render-plan.test.ts tests/engines-and-session.test.ts tests/contrast-structural.test.ts tests/palette-validate.test.ts tests/background-validate.test.ts tests/styling-controller.test.ts --reporter=dot` @ `4a1ce1b…` | EXIT 0; 5 files / 50 tests (лог `/tmp/stage4-tests.log`) |
+| Stage 3/4 связанные тесты | `npx vitest run tests/render-plan.test.ts tests/engines-and-session.test.ts tests/contrast-structural.test.ts tests/palette-validate.test.ts tests/background-validate.test.ts tests/styling-controller.test.ts --reporter=dot` @ `4a1ce1b…` | EXIT 0; 6 files / 53 tests (лог `/tmp/stage4-tests.log`) |
 | Полный gate + CI | `npm run check` EXIT 0, 42 files / 293 tests; CI [47667183262](https://github.com/MyFajr/2esds/actions/runs/47667183262) SUCCESS | тот же SHA |
 
 Ключевые assertions: `tests/engines-and-session.test.ts` — budget отбрасывает превышение maxLayers; `tests/render-plan.test.ts` — детерминированный план при повторном построении; unsafe-дескрипторы не попадают в план.

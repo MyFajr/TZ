@@ -205,7 +205,7 @@ Stage 6 реализует UI-слой поверх контрактов Stage 5
 
 ## 6. Functional review
 
-Реальные пути (source-level): создание/переименование/перемещение объектов (`action.object.*` → `library.*` → typed outcome); bulk-операции с изоляцией отказов (`action.category.move-items`: okCount/failCount); import/export/backup (Stage 7-обработчики `action.import.palette`, `action.library.export`, `action.backup.*` — dispatcher-level integration тесты). Проверено отсутствие «registered ≠ works» ловушки: каждая из 98 регистраций вызывает реальную подсистему; 22 незарегистрированных действия честно деградируют.
+Реальные пути (source-level) подтверждены для CRUD, bulk-операций и интегрированных import/export/backup сценариев. Однако наличие 98 регистраций не доказывает функциональность каждой команды: source review выявил пять зарегистрированных Stage 6 handlers, которые явно возвращают warning «not implemented»/«not assembled»: `action.filter.open`, `action.filter.set`, `action.editor.validation.toggle-details`, `action.preview.scale.set`, `action.diagnostics.copy-report`. Поскольку handler зарегистрирован, availability может считать такие команды доступными, хотя функция не выполняется (AUD-007). 22 Stage 7 ID без handlers перечислены в AUD-006.
 
 ## 7. Error and recovery review
 
@@ -213,12 +213,12 @@ Stage 6 реализует UI-слой поверх контрактов Stage 5
 - Ошибки → `warn(...)` typed feedback; отказ «ничего не изменилось» не маскируется под успех.
 - Отмена: «does not mutate the library when the file picker is cancelled» (Stage 7 integration).
 - Частичный успех: bulk возвращает точные счётчики.
-- Undo/Redo: `action.operation.undo/redo` числятся в PERSISTENT_WRITE_ACTION_IDS, но handler-ы не зарегистрированы (minStage=7) — dispatcher warning; journal-слой реализован на Stage 7 (см. Stage 7 §6).
+- Undo/Redo: `action.operation.undo/redo` не зарегистрированы. `OperationJournal` на Stage 7 — журнал намерений/восстановления прерванных операций, а не пользовательский стек Undo/Redo. В `LibraryRepository` нет методов undo/redo; `ActivityEvent` содержит hashes/undoRef, но не сохраняет снимок прежнего состояния. Поэтому underlying Undo/Redo capability не доказана и фактически отсутствует (AUD-009). Аналогично, version restore не подтверждён наличием истории снимков.
 
 ## 8. Security/data integrity review
 
 - UI не обращается к `Plugin.loadData/saveData`, Vault, `data.json`, settings (см. Stage 1/7 boundary-проверки).
-- Persistent mutation guard: 47 действий записи при отсутствии persistence host или unhealthy session возвращают warning — молчаливые потери данных исключены на этом контуре.
+- Persistent mutation guard: в set 47 строк, но `action.category.unpin` отсутствует в canonical registry; следовательно, только 46 записей соответствуют canonical IDs. Остальные guard-пути требуют отдельной проверки на фактическое покрытие.
 - Destructive-действия требуют явного подтверждения (`ctx.input.confirmed`).
 
 ## 9. Testing evidence
@@ -248,7 +248,10 @@ Stage 6 реализует UI-слой поверх контрактов Stage 5
 
 ## 11. Findings
 
-- **AUD-006 (новый, P3, OPEN):** 22 canonical action ID с minStage=7 не имеют зарегистрированного handler-а (`action.import.{background,bundle,cancel,choose-entries,commit,inspect,resolve-conflict}`, `action.export.cancel`, `action.category.export`, `action.object.export`, `action.object.versions.open`, `action.object.version.restore`, `action.operation.{undo,redo}`, `action.operation.report.{copy,open}`, `action.selection.export`, `action.trash.empty`, `action.migration.run`, `action.activity-log.{event.open,rotate}`, `action.library.open.activity-log`). Поведение безопасное (dispatcher warning, без false-success), persistence-операции этих контуров реализованы и протестированы на Stage 7; остаток — wiring UI-действий. Исправление в Task 27 не выполнялось (изменение Stage 6/7 кода вне разрешённых границ задачи).
+- **AUD-006 (P3, OPEN):** 22 Stage 7 canonical Action ID не имеют handler-а (полный список — выше в матрице). Dispatcher безопасно возвращает warning, false-success нет. Это не следует описывать как исключительно wiring: часть общих use cases реализована, но Undo/Redo, version restore и activity-log rotation не подтверждены как реализованные underlying capabilities; см. AUD-008/009. Отдельная задача, не Stage 8.
+- **AUD-007 (P2, OPEN):** пять Stage 6 команд имеют зарегистрированные placeholder handlers: `action.filter.open` (register-actions.ts:219), `action.filter.set` (:220), `action.editor.validation.toggle-details` (:662), `action.preview.scale.set` (:685), `action.diagnostics.copy-report` (:1096). Они возвращают «not implemented»/«not assembled» warning вместо выполнения. Из-за регистрации команды могут выглядеть доступными. Спецификация требует, чтобы не реализованные команды оставались unavailable/hidden.
+- **AUD-008 (P2, OPEN):** UI-команды Activity Log используют не тот слой данных. `action.activity-log.filter` только возвращает `activityLog.list().length`; `action.activity-log.clear` очищает отдельный in-memory `ActivityLog`, созданный заново при старте плагина. Durable `ActivityEvent` хранится в `LibraryRepository.listActivity()`/snapshot; тест snapshot — `tests/unit/persistence/library-repository.test.ts`. `activity-log.test.ts` проверяет только bounded in-memory diagnostics log. UI-действия не читают/очищают persistent history.
+- **AUD-009 (P2, OPEN):** пользовательский library Undo/Redo и version restore не реализованы на underlying уровне. `OperationJournal` хранит recovery intents/progress, не undo stack; `LibraryRepository` не предоставляет undo/redo, а `ActivityEvent` сохраняет hashes/undoRef без прежнего payload snapshot. `action.operation.undo/redo` и version actions также не wired.
 - AUD-002 (HOST-ONLY / NOT VERIFIED) — host-остатки UI.
 - Реестр: `../STAGE_1_7_FINAL_AUDIT_FINDINGS.md`.
 
@@ -256,7 +259,10 @@ Stage 6 реализует UI-слой поверх контрактов Stage 5
 
 | Residual | Причина | Следующий шаг |
 |---|---|---|
-| Wiring 22 Stage 7-действий | Не реализовано в коде; Task 27 запрещает менять Stage 6/7 код вне READY-дефектов Stage 7 | Отдельная задача после owner acceptance Stage 7 |
+| Wiring 22 Stage 7-действий | Не реализовано; часть underlying capabilities также отсутствует (AUD-006/009) | Отдельная задача, не Stage 8 |
+| Пять Stage 6 placeholder handlers | Зарегистрированы, но возвращают warning вместо реализации (AUD-007) | Реализовать либо сделать unavailable/hidden |
+| Activity Log UI | Использует временный diagnostics log вместо persistent ActivityEvent (AUD-008) | Подключить к LibraryRepository и покрыть тестами |
+| User-level Undo/Redo/version restore | Нет соответствующих use cases и snapshots (AUD-009) | Отдельная реализация durable history/snapshot model |
 | Scroll-виртуализация | Доказательств нет (lazy-window ≠ virtualization) | Решение владельца: требование подтвердить или снять |
 | Реальный Obsidian workspace | HOST-ONLY | Владелец |
 | Ручное слияние параллельных Stage 6-линий | Авто-merge запрещён; функциональные эквиваленты подтверждены на HEAD | Владелец при необходимости |
@@ -264,6 +270,6 @@ Stage 6 реализует UI-слой поверх контрактов Stage 5
 ## 13. Stage conclusion
 
 Доказано: полный реестр 121 ID/13 профилей, 100% покрытие handler-ами minStage≤6, отсутствие success-returning no-op, persistent write guard, bulk-изоляция, snapshots, foundation/navigation/catalog/editors контракты — на exact HEAD с matching CI.
-Частично: 22 действия Stage 7 без wiring (безопасная деградация), scroll-виртуализация, live accessibility.
+Частично: 22 Stage 7 actions без handlers (AUD-006), пять Stage 6 placeholder handlers (AUD-007), неверная привязка Activity Log UI (AUD-008), отсутствие user-level Undo/Redo/version restore (AUD-009), scroll-виртуализация и live accessibility.
 Не доказано: runtime в реальном Obsidian, performance.
 Статус Stage 6: **PARTIAL** — функциональное ядро подтверждено; wiring-остаток и host-проверки честно не возводятся в PASS.

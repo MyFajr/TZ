@@ -16,9 +16,9 @@
 | Stage 1 — Foundation | [S1](DETAILED_STAGE_AUDITS/STAGE_1_AUDIT_2026-12-06.md) | **PASS (CI/mock)** | modular monolith, чистое core, gate EXIT 0 + CI SUCCESS на exact HEAD |
 | Stage 2 — Semantic Classes | [S2](DETAILED_STAGE_AUDITS/STAGE_2_AUDIT_2026-12-06.md) | **PASS** | 30 ID / 5 групп (6/8/4/5/7) / 435 пар (32/12/39/352), 33/33 теста |
 | Stage 3 — Effects / ADR-002 | [S3](DETAILED_STAGE_AUDITS/STAGE_3_AUDIT_2026-12-06.md) | **PASS (в scope)** | registry/budget/unsafe-reject; ADR-002 PROPOSED; parser/CM6/`:::` отсутствуют |
-| Stage 4 — Rendering Engine | [S4](DETAILED_STAGE_AUDITS/STAGE_4_AUDIT_2026-12-06.md) | **PASS (CI/mock)** | независимые движки, детерминированный план, scoping, no table fills; 50/50 |
+| Stage 4 — Rendering Engine | [S4](DETAILED_STAGE_AUDITS/STAGE_4_AUDIT_2026-12-06.md) | **PASS (CI/mock)** | независимые движки, детерминированный план, scoping, no table fills; 53/53 |
 | Stage 5 — UX/UI контракты | [S5](DETAILED_STAGE_AUDITS/STAGE_5_AUDIT_2026-12-06.md) | **PASS (контрактный), PARTIAL по owner-условиям** | спецификация 5.1–5.8; ACCEPT WITH CONDITIONS — условия открыты |
-| Stage 6 — UI Implementation | [S6](DETAILED_STAGE_AUDITS/STAGE_6_AUDIT_2026-12-06.md) | **PARTIAL** | 121 ID/13 профилей, все minStage≤6 handlers, no false-success; 22 Stage 7-действия без wiring (AUD-006); virtualization NOT VERIFIED |
+| Stage 6 — UI Implementation | [S6](DETAILED_STAGE_AUDITS/STAGE_6_AUDIT_2026-12-06.md) | **PARTIAL** | 121 ID/13 профилей; 22 Stage 7 IDs без handlers (AUD-006); 5 Stage 6 placeholders (AUD-007); Activity Log mismatch (AUD-008); Undo/Redo/version restore gaps (AUD-009); virtualization NOT VERIFIED |
 | Stage 7 — Persistence | [S7](DETAILED_STAGE_AUDITS/STAGE_7_AUDIT_2026-12-06.md) | **PASS (технически закрыт, CI/mock)** | 7.1–7.7 перепроверены; 135/135 persistence-тестов; host/perf честно открыты |
 
 ## 2. Общая матрица требований и сводка покрытия
@@ -53,7 +53,10 @@
 | ID | Severity | Status | Суть |
 |---|---|---|---|
 | AUD-005 | P3 | **CLOSED** (документация) | Устаревший top-раздел CURRENT_CONTEXT (HEAD `a107757`, CI #595, правило 9.76) при фактическом HEAD `4a1ce1b`/run `47667183262`; исправлен в Task 27, закрыт публикацией + readback |
-| AUD-006 | P3 | **OPEN** | 22 canonical Action ID (minStage=7) без зарегистрированного handler-а; безопасная деградация (dispatcher warning, без false-success); persistence-операции реализованы и протестированы; остаток — wiring |
+| AUD-006 | P3 | **OPEN** | 22 Stage 7 Action ID без handlers; безопасная деградация, но не все underlying capabilities реализованы (см. AUD-009) |
+| AUD-007 | P2 | **OPEN** | Пять Stage 6 actions имеют зарегистрированные placeholder handlers и возвращают «not implemented» warning |
+| AUD-008 | P2 | **OPEN** | Activity Log UI actions используют volatile diagnostics buffer вместо durable ActivityEvent history |
+| AUD-009 | P2 | **OPEN** | User-level library Undo/Redo и object version restore не реализованы; OperationJournal — recovery journal, не undo stack |
 | AUD-001 | — | **INFO** | Историческое происхождение фикса; подтверждено Task 25 и перепроверено на HEAD |
 | AUD-004 | P3 | **CLOSED** | 7.7 кейс-карта + 3 regression-теста на HEAD + matching CI |
 | — | — | — | Открытых P0/P1/P2 нет |
@@ -64,13 +67,16 @@
 
 | Остаток | Статус | Кто/что нужно |
 |---|---|---|
-| Реальный Obsidian Desktop: загрузка плагина, view/leaf flows, Reading/Live Preview, системные диалоги, `onExternalSettingsChange`, reload | HOST-ONLY / NOT VERIFIED (AUD-002) | Владелец: ручной smoke-проход |
-| Android: runtime, JS heap/CPU | HOST-ONLY / NOT MEASURED (AUD-003) | Владелец/устройство |
-| Performance (все этапы) | NOT MEASURED (AUD-003) | Отдельная задача при owner acceptance |
+| Реальный Obsidian Desktop: загрузка плагина, view/leaf flows, Reading/Live Preview, системные диалоги, `onExternalSettingsChange`, reload | HOST-ONLY / NOT VERIFIED (AUD-002) | Владелец принял перенос на период после Stage 8; сейчас не блокирует Stage 7 |
+| Android: runtime, JS heap/CPU | HOST-ONLY / NOT MEASURED (AUD-003) | Владелец принял перенос на период после Stage 8; измерения не выполнены |
+| Performance (все этапы) | NOT MEASURED (AUD-003) | Принято владельцем как отложенное до завершения Stage 8; не является текущим блокером |
 | Crash/power-loss на реальном устройстве | HOST-ONLY | Владелец |
 | DOM scroll-виртуализация | NOT VERIFIED | Решение владельца: подтвердить требование или снять |
 | Условия приёмки Stage 5 (ACCEPT WITH CONDITIONS) | OPEN (owner) | Явное решение владельца |
-| Wiring 22 Stage 7-действий | OPEN (AUD-006) | Отдельная задача (Task 28+), не Stage 8 |
+| Wiring 22 Stage 7-действий | OPEN (AUD-006) | Отдельная задача, не Stage 8 |
+| Stage 6 placeholder actions | OPEN (AUD-007) | Реализовать либо сделать unavailable/hidden |
+| Activity Log UI wiring | OPEN (AUD-008) | Подключить к persistent ActivityEvent |
+| User-level Undo/Redo/version restore | OPEN (AUD-009) | Нужна отдельная snapshot/history реализация |
 | ADR-002: PROPOSED | BLOCKED на owner decision | Владелец |
 
 ## 6. Общая готовность проекта (без преувеличений)
@@ -85,7 +91,7 @@
 
 ## 8. OWNER ACCEPTANCE
 
-**OWNER ACCEPTANCE: PENDING** — до явного решения владельца результат не считается принятым.
+**OWNER ACCEPTANCE: ACCEPTED BY OWNER (2026-12-06)** для Stage 7 persistence scope. Desktop/Android host QA, device streams/crash tests и Android heap/performance measurements приняты как отложенные до завершения Stage 8; они остаются NOT VERIFIED / NOT MEASURED и не объявляются выполненными. AUD-006…009 остаются открытыми техническими остатками; Stage 6 остаётся PARTIAL.
 
 ## 9. Stage 8
 
@@ -93,6 +99,6 @@
 
 ## 10. Следующий шаг
 
-1. Владелец: review семи отчётов + master, ручной host-smoke в реальном Obsidian (Desktop), решение по условиям приёмки Stage 5 и по ADR-002 → owner acceptance Stage 7.
-2. После acceptance: отдельная задача на wiring 22 Stage 7-действий (AUD-006) — это НЕ Stage 8.
-3. Performance/host-остатки — по решению владельца.
+1. Owner acceptance Stage 7 persistence scope получен; Desktop/Android host QA и performance/heap measurements перенесены на период после Stage 8.
+2. Следующий технический шаг — отдельная remediation-задача по AUD-006…009; Stage 6 остаётся PARTIAL.
+3. Stage 8 не начат; его начало требует отдельного разрешения владельца.

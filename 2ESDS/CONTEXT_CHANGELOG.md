@@ -1479,3 +1479,15 @@ The final GitHub compare after the spike README evidence note and final document
 - Findings register: AUD-001…004 rechecked on HEAD; new **AUD-005 (P3 CLOSED, documentation)** — stale CURRENT_CONTEXT top section fixed (now HEAD `4a1ce1b` / run 47667183262 / 42 files / 293 tests / rule → 9.79); new **AUD-006 (P3 OPEN, wiring)** — 22 Stage 7 action IDs without explicit handlers, safe degradation confirmed, separate wiring task recommended (not Stage 8).
 - Updated: [STAGE_1_7_FINAL_AUDIT_FINDINGS.md](INTEGRATION_AUDIT/STAGE_1_7_FINAL_AUDIT_FINDINGS.md), [CURRENT_CONTEXT.md](CURRENT_CONTEXT.md) (top section + checkpoint 9.79), [CONTEXT_CHANGELOG.md](CONTEXT_CHANGELOG.md).
 - No PR, merge, rebase, release, dependency/lockfile, live vault, notes, settings or actual `data.json` change. No secrets requested, stored or used. Stage 7 OWNER ACCEPTANCE: PENDING. Stage 8: NOT STARTED / OUT OF SCOPE.
+
+
+## 2026-12-06 — Owner acceptance Stage 7 + supplemental audit corrections (checkpoint 9.80)
+
+- Owner accepted Stage 7 persistence scope (7.1–7.7). Desktop/Android host QA, real dialogs/reload/device streams/crash-power-loss and Android heap/CPU/performance measurements are accepted as deferred until after Stage 8. Evidence remains NOT VERIFIED / NOT MEASURED; these items no longer block current Stage 7 acceptance.
+- Verified exact implementation HEAD `4a1ce1bb203970a4b7dd2a8f0df642cd176023cd`, CI run `47667183262` SUCCESS; CI log shows TypeScript, lint, Prettier, 42 files / 293 tests and production build. Persistence contour 18 files / 135 tests.
+- Corrected Stage 3/4 focused test counts from 5 files / 50 tests to 6 files / 53 tests based on the exact CI log.
+- Supplemental source/spec audit found AUD-007 (five Stage 6 placeholder handlers), AUD-008 (Activity Log UI wired to volatile diagnostics rather than persistent ActivityEvent), and AUD-009 (user-level Undo/Redo/version restore absent). AUD-006…009 remain technical open findings; Stage 6 remains PARTIAL.
+- Corrected evidence attribution for durable activity history and clarified that OperationJournal is a recovery intent log, not an Undo/Redo stack.
+- No implementation source, branch, PR, user vault, settings or `data.json` changed in this documentation update.
+
+**CURRENT_CONTEXT:** checkpoint 9.80 published in the same commit as this changelog entry; exact commit SHA will be reported after GitHub readback.
