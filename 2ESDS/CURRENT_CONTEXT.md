@@ -2088,3 +2088,18 @@ Prepare a bounded remediation task for AUD-006…009 (Stage 6/7 action coverage 
 - OWNER ACCEPTANCE, merge, PR, изменения default branch — не заявляются и не выполнялись. Stage 8: NOT STARTED.
 
 **Next step:** решение владельца о merge накопленных work-веток (Task 28/29/30) и/или разрешение на синхронизацию CURRENT_CONTEXT с default branch.
+
+## 9.88 Task 31 — финальное техническое закрытие Stage 6/7 (2026-12-06)
+
+- **Статус:** SPECIFICATION PUBLISHED / READY FOR AUTONOMOUS EXECUTION. Реализация ещё не начата этим документальным commit.
+- **ТЗ:** [TASK_31_STAGE_6_7_FINAL_TECHNICAL_CLOSURE.md](STAGE_6_7_REMEDIATION/TASK_31_STAGE_6_7_FINAL_TECHNICAL_CLOSURE.md).
+- **Execution Log:** [TASK_31_EXECUTION_LOG.md](STAGE_6_7_REMEDIATION/TASK_31_EXECUTION_LOG.md).
+- **Evidence Matrix:** [TASK_31_EVIDENCE_MATRIX.md](STAGE_6_7_REMEDIATION/TASK_31_EVIDENCE_MATRIX.md).
+- **Final Report:** [TASK_31_FINAL_REPORT.md](STAGE_6_7_REMEDIATION/TASK_31_FINAL_REPORT.md).
+- **Docs branch:** `work/task-31-stage-6-7-finalization`, создана от Task 30 docs branch.
+- **Задача:** реализовать типизированный query seam, ленивую выдачу категорий/данных без изменения формата пользовательского хранения, debounce поиска с защитой от устаревших результатов, корректную cache invalidation и удалить либо обосновать dormant `computeLazyWindow`.
+- **Этапы:** Task 31 завершает оставшиеся технические пункты Stage 6 и Stage 7. Task 29 уже включал исправления обоих этапов; Task 30 закрыл спор о viewport virtualization решением Option A. Pagination pageSize=12 остаётся принятым контрактом и не заменяется scroll virtualization.
+- **Автономность:** исполнитель обязан непрерывно выполнять работу без рутинных остановок и вопросов владельцу; технические неоднозначности решать самостоятельно в пользу расширяемости, современного кода, совместимости и сопровождаемости. Фиксировать решения в журнале.
+- **Исключения из DoD:** пользовательские проверки на телефоне/компьютере, Desktop/Android host QA и измерения скорости/heap/performance. Не использовать их как причину остановки или незавершения Task 31.
+- **Ограничения:** не менять 30 Semantic IDs/5 групп, Palette/Background boundaries, Light/Dark, table cell/row/column backgrounds, 32 decorative Callouts, ADR-002/parser, `:::`, пользовательский vault, `data.json`, настройки Obsidian, default branch, PR/merge или Stage 8.
+- **Следующий шаг:** исполнителю начать Batch 0, создать отдельную code branch от live-проверенного актуального HEAD и выполнить Task 31 до полного DoD.
