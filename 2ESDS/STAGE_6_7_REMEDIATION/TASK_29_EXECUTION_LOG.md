@@ -158,3 +158,35 @@ Correction to Checkpoint 002: the Batch 1 gate was 48 test files / 354 tests (ba
 - CI: deferred to Batch 7 (feature/* mirror with the same exact commit per §11).
 - Blockers: none.
 - Next READY action: Batch 3 (AUD-006) — real export cancellation, import background/bundle kind scoping, open actions (versions/report) as views, full 22-ID matrix.
+
+## Checkpoint 004 — Batch 3 (AUD-006) — 2026-02-XX
+
+Batch: 3 of 7. Findings closed: AUD-006 (export cancellation, import kind scoping, open actions as views). Commit: code `b061b72` (branch `work/task-29-post-task28-gaps`).
+
+### Implementation (code commit `b061b72`)
+
+- **Export cancellation (AUD-006/§5.3)**: `register-actions.ts` now keeps an operation-scoped `activeExport: { cancelRequested: boolean } | null` handle. Both export pipelines register it — `exportRecordsToZip` (used by `action.object.export`/`action.category.export`) and the self-contained `action.library.export` pipeline — set it at start and clear it in `finally`. Cancellation is checked before encoding begins and after `encodeLibraryZip` immediately before the `saveZipFile` commit point; a cancel hit there yields `Export cancelled before save; no file was written` and `saveZipFile` is never called. `action.export.cancel` sets the flag on an active operation (`Export cancellation requested; no file will be saved`) or warns `No active export operation to cancel; nothing was changed`.
+- **Import kind scoping (AUD-006/§5.3)**: the `action.import.palette` handler body was extracted into `runScopedImport(scope, ctx)`; `action.import.background`/`action.import.bundle` now invoke it with `background`/`bundle` instead of delegating to the palette action. After entry selection, keys are filtered by scope (objects match `kind === scope`; categories match `ownerKind === scope`; `bundle` admits all). Empty scope → `No ${scope} records in the package; nothing was imported`. Because replace-mode commit ignores `selectedKeys`, the scope is enforced structurally: a scoped `preview` is passed to `commitPreparedImport` whose snapshot is restricted to scoped records with dependent recents/trash/activity/versions filtered to the same ids and undo/redo entries dropped; `conflicts` are restricted to scoped keys. Merge mode additionally passes the scoped `selectedKeys`.
+- **Open actions as views (AUD-006/§5.3)**: `action.object.versions.open` (with version history present) now opens a real `object-versions` overlay via `navigation.setOverlay` instead of only reporting; `action.operation.report.open` opens `operation-report`. Renderer: new `renderVersionsOverlay` (`data-esds-object-versions-overlay`, one `data-esds-object-version={id}` row per `listObjectVersions` entry newest-first with `r{revision} · {source} · ISO · {name}`, per-row `Restore this version` → `action.object.version.restore {versionId}`, `Close versions`) and `renderOperationReportOverlay` (`data-esds-operation-report`, newest durable event line, `Close report`). Details screen gained `Version history`/`Operation report` buttons; home gained `Operation report`.
+
+### Tests
+
+- New `tests/unit/aud006-open-actions-and-export.test.ts` (12 tests): cancel with no active export → warning; in-flight `action.object.export` cancelled before save (message, `saveZipFile` never called, late cancel warns); in-flight `action.library.export` cancelled before save; uninterrupted object export reaches the save commit point; background import of a palette-only package → `No background records in the package; nothing was imported`; background package imports via `action.import.background`; palette import of a mixed package admits only palette records + palette-owned categories (backgrounds and background categories excluded — replace-mode regression covered); bundle import admits both kinds; discrete pipeline `import.inspect → import.cancel → import.commit` stays cancellable (`Run import inspect first; nothing was committed`); versions overlay opens from details, row matches newest version (`r1`/`edit`), restore reverts the name, close clears `overlayId`; versions.open without history warns and opens nothing; operation report overlay opens from home and closes.
+- Harness: `tests/helpers/ui-harness.ts` gained optional `journal`/`fileIO` options passed as 9th/10th arguments to `registerNavigationActions` (undefined preserves prior behavior for Batches 1–2 suites).
+
+### Gate on Batch 3 HEAD
+
+- `npm run check` — EXIT=0: typecheck, lint (0 errors), format, **50 test files / 384 tests passed** (372 + 12 new), production build OK.
+
+### Commands and exit codes
+
+- `npx tsc --noEmit` — 0 errors (after each sub-step).
+- `npx vitest run tests/unit/aud006-open-actions-and-export.test.ts` — 12 passed.
+- `npm run check` — EXIT=0 (384 tests).
+- `git add -A && git commit` — `b061b72`.
+
+### CI / readback / blockers
+
+- CI: deferred to Batch 7 (feature/* mirror with the same exact commit per §11).
+- Blockers: none.
+- Next READY action: Batch 4 (AUD-009) — capture `moveToCategory`/`updateTags` object versions with durable activity `reversible`, bulk operation atomicity, retention indication, ADR-003 addendum.
