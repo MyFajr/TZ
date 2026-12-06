@@ -559,3 +559,47 @@ Owner correction: the Stage 6.2–6.6 detour was a context error. Work resumed o
 
 **Implementation commit:** https://github.com/MyFajr/2esds/commit/bb1206ad3276728e54b9d21d52d99904f7d530fa  
 **CI #433:** https://github.com/MyFajr/2esds/actions/runs/47579348720
+
+## 2026-12-06 — Stage 7 final closure audit and Stage 1–7 audit (task 24)
+
+Sync note: the previous section below ended at checkpoint `bb1206a`/CI #433; the branch has since advanced to `a107757` (CI #595). This section is written against the actual live HEAD.
+
+**Scope:** Part A — verify and close Stage 7.1–7.7 where technically possible; Part B — fresh read-only Stage 1–7 audit. Findings register: [STAGE_1_7_FINAL_AUDIT_FINDINGS.md](../../INTEGRATION_AUDIT/STAGE_1_7_FINAL_AUDIT_FINDINGS.md).
+
+### Source-first intake
+
+- Live branch HEAD read back from GitHub: `a107757755cea4372f4628e0ad33f0e70cb661e5` on `MyFajr/2esds:feature/stage-7-persistence`; local clone matches; working tree clean.
+- Exact CI for this HEAD: [CI #595 — SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47661049397). Historical CI #570 (FAILURE at `45c9556`) noted as context only; not carried forward.
+- Full local quality gate re-run at this exact HEAD (`npm run check` = typecheck + ESLint + Prettier check + vitest + production build): **PASS — 42 test files / 290 tests**, matching CI #595.
+
+### Stage 7.1–7.7 matrix (verified against sources and tests at `a107757`)
+
+| Criterion | Status | Key evidence |
+|---|---|---|
+| 7.1 Persistent schema & compatibility | CLOSED (source-verifiable scope) | Schema v2 (`types.ts`, `CURRENT_SCHEMA_VERSION = 2`): full typed Palette/Background records with full validated payloads, owner-kind categories (`ownerKind`), `LibraryPreferences`, complete `TrashRecord` with restoration metadata and permanent-delete path, `ImportProvenance` with `sourceSha256`, `contentHash`, `lastUsedAt`, durable `ActivityEvent`s, typed `RecentEvent` (open/apply/use). Migrations v0→v1→v2 preserve unknown fields; future schema rejected (`migrations.test.ts`). |
+| 7.2 Repository, storage, durable writes | CLOSED (source-verifiable scope) | Envelope v2 in `plugin-data-adapter.ts`: SHA-256 `generationHash`, `expectedGeneration` CAS (`GENERATION_CONFLICT`), post-save readback validation with rollback, preserved unrelated root-level plugin-data fields, fail-closed corrupt/unreadable state, serialized writes. Tests: `plugin-data-adapter.test.ts` (25 cases). |
+| 7.3 CRUD, categories, Trash | CLOSED (source-verifiable scope) | Create/read/update/duplicate/move with stable IDs, revision checks, category ownership checks, reversible trash/restore/permanent delete, typed operation reports. Tests: `library-repository.test.ts`, `library-session.test.ts`, integration `stage7-library.test.ts`. |
+| 7.4 Favorites, recents, preferences, activity | CLOSED (source-verifiable scope) | Preferences and activity events persisted in snapshot; typed recent events with real timestamps; history clear does not remove records/favorites/trash. Tests: `activity-log.test.ts`, `library-repository.test.ts`. |
+| 7.5 Import/export, ZIP, integrity, security | CLOSED (source-verifiable scope); runtime HOST-ONLY | SHA-256 integrity with legacy FNV-1a read; STORE/DEFLATE via CompressionStream; budgets 50 MiB per archive / 150 MiB cumulative / 16 MiB per entry / 32 MiB retained nested / 10 000 entries / depth 3; entries validated against manifest paths (`UNLISTED_ENTRY`), no filesystem extraction (Zip Slip structurally excluded); nested navigation; journaled import with rollback and resume intent. Tests: `package-format.test.ts`, `zip-container.test.ts`, `stage7-import-pipeline.test.ts`. Real Obsidian picker/download QA — NOT VERIFIED (AUD-002). |
+| 7.6 Backup and restore | CLOSED (source-verifiable scope) | Backup contains only library data; two-phase journaled restore (recovery point → apply → commit marker) with rollback on failed commit marker; startup recovery of interrupted `backup.restore`. Tests: `backup-restore.test.ts`, `startup-recovery.test.ts`, `stage7-backup.test.ts`. Live crash/restart test — HOST-ONLY. |
+| 7.7 Migrations and recovery | CLOSED (source-verifiable scope) | Ordered migration chain v0→v1→v2; future-version and gap rejection; dedicated `migrationBackup` envelope field establishes backup-before-migration at the durable boundary; `preMigrationSnapshot` returned on load. Tests: `migrations.test.ts`. Full malformed-input matrix beyond the covered paths remains partial. |
+
+### Fixes in this cycle
+
+None required. No new reproducible defect was found in the 7.1–7.7 rescan; all closure blockers from the previous full audit that are verifiable outside a device were found already closed in the `aa3eb01..a107757` commit range (schema v2, SHA-256, DEFLATE, generation CAS, preferences/Trash/provenance, backup-before-migration, bounded ZIP processing). Per the assignment, no artificial changes were made.
+
+### READY queue and residuals
+
+READY queue of reproducible in-scope defects: **empty**. Justification per remaining row:
+
+- Real Obsidian Desktop/Android file picker/download, nested-ZIP, backup-restore and external-settings-change runtime QA — HOST-ONLY (requires owner device) — AUD-002.
+- Android heap/performance measurement — NOT MEASURED (code-enforced byte ceilings are not a device benchmark) — AUD-003.
+- Integration drift: `feature/stage-6-2-to-6-6` fix line (`2888ae6`) is not an ancestor of the Stage 7 branch — OPEN, merging is forbidden by this assignment — AUD-001.
+- Full migration malformed-input matrix — PARTIAL (covered paths tested; extended fuzz matrix not required by canonical policy and not fabricated here).
+- Owner acceptance — owner decision, PENDING by definition.
+
+### Boundaries
+
+- No PR, merge, release or default-branch change in MyFajr/2esds. Implementation branch unchanged at `a107757` (no code change was needed; therefore no new commit and no new CI run — CI #595 remains the exact CI for the audited HEAD).
+- No dependencies/lockfile change; no live vault, user data, Obsidian settings or actual `data.json` touched.
+- Stage 7 OWNER ACCEPTANCE: PENDING. Stage 8: NOT STARTED / OUT OF SCOPE.

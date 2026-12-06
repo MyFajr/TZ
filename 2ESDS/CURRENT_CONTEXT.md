@@ -1871,3 +1871,36 @@ Owner scope for this continuation: **Stage 7 implementation only**. Stage 6, the
 - Stage 7 owner acceptance remains PENDING until runtime checks are completed.
 - The Stage 7 audit was not performed. Stage 6 was not touched. Stage 8 remains NOT STARTED / OUT OF SCOPE.
 - No live vault, user notes, Obsidian settings or actual `data.json` were modified; no dependencies or lockfile were added.
+
+## 9.77 — Stage 7 final closure audit + Stage 1–7 final audit (2026-12-06; task 24)
+
+Owner scope: task [24_STAGE_7_FINAL_RECURSIVE_CLOSURE_AND_STAGES_1_7_AUDIT.md](STAGE_7/24_STAGE_7_FINAL_RECURSIVE_CLOSURE_AND_STAGES_1_7_AUDIT.md) — Part A (close Stage 7.1–7.7 where technically possible) and Part B (fresh read-only Stage 1–7 audit). This is a technical closure checkpoint, not owner acceptance.
+
+### Part A result — Stage 7
+
+- Verified at exact live HEAD `a107757755cea4372f4628e0ad33f0e70cb661e5` (`feature/stage-7-persistence`), exact CI [CI #595 — SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47661049397).
+- Full local quality gate re-run at this HEAD: typecheck, ESLint, Prettier, 42 test files / 290 tests, production build — **PASS** (matches CI #595).
+- 7.1–7.7 clause-by-clause rescan performed against sources and tests. All previous full-audit blockers verifiable outside a device are closed: persisted schema v2 with full Palette/Background payloads, preferences, Trash records, import provenance/content hashes/last-used; envelope v2 generation CAS with SHA-256 hash, readback and rollback; SHA-256 package integrity with legacy FNV-1a read; ZIP STORE/DEFLATE with canonical budgets (50/150/16/32 MiB, 10 000 entries, depth 3) and no filesystem extraction; journaled import/restore with two-phase recovery; dedicated `migrationBackup` establishes backup-before-migration.
+- No new reproducible defect found; no code change needed; the implementation branch therefore remains at `a107757` and CI #595 remains the exact CI of record. No artificial changes were made.
+- READY queue of reproducible in-scope defects is empty. Remaining residuals are explicit: HOST-ONLY runtime QA (Desktop/Android picker/download, nested ZIP, backup restore, external-change), NOT MEASURED Android heap/performance, Stage 6.2–6.6 branch drift (merging forbidden by this task), partial extended migration fuzz matrix.
+
+### Part B result — Stage 1–7 audit (read-only)
+
+- Stage 1 PASS (core has zero Obsidian/Node/fs imports; `npm run check` green at HEAD).
+- Stage 2 PASS (30 Semantic IDs / 5 groups test-pinned; status matrix reproduced from source: 32 allowed / 12 disallowed / 39 contextual / 352 undecided of 435 pairs).
+- Stage 3 PASS within accepted ADRs (ADR-002 remains PROPOSED; no `:::` syntax, no production parser).
+- Stage 4 PASS at unit/integration level (independent Palette/Background engines; no table cell/row/column backgrounds; runtime NOT VERIFIED).
+- Stage 5 PASS against the active specification (G-11-C and separate surface capabilities preserved).
+- Stage 6 PASS with one caveat (action coverage tests present; durable-outcome-before-UI verified in integration tests) — caveat is branch drift, see findings.
+- Stage 7 technically closed at source level; owner acceptance PENDING.
+- Findings register published: [INTEGRATION_AUDIT/STAGE_1_7_FINAL_AUDIT_FINDINGS.md](INTEGRATION_AUDIT/STAGE_1_7_FINAL_AUDIT_FINDINGS.md) — AUD-001 (P2, integration drift `feature/stage-6-2-to-6-6` @ `2888ae6` not an ancestor of the Stage 7 branch), AUD-002 (P2, HOST-ONLY runtime QA), AUD-003 (P3, NOT MEASURED Android heap).
+
+### Boundaries
+
+- MyFajr/2esds: no commit, no push, no PR/merge/release; `main` unchanged; no dependency/lockfile change.
+- No live vault, user notes, Obsidian settings or actual `data.json` touched.
+- Stage 7 OWNER ACCEPTANCE: PENDING. Stage 8: NOT STARTED / OUT OF SCOPE.
+
+### Next step
+
+Owner runtime QA on Desktop and Android (AUD-002) and heap/performance measurement (AUD-003); owner decision on Stage 6.2–6.6 branch integration (AUD-001); owner acceptance decision for Stage 7.

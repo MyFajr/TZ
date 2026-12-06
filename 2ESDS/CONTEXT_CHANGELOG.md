@@ -1440,3 +1440,13 @@ The final GitHub compare after the spike README evidence note and final document
 - Stage 1–6 audit is read-only; only Stage 7 code fixes and strictly minimal Stage 7 integration fixes are in scope. Stage 8 remains out of scope.
 - Current context update commit: 69bee017316583bbe1f82cd4788e5d2107810320.
 - No implementation source, feature branch, PR, merge, live vault, notes, settings or actual `data.json` changed by this documentation update.
+
+
+## 2026-12-06 — Stage 7 final closure audit performed; Stage 1–7 final audit findings published (task 24)
+
+- Part A: Stage 7.1–7.7 clause-by-clause rescan at exact HEAD `a107757755cea4372f4628e0ad33f0e70cb661e5` (CI #595 SUCCESS). All source-verifiable closure blockers from the previous full audit confirmed closed (schema v2, envelope v2 generation CAS/readback/rollback, SHA-256, STORE/DEFLATE, canonical ZIP budgets, two-phase journaled restore, backup-before-migration via `migrationBackup`). No new reproducible defect; no implementation commit needed; implementation branch unchanged.
+- Part B: fresh read-only Stage 1–7 audit completed. Stage 1–6 PASS with explicit runtime caveats; Stage 7 technically closed at source level.
+- Findings register filled: AUD-001 (P2, Stage 6.2–6.6 drift — `2888ae6` not an ancestor of the Stage 7 branch; merging forbidden), AUD-002 (P2, HOST-ONLY Desktop/Android runtime QA), AUD-003 (P3, NOT MEASURED Android heap/performance). See [STAGE_1_7_FINAL_AUDIT_FINDINGS.md](INTEGRATION_AUDIT/STAGE_1_7_FINAL_AUDIT_FINDINGS.md).
+- Updated: [GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md](STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md) (final audit section, matrix 7.1–7.7), [CURRENT_CONTEXT.md](CURRENT_CONTEXT.md) (checkpoint 9.77).
+- READY queue of reproducible in-scope defects is empty; residuals are explicit (HOST-ONLY / NOT MEASURED / OPEN owner decision).
+- Stage 7 OWNER ACCEPTANCE: PENDING. Stage 8: NOT STARTED / OUT OF SCOPE. No PR, merge, release, main-branch implementation, dependency/lockfile, live vault, notes, settings or actual `data.json` change.
