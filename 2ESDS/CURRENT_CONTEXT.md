@@ -1911,3 +1911,37 @@ Owner runtime QA on Desktop and Android (AUD-002) and heap/performance measureme
 - Added [Task 25](INTEGRATION_AUDIT/TASK_25_INDEPENDENT_EVIDENCE_REVIEW.md) to independently verify Task 24 evidence and reconcile report contradictions.
 - Specific review points: Stage 7.7 marked CLOSED while malformed-input matrix remains PARTIAL; Stage 1–6 PASS needs clause-level traceability; AUD-001 branch ancestry must not be equated automatically with a functional defect; «no reproducible defects» conflicts with OPEN P2 finding.
 - Task 24 results are published but are not independently validated until Task 25 is completed. Stage 1–6 remain read-only; Stage 8 remains out of scope; owner acceptance remains PENDING.
+
+
+## 9.78 — Task 25 independent evidence review and contradiction resolution (2026-12-06)
+
+Owner scope: task [TASK_25_INDEPENDENT_EVIDENCE_REVIEW.md](INTEGRATION_AUDIT/TASK_25_INDEPENDENT_EVIDENCE_REVIEW.md) — independent verification of Task 24 evidence, resolution of its internal contradictions, clause-level evidence for every PASS/CLOSED, recursive closure of READY Stage 7 gaps, publication of updated docs without erasing Task 24 history. This is a technical evidence checkpoint, not owner acceptance.
+
+### Verification result
+
+- Baseline re-verified at exact HEAD `a107757755cea4372f4628e0ad33f0e70cb661e5` (`feature/stage-7-persistence`), exact CI [CI #595 — SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47661049397); final HEAD after the recursive fix cycle: `4a1ce1bb203970a4b7dd2a8f0df642cd176023cd` (tests only; prod code untouched), exact CI [run 47667183262 — SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47667183262), 42 test files / 293 tests.
+- The clone was shallow; history was unshallowed (`git fetch --unshallow`) before any ancestry claim, and all Task 24 ancestry conclusions were recomputed on the full history (528 commits at HEAD).
+- AUD-001 deep dive: `2888ae6a` is confirmed NOT an ancestor of the Stage 7 HEAD, but the branch is a parallel feature line (merge-base `cff2b379`, 10 commits on the 6.2–6.6 line, 420 on Stage 7). The key "missing" fix (empty action result → warning) is present byte-identically at Stage 7 HEAD (`src/features/actions/dispatcher.ts:57-59`) and entered via ancestor commit `52af955` («fix(stage-6): reject silent action success and stale bulk inversion»); all 6.6 functional changes have equivalents on HEAD with tests. Reclassified: **AUD-001 P2/OPEN → INFO (branch-history note), closed as a defect**; merge decision stays with the owner.
+- Stage 7.7 contradiction («CLOSED vs partial malformed matrix») resolved: full case→test mapping of the mandatory matrix from task 24 (line 256) published; 3 READY evidence gaps found (direct v1-input `migrateSnapshot` test, unknown-fields preservation pin, adapter-level typed `SAVE_FAILED` test) and closed by adding 3 tests in commit `4a1ce1b` (only 2 test files changed, 109 lines; production code untouched). **7.7 remains CLOSED with full case map; READY queue empty.**
+- AUD-002 re-partitioned: CI/mock-verified items identified with exact test names (nested ZIP, picker cancel, durable-commit-marker rollback, external change, revision conflict, recovery tests, backup/restore round-trips); true host-only residuals narrowed to real system dialogs (`package-file-io.ts`), live `onExternalSettingsChange` (`plugin.ts:521`) and plugin reload; device-only: real share/storage streams, crash/power-loss. AUD-002 status: PARTIAL (narrowed residual).
+- AUD-003 re-partitioned: code-enforced budgets CI-verified (`zip-container.test.ts` 16 MiB entry / 32 MiB nested / depth 3 / tampered / truncated); actual Android JS-heap/CPU measurement remains NOT MEASURED (byte budgets are not claimed as measured memory).
+- New finding AUD-004 (P3, CLOSED) registers the 7.7 evidence gaps and their fix commit `4a1ce1b`.
+- Stage 1–6 re-verified read-only with clause-level evidence published (including honest caveat: `lazy-window.ts` bounds DOM slices and does not claim scroll virtualization; spec 6.6 selection-correctness under paging/lazy rendering is covered).
+- Reconciled wording: **no reproducible defects in the CI-verifiable scope**; remaining open items are explicitly HOST-ONLY / NOT MEASURED residuals and owner decisions.
+- Local quality gate evidence captured: `npm run check` (typecheck → ESLint → Prettier → vitest → production build) — EXIT 0 both before (`a107757`: 42 files / 290 tests, matches CI #595) and after (`4a1ce1b`: 42 files / 293 tests, matches run 47667183262); Node v22.23.5, npm 10.9.9.
+- Zip Slip excluded by source proof: `safeName()` (`zip-container.ts:286-295`) rejects absolute/backslash/`..`/dot/drive paths, applied at nested, entry-name and manifest-path levels; no filesystem writes (memory-only), unlisted entries rejected (`UNLISTED_ENTRY`).
+
+### Published documents (Task 25 sections appended; Task 24 history preserved)
+
+- [STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md](STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md) — sections T25.0–T25.8 (baseline, 7.7 case map, AUD-001 investigation, reconciled wording, re-partition, fix cycle, gate evidence, 7.1–7.7 matrix, boundaries).
+- [INTEGRATION_AUDIT/STAGE_1_7_FINAL_AUDIT_FINDINGS.md](INTEGRATION_AUDIT/STAGE_1_7_FINAL_AUDIT_FINDINGS.md) — AUD-001 reclassification, AUD-002/003 re-partition, AUD-004, clause-level Stage 1–7 evidence tables.
+
+### Boundaries
+
+- MyFajr/2esds: one tests-only commit `4a1ce1b` pushed to the existing `feature/stage-7-persistence` branch (explicitly expected by task 25 §6.5); no PR, merge or release; `main` unchanged; no dependency/lockfile change.
+- No live vault, user notes, Obsidian settings or actual `data.json` touched. No secrets requested, stored or used.
+- Stage 7 OWNER ACCEPTANCE: PENDING. Stage 8: NOT STARTED / OUT OF SCOPE.
+
+### Next step
+
+Owner runtime QA on Desktop/Android for the narrowed host/device residuals (real dialogs, reload, device streams, crash/power-loss), Android heap measurement (AUD-003), owner decision on parallel 6.2–6.6 line integration, owner acceptance decision for Stage 7.

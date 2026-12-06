@@ -101,3 +101,134 @@
 - STORE-only ZIP → закрыто (STORE/DEFLATE через CompressionStream; `zip-container.ts:139-215`).
 - Отсутствие backup-before-migration → закрыто (поле `migrationBackup` в envelope v2; `plugin-data-adapter.ts:22-34`).
 - Отсутствие streaming/bounded processing → закрыто на достижимом уровне (последовательное декодирование, bounded growable buffer, subarray views; точный Android-heap бенчмарк остаётся NOT MEASURED — см. AUD-003).
+
+---
+
+# Task 25 — независимая проверка доказательств (2026-12-06)
+
+**Задание:** [TASK_25_INDEPENDENT_EVIDENCE_REVIEW.md](./TASK_25_INDEPENDENT_EVIDENCE_REVIEW.md). История Task 24 сохранена.
+**База:** начало — `a107757` (CI [#595](https://github.com/MyFajr/2esds/actions/runs/47661049397) SUCCESS); итог — `4a1ce1bb203970a4b7dd2a8f0df642cd176023cd` (только тесты), CI [run 47667183262 — SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47667183262), 42 files / 293 tests. Для ancestry-проверок история клона углублена до полной (unshallow).
+
+## Обновления статусов findings
+
+### AUD-001 — РЕКЛАССИФИЦИРОВАН: P2/OPEN → INFO (branch-history note), дефект закрыт
+
+Расследование на полной истории (см. полный отчёт, раздел T25.2):
+
+- **Факт 1 (ancestry drift) — подтверждён:** merge-base веток — `cff2b379`; `2888ae6` не предок `4a1ce1b`/`a107757`; в `feature/stage-6-2-to-6-6` 10 коммитов вне Stage 7, в Stage 7 — 420 вне той ветки. Параллельная feature-линия.
+- **Факт 2 (missing functional fix) — опровергнут:** поведение из `2888ae6` присутствует на HEAD байт-в-байт (`src/features/actions/dispatcher.ts:57-59`; `tests/unit/action-dispatcher.test.ts:5-15`; файлы идентичны по `diff`), вошло через `52af955eea79721e3bb0db7339d2717ad0322dec` — предок HEAD.
+- **Факт 3 (6.6-линия):** все функциональные изменения 10 коммитов имеют эквиваленты на HEAD: `selection-model.ts:87-88` (stale-guard invert), `:157-163`/`:214-220` (bulk try/catch + reason), `memory-catalog-repository.ts:67` (`queryAll`), `register-actions.ts` (`runBulkFavorite`, `queryAll` use); тесты: `selection-model.test.ts:62,78`, `catalog-repository.test.ts:46`, `stage6-pipeline.test.ts:164,177`. Единственное отличие — отсутствие файла-дубля `tests/unit/selection-actions.test.ts` (сценарии покрыты эквивалентами).
+- **Вывод:** воспроизводимого функционального дефекта нет; обязательности merge нет. Реклассифицировано в информационную integration-заметку; решение о слиянии — за владельцем. Воспроизведение неактуально (не дефект).
+- **Fix commit / regression test / CI:** N/A для дефекта (дефект не подтвердился); содержание коммитов подтверждено на CI #595 и 47667183262.
+
+### AUD-002 — ПЕРЕРАЗДЕЛЁН (остаток сужен)
+
+- **CI/mock-проверено (верифицировано в этой сессии):** nested ZIP inspect/import (`stage7-package-actions.test.ts:262`), отмена picker без мутации (`:304`), откат restore при несохраняемом commit-маркере (`:60`), export ZIP (`:117`, `:146`), import per-record (`:201`, `:228`), внешнее изменение при pending save (`library-session.test.ts:87`), revision conflict (`stage7-editor-save.test.ts:14`), recovery interrupted import/restore (`startup-recovery.test.ts`, 6 тестов), backup/restore (`backup-restore.test.ts` — 6, `stage7-backup.test.ts` — 6).
+- **Требует реального Obsidian host (TRUE HOST-ONLY, остаётся):** системные диалоги pick/save (`src/platform/obsidian/persistence/package-file-io.ts`), `onExternalSettingsChange` в живом Obsidian (`src/app/lifecycle/plugin.ts:521`), reload плагина.
+- **Требует Android-устройства (остаётся):** живые share/storage-потоки, реальный crash/power-loss.
+- **Статус:** PARTIAL — сужен до конкретных host/device пунктов; blanket-метка «вся runtime QA HOST-ONLY» снята.
+
+### AUD-003 — ПЕРЕРАЗДЕЛЁН
+
+- **CI-проверено:** enforcement budgets — `zip-container.test.ts` (:69 tampered, :80 16 MiB, :88 32 MiB, :139 depth, :167 truncated).
+- **NOT MEASURED (остаётся, device):** фактический heap/CPU Android. Byte-потолки не выдаются за измеренную память.
+- **Статус:** PARTIAL/NOT MEASURED — код-часть закрыта, измерение требует устройства владельца.
+
+### AUD-004 (новый) — Дыры карты 7.7 в Task 24 — ЗАКРЫТ
+
+- **Stage:** 7.7. **Severity:** P3. **Статус:** CLOSED.
+- **Было:** карта обязательных кейсов миграции/восстановления не была полной: не было прямого unit-теста v1-входа `migrateSnapshot`, пина на сохранение unknown-полей, typed `SAVE_FAILED`-теста на уровне адаптера.
+- **Исправление (Stage 7 scope, только тесты):** commit `4a1ce1bb203970a4b7dd2a8f0df642cd176023cd` — `migrations.test.ts` («migrates a v1 snapshot to the current schema and derives trash records», «preserves unknown optional fields through migration»), `plugin-data-adapter.test.ts` («returns a typed save error instead of throwing when the host write fails»).
+- **CI:** run [47667183262 — SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47667183262), 42 files / 293 tests.
+
+## Стадии 1–7 — детализация доказательств (клауза-уровень, на `4a1ce1b`, CI 47667183262)
+
+Формат: требование → source → тест → статус. Статусы честные: PASS только там, где есть CI-тесты; выборочные проверки помечены; runtime — HOST-ONLY.
+
+### Stage 1 — Foundation: PASS (в доступном объёме)
+
+| Требование | Source | Тест/доказательство | Статус |
+|---|---|---|---|
+| Modular monolith, границы слоёв | `AGENTS.md`, структура `src/{core,app,features,platform,infrastructure}` | `git ls-tree` структура; `npm run check` EXIT 0 | VERIFIED (CI) |
+| `src/core` чистота (нет Obsidian/DOM/Node/fs) | `src/core/**` | grep `from "obsidian"`, `node:`, `fs` в `src/core` → 0 совпадений | VERIFIED (grep) |
+| Toolchain gate | `package.json` (`check` = typecheck+lint+format:check+test+build), `.nvmrc`, `ci.yml` | локальный gate EXIT 0; CI 47667183262 SUCCESS | VERIFIED (CI+local) |
+| Запреты `any`/`@ts-ignore` | tsconfig strict | `tsc --noEmit` EXIT 0; eslint 0 errors | VERIFIED (CI) |
+
+Runtime в реальном Obsidian — вне Stage 1 контракта; host-проверок не требуется.
+
+### Stage 2 — Semantic Classes: PASS
+
+| Требование | Source | Тест | Статус |
+|---|---|---|---|
+| Ровно 30 Semantic ID | `src/core/semantic-classes/ids.ts` | `catalog.test.ts` (9 тестов; `toHaveLength(30)`, уникальность); `stage6-pipeline.test.ts:155` | VERIFIED (CI) |
+| 5 смысловых групп | `src/core/semantic-classes/groups.ts` | `catalog.test.ts` (группы pinned) | VERIFIED (CI) |
+| Матрица комбинаций: 435 пар; 32 allowed / 12 disallowed / 39 contextual / 352 undecided | `src/core/semantic-classes/combination-rules.ts` | `combination-rules.test.ts:35` («approved distribution», `pairCount === 435`) | VERIFIED (CI) |
+| UNDECIDED не повышаются автоматически | там же | тот же тест | VERIFIED (CI) |
+| Валидация записей | `src/core/semantic-classes/validation` | `validation.test.ts` (13) | VERIFIED (CI) |
+
+### Stage 3 — Effects / ADR-002: PASS в пределах принятых ADR
+
+| Требование | Source | Тест/доказательство | Статус |
+|---|---|---|---|
+| ADR-002 остаётся PROPOSED; не фиксировать синтаксис в коде | `docs/architecture/decisions/002-semantic-markup-format.md` | чтение файла: Status PROPOSED; grep `:::` в `src/` → 0 | VERIFIED (grep) |
+| Нет production-парсера нового синтаксиса | `src/` | grep: отсутствует | VERIFIED (grep) |
+| Background-scope spike зафиксирован | `docs/phase-4/background-scope-spike.md` | чтение | VERIFIED (doc) |
+
+### Stage 4 — Rendering Engine: PASS (unit/integration); runtime HOST-ONLY
+
+| Требование | Source | Тест | Статус |
+|---|---|---|---|
+| Palette/Background validators, независимость движков | `src/features/rendering/**`, `src/core` | `engines-and-session.test.ts` (14), `palette-validate.test.ts` (5), `background-validate.test.ts` (6) | VERIFIED (CI) |
+| Render Plan Builder (G-11) | render plan builder | `render-plan.test.ts` (14) | VERIFIED (CI) |
+| StylingController, scoped CSS, cleanup | `styling-controller` | `styling-controller.test.ts` (3); `shared-ui-components.test.ts:216` («UI stylesheet stays under the plugin-owned root») | VERIFIED (CI) |
+| Контраст/структурные ограничения | — | `contrast-structural.test.ts` (11) | VERIFIED (CI) |
+| Reading vs Live Preview адаптеры | `src/platform/obsidian/{reading-view,live-preview}/` | файлы существуют; изоляция preview — `stage6-pipeline.test.ts:82` | PARTIAL (runtime в реальном Obsidian NOT VERIFIED — AUD-002) |
+| Таблицы: фон ячеек/строк/колонок не добавлен; theme overrides нет | styles/инжектор | grep + `shared-ui-tokens.test.ts:21` («all CSS variables in the plugin UI namespace») | VERIFIED (CI/grep) |
+
+### Stage 5 — UX/UI контракты: PASS (по действующей спецификации)
+
+| Требование | Source | Тест | Статус |
+|---|---|---|---|
+| Реестр 121 canonical action, 13 feedback profiles, G-07 поля | `src/core/actions/canonical-registry.ts`, `action-visual-metadata` | `action-registry.test.ts:12,18`; `action-visual-metadata.test.ts:15,24`; `stage6-pipeline.test.ts:155` (G-07 completeness) | VERIFIED (CI) |
+| G-09 alias → canonical | registry | `action-registry.test.ts:23` | VERIFIED (CI) |
+| Separate surface capabilities (G-11-C): независимые set/clear Palette/Background | render-plan/session | `engines-and-session.test.ts`, `render-plan.test.ts` | VERIFIED (CI) |
+| Stage 7 actions скрыты при stageCeiling 6 | registry/dispatcher | `action-registry.test.ts:28`; `stage6-pipeline.test.ts:114`; `stage7-handler-wiring.test.ts:29` | VERIFIED (CI) |
+| Спецификация Stage 5–7 (TZ) не нарушена кодом | TZ Part VII | перекрёстное чтение (read-only) | VERIFIED (doc-review) |
+
+### Stage 6 — UI implementation: PASS на unit/integration-уровне; runtime HOST-ONLY
+
+Детально 6.1–6.7 (каждый обязательный блок; Action ID — где применимо):
+
+| Подстадия / требование | Source symbol | Тест | Статус |
+|---|---|---|---|
+| 6.1 токены (foundation/component/state/feature/responsive) | `src/features/shared-ui/tokens`, `styles.css` | `shared-ui-tokens.test.ts` (7; namespace :21) | VERIFIED (CI) |
+| 6.1 примитивы (Button/Card/SearchField/Tabs/Checkbox/Dialog/…) | `src/features/shared-ui/components.ts` | `shared-ui-components.test.ts` (6), `shared-ui-contracts.test.ts` (5) | VERIFIED (CI) |
+| 6.2 typed navigation state, destinations | `src/features/navigation/navigation-controller.ts` | `navigation-controller.test.ts` (8) | VERIFIED (CI) |
+| 6.2 catalog↔library bridge | `library-catalog-bridge` | `library-catalog-bridge.test.ts` (1) | PARTIAL (единичный тест моста; остальное — через pipeline-тесты) |
+| 6.3 два каталога, paging, tie-break | `memory-catalog-repository.ts` (`query`, `queryAll`:67) | `catalog-repository.test.ts` (6; `:46` queryAll за страницу), `stage6-pipeline.test.ts:35` (paging) | VERIFIED (CI) |
+| 6.3 lazy windowing | `catalogs/lazy-window.ts` (`computeLazyWindow`) | `lazy-window.test.ts` (2) | VERIFIED (bounded page slices); **настоящая scroll-виртуализация не реализована** — код честно заявляет «Does not claim virtualization performance»; спека 6.6 требует корректности selection при paging/lazy rendering, что покрыто |
+| 6.4 dispatcher: нет false-success | `actions/dispatcher.ts:57-59` | `action-dispatcher.test.ts:5` | VERIFIED (CI) |
+| 6.4 availability/capability map, минимальный stage | dispatcher/registry | `action-registry.test.ts:28`, `stage6-handler-coverage.test.ts:14,29` | VERIFIED (CI) |
+| 6.4 operation correctness (idempotency, outcome-unknown) | dispatcher/session/journal | `operation-journal.test.ts` (4), `library-session.test.ts:87,114,171` | VERIFIED (CI) |
+| 6.5 editor states (pristine…conflict/outcome-unknown) | `editor-session` | `editor-session.test.ts` (5; undo/redo `:38`, revision conflict `:58`) | VERIFIED (CI) |
+| 6.5 Palette/Background editor правила (30 ID, без raw CSS, ошибки по field path) | editor/validators | `editor-session.test.ts:7,22,31`; `stage6-pipeline.test.ts:82` | VERIFIED (CI) |
+| 6.6 selection model, snapshot, staleness | `selection/selection-model.ts` (`isStaleFor`:29, `invert`:87) | `selection-model.test.ts` (9; select-all `:14`, stale `:26`, invert scope `:36,62`, bulk failure `:78`) | VERIFIED (CI) |
+| 6.6 bulk ops: per-item isolation, отчёты | `selection-model.ts:157-163,214-220` | `selection-model.test.ts:78`, `stage6-pipeline.test.ts:164` (OperationReport) | VERIFIED (CI) |
+| 6.6 bulk favorite / trash с guard'ами | `register-actions.ts` (`runBulkFavorite`, undo/redo wiring :655-659) | `stage6-pipeline.test.ts:164,177`, `stage7-library.test.ts:10` | VERIFIED (CI) |
+| 6.6 selection не зависит от DOM (virtualization-safe) | snapshot-модель | `stage6-pipeline.test.ts:62` («select-all snapshot survives paging and invert requires complete scope») | VERIFIED (CI); scroll-виртуализация как таковая — см. 6.3 |
+| 6.7 интеграция UI→dispatcher→use case→repository→presenter | `stage6-pipeline.test.ts` | 10 интеграционных тестов | VERIFIED (CI) |
+| 6.7 lifecycle/cleanup без orphan-колбэков | register-actions/shared-ui | `stage6-pipeline.test.ts:132`; `shared-ui-components.test.ts:131,183,199` | VERIFIED (CI) |
+| 6.7 accessibility (aria, фокус, accessible name) | `shared-ui/components.ts` | `shared-ui-components.test.ts:148,163,174,199,208`; `shared-ui-contracts.test.ts:9,19` | VERIFIED (CI, DOM-уровень); скринридер/touch-эргономика на устройстве — HOST-ONLY |
+| 6.7 durable-outcome boundary (UI только после подтверждённого save) | session/adapter wiring | `stage7-editor-save.test.ts:14`; `library-session.test.ts:114`; `stage7-handler-wiring.test.ts` | VERIFIED (CI) |
+| Реальный Obsidian runtime Desktop/Android | — | — | NOT VERIFIED (HOST-ONLY, AUD-002) |
+
+### Stage 7 — Data/persistence/exchange: CLOSED в code-verifiable объёме (см. полный отчёт T25.1, T25.7)
+
+Матрица 7.1–7.7 и карта кейсов миграции/восстановления — в [рекурсивном отчёте, раздел T25.1/T25.7](../STAGE_7/EXTERNAL_AUDIT/GROK_STAGE_7_RECURSIVE_EXECUTION_REPORT.md). Итог: 7.1–7.7 CLOSED (source-verifiable scope), Zip Slip исключён чтением `safeName()`/в памяти-only; остатки — только host/device (AUD-002 сужен) и NOT MEASURED (AUD-003).
+
+## Сводный вердикт Task 25
+
+- Логические противоречия Task 24 устранены: 7.7 — CLOSED с полной картой; AUD-001 — INFO-note (не дефект); «нет воспроизводимых дефектов» согласовано с реестром (дефектов нет в CI-проверяемом объёме; остатки — host/device).
+- Каждый PASS/CLOSED имеет клауза-уровень доказательств (source symbol + тест + CI) либо честно понижен до PARTIAL/NOT VERIFIED/NOT MEASURED.
+- Stage 1–6 исходники не изменялись. Единственное изменение кода — 3 теста Stage 7 (commit `4a1ce1b`, CI 47667183262 SUCCESS).
+- OPEN пункты: runtime QA на реальном host (AUD-002, сужен), Android-измерения (AUD-003), решение владельца о слиянии параллельной линии 6.2–6.6 (AUD-001, INFO), OWNER ACCEPTANCE (PENDING).

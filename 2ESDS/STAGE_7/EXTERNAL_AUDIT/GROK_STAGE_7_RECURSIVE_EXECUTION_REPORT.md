@@ -603,3 +603,107 @@ READY queue of reproducible in-scope defects: **empty**. Justification per remai
 - No PR, merge, release or default-branch change in MyFajr/2esds. Implementation branch unchanged at `a107757` (no code change was needed; therefore no new commit and no new CI run — CI #595 remains the exact CI for the audited HEAD).
 - No dependencies/lockfile change; no live vault, user data, Obsidian settings or actual `data.json` touched.
 - Stage 7 OWNER ACCEPTANCE: PENDING. Stage 8: NOT STARTED / OUT OF SCOPE.
+
+---
+
+## 2026-12-06 — Task 25: независимая проверка доказательств и устранение противоречий аудита
+
+**Задание:** [TASK_25_INDEPENDENT_EVIDENCE_REVIEW.md](../../INTEGRATION_AUDIT/TASK_25_INDEPENDENT_EVIDENCE_REVIEW.md).
+**Отвечает на противоречия раздела выше (Task 24).** История Task 24 сохранена без изменений.
+
+### T25.0 База проверки
+
+- Начальный HEAD проверки: `a107757755cea4372f4628e0ad33f0e70cb661e5`, ветка `feature/stage-7-persistence`, CI [CI #595 — SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47661049397) (readback через GitHub API выполнен заново 2026-12-06).
+- Итоговый HEAD после рекурсивного цикла §6: `4a1ce1bb203970a4b7dd2a8f0df642cd176023cd` (только тесты; prod-код не менялся), CI [run 47667183262 — SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47667183262), 42 test files / 293 tests.
+- Клон был shallow; для §3.3 история углублена (`git fetch --unshallow`), все ancestry-выводы перевычислены на полной истории.
+
+### T25.1 Stage 7.7 — снятие противоречия «CLOSED vs partial matrix»
+
+Обязательная матрица из задания 24 (строка 256): все известные версии; v0/v1 и текущая; malformed/corrupt/partial; unknown fields; duplicate IDs; broken references; hash mismatch; stale generation; concurrent write; interrupted migration; failed backup; failed durable commit; restart/readback. Картирование кейс → тест (все на итоговом HEAD `4a1ce1b`):
+
+| Кейс §4.7 | Тест (файл → имя) | Что фиксируется |
+|---|---|---|
+| v0 → текущая | `migrations.test.ts` → «migrates v0 snapshot to current schema» | нормализация favorite/trashedAt/tags, contentHash |
+| v1 → текущая | `migrations.test.ts` → «migrates a v1 snapshot to the current schema and derives trash records» (**добавлен в 4a1ce1b**) | lastUsedAt/contentHash/itemOrder, defaultLibraryPreferences, вывод TrashRecord (`operationId: "migration-v1"`) |
+| v1 → текущая через адаптер | `plugin-data-adapter.test.ts` → «stores the original snapshot and clears the backup only after the migrated snapshot is saved» | `appliedMigrations` длины 1, `preMigrationSnapshot.schemaVersion === 1` |
+| будущая версия снапшота | `migrations.test.ts` → «rejects future schema»; `plugin-data-adapter.test.ts` → «rejects a future envelope version without loading or overwriting it» | `SCHEMA_TOO_NEW`, отказ без перезаписи |
+| malformed/corrupt data | `plugin-data-adapter.test.ts` → «preserves the existing repository when persisted data is corrupt», «fails closed when stored backup metadata is malformed», «fails closed when the stored journal contains malformed entries»; `json-library-io.test.ts` → «rejects snapshots with malformed records», «rejects malformed JSON and future schema»; `operation-journal.test.ts` → «ignores malformed entries during hydration without throwing» | fail-closed без порчи данных |
+| unknown fields | `migrations.test.ts` → «preserves unknown optional fields through migration» (**добавлен в 4a1ce1b**) | неизвестное поле переживает миграцию (spread-сохранение) |
+| duplicate IDs | `package-format.test.ts` → «rejects duplicate payload records of the same kind and ID»; `library-repository.test.ts` → «exports and imports snapshots with merge skip of existing ids» | отказ дублей в манифесте; merge-skip при импорте |
+| broken references | `library-repository.test.ts` → «rejects imported records that reference a category of the other library», «nulls coverItemId»; `package-format.test.ts` → «rejects a manifest entry whose path does not match its record» | чужой owner-kind, висячий cover, рассинхрон путь/запись |
+| hash mismatch | `package-format.test.ts` → «detects integrity mismatch», «detects tampering with preferences, trash and activity metadata»; `plugin-data-adapter.test.ts` → «rejects a generation whose checksum no longer matches its envelope»; `backup-restore.test.ts` → «rejects a tampered package even when the embedded snapshot is intact» | SHA-256-мismatch на трёх уровнях |
+| stale generation | `plugin-data-adapter.test.ts` → «increments generations and rejects stale sessions without overwriting newer data» | CAS `expectedGeneration` → `GENERATION_CONFLICT` |
+| concurrent write | `plugin-data-adapter.test.ts` → «serializes writes from separate sessions sharing one host»; `library-session.test.ts` → «serializes concurrent saves and publishes catalog changes only after storage confirms» | сериализация записей |
+| interrupted migration | `plugin-data-adapter.test.ts` → pre-migration backup test (см. v1-строку выше) — бэкап сохранён до миграции и очищен только после подтверждённого save | durable `migrationBackup` |
+| interrupted import/restore | `startup-recovery.test.ts` → «restores the pre-import snapshot and finalizes the journal entry», «rolls back an interrupted backup restore to the durable pre-restore snapshot», «blocks rather than mutating the library when the recovery point is missing», «blocks when multiple imports are incomplete because one recovery point is ambiguous» | двухфазное восстановление на старте |
+| failed backup (persist) | `stage7-backup.test.ts` → «does not restore when pre-restore recovery cannot be persisted», «does not delete a stored backup when no creation job is active» | отказ восстановления при невозможности зафиксировать recovery point |
+| failed durable commit | `plugin-data-adapter.test.ts` → «reports an unknown outcome when save resolves but readback does not match» (`OUTCOME_UNKNOWN`), «returns a typed save error instead of throwing when the host write fails» (`SAVE_FAILED`, **добавлен в 4a1ce1b**); `stage7-package-actions.test.ts` → «rolls back a restore when its durable commit marker cannot be saved» | outcome-unknown/typed-failure + откат |
+| restart/readback | `operation-journal.test.ts` → «hydrates and fails incomplete operations after restart»; `plugin-data-adapter.test.ts` → readback-валидация (см. 7.2); `library-session.test.ts` → «does not report success when external data changes during a pending save» | journal hydration, readback, external change |
+
+**Итог по 7.7:** статус остаётся **CLOSED** — теперь с полной картой обязательных кейсов; бывший residual «full malformed-input matrix remains partial» переформулирован: расширенный fuzz-кампейн каноничной политикой не требуется (матрица задания 24 исчерпывается перечисленными классами, все покрыты). Найденные 3 READY-дыры в карте (прямой v1-вход на уровне `migrateSnapshot`, unknown-fields, typed `SAVE_FAILED` на уровне адаптера) закрыты тестами в коммите `4a1ce1b` — см. T25.5. Полный fuzz не создавался и не объявлялся ненужным произвольно.
+
+### T25.2 AUD-001 — глубокая проверка и реклассификация
+
+Факты, установленные на полной истории:
+
+1. **Ancestry drift — подтверждён как факт.** merge-base `feature/stage-7-persistence` и `feature/stage-6-2-to-6-6` — `cff2b379006f8225149648a1cffb27c2339eadf2`; в 6.2–6.6-ветке 10 коммитов вне Stage 7 (`2888ae6`, `9041b46`, `31fc62a`, `6063299`, `9367caf`, `5fdf728`, `df877d7`, `985e203`, `8df9709`, `cb8f643`), в Stage 7 — 420 коммитов вне той ветки. Это параллельная feature-линия, а не потерянный обязательный префикс.
+2. **Missing functional fix — не подтвердился.** Коммит `2888ae6` («fix(stage-6.4): avoid false success for empty action results») меняет только `src/features/actions/dispatcher.ts` (tone success→warning для пустого результата) и добавляет тест. На HEAD Stage 7: `src/features/actions/dispatcher.ts:57-59` содержит **байт-в-байт идентичное** поведение (warning + «Handler for ... returned no outcome; success was not reported.»), файлы `dispatcher.ts` и `action-dispatcher.test.ts` идентичны между снапшотами (`diff` → IDENTICAL). Фикс вошёл в Stage 7 через `52af955eea79721e3bb0db7339d2717ad0322dec` («fix(stage-6): reject silent action success and stale bulk inversion»), который является предком HEAD.
+3. **Остальные коммиты 6.6-линии также имеют функциональные эквиваленты на HEAD:** stale-guard invert — `selection-model.ts:87-88` (`invert(allMatchingIds, query)` + `isStaleFor`), тесты `selection-model.test.ts:62` («rejects invert after the query snapshot becomes stale»), `:78` («counts thrown bulk operations as failed rather than reporting success»); try/catch bulk с `reason` — `selection-model.ts:157-163` и `:214-220`; `queryAll` с page-консистентностью — `memory-catalog-repository.ts:67`, тест `catalog-repository.test.ts:46`; bulk-favorite с guard'ами — `register-actions.ts` (`runBulkFavorite`), интеграционные тесты `stage6-pipeline.test.ts:164` («emits OperationReport for session bulk favorite») и `:177` («marks selection stale after query change without retargeting ids»).
+4. **Единственное фактическое отличие:** на HEAD отсутствует файл-дубль `tests/unit/selection-actions.test.ts` (2 теста ветки 6.2–6.6); оба его сценария покрыты эквивалентами (`stage6-pipeline.test.ts:164`, `selection-model.test.ts:62/78`). Это различие компоновки тестов, не поведения.
+
+**Решение:** воспроизводимого функционального дефекта нет; merge по одному лишь факту не-предка необязателен (правила ancestry в принятой архитектуре нет). AUD-001 **реклассифицирован: P2/OPEN → INFO (branch-history note), CLOSED как дефект**. Решение о слиянии параллельной линии остаётся за владельцем и в задании не выполнялось. Вывод Task 24 «скрытых за зелёным CI дефектов не обнаружено» теперь согласован с реестром (см. T25.3).
+
+### T25.3 Переформулировка вывода о «воспроизводимых дефектах» (Task 24 §3.5)
+
+Прежняя формулировка противоречила AUD-001 P2 OPEN. Итоговая согласованная формулировка: **в CI-проверяемом (воспроизводимом в этой среде) объёме дефектов не обнаружено**; AUD-001 после расследования дефектом не является (branch-history note); оставшиеся открытые пункты — HOST-ONLY/NOT MEASURED остатки и owner acceptance, все явно перечислены в реестре. Статусы реестра, отчёта и evidence-матрицы согласованы.
+
+### T25.4 AUD-002/AUD-003 — переразделение остатков
+
+**AUD-002** разбит на три класса:
+
+- **CI/mock-проверено (было ошибочно накрыто общей меткой HOST-ONLY):** nested ZIP inspect/import — `stage7-package-actions.test.ts:262` («lets the owner inspect and import a selected nested ZIP archive»); отмена file picker без мутации — `:304`; откат restore при несохраняемом commit-маркере — `:60`; export валидированного ZIP — `:117`, `:146`; import с per-record конфликтом — `:201`, `:228`; внешнее изменение во время pending save — `library-session.test.ts:87`; revision conflict — `stage7-editor-save.test.ts:14`; interrupted import/restore recovery — `startup-recovery.test.ts` (6 тестов); backup/restore round-trip — `backup-restore.test.ts` (6), `stage7-backup.test.ts` (6).
+- **Требует реального Obsidian host (не CI):** системные диалоги выбора файла/сохранения (`src/platform/obsidian/persistence/package-file-io.ts`), поведение `onExternalSettingsChange` в живом Obsidian (`src/app/lifecycle/plugin.ts:521` — в CI покрыт только session-уровень), reload плагина.
+- **Требует Android-устройства:** реальные потоки share/storage на устройстве, живой crash/power-loss.
+
+**AUD-003** разбит на:
+
+- **CI-проверено:** код-энфорс budgets — `zip-container.test.ts`: 16 MiB entry (`:80`), 32 MiB nested (`:88`), depth 3 (`:139`), tampered (`:69`), truncated (`:167`).
+- **NOT MEASURED (остаётся):** фактический JS-heap/CPU на Android-устройстве. Byte-потолки кода не выдаются за измеренную память — формулировка сохранена.
+
+Оставшийся host/device остаток AUD-002 фиксируется как суженный residual (реальные диалоги + reload + устройство), а не «вся runtime QA».
+
+### T25.5 Рекурсивный цикл исправлений (§6)
+
+- **Цикл 1.** Обнаружены 3 READY-дыры карты 7.7 (см. T25.1). Исправление — только тесты, Stage 7 scope: `migrations.test.ts` (+2 теста: v1-вход с выводом TrashRecord; unknown-fields), `plugin-data-adapter.test.ts` (+1 тест: typed `SAVE_FAILED` при reject хоста). Целевые прогоны: `migrations.test.ts` 4/4, `plugin-data-adapter.test.ts` 18/18. Промежуточный полный gate поймал strict-ошибки типов и Prettier — исправлены; финальный `npm run check`: **EXIT 0, 42 files / 293 tests** (до цикла на `a107757`: EXIT 0, 42/290).
+- **Коммит:** `4a1ce1bb203970a4b7dd2a8f0df642cd176023cd` «test(stage-7): close task-25 7.7 evidence gaps (v1 migration, unknown fields, save failure)» — только 2 тестовых файла, 109 строк, prod-код не менялся.
+- **CI:** [run 47667183262 — SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47667183262) на `4a1ce1b`.
+- **Readback:** push подтверждён (`a107757..4a1ce1b`), дерево чистое до/после.
+- READY-очередь после цикла: **пуста** (остатки — только host/device и owner acceptance).
+
+### T25.6 Локальный quality gate — зафиксированные доказательства (§5)
+
+- Среда: Node `v22.23.5`, npm `10.9.9`; скрипт (из package.json): `npm run typecheck && npm run lint && npm run format:check && npm run test && npm run build`.
+- Базовый прогон на `a107757` (до изменений; 2026-12-06T15:24Z): typecheck ok; eslint — 0 errors / 36 warnings (gate проходит); prettier ok; vitest **42 files / 290 tests** passed; production build ok; **exit code 0**; дерево чистое до и после.
+- Финальный прогон на `4a1ce1b` (после T25.5): **exit code 0**; vitest **42 files / 293 tests** passed; build ok; дерево чистое до и после.
+- Соответствие CI: 290 tests ↔ CI #595 (`a107757`); 293 tests ↔ run 47667183262 (`4a1ce1b`).
+
+### T25.7 Stage 7.1–7.7 — повторная верификация на итоговом HEAD `4a1ce1b`
+
+| Критерий | Статус | Ключевые доказательства (source symbol → тест) |
+|---|---|---|
+| 7.1 Схема и совместимость | CLOSED | `types.ts` (`CURRENT_SCHEMA_VERSION = 2`, `LibraryPreferences`, `TrashRecord`, `ImportProvenance`, `contentHash`, `lastUsedAt`); `migrations.ts` (`MIGRATIONS` v0→v1→v2, `migrateSnapshot`) → `migrations.test.ts` (4), `json-library-io.test.ts`, `package-format.test.ts:154` («accepts schema v0 records for the migration pipeline») |
+| 7.2 Репозиторий, durable writes | CLOSED | `plugin-data-adapter.ts` (`loadLibraryFromPluginData`/`saveLibraryToPluginData`, envelope v2, `expectedGeneration` CAS, readback+rollback, `EXTRACTED_ROOT_KEYS` сохранение чужих полей) → `plugin-data-adapter.test.ts` (18), `library-session.test.ts` |
+| 7.3 CRUD, категории, Trash | CLOSED | `library-repository.ts` (`createPalette/createBackground/update/trash/restore/permanentlyDelete`, category merge/pin/cover/reorder) → `library-repository.test.ts` (19), `stage7-library.test.ts` |
+| 7.4 Favorites/recents/preferences/activity | CLOSED | `library-repository.ts` (preferences/activity в снапшоте) → `activity-log.test.ts`, `library-repository.test.ts:83,96`, `catalog-repository.test.ts:69` |
+| 7.5 Import/export/ZIP/integrity/security | CLOSED (code scope); реальный host — суженный residual | `zip-container.ts` (`safeName` :286-295 применяется в :383/:551/:732; budgets; STORE/DEFLATE; `UNLISTED_ENTRY` :843-848), `package-format.ts` (SHA-256; legacy FNV-1a) → `zip-container.test.ts` (8), `package-format.test.ts` (13), `stage7-import-pipeline.test.ts` (19), `stage7-package-actions.test.ts` (7) |
+| 7.6 Backup/restore | CLOSED (code scope); живой crash — host | `backup-restore.ts` (`createBackupFromSnapshot`, recovery point, commit marker), `startup-recovery.ts` → `backup-restore.test.ts` (6), `startup-recovery.test.ts` (6), `stage7-backup.test.ts` (6) |
+| 7.7 Миграции и восстановление | CLOSED (полная карта кейсов — T25.1) | `migrations.ts` + `plugin-data-adapter.ts` (`migrationBackup`, `preMigrationSnapshot`) → `migrations.test.ts` (4), `plugin-data-adapter.test.ts` (18), `startup-recovery.test.ts`, `operation-journal.test.ts` |
+
+**Zip Slip — доказательство чтением кода (не одним `UNLISTED_ENTRY`):** парсер не выполняет запись на файловую систему вообще (декодирование только в память); все входные имена проходят `safeName()` (`zip-container.ts:286-295`): запрет ведущего `/` и `\`, любого `\`, сегментов `..`/`.`/пустых, Windows-дисковых префиксов (`/^[a-zA-Z]:/`); применение: вложенные архивы (:383), имена записей при парсинге + запрет дублей (:551), пути манифеста (:732); пути записей вне манифеста → `UNLISTED_ENTRY` (:843-848); легитимные пути строятся `recordPath()` через `encodeURIComponent(id)`.
+
+### T25.8 Границы Task 25
+
+- Stage 1–6 исходники не менялись (read-only аудит); Stage 7 — только добавление тестов (см. T25.5).
+- Нет PR/merge/release; `main` 2esds не менялся; TZ-документация обновлена на `main` TZ.
+- Никакие секреты не запрашивались, не хранились и не публиковались; использовался только подключённый авторизованный GitHub-доступ.
+- Stage 7 OWNER ACCEPTANCE: PENDING. Stage 8: NOT STARTED / OUT OF SCOPE.
