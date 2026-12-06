@@ -301,3 +301,23 @@ Spec: [TASK_27_STAGE_7_FINAL_CLOSURE_AND_FULL_STAGE_1_7_AUDIT.md](TASK_27_STAGE_
 - AUD-006: **OPEN** (22 Stage 7 IDs without handlers; not all are wiring-only).
 - AUD-007, AUD-008, AUD-009: **OPEN P2**.
 - Stage 7 persistence scope: **OWNER ACCEPTED 2026-12-06**. Stage 6 remains **PARTIAL**.
+
+---
+
+# Task 28 addendum (2026-12-06) — remediation closeout AUD-006…009
+
+Выполнена отдельная remediation-задача Task 28 ([TASK_28_AUD_006_009_AUTONOMOUS_IMPLEMENTATION_AND_CLOSEOUT.md](../STAGE_6_7_REMEDIATION/TASK_28_AUD_006_009_AUTONOMOUS_IMPLEMENTATION_AND_CLOSEOUT.md)). Код: `MyFajr/2esds`, ветка `work/aud-006-009-closure`, exact final HEAD `d39d63c28180f55db01036149f628d77f9d40486` (от baseline `4a1ce1bb203970a4b7dd2a8f0df642cd176023cd`). Regression evidence: полный gate `npm run check` EXIT=0, 47 файлов / 340 тестов на exact final HEAD. Matching CI: [run 47685552488 SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47685552488) на том же SHA (зеркальная ветка `feature/aud-006-009-closure` — штатный триггер `feature/**`; тот же коммит, без слияний/перезаписи).
+
+## Обновлённый статус findings (Task 28, 2026-12-06)
+
+- **AUD-006: CLOSED** — все 22 Stage 7 canonical Action ID реализованы реальными handlers (3 activity-log ID @ `3c42809`, 15 ID @ `165a75d`, 4 ID @ `d39d63c`); дискретный import pipeline вокруг существующих Stage 7 use cases; export/trash.empty (confirmed)/migration.run (recovery point, fail-closed)/operation report; regression-тесты `tests/unit/stage7-activity-history.test.ts`, `tests/integration/stage7-command-pipeline.test.ts`, `tests/unit/stage7-undo-redo.test.ts`, `tests/unit/stage7-object-versions.test.ts`.
+- **AUD-007: CLOSED** — 5 Stage 6 placeholder-ов заменены реальным поведением @ `b99dc4e` (filter panel state + каталог-фильтры, validation details toggle, дискретный preview scale, sanitized diagnostics copy-report); тесты `tests/unit/aud007-placeholder-behavior.test.ts` (9).
+- **AUD-008: CLOSED** — `activity-log.open/event.open/rotate/clear` переведены на durable Activity History (`LibraryRepository.listActivity`) @ `3c42809`; добавлена `rotateActivity(limit)`; clear — DESTRUCTIVE только по `input.confirmed`; durable readback; тесты `tests/unit/stage7-activity-history.test.ts` (8).
+- **AUD-009: CLOSED** — durable user-level Undo/Redo + версии объектов @ `d39d63c`; CAS по revision, полные before/after payload, restore = новая ревизия, per-record redo-инвалидация, retention 20/50; [ADR-003](https://github.com/MyFajr/2esds/blob/d39d63c28180f55db01036149f628d77f9d40486/docs/architecture/decisions/003-durable-undo-redo-and-object-versions.md); опциональные поля снапшота без bump CURRENT_SCHEMA_VERSION; попутно исправлены 2 реальных интеграционных дефекта (parseSnapshot passthrough, backup-restore stripHistory); тесты `tests/unit/stage7-undo-redo.test.ts` (9), `tests/unit/stage7-object-versions.test.ts` (10).
+
+## Updated disposition (Task 28, 2026-12-06)
+
+- AUD-002: **CLOSED — owner-accepted deferral** (без изменений; host/device остаются NOT VERIFIED).
+- AUD-003: **CLOSED — owner-accepted deferral** (без изменений; heap/performance остаются NOT MEASURED).
+- AUD-006, AUD-007, AUD-008, AUD-009: **CLOSED (2026-12-06, Task 28)** — behavior implemented + regression evidence на exact final HEAD + matching CI; доказательства выше и в [Evidence Matrix §3](../STAGE_6_7_REMEDIATION/TASK_28_ACTION_TRACEABILITY_AND_EVIDENCE.md).
+- OWNER ACCEPTANCE не заявляется — это решение владельца. Пересмотр статуса Stage 6 (PARTIAL) и приёмка — за владельцем; scroll-виртуализация остаётся NOT VERIFIED; host/device/performance проверки остаются отложенными до после Stage 8.

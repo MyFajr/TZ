@@ -19,3 +19,20 @@
 **Исторический CI (контекст, не текущее доказательство):** [47661049397](https://github.com/MyFajr/2esds/actions/runs/47661049397) на `a107757` (42 files / 290 tests); Stage 6-линии: CI #418 @ `2888ae6` (22 files / 141 tests), CI #154 @ `4855014` (145 tests) — параллельные ветки без авто-merge.
 
 **HOST-ONLY / NOT MEASURED сводка:** AUD-002 (host/device), AUD-003 (performance) — см. master §5.
+
+---
+
+# Evidence Index — Task 28 addendum (2026-12-06)
+
+**Remediation AUD-006…009.** Новые константы (проверено GitHub readback 2026-12-06):
+
+- implementation branch `work/aud-006-009-closure`, exact final HEAD `d39d63c28180f55db01036149f628d77f9d40486` ([compare 4a1ce1b...d39d63c](https://github.com/MyFajr/2esds/compare/4a1ce1bb203970a4b7dd2a8f0df642cd176023cd...d39d63c28180f55db01036149f628d77f9d40486)); базовая ветка `feature/stage-7-persistence` не менялась;
+- matching CI [run 47685552488 SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47685552488) на том же SHA — запущен штатным триггером `feature/**` через зеркальную ветку `feature/aud-006-009-closure` (тот же коммит; `ci.yml` не триггерится на `work/**`, `workflow_dispatch` — 403);
+- локальный полный gate `npm run check` EXIT=0 (47 файлов / 340 тестов) на exact final HEAD;
+- batch-коммиты: `b99dc4e` (AUD-007), `3c42809` (AUD-008 + 3 activity-log ID), `165a75d` (AUD-006: 15 ID), `d39d63c` (AUD-009 + 4 ID).
+
+| Задача | Первичная спецификация | Ключевой source | Ключевые тесты (exact файлы) | Результат |
+|---|---|---|---|---|
+| Task 28 (AUD-006…009) | [Task 28 ТЗ](https://github.com/MyFajr/TZ/blob/work/aud-006-009-autonomous-closure/2ESDS/STAGE_6_7_REMEDIATION/TASK_28_AUD_006_009_AUTONOMOUS_IMPLEMENTATION_AND_CLOSEOUT.md); семантика — STAGE_5_7_UX_UI_PRODUCT_SPEC.md §25.1.3, §29.2, B8, B15 | `src/features/navigation/register-actions.ts` (27 handlers), `src/features/persistence/library-repository.ts` (captureObjectMutation, undoLast/redoNext, restoreObjectVersion, rotateActivity), `src/features/persistence/json-library-io.ts` (passthrough 3 полей), `src/features/persistence/backup-restore.ts` (stripHistory), [ADR-003](https://github.com/MyFajr/2esds/blob/d39d63c28180f55db01036149f628d77f9d40486/docs/architecture/decisions/003-durable-undo-redo-and-object-versions.md) | `tests/unit/stage7-activity-history.test.ts` (9), `tests/unit/aud007-placeholder-behavior.test.ts` (9), `tests/integration/stage7-command-pipeline.test.ts` (11), `tests/unit/stage7-undo-redo.test.ts` (9), `tests/unit/stage7-object-versions.test.ts` (10) | Gate EXIT=0 (47/340); CI 47685552488 SUCCESS; отчёт — [TASK_28_FINAL_REPORT.md](../STAGE_6_7_REMEDIATION/TASK_28_FINAL_REPORT.md) |
+
+Ограничения: Obsidian Desktop/Android — NOT VERIFIED, performance — NOT MEASURED (owner-accepted deferral до после Stage 8). OWNER ACCEPTANCE не заявляется.

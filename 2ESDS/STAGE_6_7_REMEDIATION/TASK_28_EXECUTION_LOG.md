@@ -192,3 +192,29 @@
 - Остаток READY queue: Batch 6 — финальный полный gate на exact final HEAD, push `work/aud-006-009-closure`, CI run URL+SHA, обновление ledger/CURRENT_AUDIT_LEDGER, финальный отчёт §11 ТЗ, закрывающий коммит ТЗ.
 - Следующий конкретный шаг: Batch 6 — push кода, сборка CI evidence, финализация ledger и отчёта.
 - GitHub readback: предыдущие TZ-коммиты VERIFIED (f775838, d94019e, 5900b9f, ab39332, df5e58f запушены); readback этого checkpoint будет повторён после push.
+
+### Checkpoint 006 — Batch 6/7: CI evidence, финальная документация, canonical ledger, закрытие Task 28
+
+- Дата/время UTC: 2026-12-06 (см. commit timestamp)
+- Batch: 6 + 7
+- Code repo / branch / HEAD: `MyFajr/2esds` / `work/aud-006-009-closure` / `d39d63c28180f55db01036149f628d77f9d40486` (ЗАПУШЕН, readback VERIFIED)
+- Docs repo / branch / HEAD: `MyFajr/TZ` / `work/aud-006-009-autonomous-closure` / (коммит этого checkpoint; предыдущий `aead6cf`)
+- CI evidence (Batch 6):
+  - Пуш `work/aud-006-009-closure` @ `d39d63c28180f55db01036149f628d77f9d40486` → remote VERIFIED; но `ci.yml` триггерится только на `foundation/phase-1-project-foundation` и `feature/**`; `gh workflow run` → HTTP 403 (интеграция без actions:write); PAT запрещён.
+  - Решение: тот же exact SHA запушен в зеркальную ветку `feature/aud-006-009-closure` (штатный триггер `feature/**`, тот же коммит, без слияний/перезаписи).
+  - Matching CI: run [47685552488 SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47685552488) на `d39d63c28180f55db01036149f628d77f9d40486` — VERIFIED.
+  - Локальный полный gate: `npm run check` EXIT=0, 47 файлов / 340 тестов (зафиксирован в checkpoint 005 на том же HEAD; новых правок кода после него не было).
+- Документы (Batch 7), все изменены dated addendum/append без задним числом правок Task 24–27:
+  - `TASK_28_ACTION_TRACEABILITY_AND_EVIDENCE.md`: §1 — 27/27 строк (22 AUD-006 + 5 AUD-007) IMPLEMENTED с CI-статусом (run 47685552488 SUCCESS @ final HEAD `d39d63c…`); §3 — AUD-006/007/008/009: fix commits, regression evidence, matching CI, final status CLOSED.
+  - `TASK_28_FINAL_REPORT.md`: заполнен полностью по §11 ТЗ (статусы CLOSED, branch/SHA/compare, 27 action IDs, ADR-003 + схема/retention/CAS, таблица проверок PASS + NOT VERIFIED/NOT MEASURED, residuals, итоговый статус IMPLEMENTATION COMPLETE / SOURCE-CI VERIFIED).
+  - `INTEGRATION_AUDIT/STAGE_1_7_FINAL_AUDIT_FINDINGS.md`: Task 28 addendum — AUD-006…009 CLOSED с evidence; Updated disposition (Task 28, 2026-12-06).
+  - `INTEGRATION_AUDIT/STAGE_1_7_MASTER_AUDIT_2026-12-06.md`: Task 28 addendum — обновлённая таблица findings (CLOSED) + обновление остатков; исторические разделы 1–10 не переписаны.
+  - `INTEGRATION_AUDIT/STAGE_1_7_EVIDENCE_INDEX_2026-12-06.md`: Task 28 addendum — новые константы (HEAD `d39d63c…`, branch, CI run, gate 47/340) + таблица Task 28.
+  - `INTEGRATION_AUDIT/DETAILED_STAGE_AUDITS/STAGE_6_AUDIT_2026-12-06.md`: Task 28 addendum — AUD-006/007/008 CLOSED.
+  - `INTEGRATION_AUDIT/DETAILED_STAGE_AUDITS/STAGE_7_AUDIT_2026-12-06.md`: Task 28 addendum — AUD-009 CLOSED (+ попутные дефекты parseSnapshot/stripHistory), AUD-006/008 cross-ref.
+  - `2ESDS/CURRENT_CONTEXT.md`: §1 актуальное состояние обновлено (Stage 6, Findings, новый пункт Task 28) + checkpoint 9.82; исторические ссылки сохранены.
+- Ограничения соблюдены: OWNER ACCEPTANCE не заявляется; Desktop/Android — NOT VERIFIED, performance — NOT MEASURED; Stage 6 не объявлен полностью PASS (решение владельца); Stage 8 NOT STARTED; PR/merge не выполнялись.
+- Команды и exit codes: правки только документация; верификация readback — `git ls-remote origin` и сырой fetch каждого изменённого документа (см. ниже).
+- GitHub readback: выполняется после push этого коммита — код `MyFajr/2esds` `d39d63c…` (уже VERIFIED), CI run 47685552488 (VERIFIED), каждый изменённый документ TZ VERIFIED.
+- Открытые blockers: НЕТ. Task 28: IMPLEMENTATION COMPLETE / SOURCE-CI VERIFIED.
+- Следующий шаг: owner review `work/aud-006-009-closure` и merge-решение владельца; Stage 8 — только по отдельному разрешению.

@@ -273,3 +273,15 @@ Stage 6 реализует UI-слой поверх контрактов Stage 5
 Частично: 22 Stage 7 actions без handlers (AUD-006), пять Stage 6 placeholder handlers (AUD-007), неверная привязка Activity Log UI (AUD-008), отсутствие user-level Undo/Redo/version restore (AUD-009), scroll-виртуализация и live accessibility.
 Не доказано: runtime в реальном Obsidian, performance.
 Статус Stage 6: **PARTIAL** — функциональное ядро подтверждено; wiring-остаток и host-проверки честно не возводятся в PASS.
+
+---
+
+## Task 28 addendum (2026-12-06) — AUD-006/007/008 закрыты
+
+Разделы выше — исторический снапшот на дату Task 27 (baseline `4a1ce1bb203970a4b7dd2a8f0df642cd176023cd`) и не переписываются задним числом. Обновления по результатам Task 28 (remediation, код — ветка `work/aud-006-009-closure` @ `d39d63c28180f55db01036149f628d77f9d40486`, CI [47685552488 SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47685552488) на том же SHA):
+
+- **AUD-007: CLOSED** — пять placeholder-ов заменены реальным поведением @ `b99dc4e`: `action.filter.open`/`action.filter.set` управляют реальным filter panel state в NavigationState, и каталог применяет фильтры к `catalogs.query`; `action.editor.validation.toggle-details` — toggle `validationDetailsOpen`; `action.preview.scale.set` — дискретные PREVIEW_SCALES [0.5, 0.75, 1, 1.5, 2] с typed warn на неподдерживаемые значения; `action.diagnostics.copy-report` — sanitized counts-only отчёт через clipboard bridge. Тесты: `tests/unit/aud007-placeholder-behavior.test.ts` (9).
+- **AUD-008: CLOSED** — `action.activity-log.open`, `action.activity-log.event.open`, `action.activity-log.rotate`, `action.activity-log.clear` переведены с volatile diagnostics на durable Activity History (`LibraryRepository.listActivity()`) @ `3c42809`; добавлена `rotateActivity(limit)`; clear — DESTRUCTIVE только при `input.confirmed === true`; после каждой мутации — afterMutation + durable readback. Тесты: `tests/unit/stage7-activity-history.test.ts` (8), включая durable readback после rotate/clear.
+- **AUD-006: CLOSED** — 22/22 Stage 7 canonical Action ID реализованы реальными handlers (не wiring-only): import-пайплайн (inspect → choose-entries → resolve-conflict → commit, с идемпотентным durable commit через commitPreparedImport), export (object/category/selection + cancel), `trash.empty` (только по подтверждению, CAS), `migration.run` (recovery point + fail-closed), operation report (open/copy из durable истории), versions/undo/redo (совместно с AUD-009, см. Stage 7 addendum). Коммиты `165a75d`, `d39d63c` (+ 3 activity-log ID в `3c42809`). Тесты: `tests/integration/stage7-command-pipeline.test.ts` (11) и др.; полный gate 47 файлов / 340 тестов EXIT=0.
+
+Остаются открытыми (не входят в Task 28): scroll-виртуализация (NOT VERIFIED), host-проверки реального Obsidian (AUD-002, owner-deferred), performance (AUD-003, NOT MEASURED). OWNER ACCEPTANCE не заявляется; пересмотр статуса Stage 6 — решение владельца.

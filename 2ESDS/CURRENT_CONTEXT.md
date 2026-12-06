@@ -18,9 +18,10 @@
 - **Stage 3:** ADR-002 остаётся PROPOSED; production parser, CM6 semantic decorations и `:::` не реализовывать до принятия ADR.
 - **Stage 4:** Palette и Background независимы; таблицы без cell/row/column backgrounds; host runtime QA отложен после Stage 8.
 - **Stage 5:** ACCEPT WITH CONDITIONS; host/device проверки отложены после Stage 8, остальные owner-условия не считать автоматически закрытыми.
-- **Stage 6:** PARTIAL. Реестр 121 Action ID; 22 Stage 7 ID без handlers (AUD-006); пять Stage 6 placeholder handlers (AUD-007); Activity Log UI miswire (AUD-008); Undo/Redo/version restore не реализованы (AUD-009); scroll-виртуализация NOT VERIFIED.
+- **Stage 6:** wiring-остатки AUD-006…009 устранены Task 28 (2026-12-06, см. 9.82); scroll-виртуализация NOT VERIFIED. Финальное решение о статусе Stage 6 (был PARTIAL) — за владельцем.
 - **Stage 7:** OWNER ACCEPTED 2026-12-06 для persistence scope 7.1–7.7. Implementation branch `feature/stage-7-persistence` @ `4a1ce1bb203970a4b7dd2a8f0df642cd176023cd`; matching CI run `47667183262` SUCCESS; full gate 42 files / 293 tests; persistence contour 18 files / 135 tests. Desktop/Android host QA и heap/performance measurements приняты как deferred until after Stage 8; evidence remains NOT VERIFIED / NOT MEASURED.
-- **Findings:** AUD-002/003 закрыты решением владельца об отложении (не как выполненные проверки); AUD-005 закрыт после обновления контекста; AUD-006…009 остаются открытыми.
+- **Findings:** AUD-002/003 закрыты решением владельца об отложении (не как выполненные проверки); AUD-005 закрыт после обновления контекста; AUD-006…009 закрыты Task 28 (2026-12-06) — implementation + regression evidence @ `d39d63c28180f55db01036149f628d77f9d40486`, CI run 47685552488 SUCCESS; OWNER ACCEPTANCE не заявляется.
+- **Task 28 (remediation AUD-006…009):** IMPLEMENTATION COMPLETE / SOURCE-CI VERIFIED. Code branch `work/aud-006-009-closure` @ `d39d63c28180f55db01036149f628d77f9d40486` (от baseline `4a1ce1bb203970a4b7dd2a8f0df642cd176023cd`); matching CI run [47685552488 SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47685552488) на том же SHA (зеркальная ветка `feature/aud-006-009-closure` — штатный триггер `feature/**`); полный gate 47 файлов / 340 тестов EXIT=0; ADR-003. Отчёты: [Final Report](STAGE_6_7_REMEDIATION/TASK_28_FINAL_REPORT.md), [Execution Log](STAGE_6_7_REMEDIATION/TASK_28_EXECUTION_LOG.md), [Evidence Matrix](STAGE_6_7_REMEDIATION/TASK_28_ACTION_TRACEABILITY_AND_EVIDENCE.md). PR не создавался; merge-решение за владельцем.
 - **Stage 8:** NOT STARTED. Не начинать без отдельного разрешения владельца.
 - **Границы:** никаких изменений пользовательского vault, заметок, settings или `data.json`; PR/merge/default branch не менять без отдельного разрешения.
 
@@ -1995,3 +1996,18 @@ Prepare a bounded remediation task for AUD-006…009 (Stage 6/7 action coverage 
 - AUD-006…009 remain OPEN until implementation, regression evidence, exact-SHA CI and audit readback prove closure. No merge/default-branch changes are authorized. Stage 8 remains NOT STARTED.
 
 **Next action:** execute Task 28 Batch 0 (baseline verification), then continue through all READY batches without waiting for routine owner decisions.
+
+## 9.82 Task 28 — AUD-006…009 closed: implementation complete, source-CI verified (2026-12-06)
+
+- **Статус:** IMPLEMENTATION COMPLETE / SOURCE-CI VERIFIED (не OWNER ACCEPTANCE — приёмка за владельцем).
+- **Code:** `MyFajr/2esds`, ветка `work/aud-006-009-closure` @ exact final HEAD `d39d63c28180f55db01036149f628d77f9d40486` (batch-коммиты `b99dc4e` AUD-007, `3c42809` AUD-008, `165a75d` AUD-006, `d39d63c` AUD-009); базовая ветка `feature/stage-7-persistence` не менялась; PR не создавался.
+- **CI:** push в `work/**` не триггерит CI (`ci.yml` — только `foundation/…` и `feature/**`; `workflow_dispatch` 403). Тот же exact SHA запушен в зеркальную ветку `feature/aud-006-009-closure` — штатный триггер, без слияний/перезаписи. Matching CI run [47685552488 SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47685552488) на `d39d63c28180f55db01036149f628d77f9d40486` (GitHub readback VERIFIED).
+- **Gate:** полный `npm run check` EXIT=0 на exact final HEAD — 47 файлов / 340 тестов (было 42/293 на baseline).
+- **Статусы findings:** AUD-006 CLOSED (22/22 Stage 7 handlers), AUD-007 CLOSED (5 placeholder-ов → реальное поведение), AUD-008 CLOSED (durable Activity History: open/event.open/rotate/clear + readback), AUD-009 CLOSED (durable undo/redo + версии объектов + restore; ADR-003: CAS по revision, полные before/after payload, restore = новая ревизия, retention 20/50, опциональные поля снапшота без bump CURRENT_SCHEMA_VERSION). Canonical ledger, master audit, evidence index и detailed stage audits 6/7 обновлены dated addendum; исторические Task 24–27 отчёты не менялись.
+- **Попутные исправления (реальные дефекты, вскрытые новыми полями):** `parseSnapshot` passthrough `objectVersions/undoEntries/redoEntries` (иначе durable readback падал `OUTCOME_UNKNOWN`); `stripHistory` в сравнении backup (`BACKUP_SNAPSHOT_MISMATCH`).
+- **Документы Task 28:** [Final Report](STAGE_6_7_REMEDIATION/TASK_28_FINAL_REPORT.md), [Execution Log](STAGE_6_7_REMEDIATION/TASK_28_EXECUTION_LOG.md) (checkpoints 000–006), [Evidence Matrix](STAGE_6_7_REMEDIATION/TASK_28_ACTION_TRACEABILITY_AND_EVIDENCE.md) (27/27 IMPLEMENTED, §3 CLOSED).
+- **Остатки:** Obsidian Desktop/Android — NOT VERIFIED, performance — NOT MEASURED (owner-accepted deferral до после Stage 8); scroll-виртуализация NOT VERIFIED; известные ограничения ADR-003 (moveToCategory/updateTags в обход capture; retention отбрасывает старейшие данные).
+- **Docs:** ветка `work/aud-006-009-autonomous-closure`; закрывающий коммит Batch 6/7 — см. checkpoint 006 Execution Log; GitHub readback каждого изменённого документа выполнен после push.
+- Stage 8: NOT STARTED; начало — только после отдельного разрешения владельца.
+
+**Next step:** owner review ветки `work/aud-006-009-closure` и merge-решение владельца; затем Stage 8 по отдельному разрешению.

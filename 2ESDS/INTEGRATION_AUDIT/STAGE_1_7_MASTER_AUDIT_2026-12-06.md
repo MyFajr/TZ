@@ -102,3 +102,27 @@
 1. Owner acceptance Stage 7 persistence scope получен; Desktop/Android host QA и performance/heap measurements перенесены на период после Stage 8.
 2. Следующий технический шаг — отдельная remediation-задача по AUD-006…009; Stage 6 остаётся PARTIAL.
 3. Stage 8 не начат; его начало требует отдельного разрешения владельца.
+
+---
+
+# Task 28 addendum (2026-12-06) — AUD-006…009 закрыты remediation-задачей
+
+Исходные разделы 1–10 выше остаются историческим снапшотом на дату Task 27 и не переписываются задним числом. Статусы findings обновляются настоящим dated addendum.
+
+## Обновлённая таблица findings (Task 28)
+
+| Finding | Severity | Статус после Task 28 | Доказательство |
+|---|---|---|---|
+| AUD-006 | P3 | **CLOSED** | 22/22 Stage 7 handlers реализованы @ `3c42809`/`165a75d`/`d39d63c`; тесты stage7-activity-history (9), stage7-command-pipeline (11), stage7-undo-redo (9), stage7-object-versions (10); gate 47/340 EXIT=0; CI [47685552488 SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47685552488) @ `d39d63c28180f55db01036149f628d77f9d40486` |
+| AUD-007 | P2 | **CLOSED** | 5 placeholder-ов → реальное поведение @ `b99dc4e`; tests/unit/aud007-placeholder-behavior.test.ts (9); тот же gate/CI |
+| AUD-008 | P2 | **CLOSED** | activity-log.* на durable Activity History + rotate + confirmed clear @ `3c42809`; stage7-activity-history.test.ts (8); тот же gate/CI |
+| AUD-009 | P2 | **CLOSED** | durable undo/redo + версии объектов + restore (ADR-003, CAS, retention 20/50) @ `d39d63c`; stage7-undo-redo.test.ts (9) + stage7-object-versions.test.ts (10); тот же gate/CI |
+
+Код: ветка `work/aud-006-009-closure` @ `d39d63c28180f55db01036149f628d77f9d40486` (CI — на зеркальной ветке `feature/aud-006-009-closure`, тот же SHA). Полные детали: [Task 28 Final Report](../STAGE_6_7_REMEDIATION/TASK_28_FINAL_REPORT.md), [Evidence Matrix §3](../STAGE_6_7_REMEDIATION/TASK_28_ACTION_TRACEABILITY_AND_EVIDENCE.md), [findings ledger](STAGE_1_7_FINAL_AUDIT_FINDINGS.md) (Task 28 addendum).
+
+## Обновление остатков (Task 28)
+
+- Строки «Wiring 22 Stage 7-действий», «Stage 6 placeholder actions», «Activity Log UI wiring», «User-level Undo/Redo/version restore» из §5 — **закрыты** (CLOSED, см. таблицу выше).
+- Остаются без изменений: AUD-002 (HOST-ONLY / NOT VERIFIED), AUD-003 (NOT MEASURED), scroll-виртуализация (NOT VERIFIED), условия приёмки Stage 5 (owner), ADR-002 (PROPOSED, owner decision).
+- Stage 6: технические wiring-остатки AUD-006…009 устранены; финальное решение о статусе Stage 6 (PARTIAL → пересмотр) — за владельцем. OWNER ACCEPTANCE не заявляется.
+- Stage 8: по-прежнему NOT STARTED; начало — только после отдельного разрешения владельца.

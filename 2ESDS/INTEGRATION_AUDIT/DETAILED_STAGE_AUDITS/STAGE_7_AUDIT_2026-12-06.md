@@ -134,3 +134,15 @@
 ## Owner decision after Task 27 audit — 2026-12-06
 
 Владелец принял Stage 7 persistence scope. Все проверки, требующие участия владельца, Obsidian Desktop/Android, реального устройства, host dialogs/reload/device streams/crash-power-loss и Android heap/CPU/performance, перенесены на период после Stage 8 и больше не блокируют текущую приёмку. Их evidence-статусы остаются HOST-ONLY / NOT VERIFIED / NOT MEASURED; это не утверждение, что проверки уже выполнены. AUD-006, AUD-008 и AUD-009 остаются отдельными техническими остатками.
+
+---
+
+## Task 28 addendum (2026-12-06) — AUD-009 закрыт; AUD-006/008 закрыты в Stage 6-области
+
+Разделы выше — исторический снапшот на дату Task 27 (baseline `4a1ce1bb203970a4b7dd2a8f0df642cd176023cd`) и не переписываются задним числом. Обновления по результатам Task 28 (код — ветка `work/aud-006-009-closure` @ `d39d63c28180f55db01036149f628d77f9d40486`, CI [47685552488 SUCCESS](https://github.com/MyFajr/2esds/actions/runs/47685552488) на том же SHA; полный gate 47 файлов / 340 тестов EXIT=0):
+
+- **AUD-009: CLOSED** — реализован durable user-level Undo/Redo и версии объектов @ `d39d63c`: полные before/after payload (ADR-003, выбор против in-memory/inverse-patch/event-sourcing), CAS по revision (`current.revision === entry.after.revision`), stale/missing запись — typed warn + discard (documented retention policy); undo восстанавливает before-состояние как НОВУЮ ревизию и переносит запись в redo-стек; restore версии — НОВАЯ ревизия (история сохраняется); redo-хвост инвалидируется per-record по (kind, recordId); retention 20 версий/запись и 50 записей стека; опциональные поля `LibrarySnapshot.objectVersions/undoEntries/redoEntries` без bump CURRENT_SCHEMA_VERSION (v2); все операции проходят тот же durable write/readback путь (fail-closed при write/readback failure). Handlers: `action.operation.undo/redo`, `action.object.versions.open`, `action.object.version.restore`. Тесты: `tests/unit/stage7-undo-redo.test.ts` (9), `tests/unit/stage7-object-versions.test.ts` (10). Попутно исправлены 2 реальных интеграционных дефекта, вскрытых новыми полями: `parseSnapshot` (json-library-io.ts) отбрасывал неизвестные ключи → durable readback падал `OUTCOME_UNKNOWN`; `restoreBackup` (backup-restore.ts) сравнивал полный snapshot с package-снимком → `BACKUP_SNAPSHOT_MISMATCH`.
+- **AUD-006 (Stage 7 часть): CLOSED** — 22 Stage 7 canonical Action ID реализованы (детали — Stage 6 addendum; import-пайплайн, export, trash.empty, migration.run, operation report, activity-log, versions/undo/redo).
+- **AUD-008: CLOSED** — Activity Log UI переведён на durable Activity History (детали — Stage 6 addendum).
+
+Известное ограничение (ADR-003): `moveToCategory`/`updateTags` не проходят через capture — undo после них вернёт typed stale/missing discard; retention отбрасывает старейшие версии/записи. Host/device (AUD-002) и performance (AUD-003) остаются NOT VERIFIED / NOT MEASURED (owner-accepted deferral до после Stage 8). OWNER ACCEPTANCE не заявляется.
