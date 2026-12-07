@@ -941,3 +941,7 @@ Do not stop after a plan, one successful CI, one report, opening a PR or discove
 All detailed reports, test evidence, matrices, remediation notes and context updates must be committed to MyFajr/TZ and read back. In the chat, return only GitHub links to the updated task/report/context (no long explanation or pasted report text). Provide a copyable link for each relevant deliverable. Never claim a task or check is complete without matching GitHub evidence.
 
 **Start from merged HEAD 052f647921a037ca94ae0654562bd43726296f8a and continue now. Do not wait for another owner message between authorized steps.**
+
+# ADDENDUM D — FOLLOW-UP REPOSITORY AUDIT AND EVIDENCE RECONCILIATION
+
+The owner has requested a detailed follow-up after the post-merge validation report. Execute [TZ_2ESDS_FOLLOWUP_OPEN_PR_AND_EVIDENCE_RECONCILIATION_04.md](TZ_2ESDS_FOLLOWUP_OPEN_PR_AND_EVIDENCE_RECONCILIATION_04.md) immediately. Its open Dependabot PR inventory, CI failures, stale-report corrections and recursive execution rules are mandatory additions to this task. The previous statement that only R3–R6 remain is superseded until R13 and R14 are closed. Do not merge any future PR without a new explicit owner instruction.
