@@ -104,6 +104,6 @@ This report and all reconciled documents are published to `MyFajr/TZ` `2ESDS/`. 
 
 **Publication record (GitHub readback 2026-12-07):**
 - Content commit: `cde1816ae05638a441ddb1a7ec1be88b53be4666` — 7 files, 186 insertions, 15 deletions; all seven blob SHAs verified identical local↔GitHub (7/7 PASS; full list in CONTEXT_CHANGELOG.md).
-- Readback-checkpoint commit: recorded in CONTEXT_CHANGELOG.md (this section is finalized inside that commit; its SHA is verified by the final readback).
+- Readback-checkpoint commit: `fa7d15479624facad5ed17c7895767f9897b2ac2` (CONTEXT_CHANGELOG.md blob `a128af44d05280048b9074be1ea993bd22fb8f62`, FOLLOWUP_PR_REVIEW_AND_EVIDENCE_RECONCILIATION_REPORT_2026-12-07.md blob `ebf5dc8fbef7755da4a92bc8f4bf6c91204dcfdb` — both verified via GitHub API).
 
 **Active follow-up task:** [TZ_2ESDS_FOLLOWUP_OPEN_PR_AND_EVIDENCE_RECONCILIATION_04.md](TZ_2ESDS_FOLLOWUP_OPEN_PR_AND_EVIDENCE_RECONCILIATION_04.md). **No PR merged, no release/tag/asset/marketplace action, no Stage 5–7 implementation, no production parser/CM6 work, no semantic contract changes.**
