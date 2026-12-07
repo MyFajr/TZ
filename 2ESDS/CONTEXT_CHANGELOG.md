@@ -1,3 +1,20 @@
+## 2026-12-07 — Owner-authorized merge of PR #17–#21 and recursive post-merge checkpoint
+
+- Owner explicitly authorized merging the existing remediation stack #17–#21. This was a one-time authorization for these five PRs only.
+- Merged with squash in order #18 → #17 → #19 → #20 → #21. GitHub readback confirms all five PRs closed with merged=true:
+  - #18: 304ab00deb6f94d4ecc4e20e521dfba70648ed12
+  - #17: 012e51b9148c92a3dc4e9bd33dfba64d616925ea
+  - #19: 354faa33fa7a348ae7f43fa8dbcc54c18da180a4
+  - #20: c4df61c99eab6c6ab4d25fd33231647ca23e55da
+  - #21: 052f647921a037ca94ae0654562bd43726296f8a
+- Default branch HEAD is 052f647921a037ca94ae0654562bd43726296f8a; post-merge CI run [47750591800](https://github.com/MyFajr/2esds/actions/runs/47750591800) = SUCCESS on that exact SHA.
+- GitHub metadata readback: repository SPDX MIT; package.json license MIT/version 0.1.0; manifest id 2esds/version 0.1.0/minAppVersion 1.5.0/isDesktopOnly false; versions.json 0.1.0 → 1.5.0.
+- Added [POST_MERGE_VALIDATION_AND_RECURSIVE_REMAINDER_2026-12-07.md](POST_MERGE_VALIDATION_AND_RECURSIVE_REMAINDER_2026-12-07.md); updated the comprehensive task with Addendum C, backlog, owner register and CURRENT_CONTEXT.
+- Remaining: fresh npm audit/clean install/full gate on exact merged HEAD; production ZIP inventory/hash + isolated installation; supported upgrade/migration and rollback/downgrade/restore verification; Desktop/Android runtime, accessibility, performance and failure-injection evidence.
+- The one-time merge permission is consumed. Future PRs remain open unless separately authorized. No new release/tag, Stage 5–7 implementation, production parser/CM6, semantic contract changes or user-data access.
+- Readback of all changed TZ files and the final documentation commit must be verified before reporting completion.
+
+---
 # 2ESDS — Context changelog
 
 ## 2026-12-07 — Follow-up closure: R7–R9 PRs ready, TZ Documentation CI fixed (2ESDS-OWNER-COMPREHENSIVE-AUDIT-02)
