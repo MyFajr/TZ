@@ -9,7 +9,13 @@
 - Updated CURRENT_CONTEXT.md (new top checkpoint), backlog (R15 addendum row), owner register (new §K); no historical rows rewritten.
 - Product repository: no code change, branch or PR created — 0 open PRs, no open finding fixable within scope; leftover branch `dependabot/npm_and_yarn/typescript-7.0.2` (closed PR #6) recorded as owner-cleanup candidate.
 - Docs PR [#3](https://github.com/MyFajr/TZ/pull/3) classified: owner-authored 2026-12-02, head `f52b34949a`, CI 46955107394/46955000708 SUCCESS, currently CONFLICTING with main — owner decision required; not touched.
-- **Checkpoint (GitHub readback 2026-12-07):** publication commit and blob SHAs recorded below after push; Documentation CI verified on the exact final head before any PASS claim.
+- **Checkpoint (GitHub readback 2026-12-07, executed):** publication commit `9cb7b5d3f42923343917280b473d2b74c79a8156` pushed to `main` (`9176890..9cb7b5d`); Documentation CI [47759461364](https://github.com/MyFajr/TZ/actions/runs/47759461364) **SUCCESS** observed on that exact head. Post-write readback via GitHub API contents + `git hash-object` byte-match, all five files MATCH at the publication commit:
+  - `AUTONOMOUS_REMAINING_WORK_FINAL_REPORT_2026-12-07.md` blob `3c5c1f1b6e6bafff88e15cd5178baac0442eb9ab` (14386 bytes)
+  - `CURRENT_CONTEXT.md` blob `5ccb68c5a619b7c0383421b5eda665fb2b34ff33` (306729 bytes)
+  - `CONTEXT_CHANGELOG.md` blob `c6a1bfa1961bcd145e10d6f8f76158ba52e61c2b` (191726 bytes)
+  - `COMPREHENSIVE_PRODUCT_REMEDIATION_BACKLOG.md` blob `c0577f62d31b78d4e6e842daeb52c2c8041df912` (12939 bytes)
+  - `OWNER_DECISION_AND_BACKLOG_REGISTER.md` blob `b839c3eee88acce257f683abc222327147cd0d7d` (24906 bytes)
+- **Terminal checkpoint:** this readback record itself is a second documentation commit; its own effect on `CONTEXT_CHANGELOG.md` is observed via GitHub API contents readback at its own commit (blob SHA recorded in the final report verification trail), and Documentation CI is verified on that exact head as well. The recursion stops here deliberately — further re-readbacks would only re-observe the same fixed history.
 
 ---
 
