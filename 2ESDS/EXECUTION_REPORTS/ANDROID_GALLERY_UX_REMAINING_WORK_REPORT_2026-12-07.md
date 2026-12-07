@@ -2,16 +2,16 @@
 
 **Date:** 2026-12-07  
 **Task:** ANDROID_GALLERY_UX_REMAINING_WORK_CONTINUATION_2026-12-07  
-**Product HEAD:** `feature/android-gallery-ux` @ `cd04c7e6f1d7c36ee515d73c12ac68a38e3c9b0e`  
+**Product HEAD:** `feature/android-gallery-ux` @ `c4275507999e6d009104980f65d84886a3465b89`  
 **Base delivery:** `delivery/android-installable` @ `ea67253`
 
 ## Links
 
 - Branch: https://github.com/MyFajr/2esds/tree/feature/android-gallery-ux
-- HEAD commit: https://github.com/MyFajr/2esds/commit/cd04c7e6f1d7c36ee515d73c12ac68a38e3c9b0e
+- HEAD commit: https://github.com/MyFajr/2esds/commit/c4275507999e6d009104980f65d84886a3465b89
 - Compare: https://github.com/MyFajr/2esds/compare/delivery/android-installable...feature/android-gallery-ux
 - Install ZIP: https://github.com/MyFajr/2esds/raw/feature/android-gallery-ux/dist/2ESDS-Android-install-0.1.2.zip
-- ZIP SHA-256: `b2af66b55ffa80fda33cffab29f2124559904971f80741ea25bca3e9243cb2e1`
+- ZIP SHA-256: `73891b7b8467eb9e45eb1660fce203b0f68b285a8312448bb18380e8f84feb95`
 
 ## Pipeline (local, this HEAD)
 
@@ -36,6 +36,8 @@
 | Bulk selection bar | **PASS — automatic** | favorite/trash/select-all/invert/exit |
 | Density large/comfortable/compact | **PASS — automatic** | type + toolbar + data-esds-density |
 | Large details preview sample | **PASS — automatic** | `data-esds-large-preview` |
+| View prefs persistence (density/sort) | **PASS — code** | `setPreferences` on change |
+| Category delete (uncategorized disposition) | **PASS — code** | albums grid delete button |
 | Russian i18n + bottom nav (prior) | **PASS — automatic** | inherited |
 | ZIP/Back/Ribbon/Callout (prior) | **PASS — automatic** | inherited |
 
