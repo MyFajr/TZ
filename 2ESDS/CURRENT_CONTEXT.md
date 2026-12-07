@@ -2423,3 +2423,16 @@ Verify Documentation CI on the current main HEAD. Then prepare the next bounded 
 - Report-template creation commit: `d9222ce5d828cc79b870b069c02db34da5c5c2c5`; readback blob: `10b2b9bb5fadb3f10e3fd4e685268626cc8f56e7`.
 - Report template readback verified. Execution agent must append evidence after each work package and provide final report/package/context links only.
 - Master task remains the active execution instruction. Product implementation/integration has not been performed by this documentation checkpoint.
+
+
+## 9.84 — Latest independent Stage 1–7 audit and continuation task (2026-12-08)
+
+- New canonical task: [STAGE_1_7_DEEP_AUDIT_AND_RESIDUAL_CLOSURE_AFTER_AD655DE_2026-12-08.md](CONTINUATION_TASKS/STAGE_1_7_DEEP_AUDIT_AND_RESIDUAL_CLOSURE_AFTER_AD655DE_2026-12-08.md).
+- Task GitHub commit: 46f899ef2d6f26e4edb89c451cc3f37f1089b056; file blob: c37447dcbdd12cfc362205ce14ced13f6602181e; verified readback length 50,544 characters.
+- Canonical handoff updated: HANDOFF/2ESDS_GALLERY_UX_GROK_AUDIT_HANDOFF_2026-12-07.md. Handoff update commit: 1aee96fea5e13563858cefa5d5d81cefa99984f6; blob: 0ef133ff29fb4766271979a87d6cea7244b04a62; readback verified.
+- Audited latest Grok report POST_F64 and source baseline product HEAD ad655decf7ada9649289dabe8241fa02e8dc1694. Exact CI #679 / run 47925709380 completed SUCCESS: typecheck, lint, format, test and build steps passed. Feature branch was ahead 12 / behind 0 relative to delivery at audit time.
+- The reported 573 test count is not independently exposed by the CI summary; obtain raw runner output. Reported ZIP SHA-256 df1e7daf5c61fc74c29b120d47f2060849ee9a2fc788deebefdbe6cc6d1504db is not independently recomputed; keep as REPORTED/NOT VERIFIED.
+- Verified residuals to recheck on live HEAD include catalog pageSize=12/pageIndex against Stage 6 06_3 requirement of initial pageSize=50 and cursor pagination; category chip technical IDs rather than names; incomplete sort/filter; partial preferences round-trip; partial Palette preview (8 of 30 roles); synthetic Background preview; partial album covers; absent proven saved-object Apply from Details; category delete direct repository mutation bypassing ActionDispatcher durable boundary; incomplete same-kind delete destination choice; weak category delete test; metadata/search-history/refresh placeholder behaviors; unawaited note assignment commit and unapply rollback risks; action handler coverage without behavioral proof.
+- New task expands authorized residual reconciliation/implementation scope across Stage 1–7, preserving all accepted contracts and existing code. Continue recursively through READY items without waiting for user prompts. Do not start Stage 8, touch user vault/real notes/data.json, merge, release or change default/delivery branch.
+- Android runtime remains NOT VERIFIED unless actually tested in a device/emulator. Do not block independent code-side work on this.
+- Product source was not modified by this documentation operation. Grok was not launched by creating these GitHub documents.
