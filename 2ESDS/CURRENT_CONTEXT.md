@@ -1,3 +1,63 @@
+# 2ESDS — OWNER DELEGATION AND ENGINEERING DECISIONS (2026-12-07)
+
+> This is the newest active checkpoint and supersedes earlier owner-only PR decision wording below. Historical records are retained.
+
+## Owner delegation
+
+The owner explicitly delegated technical choices, merge decisions and further authorized engineering work to the executor, asking for modern, extensible, maintainable and easily changeable solutions. The earlier owner-only reservation for the six Dependabot PRs is superseded. Do not ask the owner to repeat decisions already delegated.
+
+## Selected architecture
+
+**Decision:** modular monolith with ports-and-adapters at external boundaries, organized into cohesive feature/domain modules.
+
+- Keep domain logic independent of Obsidian APIs, DOM, persistence and file I/O.
+- Isolate Obsidian, UI, storage and archive/file operations behind explicit adapters and typed contracts.
+- Use one composition root and explicit dependency injection; avoid hidden global service locators and mutable shared state.
+- Add feature modules, typed commands/handlers and registries only when a real extension point requires them.
+- Do not introduce microservices, global CQRS/event sourcing or framework-level abstraction without measured need.
+- Preserve the existing Stage 1 architecture intent and all fixed product contracts.
+
+**Merge policy:** Squash short-lived, single-purpose PRs; use merge commits for long-lived stage/integration branches to preserve ancestry; do not routinely rebase published feature branches or force-push. Dependabot branches may be rebased to refresh their base. Require exact-head CI before merge and post-merge CI on default HEAD.
+
+Research basis:
+- GitHub merge strategies: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/about-pull-request-merges
+- GitHub protected branches: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches
+- AWS ports-and-adapters: https://docs.aws.amazon.com/prescriptive-guidance/latest/hexagonal-architectures/overview.html
+- Vitest 5 migration: https://vitest.dev/guide/migration/
+- TypeScript 7 compiler API transition: https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/
+
+## PR decisions executed
+
+| PR | Result | Exact evidence |
+|---|---|---|
+| [#1 setup-node v7](https://github.com/MyFajr/2esds/pull/1) | MERGED — Squash | Merge `091a45e8978456e614ef580e155f9485e36b0cb3`; PR CI 47753549504 SUCCESS; post-merge CI 47756692696 SUCCESS |
+| [#2 checkout v7](https://github.com/MyFajr/2esds/pull/2) | MERGED — Squash | Rebased head `638421774a0eb20e911347ec8408e82ec0b9f45e`; merge `905650eff51914135b5dc693296430de2e28e98e`; PR CI 47756812578 SUCCESS; post-merge CI 47756924951 SUCCESS |
+| [#7 Vitest 5.1.2](https://github.com/MyFajr/2esds/pull/7) | MERGED — Squash | Rebased head `036791f8ebf01f7b888c85a237a20d1978af88fc`; merge `23ff66d82723fd0d8080d06063d0b9e44bafbf84`; PR CI 47756950943 SUCCESS; post-merge CI 47757060954 SUCCESS |
+| [#5 ESLint 10](https://github.com/MyFajr/2esds/pull/5) | CLOSED UNMERGED — DEFER | Exact-head CI 47750791379 FAILURE; plugin peer compatibility not ready |
+| [#6 TypeScript 7](https://github.com/MyFajr/2esds/pull/6) | CLOSED UNMERGED — DEFER | Exact-head CI 47750794220 FAILURE; current typescript-eslint compiler API compatibility |
+| [#9 @types/node 26](https://github.com/MyFajr/2esds/pull/9) | CLOSED UNMERGED — DEFER | CI 47750794445 SUCCESS, but types target Node 26 while package declares Node >=22 and .nvmrc pins 24.23.0 |
+
+All six PR states were re-read after execution; GitHub search returned zero open PRs. Current product default HEAD: `23ff66d82723fd0d8080d06063d0b9e44bafbf84`. Exact post-merge CI [47757060954](https://github.com/MyFajr/2esds/actions/runs/47757060954) SUCCESS. Current `package.json` and lockfile root metadata both declare MIT; Vitest is 5.1.2.
+
+## Remaining boundaries
+
+- Desktop/Android host runtime, manual accessibility and device performance remain NOT VERIFIED / NOT MEASURED; no real Obsidian host/device was available.
+- No personal vault, notes, installed plugin, actual `data.json` or Obsidian settings were accessed or changed.
+- No release/tag/asset/marketplace action was performed.
+- Preserve 30 semantic IDs / 5 groups, independent Palette and Background, no Light/Dark variants, no table fills, no decorative 32 Callouts, no `:::`, no production parser outside accepted ADR-002 scope.
+- Stage 5–7 work remains behind applicable technical acceptance gates; this delegation is not a substitute for stage acceptance.
+- Continue code changes on focused branches and PRs; no direct push to product default.
+
+## Publication references
+
+- Product repository: https://github.com/MyFajr/2esds
+- Owner decision register: [OWNER_DECISION_AND_BACKLOG_REGISTER.md](OWNER_DECISION_AND_BACKLOG_REGISTER.md)
+- Previous final host/stage report: [FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_REPORT_2026-12-07.md](FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_REPORT_2026-12-07.md)
+- Task 06 documentation CI: [47756196019 — SUCCESS](https://github.com/MyFajr/TZ/actions/runs/47756196019), exact head `2840865435d9530f18f275364931d513e1d34910`.
+- Owner decision register update commit: `b865af656924ae4ee8bd8fe3c0d59d951e47cda8`; blob `7052b126ab42443a51ae66a26b1e3f917ca2f9fb`.
+
+---
+
 # 2ESDS — FINAL CLOSEOUT CHECKPOINT (2026-12-07, task 2ESDS-OWNER-FINAL-CLOSEOUT-05)
 
 > This is the latest active checkpoint. All entries below are historical/superseded; use this section for current status.
