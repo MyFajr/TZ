@@ -1587,3 +1587,13 @@ The final GitHub compare after the spike README evidence note and final document
 **Task:** https://github.com/MyFajr/TZ/blob/main/2ESDS/TZ_OWNER_AUTHORIZED_COMPREHENSIVE_PRODUCT_AUDIT_AND_REMEDIATION.md
 **CURRENT_CONTEXT:** https://github.com/MyFajr/TZ/blob/main/2ESDS/CURRENT_CONTEXT.md
 **Register:** https://github.com/MyFajr/TZ/blob/main/2ESDS/OWNER_DECISION_AND_BACKLOG_REGISTER.md
+
+
+## 2026-12-07 — Comprehensive audit scope expanded
+- Owner confirmed detailed, thorough execution of the comprehensive audit task.
+- Added mandatory engineering checks for production build and installable ZIP integrity, upgrade compatibility/data preservation, and rollback/downgrade/recovery safety.
+- Clarified that these are engineering checks only; release publication, tags/assets, release notes, community submission and release automation remain excluded.
+- Upgrade/rollback tests must use synthetic isolated data; the real user vault, notes, installed plugin, Obsidian settings and actual `data.json` remain prohibited.
+- Updated task commit: `91ad3594fedaf4bdff90a9fbd85a9e7d937d5573`; task blob SHA: `2eb37603961ea2d5627ef3f87e880ff3bed3ee53`; readback verification: VERIFIED.
+- Updated CURRENT_CONTEXT commit: `9e83eb2db269b4694c54bc59fbfc281b4c6ecbf0`; blob SHA: `f4fbe46334770a2bf2e14772a533edb055f81f9a`; readback verification: VERIFIED.
+- No source code, tests, build artifacts, ZIP, release, user data or Obsidian configuration changed. No implementation/runtime PASS is claimed.
