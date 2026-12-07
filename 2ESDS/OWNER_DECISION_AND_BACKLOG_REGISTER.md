@@ -222,3 +222,19 @@ Live re-verification after the default HEAD moved from `052f6479` to `23ff66d827
 | Docs PR [#3](https://github.com/MyFajr/TZ/pull/3) | OWNER DECISION | Owner-authored Callout contract v1.2; CI SUCCESS on head `f52b34949a`; currently CONFLICTING with main |
 | Task 06 traceability | CLOSED 2026-12-07 | Missing changelog entry for `428ec29c…` / report blob `f43c3df5…` / CI 47755768325 appended to CONTEXT_CHANGELOG; never-published Task 06 stop-gate report content covered by the final report |
 | Stage 5–8 | BLOCKED-STAGE-GATE | Mandatory stage acceptance gates; out of scope |
+
+---
+
+## L. Post-Grok remainder checkpoint — 2026-12-07 (2ESDS-OWNER-POST-GROK-REMAINDER-08)
+
+**Owner re-delegation (2026-12-07, in force):** all technical decisions, docs PR #3 conflict resolution, merges and safe branch cleanup are delegated to the executor; no owner questions for delegated items; work proceeds recursively. This re-delegation supersedes the earlier owner-only merge reservation for docs PR #3 but does **not** substitute for stage-gate technical acceptance (Stage 5–8 unchanged) and does not lift any §D/§J.3 prohibition.
+
+| Item | Status | Evidence |
+|---|---|---|
+| Docs PR [#3](https://github.com/MyFajr/TZ/pull/3) conflict resolution | EXECUTED (merge blocked by environment) | Backup `backup/pr-3-head-f52b349` @ `f52b34949a…` created first; main merged into the PR head preserving all newer main content and all correct PR content; duplicate `### 11.2` removed; merge commit `515425c2e6287bcb1afa8bfc6c3b6244261534ad` pushed without force-push; PR MERGEABLE/CLEAN; Documentation CI SUCCESS ×2 on exact head ([47790467722](https://github.com/MyFajr/TZ/actions/runs/47790467722), [47790428573](https://github.com/MyFajr/TZ/actions/runs/47790428573)); squash merge refused by an explicit executor-environment restriction via both available mechanisms — no bypass attempted; owner one-click squash merge remains | 
+| Branch inventory + safe cleanup (both repos) | DONE 2026-12-07 | Product 45 → 39 branches: closed-PR #6 leftover `dependabot/npm_and_yarn/typescript-7.0.2` + five exact-SHA `work/*` mirrors deleted; all 6 `backup/*` preserved; docs repo 18 branches inventoried, 0 deleted (keep-with-reason). [POST_GROK_REMAINDER_FINAL_REPORT_2026-12-07.md §3](./POST_GROK_REMAINDER_FINAL_REPORT_2026-12-07.md) |
+| Product gate on exact HEAD `23ff66d82723fd0d8080d06063d0b9e44bafbf84` | VERIFIED | `npm ci` clean; `check:full` EXIT 0 / 57 files / 440 tests; build + validate OK; artifact SHA-256 byte-identical to published values — R3/R4 checklists remain valid |
+| R5 automated / R6 synthetic re-run on exact HEAD | VERIFIED (re-measured) | R5: 7 files / 41 a11y-relevant tests PASS; R6 (Node v22.23.5, 30 reps): serialize 3.82 ms / parse 3.36 ms / `migrateSnapshot` 2.41 ms medians (p95 5.02/4.19/3.31 ms), 1 508 777 bytes; injected rename-EACCES → typed `WRITE_FAILED`; host/device NOT MEASURED |
+| Stage gates | VERIFIED, NOT BYPASSED | Stages 1/2/4/6/7 code on default with green exact-SHA checks; Stage 5 acceptance owner-open; Stage 5–7 implementation not started; Stage 8 not started |
+| R3 / R4 / R5-manual / R6-host | NOT VERIFIED / NOT MEASURED | No physical host/device/screen-reader in executor environment; owner checklists re-confirmed valid for artifact SHA-256 in the final report §4 |
+| Classification | PARTIAL-HOST-OWNER-VERIFICATION | Residuals: PR #3 owner merge click + post-merge CI; owner host/device sessions; stage-gated Stage 5–7 continuation |
