@@ -249,3 +249,17 @@ Live re-verification after the default HEAD moved from `052f6479` to `23ff66d827
 - A follow-up documentation commit recorded the specification acceptance: `c7611dd4a4dc01763a01b0340197b66dd56c7a13`; spec blob `a91a413ca96214d7b0fe2650c5b72d4b5df4d42f`.
 - Documentation CI [run 47798962679](https://github.com/MyFajr/TZ/actions/runs/47798962679) completed SUCCESS on exact main HEAD `48cbdb342cf83d51fedf787973a5fe6582b4d9cc` (which includes the spec acceptance, CURRENT_CONTEXT, register, and changelog updates).
 - No product source code, installed plugin, vault, notes, Obsidian settings, or `data.json` were changed. No release or tag was created.
+
+
+## H. Owner directive — Android-installable completion (2026-12-07)
+
+Владелец прямо делегировал исполнителю технические решения и разрешил выбирать современные, расширяемые и легко изменяемые решения. Разрешена реализация ограниченного задания [ANDROID_INSTALLABLE_BUILD_MASTER_TASK_2026-12-07.md](./ANDROID_INSTALLABLE_BUILD_MASTER_TASK_2026-12-07.md) отдельными feature-ветками и PR.
+
+1. **Цель:** рабочая папка 2ESDS для ручной установки в Obsidian Android; формальный GitHub Release, Git-тег и community submission не нужны.
+2. **Delivery:** отдельная ветка `delivery/android-installable` с `dist/2esds/` (main.js, manifest.json, styles.css, versions.json), ZIP, инструкцией установки и SHA256.
+3. **Android QA:** владелец не будет проверять плагин на личном телефоне. Не требовать этого; оставить `OWNER-ACCEPTED DEFERRED / NOT VERIFIED`. Нельзя называть CI доказательством Android runtime.
+4. **Реализация:** ADR-002 ACCEPTED, поэтому parser/CM6 реализация разрешена в рамках нового bounded task. Не изменять 30 Semantic IDs/definitions/groups; все остальные hard constraints остаются IN FORCE.
+5. **No user data:** личный vault, заметки, frontmatter, Obsidian settings и реальный `data.json` не читать и не изменять.
+6. **No fake completion:** exact-head CI, artifact hashes, package contents and links must be read back before reporting success.
+
+Эта директива supersedes только старое ограничение «новую реализацию не начинать» в отношении указанного задания. Она не разрешает произвольное расширение scope и не отменяет перечисленные hard constraints.
