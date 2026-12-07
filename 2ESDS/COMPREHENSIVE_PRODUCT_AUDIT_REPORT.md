@@ -148,3 +148,12 @@
 This report, the matrix, the backlog, CURRENT_CONTEXT, the register and CONTEXT_CHANGELOG are published to `MyFajr/TZ` main; blob SHAs verified via `gh api` readback and recorded in `CONTEXT_CHANGELOG.md` (see §8 of the ТЗ procedure). Final TZ commit SHA and per-file blob SHAs are listed in the changelog checkpoint entry.
 
 **Final task status: PARTIALLY COMPLETE — all environment-executable work done and verified; remaining items are owner host/device checks (R3–R6) and PR merges (owner/next-step).**
+
+
+## 6. Post-merge correction and follow-up repository audit (2026-12-07)
+
+The earlier audit baseline and remediation PR evidence remain historical. On final merged product HEAD `052f647921a037ca94ae0654562bd43726296f8a`, the post-merge report records fresh npm audit 0/0, `npm ci` clean, 57 test files / 440 tests, build/package validation, synthetic ZIP smoke, migration 10/10 and recovery 24/24. See [POST_MERGE_VALIDATION_AND_RECURSIVE_REMAINDER_2026-12-07.md](POST_MERGE_VALIDATION_AND_RECURSIVE_REMAINDER_2026-12-07.md) §§6.1–6.4.
+
+A fresh GitHub review also found six open Dependabot PRs #1, #2, #5, #6, #7 and #9. PR #5 fails lint with ESLint 10 incompatibilities; PR #6 fails npm ci due TypeScript 7 conflicting with typescript-eslint peer range. PR #1/#2 have only older CI runs; #7/#9 have green PR-head CI but remain unmerged. Detailed head SHAs, run IDs and required review are in [TZ_2ESDS_FOLLOWUP_OPEN_PR_AND_EVIDENCE_RECONCILIATION_04.md](TZ_2ESDS_FOLLOWUP_OPEN_PR_AND_EVIDENCE_RECONCILIATION_04.md). No future PR is authorized for merge.
+
+R3–R6 remain real-host/device gates. Historical sections above are not silently rewritten; this section is the current post-merge supplement.
