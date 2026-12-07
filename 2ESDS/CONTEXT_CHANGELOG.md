@@ -34,7 +34,7 @@
 - Updated [COMPREHENSIVE_PRODUCT_REMEDIATION_BACKLOG.md](COMPREHENSIVE_PRODUCT_REMEDIATION_BACKLOG.md) R3–R6 rows (executor-feasible parts closed with evidence; owner parts point to FINAL report checklists) and R14 → CLOSED.
 - Updated [CURRENT_CONTEXT.md](CURRENT_CONTEXT.md) top checkpoint (FINAL CLOSEOUT) with stage truth, PR #14 closed-unmerged prominence, six open PRs, R3–R6 statuses; task-04 checkpoint preserved below, labeled historical/superseded.
 - Completion classification: **PARTIAL** — all executor-feasible work complete; only owner host/device acceptance and owner-only decisions remain.
-- **Checkpoint (GitHub readback 2026-12-07):** recorded after publication below.
+- **Checkpoint (GitHub readback 2026-12-07):** publication commit `12351742408e40c1c8eef0b892e7cee4b6295c0a` (rebased onto owner task commit `60561e6` after push rejection; no history rewritten); documentation CI run [47755561068](https://github.com/MyFajr/TZ/actions/runs/47755561068) **SUCCESS**; blob SHAs at that commit — FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_REPORT_2026-12-07.md `b72a0e29c58ae1f5010c080d12193ceb4ac5db16`, COMPREHENSIVE_PRODUCT_REMEDIATION_BACKLOG.md `deacf5de70c0f342076085e1f9f79dfadd910b48`, OWNER_DECISION_AND_BACKLOG_REGISTER.md `15622671de6b3bb26c3379e6428dff682b1ab7e5`, CURRENT_CONTEXT.md `9c3b190c1687820c888523f84e4650c7d885642d`, CONTEXT_CHANGELOG.md `65ab73d61b3671913a85a67f6a8240e631246054` — local vs GitHub identical for all five files (readback PASS, 5/5). Readback-checkpoint commit SHA is pinned in the FINAL report §10.
 
 ---
 
