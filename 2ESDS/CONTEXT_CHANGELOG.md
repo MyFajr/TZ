@@ -1705,3 +1705,29 @@ The final GitHub compare after the spike README evidence note and final document
 - Remaining host/device gates: R3 Desktop, R4 Android, R5 accessibility, R6 performance/failure injection.
 - Follow-up task and all context/report updates require GitHub readback and Documentation CI verification.
 
+
+
+## 2026-12-07 — Owner delegation, dependency PR decisions and architecture direction
+
+**Owner instruction:** the owner explicitly delegated technical and merge decisions to the executor and authorized further engineering work, asking for modern, extensible, maintainable and easily changeable choices. This supersedes the earlier owner-only restriction for the six Dependabot PRs.
+
+**Product repository:** `MyFajr/2esds`, default branch `foundation/phase-1-project-foundation`.
+
+- PR #1 `actions/setup-node@v7`: merged by Squash; merge commit `091a45e8978456e614ef580e155f9485e36b0cb3`; exact PR CI 47753549504 SUCCESS; post-merge CI 47756692696 SUCCESS.
+- PR #2 `actions/checkout@v7`: Dependabot-rebased head `638421774a0eb20e911347ec8408e82ec0b9f45e`; merged by Squash; merge commit `905650eff51914135b5dc693296430de2e28e98e`; exact PR CI 47756812578 SUCCESS; post-merge CI 47756924951 SUCCESS.
+- PR #7 Vitest 5.1.2: Dependabot-rebased head `036791f8ebf01f7b888c85a237a20d1978af88fc`; merged by Squash; merge commit `23ff66d82723fd0d8080d06063d0b9e44bafbf84`; exact PR CI 47756950943 SUCCESS; post-merge CI 47757060954 SUCCESS.
+- PR #5 ESLint 10: closed unmerged/deferred; exact-head CI 47750791379 FAILURE and current plugin peer dependency incompatibility.
+- PR #6 TypeScript 7: closed unmerged/deferred; exact-head CI 47750794220 FAILURE and current typescript-eslint compiler API incompatibility.
+- PR #9 @types/node 26: closed unmerged/deferred; CI 47750794445 SUCCESS, but types exceed the declared minimum runtime Node >=22 while .nvmrc pins 24.23.0.
+- Post-operation GitHub readback: all six PRs closed (three merged, three unmerged); open-PR search returned zero. Product default HEAD `23ff66d82723fd0d8080d06063d0b9e44bafbf84`; exact post-merge CI 47757060954 SUCCESS. package.json and package-lock root license metadata both read back as MIT; Vitest 5.1.2 is present.
+
+**Architecture decision selected under delegation:** modular monolith + ports-and-adapters at external boundaries, organized by cohesive feature/domain modules. Keep domain logic pure and independent of Obsidian/UI/storage; isolate host APIs and persistence behind explicit adapters; use a single composition root and typed module contracts; avoid global service locators, premature abstractions, microservices and global CQRS/event sourcing without measured need.
+
+**Merge policy:** Squash short-lived single-purpose PRs; merge commits for long-lived stage/integration branches; no routine rebase or force-push of published feature branches. Dependabot rebase is permitted to refresh a stale base. Exact-head CI is required before merge, followed by post-merge CI on the resulting default HEAD.
+
+**Boundaries retained:** no release/tag/asset/marketplace action; no personal vault, notes, installed plugin, actual data.json or Obsidian settings touched; fixed semantic and Palette/Background contracts unchanged; Stage 5–7 remains behind technical acceptance gates; Desktop/Android host, manual accessibility and device performance remain NOT VERIFIED / NOT MEASURED.
+
+**Documentation checkpoint:**
+- Owner decision register update commit: `b865af656924ae4ee8bd8fe3c0d59d951e47cda8`; blob `7052b126ab42443a51ae66a26b1e3f917ca2f9fb`.
+- CURRENT_CONTEXT update commit: `2adf1dd5830fe30a02b7efa568b7cddbdc18cf75`; blob `07c30a332e1bfc9d4fde438938d5a52886a042dd`.
+- Prior Task 06 CI remains verified: [47756196019 — SUCCESS](https://github.com/MyFajr/TZ/actions/runs/47756196019) on exact head `2840865435d9530f18f275364931d513e1d34910`.
