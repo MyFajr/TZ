@@ -165,3 +165,32 @@ No future PR is authorized for automatic merge. R3–R6 remain NOT VERIFIED / NO
 ### L3. Historical rows requiring reconciliation
 
 The pre-merge matrix rows stating 55 files / 428 tests, ZIP fuzz absent/PARTIAL, license awaiting merge, or PR CI-only verification must not remain the active verdict. Preserve historical baseline context, but append corrected post-merge status with exact commit and evidence. Sections F, G, H and J remain subject to R3–R6 where host/device evidence is explicitly absent.
+
+### L4. Corrected post-merge rows (authoritative; historical rows above preserved as baseline `427689db` / PR-branch evidence)
+
+| Historical row | Corrected status on merged HEAD `052f647` (2026-12-07) | Evidence |
+|---|---|---|
+| §J "Full suite green after remediation — 55 files / 428 tests" (PR #18 branch) | Final-HEAD gate: **57 test files / 440 tests PASS**; fresh `npm audit` **0 vulnerabilities** on both full and production trees; `npm ci` clean | post-merge CI [47750591800](https://github.com/MyFajr/2esds/actions/runs/47750591800) SUCCESS; [POST_MERGE_VALIDATION_AND_RECURSIVE_REMAINDER_2026-12-07.md §6.1](POST_MERGE_VALIDATION_AND_RECURSIVE_REMAINDER_2026-12-07.md) |
+| §J "Property/fuzz for ZIP parser — absent, PARTIAL" | **ZIP entry-name fuzz suite PRESENT and PASSING** (merged via PR #20, commit `c4df61c`; part of the 440 tests) | [POST_MERGE_VALIDATION_AND_RECURSIVE_REMAINDER_2026-12-07.md §6.1](POST_MERGE_VALIDATION_AND_RECURSIVE_REMAINDER_2026-12-07.md); matrix §L1 |
+| §K "License docs — VERIFIED on PR #17, next step merge" | **License docs VERIFIED on merged default HEAD**: root LICENSE (MIT), package.json `MIT`, GitHub repository SPDX MIT | merge commit `012e51b`; readback in [POST_MERGE_VALIDATION_AND_RECURSIVE_REMAINDER_2026-12-07.md](POST_MERGE_VALIDATION_AND_RECURSIVE_REMAINDER_2026-12-07.md) |
+| §D "Dependency vulnerabilities — VERIFIED on PR #18, next step merge" | **VERIFIED on merged default HEAD**: fresh audit 0/0 (full + prod) on `052f6479` | CI [47750591800](https://github.com/MyFajr/2esds/actions/runs/47750591800) SUCCESS |
+| §B "Popout-window safety — PARTIAL, R7 fix + host verification" | Code fix MERGED (PR #19, commit `354faa3`); lint warnings resolved at code level; real popout behavior confirmation remains R3 | [POST_MERGE_VALIDATION_AND_RECURSIVE_REMAINDER_2026-12-07.md](POST_MERGE_VALIDATION_AND_RECURSIVE_REMAINDER_2026-12-07.md); register §H/§I |
+| §C "Repeated enable/disable, double dispose — PARTIAL, R8" | Double-dispose idempotency property test MERGED (PR #20, part of 440 tests); host-level lifecycle cycles remain R6 | PR #20 CI 47749377347 SUCCESS; final-HEAD gate |
+| §J "CI parity — both PR CIs SUCCESS (47720659353, 47721093831)" | Superseded by final-HEAD CI [47750591800](https://github.com/MyFajr/2esds/actions/runs/47750591800) SUCCESS plus per-PR-head runs in §L5 | this matrix §L1/§L5 |
+
+The historical audit baseline `427689db` in sections A–K is retained unchanged as historical evidence; this §L4 (with §L1) is the distinct post-merge verification record for `052f6479`.
+
+### L5. Open Dependabot PR review executed (2026-12-07) — supersedes the "full review required" classifications in L2
+
+Full evidence per PR: [FOLLOWUP_PR_REVIEW_AND_EVIDENCE_RECONCILIATION_REPORT_2026-12-07.md](FOLLOWUP_PR_REVIEW_AND_EVIDENCE_RECONCILIATION_REPORT_2026-12-07.md).
+
+| PR | Review outcome (exact heads, CI and local reproduction) | Decision |
+|---|---|---|
+| #1 setup-node v7 | node24 runtime, runner ≥ 2.327.1, no `pull_request_target` — compatible; base was stale (`cede5955`) → **rebased onto `052f6479`, new head `e3087aa2`, refreshed CI run [47753549504](https://github.com/MyFajr/2esds/actions/runs/47753549504) SUCCESS** | `@dependabot rebase` (comment 7472337712); OPEN for owner |
+| #2 checkout v7 | same assessment; `allow-unsafe-pr-checkout` change irrelevant to this workflow → **rebased onto `052f6479`, new head `1600be9a`, refreshed CI run [47753549764](https://github.com/MyFajr/2esds/actions/runs/47753549764) SUCCESS** | `@dependabot rebase` (comment 7472338111); OPEN for owner |
+| #5 ESLint 10 | head `cf1520d0`; CI 47750791379 FAILURE reproduced locally — same 6 `no-useless-assignment` errors; `eslint-plugin-react` 7.37.5 peer caps at `^9.7`; sdl/import plugins cap at `^9` | **DEFER major; keep ESLint 9.39.5**; no suppression/peer forcing/source edits; OPEN for owner |
+| #6 TypeScript 7 | head `b8dd4348`; CI 47750794220 FAILURE reproduced locally — identical ERESOLVE; `typescript-eslint` latest caps `<6.1.0`; obsidianmd pins `typescript-eslint ^8.35.1` | **DEFER major; keep TypeScript 5.8.3**; OPEN for owner |
+| #7 Vitest 5 | head `2ded12be`; CI 47750792734 SUCCESS; local gate at exact head: audit 0/0, `check:full` EXIT 0 / 57 files / 440 tests; lockfile delta strictly Vitest-toolchain (7 changed / 2 added / 11 removed, 0 runtime deps); engines compatible with Node 22/24 | Verified green; **OPEN for owner decision** (not merge-authorized) |
+| #9 @types/node 26 | head `abb76c60`; CI 47750794445 SUCCESS; local gate at exact head: audit 0/0, `check:full` EXIT 0 / 57 files / 440 tests; lockfile delta exactly 2 entries; caveat: types major 26 ahead of `.nvmrc` runtime 24 | Verified green with alignment caveat; **OPEN for owner decision** |
+
+No PR in this table is merge-authorized. R3–R6 remain NOT VERIFIED / NOT MEASURED.

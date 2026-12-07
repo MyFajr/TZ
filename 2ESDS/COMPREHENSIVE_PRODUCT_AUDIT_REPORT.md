@@ -149,6 +149,8 @@ This report, the matrix, the backlog, CURRENT_CONTEXT, the register and CONTEXT_
 
 **Final task status: PARTIALLY COMPLETE — all environment-executable work done and verified; remaining items are owner host/device checks (R3–R6) and PR merges (owner/next-step).**
 
+> Superseded status note (2026-12-07, later the same day): the "PR merges (owner/next-step)" clause is superseded by §6 and §7 below — PRs #17–#21 are merged; six open Dependabot PRs (#1, #2, #5, #6, #7, #9) are reviewed, all remain OPEN and none is merge-authorized. R3–R6 remain the only genuine owner host/device block.
+
 
 ## 6. Post-merge correction and follow-up repository audit (2026-12-07)
 
@@ -157,3 +159,14 @@ The earlier audit baseline and remediation PR evidence remain historical. On fin
 A fresh GitHub review also found six open Dependabot PRs #1, #2, #5, #6, #7 and #9. PR #5 fails lint with ESLint 10 incompatibilities; PR #6 fails npm ci due TypeScript 7 conflicting with typescript-eslint peer range. PR #1/#2 have only older CI runs; #7/#9 have green PR-head CI but remain unmerged. Detailed head SHAs, run IDs and required review are in [TZ_2ESDS_FOLLOWUP_OPEN_PR_AND_EVIDENCE_RECONCILIATION_04.md](TZ_2ESDS_FOLLOWUP_OPEN_PR_AND_EVIDENCE_RECONCILIATION_04.md). No future PR is authorized for merge.
 
 R3–R6 remain real-host/device gates. Historical sections above are not silently rewritten; this section is the current post-merge supplement.
+
+## 7. Follow-up PR review and reconciliation executed (2026-12-07, current supplement)
+
+This section is the authoritative current supplement to §5 and §6. Full evidence: [FOLLOWUP_PR_REVIEW_AND_EVIDENCE_RECONCILIATION_REPORT_2026-12-07.md](FOLLOWUP_PR_REVIEW_AND_EVIDENCE_RECONCILIATION_REPORT_2026-12-07.md).
+
+- All six open Dependabot PRs (#1, #2, #5, #6, #7, #9) were reviewed from GitHub diffs and CI logs. All six remain OPEN; none is merged; the historical 55 files / 428 tests figures above are preserved as PR-branch (pre-merge) evidence. The current final-HEAD figures are 57 test files / 440 tests with fresh `npm audit` 0/0 (full and production trees) on HEAD `052f647921a037ca94ae0654562bd43726296f8a` (CI [47750591800](https://github.com/MyFajr/2esds/actions/runs/47750591800) SUCCESS).
+- PR #5 (ESLint 10): CI run 47750791379 FAILURE reproduced locally at exact head `cf1520d0` — same 6 `no-useless-assignment` errors; `eslint-plugin-react` latest 7.37.5 still declares ESLint peer only up to `^9.7`; `@microsoft/eslint-plugin-sdl` and `eslint-plugin-import` also cap at `^9`. No compatible upstream chain exists → **defer major, keep ESLint 9.39.5**, no rule suppression, no peer forcing, no source edits.
+- PR #6 (TypeScript 7): CI run 47750794220 FAILURE reproduced locally at exact head `b8dd4348` — identical `npm ci` ERESOLVE; latest `typescript-eslint` 8.74.0 caps TypeScript at `<6.1.0` and `eslint-plugin-obsidianmd` pins `typescript-eslint ^8.35.1` → **defer major, keep TypeScript 5.8.3**, no `--force`/`--legacy-peer-deps`.
+- PR #7 (Vitest 5) and PR #9 (@types/node 26): full local gates at exact heads — `npm ci` clean, audit 0/0 (full + prod), `check:full` EXIT 0 / 57 files / 440 tests; lockfile deltas strictly scoped to the declared toolchain; both **remain OPEN for owner decision** (green CI is not merge authorization; @types/node 26 also carries a types-ahead-of-runtime caveat vs `.nvmrc` 24.23.0).
+- PR #1/#2 (setup-node v7, checkout v7): workflow-only single-line diffs; v7 requirements (node24 runtime, runner ≥ 2.327.1, `allow-unsafe-pr-checkout` limited to `pull_request_target`/`workflow_run`) assessed compatible with this workflow; no material risk; `@dependabot rebase` requested to refresh against base `052f6479` and rerun CI; both remain OPEN.
+- R13 closed at review level; R14 closed at document level (this package). R3–R6 remain NOT VERIFIED / NOT MEASURED pending real host/device evidence.

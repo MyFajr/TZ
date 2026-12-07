@@ -17,6 +17,22 @@
 ---
 # 2ESDS — Context changelog
 
+## 2026-12-07 — Follow-up: six open Dependabot PRs reviewed with local reproduction; R13/R14 closed (2ESDS-OWNER-COMPREHENSIVE-AUDIT-03)
+
+**Scope:** documentation-only updates in `MyFajr/TZ` executing [TZ_2ESDS_FOLLOWUP_OPEN_PR_AND_EVIDENCE_RECONCILIATION_04.md](TZ_2ESDS_FOLLOWUP_OPEN_PR_AND_EVIDENCE_RECONCILIATION_04.md). Product repo touched only via read-only inspection, PR-head worktrees in isolated directories and Dependabot-sanctioned `@dependabot rebase` comments on PRs #1/#2; no default-branch push, no merge, no release/tag; no vault/`data.json`/settings access.
+
+- Added [FOLLOWUP_PR_REVIEW_AND_EVIDENCE_RECONCILIATION_REPORT_2026-12-07.md](FOLLOWUP_PR_REVIEW_AND_EVIDENCE_RECONCILIATION_REPORT_2026-12-07.md) with per-PR evidence:
+  - **PR #5 (ESLint 10, head `cf1520d0`):** CI 47750791379 FAILURE reproduced locally — identical 6 `no-useless-assignment` errors; npm registry readback: `eslint-plugin-react` latest 7.37.5 peer caps at `^9.7`; `@microsoft/eslint-plugin-sdl` and `eslint-plugin-import` also cap at `^9`. → DEFER major, keep ESLint 9.39.5; no rule suppression, no peer forcing, no source edits.
+  - **PR #6 (TypeScript 7, head `b8dd4348`):** CI 47750794220 FAILURE reproduced locally — identical `npm ci` ERESOLVE; latest `typescript-eslint` 8.74.0 caps TypeScript `<6.1.0`; `eslint-plugin-obsidianmd` pins `typescript-eslint ^8.35.1`. → DEFER major, keep TypeScript 5.8.3; no `--force`/`--legacy-peer-deps`.
+  - **PR #7 (Vitest 5, head `2ded12be`):** CI 47750792734 SUCCESS; local gate at exact head: `npm ci` clean, audit 0/0 (full + prod), `check:full` EXIT 0 / 57 files / 440 tests; lockfile delta strictly Vitest toolchain (7 changed / 2 added / 11 removed, 0 runtime deps); engines `^22.12.0 || ^24.0.0 || >=26.0.0`. → verified green; remains OPEN for owner (not merge-authorized).
+  - **PR #9 (@types/node 26, head `abb76c60`):** CI 47750794445 SUCCESS; local gate at exact head: audit 0/0, `check:full` EXIT 0 / 57 files / 440 tests; lockfile delta exactly 2 entries; caveat: types major 26 ahead of `.nvmrc` runtime 24.23.0. → verified green with caveat; remains OPEN for owner.
+  - **PR #1/#2 (setup-node v7 / checkout v7):** single-line workflow diffs; v7 requirements (node24 runtime, runner ≥ 2.327.1, `allow-unsafe-pr-checkout` limited to `pull_request_target`/`workflow_run` — absent here) assessed compatible; `@dependabot rebase` requested (comments 7472337712 / 7472338111); rebased onto base `052f6479` with new heads `e3087aa2` / `1600be9a`; refreshed CI runs [47753549504](https://github.com/MyFajr/2esds/actions/runs/47753549504) and [47753549764](https://github.com/MyFajr/2esds/actions/runs/47753549764) both SUCCESS. → remain OPEN for owner.
+- **R13 CLOSED at review level; R14 CLOSED at document level.** Documents reconciled (history preserved, no silent rewriting): COMPREHENSIVE_PRODUCT_AUDIT_REPORT.md (§5 supersession note + new §7), COMPREHENSIVE_PRODUCT_AUDIT_MATRIX.md (new §L4 corrected post-merge rows: 57 files / 440 tests, ZIP fuzz present, license/audit verified on merged HEAD; §L5 PR review table), OWNER_DECISION_AND_BACKLOG_REGISTER.md (§H supersession markers; §I updated with review outcomes), COMPREHENSIVE_PRODUCT_REMEDIATION_BACKLOG.md (R13/R14 rows closed), CURRENT_CONTEXT.md (top checkpoint with PR review results).
+- Backlog R3–R6 remain NOT VERIFIED / NOT MEASURED (real host/device evidence required); R8/R9 closure is confirmed at code/document level with exact-head evidence; R7 runtime confirmation remains under R3. No PR merged; owner decisions pending on #1/#2/#7/#9; #5/#6 defer recommendations recorded.
+- **Checkpoint (GitHub readback 2026-12-07):** recorded after publication commit below.
+
+---
+
 ## 2026-12-07 — Post-merge validation executed: R1/R10–R12 closed at code/build/synthetic level (2ESDS-OWNER-COMPREHENSIVE-AUDIT-02, Addendum C)
 
 **Scope:** documentation-only updates in `MyFajr/TZ`. All verification ran on the exact merged default HEAD `052f647921a037ca94ae0654562bd43726296f8a` in `MyFajr/2esds` with synthetic/isolated fixtures only; no real vault, user notes, installed plugin, `data.json` or Obsidian settings accessed; no new release/tag; no code changes (hence no new PRs).
@@ -49,7 +65,7 @@
 **Scope:** documentation-only updates in `MyFajr/TZ`; code changes only on dedicated task branches in `MyFajr/2esds` as focused PRs (no default-branch pushes, no merges, no releases/tags).
 
 - Baseline re-read from GitHub: default `foundation/phase-1-project-foundation` @ `427689db308ea70772d24e8c976bd7d477f9d648`; all §4 source documents re-read; release domain excluded per ТЗ.
-- Published [2ESDS/COMPREHENSIVE_PRODUCT_AUDIT_REPORT.md](2ESDS/COMPREHENSIVE_PRODUCT_AUDIT_REPORT.md), [2ESDS/COMPREHENSIVE_PRODUCT_AUDIT_MATRIX.md](2ESDS/COMPREHENSIVE_PRODUCT_AUDIT_MATRIX.md), [2ESDS/COMPREHENSIVE_PRODUCT_REMEDIATION_BACKLOG.md](2ESDS/COMPREHENSIVE_PRODUCT_REMEDIATION_BACKLOG.md).
+- Published [2ESDS/COMPREHENSIVE_PRODUCT_AUDIT_REPORT.md](./COMPREHENSIVE_PRODUCT_AUDIT_REPORT.md), [2ESDS/COMPREHENSIVE_PRODUCT_AUDIT_MATRIX.md](./COMPREHENSIVE_PRODUCT_AUDIT_MATRIX.md), [2ESDS/COMPREHENSIVE_PRODUCT_REMEDIATION_BACKLOG.md](./COMPREHENSIVE_PRODUCT_REMEDIATION_BACKLOG.md).
 - Owner decisions applied: **MIT APPROVED (§1.1)** → implemented on [PR #17](https://github.com/MyFajr/2esds/pull/17) (LICENSE © 2026 MyFajr, package.json MIT, README; CI 47720659353 SUCCESS); **B6/C6 remediation authorized (§1.2)** → [PR #18](https://github.com/MyFajr/2esds/pull/18) (vitest 4.1.12, eslint-plugin-obsidianmd 0.6.0, eslint-plugin-n 17.21.2 override; npm audit 10→**0** vulnerabilities; check:full EXIT 0 / 428 tests; CI 47721093831 SUCCESS); **ADR-002 reconciled ACCEPTED (§1.3)**.
 - Audit evidence highlights: no circular dependencies (madge, 68 files); Obsidian boundary = 5 files; 0 unsafe-DOM/network/Node constructs; ZIP-slip guard `zip-container.ts:287–293`; onunload cleanup verified; typed error model; 55 files / 428 tests PASS on both vitest 3.2.4 (baseline) and 4.1.12 (remediation branch).
 - Register updated: A9 added; B1 RESOLVED (pending PR #17 merge), B2 CLOSED (ACCEPTED), B6/C6 REMEDIATED/CLOSED (pending PR #18 merge). CURRENT_CONTEXT §1.0 updated (MIT row, remediation row, audit row, ADR-002 row, report links, open decisions).
@@ -60,7 +76,7 @@
 
 **Scope:** documentation-only updates in `MyFajr/TZ`, branch `main`.
 
-- Published [2ESDS/AUTONOMOUS_REMAINDER_AUDIT_REPORT.md](2ESDS/AUTONOMOUS_REMAINDER_AUDIT_REPORT.md) and [2ESDS/AUTONOMOUS_REMAINDER_BACKLOG.md](2ESDS/AUTONOMOUS_REMAINDER_BACKLOG.md).
+- Published [2ESDS/AUTONOMOUS_REMAINDER_AUDIT_REPORT.md](./AUTONOMOUS_REMAINDER_AUDIT_REPORT.md) and [2ESDS/AUTONOMOUS_REMAINDER_BACKLOG.md](./AUTONOMOUS_REMAINDER_BACKLOG.md).
 - Re-verified all previously reported integration facts against GitHub primary data: default `foundation/phase-1-project-foundation` @ `427689db`; PR #10 MERGED (`ca156a79…`), PR #14 **CLOSED not merged**, PR #15 MERGED (`bc0ca3ad…`), PR #16 MERGED (`138a46d8…`); Release 0.1.0 published (id 471611601); CI SUCCESS.
 - Verified AUD-006–009 **CLOSED** on default HEAD by sources, tests (90 AUD tests PASS; full `check:full` EXIT 0 / 428 tests) and UI wiring; all 8 AUD commits ancestry-proven, delivered via PR #16 merge `138a46d8`.
 - Fixed documentary drift: register B6/C6 annotated with current Dependabot versions (#5 eslint 10.16.0, #6 typescript 7.0.2 unstable, #7 vitest 5.1.2, #8 eslint-plugin-obsidianmd 0.6.0, #9 @types/node 26.6.11); dated addendum appended to `INTEGRATION_AUDIT/STAGE_1_7_FINAL_AUDIT_FINDINGS.md`; register row A8 added; CURRENT_CONTEXT §1.0 updated (AUD-006–009 row, report list, open owner decisions).

@@ -5,9 +5,16 @@
 - Product repository: [MyFajr/2esds](https://github.com/MyFajr/2esds), default branch `foundation/phase-1-project-foundation`, verified HEAD `052f647921a037ca94ae0654562bd43726296f8a`.
 - Product CI on that exact HEAD: [47750591800](https://github.com/MyFajr/2esds/actions/runs/47750591800) SUCCESS.
 - Post-merge verification reported: fresh `npm ci`; npm audit full/prod 0/0; `check:full` 57 files / 440 tests; production build + artifact inventory; synthetic ZIP smoke; migration 10/10; recovery 24/24. Real Obsidian runtime is not established by these checks.
-- TZ report content commit: `5f0c6bdf0d2aa5a0953d3ed4218ce6b37fba7805`; readback checkpoint/TZ HEAD: `7be276a7acd3205727d0d909ee2643107467a8f4`.
-- Documentation CI: [47751737180](https://github.com/MyFajr/TZ/actions/runs/47751737180) and [47751847566](https://github.com/MyFajr/TZ/actions/runs/47751847566) SUCCESS.
-- Six open Dependabot PRs require review: #1/#2 (stale CI), #5 (ESLint 10 CI failure), #6 (TypeScript 7 npm peer conflict), #7 (Vitest 5 CI success), #9 (@types/node 26 CI success). No merge permission for any of them.
+- TZ report content commit: `5f0c6bdf0d2aa5a0953d3ed4218ce6b37fba7805`; readback checkpoint/TZ HEAD: `7be276a7acd3205727d0d909ee2643107467a8f4` (historical). Latest detailed report: [FOLLOWUP_PR_REVIEW_AND_EVIDENCE_RECONCILIATION_REPORT_2026-12-07.md](FOLLOWUP_PR_REVIEW_AND_EVIDENCE_RECONCILIATION_REPORT_2026-12-07.md); its publication/readback commits and blob SHAs are recorded in CONTEXT_CHANGELOG.
+- Documentation CI: [47751737180](https://github.com/MyFajr/TZ/actions/runs/47751737180) and [47751847566](https://github.com/MyFajr/TZ/actions/runs/47751847566) SUCCESS (historical checkpoints).
+- Six open Dependabot PRs — review EXECUTED 2026-12-07, all remain OPEN, none merged, none merge-authorized:
+  - #1 setup-node v7: rebased onto `052f6479` (new head `e3087aa2`), refreshed CI [47753549504](https://github.com/MyFajr/2esds/actions/runs/47753549504) SUCCESS; owner decision pending.
+  - #2 checkout v7: rebased onto `052f6479` (new head `1600be9a`), refreshed CI [47753549764](https://github.com/MyFajr/2esds/actions/runs/47753549764) SUCCESS; owner decision pending.
+  - #5 ESLint 10: CI FAILURE reproduced locally at head `cf1520d0` (same 6 `no-useless-assignment` errors); latest `eslint-plugin-react` 7.37.5 peer caps at `^9.7` → DEFER major, keep ESLint 9.39.5; owner may close.
+  - #6 TypeScript 7: CI FAILURE reproduced locally at head `b8dd4348` (identical ERESOLVE); latest `typescript-eslint` caps TypeScript `<6.1.0` → DEFER major, keep TypeScript 5.8.3; owner may close.
+  - #7 Vitest 5: head `2ded12be`, CI SUCCESS + local gate reproduced (audit 0/0, `check:full` EXIT 0 / 57 files / 440 tests, lockfile delta strictly Vitest toolchain); OPEN for owner decision.
+  - #9 @types/node 26: head `abb76c60`, CI SUCCESS + local gate reproduced (audit 0/0, `check:full` EXIT 0 / 57 files / 440 tests, lockfile delta 2 entries; caveat types 26 vs `.nvmrc` runtime 24); OPEN for owner decision.
+- R13 closed at review level; R14 closed at document level (report §7, matrix §L4/L5, register §H/§I, backlog R13/R14, changelog).
 - Still NOT VERIFIED / NOT MEASURED: R3 Desktop runtime, R4 Android runtime, R5 accessibility host checks, R6 performance/failure-injection.
 - Newly identified documentation reconciliation R14: audit report/matrix/register/changelog contain stale pre-merge values; preserve history but supersede active status.
 - Active follow-up task: [TZ_2ESDS_FOLLOWUP_OPEN_PR_AND_EVIDENCE_RECONCILIATION_04.md](TZ_2ESDS_FOLLOWUP_OPEN_PR_AND_EVIDENCE_RECONCILIATION_04.md).

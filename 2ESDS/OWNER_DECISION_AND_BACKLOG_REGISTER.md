@@ -130,13 +130,13 @@ This section supersedes earlier rows that described PR #17–#21 as awaiting mer
 | Item | Current status | Evidence / next step |
 |---|---|---|
 | PR #17 MIT | MERGED | 012e51b9148c92a3dc4e9bd33dfba64d616925ea; GitHub repository SPDX and package.json both read MIT |
-| PR #18 dependencies | MERGED | 304ab00deb6f94d4ecc4e20e521dfba70648ed12; fresh npm audit on final HEAD still required |
+| PR #18 dependencies | MERGED | 304ab00deb6f94d4ecc4e20e521dfba70648ed12; ~~fresh npm audit on final HEAD still required~~ **superseded by §I below: fresh audit executed on final HEAD — 0/0 vulnerabilities, gate EXIT 0 / 440 tests, CI 47750591800 SUCCESS** |
 | PR #19 popout safety | MERGED | 354faa33fa7a348ae7f43fa8dbcc54c18da180a4; runtime confirmation is part of R3 |
 | PR #20 test hardening | MERGED | c4df61c99eab6c6ab4d25fd33231647ca23e55da; post-merge CI succeeded |
 | PR #21 setup documentation | MERGED | 052f647921a037ca94ae0654562bd43726296f8a; readback on default HEAD |
 | Default branch HEAD | VERIFIED | 052f647921a037ca94ae0654562bd43726296f8a; CI 47750591800 SUCCESS |
 | Desktop / Android / a11y / performance | NOT VERIFIED / NOT MEASURED | Continue R3–R6; do not invent host/device evidence |
-| Build ZIP / upgrade / rollback | OPEN | Addendum A1–A3 and backlog R10–R12 remain to be executed and evidenced |
+| Build ZIP / upgrade / rollback | OPEN — **superseded by §I below: R10–R12 verified at code/build/synthetic level 2026-12-07 on HEAD 052f647 (R10 build/ZIP/isolated install; R11 migration 10/10; R12 recovery 24/24); genuine host-level runtime remains under R3–R6** | Addendum A1–A3 and backlog R10–R12 synthetic evidence published in POST_MERGE_VALIDATION_AND_RECURSIVE_REMAINDER_2026-12-07.md §6.2–6.4 |
 
 Active recursive task: [TZ_OWNER_AUTHORIZED_COMPREHENSIVE_PRODUCT_AUDIT_AND_REMEDIATION.md](TZ_OWNER_AUTHORIZED_COMPREHENSIVE_PRODUCT_AUDIT_AND_REMEDIATION.md), Addendum C. Future PRs are not authorized for automatic merge; keep them open for owner review.
 
@@ -150,11 +150,12 @@ This section supersedes stale pre-merge statements in sections E/H. The six PRs 
 | Fresh npm audit + full gate | CLOSED | full/prod audit 0/0; `npm ci` clean; `check:full` 57 files / 440 tests |
 | ZIP/build smoke | VERIFIED code/build/synthetic | artifact inventory + hash; actual Obsidian load/unload still R3 |
 | Migration/recovery | VERIFIED synthetic | migration 10/10; recovery 24/24; genuine old-binary downgrade not tested |
-| PR #1/#2 | OPEN — stale CI | runs 46668832892 / 46668828773; refresh/retest against current default |
-| PR #5 | OPEN — CI FAILURE | ESLint 10 lint errors + transitive peer warning; do not merge |
-| PR #6 | OPEN — CI FAILURE | TypeScript 7 npm ERESOLVE because typescript-eslint peer <6.1.0; do not force |
-| PR #7 | OPEN — CI SUCCESS | Vitest 5 candidate; review diff/toolchain/security before owner decision |
-| PR #9 | OPEN — CI SUCCESS | @types/node 26 candidate; review full compatibility before owner decision |
+| PR #1/#2 | OPEN — stale CI | runs 46668832892 / 46668828773; refresh/retest against current default — **actioned 2026-12-07: `@dependabot rebase` requested (comments 7472337712 / 7472338111); v7 compatibility assessed SAFE (node24 runtime, runner ≥ 2.327.1, no `pull_request_target`)** |
+| PR #5 | OPEN — CI FAILURE | ESLint 10 lint errors + transitive peer warning; do not merge — **failure reproduced locally at head `cf1520d0` (same 6 `no-useless-assignment` errors); latest `eslint-plugin-react` 7.37.5 peer caps at `^9.7` → DEFER major, keep ESLint 9.39.5** |
+| PR #6 | OPEN — CI FAILURE | TypeScript 7 npm ERESOLVE because typescript-eslint peer <6.1.0; do not force — **failure reproduced locally at head `b8dd4348` (identical ERESOLVE); no compatible typescript-eslint chain exists → DEFER major, keep TypeScript 5.8.3** |
+| PR #7 | OPEN — CI SUCCESS | Vitest 5 candidate; review diff/toolchain/security before owner decision — **reviewed 2026-12-07 at head `2ded12be`: lockfile delta strictly Vitest toolchain (0 runtime deps), local audit 0/0 and `check:full` EXIT 0 / 57 files / 440 tests; remains OPEN for owner** |
+| PR #9 | OPEN — CI SUCCESS | @types/node 26 candidate; review full compatibility before owner decision — **reviewed 2026-12-07 at head `abb76c60`: lockfile delta exactly 2 entries, local audit 0/0 and `check:full` EXIT 0 / 57 files / 440 tests; caveat types 26 ahead of `.nvmrc` runtime 24; remains OPEN for owner** |
+| R13/R14 | **CLOSED 2026-12-07** (review/document level) | R13: all six PRs evidence-classified in [FOLLOWUP_PR_REVIEW_AND_EVIDENCE_RECONCILIATION_REPORT_2026-12-07.md](FOLLOWUP_PR_REVIEW_AND_EVIDENCE_RECONCILIATION_REPORT_2026-12-07.md); R14: report/matrix/register/backlog/CURRENT_CONTEXT/changelog reconciled; history preserved; readback in CONTEXT_CHANGELOG |
 | R3–R6 | NOT VERIFIED / NOT MEASURED | Real Desktop, Android, accessibility and performance/failure-injection evidence required |
 | Documentation consistency | OPEN | audit report/matrix still contain historical pre-merge statements; R14 |
 
