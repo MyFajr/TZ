@@ -1,4 +1,21 @@
-# 2ESDS — POST-GROK REMAINDER CHECKPOINT (2026-12-07, task 2ESDS-OWNER-POST-GROK-REMAINDER-08)
+# 2ESDS — ACTIVE CHECKPOINT (2026-12-07, task 2ESDS-POST-GROK-DEEP-VERIFICATION-09)
+
+> This is the newest active checkpoint. The prior POST-GROK REMAINDER checkpoint is retained below as historical context. The new task is an independent verification and documentation-reconciliation task; it does not authorize product-code changes or bypass stage gates.
+
+- **New task:** [TZ_2ESDS_POST_GROK_DEEP_VERIFICATION_AND_RECURSIVE_CLOSEOUT_09.md](TZ_2ESDS_POST_GROK_DEEP_VERIFICATION_AND_RECURSIVE_CLOSEOUT_09.md) — published at commit `2f9553446666edf39b06f39277b6266572e382b2`, blob `519b6d4149cbf000e32de814292ad49dd778a8a5`; Documentation CI run [47794494463](https://github.com/MyFajr/TZ/actions/runs/47794494463) SUCCESS; GitHub readback verified.
+- **Live docs main HEAD:** `2f9553446666edf39b06f39277b6266572e382b2`; docs CI [47794494463](https://github.com/MyFajr/TZ/actions/runs/47794494463) SUCCESS.
+- **Latest observed product default HEAD:** `23ff66d82723fd0d8080d06063d0b9e44bafbf84`; exact-HEAD CI [47757060954](https://github.com/MyFajr/2esds/actions/runs/47757060954) was reported SUCCESS and must be refreshed by task 09 before relying on it.
+- **Docs PR #3:** OPEN. Resolved head reported as `515425c2e6287bcb1afa8bfc6c3b6244261534ad`, mergeable/clean with CI [47790467722](https://github.com/MyFajr/TZ/actions/runs/47790467722) and [47790428573](https://github.com/MyFajr/TZ/actions/runs/47790428573) SUCCESS. Squash merge was refused by the executor environment; do not bypass. Owner one-click Squash and merge + post-merge CI remain external.
+- **Branch inventory reported and independently listed:** product 39 branches; docs 18 branches. All product backup branches were retained; docs branches were kept where redundancy could not be proven. Task 09 rechecks exact live inventory and any changes.
+- **Open documentation consistency finding:** the prior active checkpoint simultaneously says Stage 6/7 code is on default and that “Stage 5–7 implementation not started”. These statements conflict. Task 09 must reconcile this from source, stage reports and owner decisions, distinguishing code existence, technical closure, owner acceptance and authorization for next work. Until then, this status is DISPUTED / NOT VERIFIED.
+- **Residual host/device evidence:** R3 Desktop, R4 Android, R5 manual accessibility and R6 host/device performance remain NOT VERIFIED / NOT MEASURED where real host/device evidence is required. Automated and synthetic results do not replace them.
+- **Next action:** execute task 09 recursively, fix all proven in-scope documentation inconsistencies, update backlog/register/changelog/context, verify readback and exact-head Documentation CI. Do not start Stage 5–7 implementation or Stage 8.
+
+---
+
+> Previous active checkpoint begins below; its status statements are historical unless independently re-verified.
+
+# 2ESDS — HISTORICAL POST-GROK REMAINDER CHECKPOINT (superseded 2026-12-07) (2026-12-07, task 2ESDS-OWNER-POST-GROK-REMAINDER-08)
 
 > This is the newest active checkpoint and supersedes the status markers of the sections below (history retained). Full detail: [POST_GROK_REMAINDER_FINAL_REPORT_2026-12-07.md](POST_GROK_REMAINDER_FINAL_REPORT_2026-12-07.md).
 
