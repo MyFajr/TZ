@@ -1,5 +1,16 @@
 # COMPREHENSIVE PRODUCT REMEDIATION BACKLOG — 2ESDS
 
+> **Supersession note — owner directive 2026-12-07:** The previous statement that only R3–R6 host/device residuals remain and that no executor work is feasible is superseded for the newly authorized goal of a usable Android-installable product. See [R19 — Android installable completion](./ANDROID_INSTALLABLE_BUILD_MASTER_TASK_2026-12-07.md). Physical Android QA remains explicitly deferred and must not be reported as verified.
+
+## R19 — Android-installable functional completion (2026-12-07)
+
+| ID | P | Item | Status | Owner | Dependency | Next step | Closure criterion |
+|---|---|---|---|---|---|---|---|
+| R19 | P1 | Complete the user-facing product path: ADR-002 parser, Reading View + CM6 rendering, real Palette/Background apply/unapply, UI workflows, and installable package branch | **AUTHORIZED / READY FOR EXECUTION** — owner delegated technical decisions and authorized scoped implementation; baseline product HEAD `41afadad7f1e72781c6125dfd07f0654e5f5ec74`, version `0.1.1`, exact-HEAD CI [47815412635](https://github.com/MyFajr/2esds/actions/runs/47815412635) SUCCESS. Confirmed gaps: `createLivePreviewExtensions()` returns `[]`; Reading View does not parse spans; `action.palette.apply` / `action.background.apply` return “rendering is not connected”; preview sequence actions are stubs. | Executor / next AI | Accepted UX/UI baseline, ADR-002 ACCEPTED, exact product HEAD | Execute Packages A–G in [ANDROID_INSTALLABLE_BUILD_MASTER_TASK_2026-12-07.md](./ANDROID_INSTALLABLE_BUILD_MASTER_TASK_2026-12-07.md) | Exact final SHA CI green; parser/DOM/CM6/apply/data tests pass; branch `delivery/android-installable` contains `dist/2esds/`, ZIP, install guide and SHA256; no release/tag required |
+
+**R19 device boundary:** owner explicitly excludes testing on their personal phone. Android host runtime remains `OWNER-ACCEPTED DEFERRED / NOT VERIFIED`; CI and code-level compatibility do not change this status.
+
+
 - **Task ID:** 2ESDS-OWNER-COMPREHENSIVE-AUDIT-02
 - **Date:** 2026-12-07
 - **Report:** [COMPREHENSIVE_PRODUCT_AUDIT_REPORT.md](COMPREHENSIVE_PRODUCT_AUDIT_REPORT.md) · **Matrix:** [COMPREHENSIVE_PRODUCT_AUDIT_MATRIX.md](COMPREHENSIVE_PRODUCT_AUDIT_MATRIX.md)
