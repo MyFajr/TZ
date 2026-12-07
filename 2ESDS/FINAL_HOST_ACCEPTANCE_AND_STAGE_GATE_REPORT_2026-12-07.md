@@ -165,4 +165,4 @@ Environment: Node v22.23.5, npm 10.9.9, Linux sandbox, exact HEAD `052f647921a03
 Published to `MyFajr/TZ/2ESDS/`; every changed file read back from GitHub with blob SHAs recorded in [CONTEXT_CHANGELOG.md](CONTEXT_CHANGELOG.md); documentation CI run recorded there as well.
 
 - Content commit: `12351742408e40c1c8eef0b892e7cee4b6295c0a` (rebased onto owner task-definition commit `60561e6` after an initial push rejection; no history rewritten); documentation CI [47755561068](https://github.com/MyFajr/TZ/actions/runs/47755561068) SUCCESS; blob readback 5/5 PASS (blob SHAs in CONTEXT_CHANGELOG.md).
-- Readback-checkpoint commit: recorded in CONTEXT_CHANGELOG.md and pinned by the final readback commit; its exact SHA is verified by the final GitHub readback.
+- Readback-checkpoint commit: `693dbde507866a13c20eec4a040eaf1ba2407030` (CONTEXT_CHANGELOG.md blob `0fcbba152d7669050d0687e8e6e97e14d6b7f767`, FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_REPORT_2026-12-07.md blob `22d8a36f81444955fcf7aa8b72b74692e26e1074` — both verified via GitHub API).
