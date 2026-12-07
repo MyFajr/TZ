@@ -2312,3 +2312,14 @@ Prepare a bounded remediation task for AUD-006…009 (Stage 6/7 action coverage 
 ### Next step
 
 Verify Documentation CI on the current main HEAD. Then prepare the next bounded Stage 5 execution task from the owner-accepted specification, without starting Stage 6/7 implementation or Stage 8 prematurely.
+
+
+## 9.82 — Owner-authorized recursive completion task (2026-12-07)
+
+- Owner delegated technical decisions, implementation, branch/PR integration, merges, tests, CI repair, packaging and documentation to the execution agent; no per-package confirmation is required after evidence gates pass.
+- Physical Obsidian Desktop/Android runtime checks before owner installation are explicitly excluded from the current delivery gate. They remain OWNER-DEFERRED / NOT VERIFIED. Automated checks, source review, build and package validation remain required.
+- Published master task: [MASTER_RECURSIVE_COMPLETION_TASK_2026-12-07.md](MASTER_RECURSIVE_COMPLETION_TASK_2026-12-07.md). GitHub commit: `7f4178d5f8c0e5330e99f13c9be4b3c2e76d9aa2`; verified file blob: `a4ee3ee2a49d457344dc499b0b9f9dad82c7cd17`.
+- Live GitHub PR search at 2026-12-07: PRs #23–#26 are OPEN and Draft. Connector review lookup returned no submitted reviews and no inline review threads for all four PRs. Their PR descriptions report Packages A–G, including ADR-004 parser, Reading View, CM6 Live Preview, per-note styling/persistence, UI and 0.1.2 delivery; these are REPORTS pending independent source/diff/CI verification.
+- `delivery/android-installable` branch exists. Readback of `package.json` and `manifest.json` on that branch reports version `0.1.2`; this does not independently prove ZIP freshness or integration completeness.
+- The previous local CURRENT_CONTEXT snapshot dated 2026-12-03 is stale for current branch/ADR/PR status. The new master task requires reconciliation against live GitHub and accepted ADR/spec sources. PR #23 describes ADR-004 as ACCEPTED; treat this as REPORTED until the actual ADR file and commit are inspected.
+- Next action: execute WP-0 of the master task, then recursively complete the gated work packages. Do not start Stage 8 or touch user vault/settings/data.json.
