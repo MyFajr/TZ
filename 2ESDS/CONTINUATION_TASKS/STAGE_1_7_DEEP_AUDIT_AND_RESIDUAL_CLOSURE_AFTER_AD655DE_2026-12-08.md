@@ -475,3 +475,147 @@ Acceptance: durable writes, recovery, imports, exports, migrations, Trash, undo/
 9. Search stale request: медленный старый запрос не перезаписывает новый.
 10. Editor lifecycle: dirty exit, save conflict, save failure, copy, validation, focus restoration.
 
+
+---
+
+## 12. Приоритеты
+
+### P0 — целостность данных и нарушение архитектурной границы
+
+- Устранить direct UI→repository persistent mutations, прежде всего category trash.
+- Обеспечить единую durable transaction/readback/rollback для user mutations.
+- Исправить save/unapply race или silent false-success по per-note assignments.
+- Исключить data loss/orphan references при category/object Trash/restore/import/backup.
+- Исправить реальные нарушения schema/type isolation/security.
+- Если UI сообщает success без persistence, исправить до визуальных улучшений.
+
+### P1 — основные продуктовые функции и несоответствие Stage 5/6
+
+- initial pageSize=50 и cursor pagination;
+- human-readable category names и hidden/pinned quick access;
+- полный approved sorting/filtering/preferences contract;
+- saved object Apply из Details/Preview;
+- полный Palette 30-role Preview;
+- Background real composited preview;
+- Category canvas/composite covers;
+- полные category delete dispositions, включая same-kind move destination;
+- bulk selection по full frozen query snapshot, per-item outcomes;
+- убрать no-op/placeholder behavior из approved actions;
+- заменить weak Gallery tests реальными interaction + persistence tests.
+
+### P2 — завершение качества и адаптивности
+
+- measured virtualization / bounded thumbnail work;
+- optional drag/drop (если необходим для UX; accessible up/down fallback сохранить);
+- tablet/Desktop adaptive composition;
+- screen-reader, keyboard/focus, touch and contrast QA;
+- ZIP artifact verification/checksum;
+- runtime QA по доступным платформам;
+- reports/traceability/handoff synchronization.
+
+P2 не должен задерживать независимую READY-работу P0/P1.
+
+---
+
+## 13. Матрица аудита Stage 1–7
+
+Создай семь отдельных detailed audit reports и один cross-stage master report. Для каждого требования фиксируй:
+
+| Поле | Что записывать |
+|---|---|
+| Requirement ID | точный ID/пункт исходной спецификации |
+| Source document | путь, revision/blob SHA или commit |
+| Expected behavior | точный смысл нормы |
+| Source implementation | файлы, классы, функции, action IDs |
+| Real user path | кнопка/gesture → handler → application → storage/renderer |
+| Tests | точные файлы и тестовые имена |
+| Evidence | commit SHA, CI run, log или воспроизводимый результат |
+| Status | PASS / PARTIAL / FAIL / NOT VERIFIED / BLOCKED |
+| Severity | P0 / P1 / P2 / INFO |
+| Gap | что не соответствует или чего нет |
+| Resolution | изменение, commit SHA, regression test |
+| Residual | что осталось и почему |
+
+Не ставить PASS, если найден только UI label/button, Action ID без real handler, handler без поведения, unit test без интеграции, in-memory mutation без durable readback, документация без кода или code presence без runtime proof.
+
+### 13.1. Stage-specific reports
+
+Создать:
+- 2ESDS/INTEGRATION_AUDIT/STAGE_1_DETAILED_AUDIT_2026-12-08.md
+- 2ESDS/INTEGRATION_AUDIT/STAGE_2_DETAILED_AUDIT_2026-12-08.md
+- 2ESDS/INTEGRATION_AUDIT/STAGE_3_DETAILED_AUDIT_2026-12-08.md
+- 2ESDS/INTEGRATION_AUDIT/STAGE_4_DETAILED_AUDIT_2026-12-08.md
+- 2ESDS/INTEGRATION_AUDIT/STAGE_5_DETAILED_AUDIT_2026-12-08.md
+- 2ESDS/INTEGRATION_AUDIT/STAGE_6_DETAILED_AUDIT_2026-12-08.md
+- 2ESDS/INTEGRATION_AUDIT/STAGE_7_DETAILED_AUDIT_2026-12-08.md
+
+Если часть Stage requirement невозможно найти, это SOURCE GAP, а не повод придумать её.
+
+### 13.2. Cross-stage reports
+
+Создать/обновить:
+- 2ESDS/INTEGRATION_AUDIT/STAGE_1_7_CROSS_STAGE_MASTER_AUDIT_2026-12-08.md
+- 2ESDS/INTEGRATION_AUDIT/STAGE_1_7_FINAL_AUDIT_FINDINGS.md — обновить существующий реестр, сохранить историю.
+- 2ESDS/INTEGRATION_AUDIT/STAGE_1_7_EVIDENCE_INDEX_2026-12-08.md
+
+Cross-stage report должен показать:
+- semantic registry → palette schema → validator → renderer → Reading View / Live Preview → UI preview;
+- Background schema → validator → complete layer plan → per-surface capabilities → card/detail/editor preview;
+- Stage5 actions/flows → Stage6 dispatcher/query/selection → Stage7 durable mutation;
+- Palette/Background typed separation at every boundary;
+- import/export/backup/restore/Trash/undo/redo;
+- user note assignments, lifecycle и reload;
+- CI/build artifact/device evidence.
+
+---
+
+## 14. Реальная проверка UI и Gallery tests
+
+### 14.1. Category
+
+Для каждого действия проверить:
+1. Create: valid/empty/duplicate/long name.
+2. Rename: success/stale revision/blank/duplicate.
+3. Pin/unpin.
+4. Hide/show: quick access behavior плюс full list visibility.
+5. Reorder up/down or accepted alternative; boundary items disabled.
+6. Cover set/clear/auto fallback; same type/same category.
+7. Delete with every disposition: move to another same-type category; Uncategorized; Trash; block-if-not-empty; cancel — согласно точному contract.
+8. Restore deleted category и проверить items/cover/order.
+9. Persistence после повторного создания repository/session и reopening UI.
+
+### 14.2. Catalog
+
+- Initial first page содержит 50 объектов, если документированная capability policy не требует меньшего.
+- Следующая страница/cursor без duplicates/skips и со stable ordering.
+- Search/filter/sort сочетаются правильно.
+- Hidden categories отсутствуют в quick chips.
+- Select all включает все query matches, в том числе за пределами rendered page.
+- Changing query during selection имеет explicit behavior.
+- Switch Palette/Background восстанавливает независимые preferences.
+- List/Grid/density switches сохраняют query/filter/selection согласно contract.
+
+### 14.3. Preview
+
+- Palette thumbnail: 4–6 distinct roles на readable neutral canvas.
+- Full Palette preview: все 30 roles, учебные samples и четыре native Callout examples как требуется Gallery master task.
+- Background thumbnail/full preview: true compositor output на реальном layer plan.
+- Capability omissions видны со stable diagnostic; synthetic preview не выдаётся за exact.
+- Previous/Next/Apply/Close и Details/Edit/Favorite path проходят tests.
+- Preview не изменяет applied state или note.
+
+### 14.4. Automated UI tests
+
+Исправить тесты, где имя обещает больше, чем body проверяет. Особое внимание: tests/unit/gallery/albums-and-selection.test.ts — delete disposition test обязан реально нажимать delete, открывать панель, выбирать каждую опцию, проверять конечный repository result и persistence. Не оставлять тест с названием «delete opens disposition panel with three choices», если он только проверяет подпись Create category.
+
+Предпочитать проверки user flow проверкам исходного текста. Утверждать state change, persisted snapshot, reloaded snapshot, exact feedback и absence of side effects при cancel/failure.
+
+### 14.5. Performance
+
+- Не монтировать все catalog records/previews одновременно.
+- Bounded preview rendering и query concurrency.
+- Lazy loading/caching; key по реальной catalog revision и query shape.
+- Измерить search, paging, scroll, filter/sort, details open, thumbnail drawing и repeated open/close.
+- Не придумывать CPU/memory/performance limits. Записывать fixture size, runtime/device, sample count и метод.
+- Не делать virtualization, пока не сохранены focus, screen reader, selection snapshot и keyboard navigation.
+
