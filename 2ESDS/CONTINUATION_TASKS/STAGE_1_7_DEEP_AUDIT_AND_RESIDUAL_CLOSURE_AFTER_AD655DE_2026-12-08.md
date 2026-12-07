@@ -619,3 +619,131 @@ Cross-stage report должен показать:
 - Не придумывать CPU/memory/performance limits. Записывать fixture size, runtime/device, sample count и метод.
 - Не делать virtualization, пока не сохранены focus, screen reader, selection snapshot и keyboard navigation.
 
+
+## 15. Build, CI, package и exact artifact evidence
+
+1. Проверить live package scripts. В ad655de package.json имел check и check:full; подтвердить на актуальном HEAD.
+2. Запустить Typecheck, Lint, Format check, full Test suite, Build, package validation.
+3. После каждого смыслового блока запускать targeted tests и полный suite.
+4. Production package build на финальном SHA.
+5. Проверить, что package содержит только install files, правильные manifest/version/styles/main JS и не содержит transient files.
+6. Скачать exact ZIP из exact final commit и независимо пересчитать SHA-256.
+7. Проверить ZIP entries и install folder layout.
+8. Зафиксировать final SHA, CI run URL/conclusion, raw test count, build result, artifact SHA и byte size.
+9. Не переносить CI/artifact status с предыдущих commits.
+10. No release/tag/PR/merge/main update without owner authorization.
+
+Baseline CI ad655de:
+https://github.com/MyFajr/2esds/actions/runs/47925709380
+
+Это доказательство только для ad655de, не для будущих commits.
+
+---
+
+## 16. Runtime verification и ограничения среды
+
+- Если Android emulator/device доступен, установить exact package в чистый test profile и проверить актуальную поддерживаемую версию Obsidian.
+- Если недоступен, явно отметить Android runtime NOT VERIFIED / BLOCKED BY ENVIRONMENT. Продолжить всю независимую code/test/docs работу.
+- Не просить владельца многократно устанавливать сборки вместо доступных проверок исполнителя.
+- Не заявлять Android install/runtime, visual fidelity, physical touch target, memory или frame timing без реальных device evidence.
+- Desktop runtime тоже требует реальный Obsidian host; DOM harness не равен host runtime.
+- Проверить multiple panes, active leaf switches, Reading View и Live Preview, Source mode, plugin reload/unload, errors и note round-trip.
+- Runtime verification может остаться отдельно отмеченным owner/device acceptance gate после завершения доступной независимой работы. Это не повод останавливать очередь READY.
+
+---
+
+## 17. Git и safety rules
+
+- Перед любым изменением кода получить live HEAD feature/android-gallery-ux.
+- Не делать reset/rebase/force-push, не переписывать и не удалять историю.
+- Не откатывать старую работу ради упрощения patch.
+- Не перезаписывать concurrent change; сначала fetch/reconcile.
+- Делать небольшие commits с понятной связью с findings.
+- Не коммитить user vault, реальные заметки, пользовательские данные, plugin data.json, secrets или personal files.
+- Не менять main/default и delivery/android-installable.
+- No PR, merge, release, version bump or tag без отдельного разрешения.
+- Не начинать Stage 8.
+- Сохранять public schema и note compatibility. Migration explicit, tested, backward-compatible.
+- Dependency/lockfile policy менять только с письменной причиной и review.
+- Не подделывать тесты, не игнорировать assertions, не ослаблять lint/TS ради зелёного CI.
+- Не объявлять успех без точного evidence.
+
+---
+
+## 18. Definition of Done
+
+Задача может быть COMPLETE только когда:
+
+1. Каждое требование Stage 1–7 имеет traceability entry и evidence status.
+2. Каждый existing finding перепроверен на актуальном source; stale claims не перенесены.
+3. Все P0 и P1 verified gaps, устранимые в этой среде, исправлены.
+4. Для исправлений есть regression tests, которые fail before fix и pass after fix, где это возможно.
+5. Все 121 canonical Action IDs имеют honest tested behavior либо explicitly approved unavailable gating; fake handlers отсутствуют.
+6. 30 Semantic IDs и 5 групп остаются точными; Stage2 matrix/validators соответствуют source.
+7. 12 standard Callout families и aliases корректны; нет декоративного расширения на 32 типа.
+8. Stage4 adapter contract и Stage5 preview/apply non-mutation доказаны code/integration tests; host runtime claims separate.
+9. Stage6 Catalog paging/sorting/filter/selection/Category UI соответствуют source contracts.
+10. Stage7 durable mutation/readback/recovery/import/export/backup/migrations проверены end-to-end.
+11. Category actions идут через durable action/use-case boundary, а не renderer-side repository mutation.
+12. Full Preview показывает все 30 Palette roles; Background использует реальную composition; category covers рендерят реальное представление или честно документированный fallback.
+13. Preferences round-trip независимо для Palette/Background без потери sort direction/layout.
+14. ZIP artifact собран, checksum независимо проверен для final SHA.
+15. Full quality gate проходит на exact final SHA.
+16. Desktop/Android/Accessibility/Performance evidence отмечены честно; unavailable runtime items остаются NOT VERIFIED.
+17. Seven stage reports, cross-stage report, evidence index, updated findings, CURRENT_CONTEXT и CONTEXT_CHANGELOG записаны и перечитаны из GitHub.
+18. READY queue в пределах Stage1–7 пуста. Остаются только реальные BLOCKED items с точной зависимостью/причиной.
+
+Завершение code work не означает owner acceptance, PR или release. Это отдельные решения.
+
+---
+
+## 19. Required GitHub deliverables и reporting
+
+Создать минимум:
+- семь detailed reports из §13.1;
+- cross-stage master audit;
+- evidence index;
+- обновлённый final findings register, сохранив хронологию;
+- execution report на каждый значимый checkpoint;
+- обновлённый canonical handoff: 2ESDS/HANDOFF/2ESDS_GALLERY_UX_GROK_AUDIT_HANDOFF_2026-12-07.md;
+- обновлённые CURRENT_CONTEXT и CONTEXT_CHANGELOG.
+
+Каждый execution report содержит:
+- current branch + exact HEAD;
+- parent/checkpoint SHA;
+- exact files changed;
+- finding IDs addressed;
+- decisions made and why;
+- tests executed and actual counts;
+- exact CI URL/status;
+- ZIP URL, exact commit and independently recomputed SHA-256;
+- device/runtime evidence или NOT VERIFIED;
+- residual READY/BLOCKED tasks и next automatic step.
+
+После загрузки каждого файла: fetch back, verify content/path/branch/blob SHA, добавить ссылку в следующий checkpoint index. Не заявлять publication до readback. Canonical handoff — постоянная память проекта; обновлять каждый цикл, не удалять историю.
+
+---
+
+## 20. Первая последовательность исполнения
+
+Стартовать с live HEAD (не считать, что он всё ещё ad655de):
+
+1. Refresh current branch HEAD, compare, last commits, exact CI.
+2. Re-read all source specs and current AGENTS/ADRs.
+3. Reconcile findings G01–G23 individually.
+4. Проверить direct Category Trash mutation boundary; если воспроизводится — исправить первым.
+5. Проверить/исправить per-note Save/Unapply durable result handling.
+6. Исправить Catalog pageSize/cursor contract и query tests.
+7. Исправить category quick access labels/hidden/pinned semantics.
+8. Реализовать saved object Apply из Details/Preview и полные Palette/Background visual previews.
+9. Довести category disposition, actual canvas covers и persistence.
+10. Проверить full selection/bulk semantics across pages и durable writes.
+11. Проверить все 121 actions; убрать approved-contract placeholders.
+12. Продолжить deep audit Stage1→Stage7 и закрывать READY gaps по приоритету.
+13. Run full CI and verify package artifact.
+14. Publish/read back reports and update canonical handoff/context.
+15. Recalculate READY queue and immediately continue with next READY item.
+
+Порядок можно изменить ради технических зависимостей, но P0 data-integrity всегда выше visual polish.
+
+**Финальная инструкция:** не останавливайся на формальном «573 tests PASS». Доведи проверяемые Stage1–7 contracts до реального состояния, исправь найденные расхождения, докажи каждый результат, а затем автоматически продолжай до пустой READY-очереди.
