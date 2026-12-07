@@ -28,6 +28,7 @@
 - Deliverables updated: [POST_MERGE_VALIDATION_AND_RECURSIVE_REMAINDER_2026-12-07.md](POST_MERGE_VALIDATION_AND_RECURSIVE_REMAINDER_2026-12-07.md) §4 statuses + new §6 with full evidence; backlog R1/R10/R11/R12 rows and next actions; register B1 and B6/C6 rows closed with final evidence; CURRENT_CONTEXT post-merge checkpoint updated.
 - Remaining owner/real-host gated block (unchanged, honest statuses): R3 Desktop runtime, R4 Android runtime, R5 accessibility, R6 performance/failure-injection — NOT VERIFIED / NOT MEASURED.
 - Readback of all changed TZ files verified via GitHub blob SHAs after publication (checkpoint below).
+- **Checkpoint (GitHub readback 2026-12-07):** publication commit `5f0c6bdf0d2aa5a0953d3ed4218ce6b37fba7805`; Documentation CI run 47751737180 **SUCCESS**; blob SHAs at that commit — POST_MERGE_VALIDATION_AND_RECURSIVE_REMAINDER_2026-12-07.md `96da13eb08694f74359b431f60d8516c2de75267`, COMPREHENSIVE_PRODUCT_REMEDIATION_BACKLOG.md `e95d080a09c9724da65d59ae2caf2e756304da1a`, CURRENT_CONTEXT.md `7fd5c62d51896d772e2e118dfffe19e24e7530ed`, OWNER_DECISION_AND_BACKLOG_REGISTER.md `ad2a7ca1f799b05d88df484c728c4cf970e1ef20`, CONTEXT_CHANGELOG.md `f00aa3be29d2ea4943fca4ba6d8d80179e7b1284` — local vs GitHub identical for all five files (readback PASS, 5/5).
 
 ## 2026-12-07 — Follow-up closure: R7–R9 PRs ready, TZ Documentation CI fixed (2ESDS-OWNER-COMPREHENSIVE-AUDIT-02)
 
