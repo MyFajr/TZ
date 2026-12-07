@@ -102,4 +102,8 @@ No host or device is available in this environment; nothing was promoted to PASS
 
 This report and all reconciled documents are published to `MyFajr/TZ` `2ESDS/`. Every published file is read back from GitHub and its blob SHA recorded in [CONTEXT_CHANGELOG.md](CONTEXT_CHANGELOG.md). The chat report contains only GitHub links.
 
+**Publication record (GitHub readback 2026-12-07):**
+- Content commit: `cde1816ae05638a441ddb1a7ec1be88b53be4666` — 7 files, 186 insertions, 15 deletions; all seven blob SHAs verified identical local↔GitHub (7/7 PASS; full list in CONTEXT_CHANGELOG.md).
+- Readback-checkpoint commit: recorded in CONTEXT_CHANGELOG.md (this section is finalized inside that commit; its SHA is verified by the final readback).
+
 **Active follow-up task:** [TZ_2ESDS_FOLLOWUP_OPEN_PR_AND_EVIDENCE_RECONCILIATION_04.md](TZ_2ESDS_FOLLOWUP_OPEN_PR_AND_EVIDENCE_RECONCILIATION_04.md). **No PR merged, no release/tag/asset/marketplace action, no Stage 5–7 implementation, no production parser/CM6 work, no semantic contract changes.**
