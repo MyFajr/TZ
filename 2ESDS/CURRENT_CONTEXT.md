@@ -1,3 +1,18 @@
+# CURRENT CONTEXT — ADDITIONAL OWNER SCOPE CONFIRMATION (2026-12-07)
+
+> Latest scope clarification for the comprehensive audit task. This entry does not report implementation or test completion.
+
+- Owner confirmed that the comprehensive audit must be executed in detail and thoroughly.
+- Added mandatory engineering audit sections for (1) production build/manifest/version/installable ZIP integrity and isolated installation, (2) upgrade compatibility and preservation of settings/library data, and (3) rollback/downgrade safety and recovery.
+- These checks are engineering verification only. Release publication, tags/assets, release notes, marketplace/community submission, announcements and release automation remain excluded.
+- All upgrade/rollback fixtures must be synthetic and isolated. The owner's real vault, notes, installed plugin, Obsidian settings and actual `data.json` remain prohibited.
+- Updated task: [TZ_OWNER_AUTHORIZED_COMPREHENSIVE_PRODUCT_AUDIT_AND_REMEDIATION.md](TZ_OWNER_AUTHORIZED_COMPREHENSIVE_PRODUCT_AUDIT_AND_REMEDIATION.md).
+- Task update commit: `91ad3594fedaf4bdff90a9fbd85a9e7d937d5573`; task blob SHA: `2eb37603961ea2d5627ef3f87e880ff3bed3ee53`.
+- Task content was fetched back from GitHub and the new addendum headings, clauses and content length were verified.
+- No code, tests, build, ZIP, runtime or data migration has been performed by this documentation update.
+
+---
+
 # 2ESDS — CURRENT_CONTEXT
 
 **Версия формата:** 1.15  
