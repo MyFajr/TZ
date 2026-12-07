@@ -238,3 +238,78 @@ Reconciled prior code-complete claim. Fixed P0: 12-cap, create form, hidden filt
 **HEAD:** `7dd1bd539577a23fa48b9974f414e6b36706d7fa` · **572 tests** · ZIP SHA-256 `109d505917228f09300268b0f4b2b8055db23f9947b60c337a0b20137c642776`
 
 **Next:** owner Android acceptance; optional dialog shell for 3-way delete.
+
+
+---
+
+## Актуальное состояние — полный Stage 1–7 аудит после ad655de (2026-12-08)
+
+**Этот блок является самым новым источником текущего статуса. Он supersedes более ранние промежуточные записи о f64, 7dd1bd и предыдущих post-F64 checkpoint. Исторические записи выше не удалять.**
+
+### Проверенная кодовая точка
+
+- Product branch: feature/android-gallery-ux.
+- Проверенный HEAD на момент аудита: ad655decf7ada9649289dabe8241fa02e8dc1694.
+- Точный GitHub Actions CI run #679 / ID 47925709380: SUCCESS. Typecheck, Lint, Format check, Test и Build прошли на этом commit.
+- Сравнение: feature/android-gallery-ux ahead 12 / behind 0 относительно delivery/android-installable.
+- «573 tests PASS local» — заявлено исполнителем; CI подтверждает Test step PASS, но не раскрывает независимо count. Нужен raw test runner output.
+- ZIP SHA-256 df1e7daf5c61fc74c29b120d47f2060849ee9a2fc788deebefdbe6cc6d1504db — указан исполнителем, но не пересчитан независимо; статус REPORTED / NOT VERIFIED.
+- Android runtime остаётся NOT VERIFIED. Отсутствие PR не блокирует продолжение. No merge/release/default branch mutation without owner approval.
+
+### Новый подробный task
+
+Создано в TZ main:
+2ESDS/CONTINUATION_TASKS/STAGE_1_7_DEEP_AUDIT_AND_RESIDUAL_CLOSURE_AFTER_AD655DE_2026-12-08.md
+
+Task content: 50,544 characters, readback verified. File blob SHA:
+c37447dcbdd12cfc362205ce14ced13f6602181e
+
+Task commit:
+46f899ef2d6f26e4edb89c451cc3f37f1089b056
+
+Link:
+https://github.com/MyFajr/TZ/blob/main/2ESDS/CONTINUATION_TASKS/STAGE_1_7_DEEP_AUDIT_AND_RESIDUAL_CLOSURE_AFTER_AD655DE_2026-12-08.md
+
+### Ключевые independently observed gaps для live reconciliation
+
+G01–G02. Catalog renderer запрашивает pageSize 12 и pageIndex, тогда как Stage 6 06_3 требует initial pageSize=50 и deterministic cursor pagination. Это не опровергается удалением прежнего 12-category-chip limit.
+
+G03–G04. Quick chips показывают categoryId, а не display name. Явное исключение hidden categories из quick access не подтверждено кодом renderCatalog; нужно проверить и реализовать, сохранив hidden category в full index/search.
+
+G05–G08. Filter panel содержит favoritesOnly/recentsOnly. Sort fields ограничены name/updatedAt/lastOpenedAt. syncViewPreferences теряет name-desc и сводит неподдержанный sort к updated-desc. Требуется полное сравнение с Stage5 и independent Palette/Background round-trip.
+
+G09–G11. Details Palette preview использует выборку 8 из 30 semantic IDs. Background preview использует synthetic gradient, не реальный layer composition. Category covers на основе Palette swatches / базового synthetic Background preview являются partial thumbnail, не полноценным composed canvas cover.
+
+G12. В Details не доказано действие Apply для сохранённого объекта; Stage5 03_USER_FLOWS §6 требует Apply из Details/Preview, причём Preview не должен сам менять applied state.
+
+G13/G22. Category deletion вызывает library.trashCategory прямо из renderer. Это обходит central ActionDispatcher persistent-write wrapper. Обязателен durable action/use-case, flush/readback/rollback/history path и reload test.
+
+G14. Stage5 delete flow предусматривает перемещение items в другую категорию того же типа. Три варианта в последнем отчёте не доказывают выполнение этого полного flow.
+
+G15/G16. tests/unit/gallery/albums-and-selection.test.ts включает test с названием про delete disposition, который не выполняет фактический выбор disposition и не проверяет repository outcome. Нужен полноценный UI/action/persistence/readback scenario. Source-text/label-presence tests не заменяют behavioral acceptance.
+
+G17–G19. В коде присутствуют handlers с неполным поведением: metadata editor сообщает, что не реализован; search history clear сообщает, что history не хранится; library refresh сообщает только in-memory refresh. Каждый сверить с approved action contract и реализовать или честно отключить.
+
+G20–G21. NoteStylingService.commitPending вызывается через void, async persistence result не включён в Save outcome. unapply меняет memory state перед await save и требует rollback/fault-injection проверок.
+
+G23. Наличие handler для canonical Action ID не доказывает полноценную семантику действия. Нужна проверка всех 121 Action IDs, 13 feedback profiles и реальных user flows.
+
+Также требуется targeted test для multiple panes/leaves: onSessionChanged очищает все найденные ESDS roots, после чего active live-preview refresh может обновить только most recent leaf. Это проверяемый риск, не объявлять доказанным failure без воспроизведения.
+
+### Обязательные постоянные продуктовые ограничения
+
+- 30 semantic IDs и пять групп не менять.
+- 12 standard Obsidian Callout families; failure/fail/missing → danger; без 32 decorative callouts.
+- Palette и Background независимы.
+- Нет Light/Dark variants; визуальный выбор не зависит от темы Obsidian/Android.
+- Таблицам не задавать cell/row/column backgrounds.
+- Не использовать ::: или новый блоковый синтаксис.
+- Не переписывать Markdown, YAML/frontmatter, Obsidian Properties и реальные заметки.
+- Сохранять существующую архитектуру, durable write boundary и совместимость; не переписывать проект с нуля.
+
+### Режим исполнения
+
+Новое задание разрешает исправлять доказанные gaps в пределах Stage1–Stage7, а не только Stage7 Gallery residuals. Исполнитель должен автоматически продолжать с каждой READY-задачей, публиковать checkpoint reports в GitHub, перечитывать их обратно и обновлять этот handoff. Остановиться можно только при пустой READY-очереди; реальные device/runtime blockers помечать отдельно и не выдавать за PASS.
+
+Ветка feature/android-gallery-ux — единственная рабочая ветка для этой работы. Не менять main/default или delivery/android-installable; не делать PR/merge/release/tag без отдельного разрешения. Stage8 не начинать.
+
