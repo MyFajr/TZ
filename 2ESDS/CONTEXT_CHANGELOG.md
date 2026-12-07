@@ -9,7 +9,14 @@
 - **Fresh local product gate on exact HEAD (this session):** `npm ci` EXIT 0; `check:full` EXIT 0 — 57 files / 440 tests, lint 0 errors (1 pre-existing warning), build + `validate` OK; artifact SHA-256 byte-identical to published values (`main.js 5634a5b9…`, `styles.css d1472103…`, `manifest.json 69e2e206…`, `versions.json 0c728dba…`).
 - **R3–R6 honest classification:** R5-automated and R6-full-gate at exact HEAD VERIFIED (fresh run); task-08 R6 synthetic benchmark figures REPORTED (same HEAD, artifacts byte-identical); R3/R4/R5-manual/R6-host NOT VERIFIED / NOT MEASURED (owner host/device).
 - Added [POST_GROK_DEEP_VERIFICATION_AND_RECURSIVE_CLOSEOUT_REPORT_2026-12-07.md](POST_GROK_DEEP_VERIFICATION_AND_RECURSIVE_CLOSEOUT_REPORT_2026-12-07.md); updated [CURRENT_CONTEXT.md](CURRENT_CONTEXT.md) (new top "task 09 executed" checkpoint; the DISPUTED item is resolved and marked superseded in history), report 08 §6 addendum, register §L clarification, backlog row **R18**. Historical text retained everywhere; nothing deleted or rewritten.
-- Publication commit, blob-SHA readbacks, Documentation CI on the exact final main HEAD and the terminal checkpoint: see the terminal readback entry below (added after push per the established recursion flow).
+- **Terminal readback checkpoint (GitHub readback 2026-12-07, executed):** publication commit `34a6ec3676f879951224254a3ad5db01a07c684a` pushed to `main` (`6387e54..34a6ec3`); Documentation CI [47796810266](https://github.com/MyFajr/TZ/actions/runs/47796810266) **SUCCESS** observed on that exact head. Post-write readback via GitHub contents API at the publication commit, all six files MATCH the pre-commit `git hash-object` values:
+  - `POST_GROK_DEEP_VERIFICATION_AND_RECURSIVE_CLOSEOUT_REPORT_2026-12-07.md` blob `13103a53537cacc618424025cea51e04b2ec9d8d` (20218 bytes)
+  - `CURRENT_CONTEXT.md` blob `d0cdb1148f927fee5060ed84347cfb92f743ee4c` (317128 bytes)
+  - `POST_GROK_REMAINDER_FINAL_REPORT_2026-12-07.md` blob `6bcf503c6ed11ecd069c3eeb4a074886dd09c6b1` (18414 bytes)
+  - `OWNER_DECISION_AND_BACKLOG_REGISTER.md` blob `9e0b76fc7c555dc262b86b6c0cd7a625db465016` (28926 bytes)
+  - `COMPREHENSIVE_PRODUCT_REMEDIATION_BACKLOG.md` blob `e3338d2622c558f15018124f1ccd9c266c7bf24c` (17163 bytes)
+  - `CONTEXT_CHANGELOG.md` blob `6c3190f97ab471d6b49af8c79b931dbeacd3a8d3` (204525 bytes)
+- **Readback recursion end:** this terminal checkpoint is the deliberate end of the task-09 readback recursion — it is verified by GitHub readback + Documentation CI on its own head after push, with no further file edits chained after it (TZ §11.12). Its own post-checkpoint blob SHA and CI run are observable live on the terminal documentation commit and are reported in the executor's chat handoff; the five sibling documents above remain byte-stable at their recorded publication-commit blobs. Task-09 verdict stands: **PARTIAL** — residuals are exactly the owner one-click merge of PR #3 + post-merge CI, owner host/device sessions (R3/R4/R5-manual/R6-host), and the owner approval decision on the DRAFT UX/UI spec.
 
 ## 2026-12-07 — Task 09 independent deep verification and recursive closeout opened
 
