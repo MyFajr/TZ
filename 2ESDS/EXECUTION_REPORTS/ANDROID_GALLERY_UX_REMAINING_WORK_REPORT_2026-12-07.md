@@ -1,31 +1,23 @@
-# 2ESDS — Continuation report: Gallery UX remaining work
+# 2ESDS — Gallery UX remaining work (live)
 
-**Date:** 2026-12-07  
-**Task:** ANDROID_GALLERY_UX_REMAINING_WORK_CONTINUATION_2026-12-07  
-**Product HEAD:** `feature/android-gallery-ux` @ `78b5241770a3f559033b4dc64afb092435a5c56e`  
+**HEAD:** `feature/android-gallery-ux` @ `f64b1659b36d28183b82a573ba06a2e0353dbd2e`  
+**Tests:** 570 PASS (local)  
+**ZIP:** https://github.com/MyFajr/2esds/raw/feature/android-gallery-ux/dist/2ESDS-Android-install-0.1.2.zip  
+**SHA-256:** `daf38472ed54b1494fbc75f2851fc1c59109634df4f44bbdfb78efc202985b94`
 
-## Links
+## Code-complete (automatic)
 
-- https://github.com/MyFajr/2esds/tree/feature/android-gallery-ux
-- https://github.com/MyFajr/2esds/commit/78b5241770a3f559033b4dc64afb092435a5c56e
-- https://github.com/MyFajr/2esds/compare/delivery/android-installable...feature/android-gallery-ux
-- ZIP: https://github.com/MyFajr/2esds/raw/feature/android-gallery-ux/dist/2ESDS-Android-install-0.1.2.zip
-- SHA-256: `15a38a0b253dd0a6746796c858bd8653ff74e4bbc9d2ec13cfba166f59119252`
+Bottom nav · RU i18n · albums grid · rename/pin/hide/delete+confirm · covers · reorder · bulk bar · bulk move · density · grouping · large live preview · prefs sync · ZIP/Back/Ribbon/Callout (prior)
 
-## Local pipeline @ 78b5241
+## Not done by this environment
 
-typecheck PASS · lint 0 errors · **570 tests PASS** · build PASS
+| Item | Why |
+|---|---|
+| Android device acceptance | No emulator/device |
+| GitHub PR | Token cannot open PR — use compare URL |
+| Drag-and-drop reorder | Only button reorder implemented |
+| Virtualized infinite grid | Optional scale |
 
-## Closed
+## Compare
 
-Albums grid + rename/pin/hide/delete (double-confirm) · covers · bulk bar · density 3 levels · grouping headers · large preview with live roleColors/baseColor · prefs sync · full RU chrome · prior ZIP/Back/Ribbon/Callout/bottom-nav
-
-## Blocked / residual
-
-- Android device acceptance: BLOCKED
-- GitHub PR create: use compare URL (token cannot open PR)
-- Optional: drag-reorder categories UI, virtualized huge grids
-
-## Next for owner
-
-Install ZIP on Android Obsidian and run acceptance checklist from Master Task.
+https://github.com/MyFajr/2esds/compare/delivery/android-installable...feature/android-gallery-ux
