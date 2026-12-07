@@ -1,3 +1,20 @@
+# 2ESDS — LATEST VERIFIED FOLLOW-UP CHECKPOINT (2026-12-07)
+
+> This is the latest active checkpoint. Historical entries below are preserved; use this section for current status.
+
+- Product repository: [MyFajr/2esds](https://github.com/MyFajr/2esds), default branch `foundation/phase-1-project-foundation`, verified HEAD `052f647921a037ca94ae0654562bd43726296f8a`.
+- Product CI on that exact HEAD: [47750591800](https://github.com/MyFajr/2esds/actions/runs/47750591800) SUCCESS.
+- Post-merge verification reported: fresh `npm ci`; npm audit full/prod 0/0; `check:full` 57 files / 440 tests; production build + artifact inventory; synthetic ZIP smoke; migration 10/10; recovery 24/24. Real Obsidian runtime is not established by these checks.
+- TZ report content commit: `5f0c6bdf0d2aa5a0953d3ed4218ce6b37fba7805`; readback checkpoint/TZ HEAD: `7be276a7acd3205727d0d909ee2643107467a8f4`.
+- Documentation CI: [47751737180](https://github.com/MyFajr/TZ/actions/runs/47751737180) and [47751847566](https://github.com/MyFajr/TZ/actions/runs/47751847566) SUCCESS.
+- Six open Dependabot PRs require review: #1/#2 (stale CI), #5 (ESLint 10 CI failure), #6 (TypeScript 7 npm peer conflict), #7 (Vitest 5 CI success), #9 (@types/node 26 CI success). No merge permission for any of them.
+- Still NOT VERIFIED / NOT MEASURED: R3 Desktop runtime, R4 Android runtime, R5 accessibility host checks, R6 performance/failure-injection.
+- Newly identified documentation reconciliation R14: audit report/matrix/register/changelog contain stale pre-merge values; preserve history but supersede active status.
+- Active follow-up task: [TZ_2ESDS_FOLLOWUP_OPEN_PR_AND_EVIDENCE_RECONCILIATION_04.md](TZ_2ESDS_FOLLOWUP_OPEN_PR_AND_EVIDENCE_RECONCILIATION_04.md).
+- No personal vault, notes, installed plugin, actual `data.json` or Obsidian settings accessed. No new release/tag, no future PR merges, no new Stage 5–7 implementation, no production parser/CM6 or semantic contract changes.
+
+---
+
 # 2ESDS — POST-MERGE OWNER CHECKPOINT (2026-12-07)
 
 > This is the newest verified checkpoint and supersedes older pending-merge wording below.
