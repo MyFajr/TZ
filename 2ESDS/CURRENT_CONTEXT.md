@@ -1,3 +1,60 @@
+# 2ESDS — ACTIVE CHECKPOINT (2026-12-07, post-install acceptance task prepared; waiting for owner installation)
+
+> This is the newest checkpoint. It supersedes the older task-10 “no executor work remains” next-step wording only by defining the next gated acceptance task. It does not reopen completed implementation packages. Historical checkpoints remain below unchanged.
+
+## Current verified product state
+
+- Product repository: https://github.com/MyFajr/2esds
+- Product default branch: `foundation/phase-1-project-foundation`
+- Product source HEAD: `82f29079ed4dc9c302418dbb095b4281c80c65b9`
+- PRs #23–#27: MERGED, as recorded in the master completion report.
+- Exact-HEAD product CI run `47835616690`: SUCCESS; GitHub workflow-run lookup returned completed/success on the exact source SHA.
+- Delivery branch: `delivery/android-installable`
+- Delivery HEAD: `ea672539fa6c3fe5b19bf9bac6d89c7493fc35ca`
+- Package workflow `47835752072`: SUCCESS; job steps confirmed successful for source rebuild, quality gate, manifest/version consistency, four-file inventory, reproducible build, SHA-256 and ZIP structure/integrity.
+- Installable ZIP: [2ESDS-Android-install-0.1.2.zip](https://github.com/MyFajr/2esds/blob/delivery/android-installable/dist/2ESDS-Android-install-0.1.2.zip)
+- ZIP SHA-256: `95d2c6059b946a00c7d9e26de1b0f97dc60f4817e2c2a7467b4668ec8020f2d9`
+- Install guide: [INSTALL-ANDROID.txt](https://github.com/MyFajr/2esds/blob/delivery/android-installable/dist/INSTALL-ANDROID.txt)
+- Master completion report: [GROK_MASTER_COMPLETION_REPORT_2026-12-07.md](./EXECUTION_REPORTS/GROK_MASTER_COMPLETION_REPORT_2026-12-07.md)
+- Master documentation checkpoint: `3a6c603f2a801a481809a8b62982ce63a4663bf5`.
+
+The master completion report records 67 test files / 537 tests, full automated gate success, zero npm audit vulnerabilities, and the Package D wiring defect fixed with a regression test. The exact CI and Package workflow successes were also rechecked in this session.
+
+## Remaining work — explicitly gated
+
+No in-scope implementation work is currently evidenced as outstanding before installation.
+
+Remaining acceptance work:
+1. Owner installs the verified ZIP.
+2. After owner confirms installation, perform Obsidian Desktop and Android runtime acceptance, semantic markup checks, Palette/Background independent apply/persist/restore checks, lifecycle/data workflow checks, accessibility/TalkBack and actual performance measurements where environments permit.
+3. If reproducible in-scope defects appear, fix them on focused branches, add regression tests, run full CI, rebuild and verify the package, then repeat acceptance recursively.
+4. Close with an evidence-backed report and update this context/changelog.
+
+**Do not run or claim physical Desktop/Android, TalkBack or real-device performance tests before installation.** Current status remains OWNER-DEFERRED / NOT VERIFIED / NOT MEASURED. Do not treat this as a build failure. Do not modify the owner's vault, notes, frontmatter, Obsidian settings or live `data.json`; use isolated test vaults only.
+
+## Next execution task
+
+Published: [POST_INSTALL_ACCEPTANCE_RECURSIVE_TASK_2026-12-07.md](./POST_INSTALL_ACCEPTANCE_RECURSIVE_TASK_2026-12-07.md)
+
+Task ID: `2ESDS-POST-INSTALL-ACCEPTANCE-2026-12-07`  
+Task commit: `ba449026d95fec5ee49afd17c72ae57b5eb2cb0f`  
+Status: OWNER-AUTHORIZED — pre-install checks may proceed; host/device QA waits for owner installation confirmation.
+
+The next agent must continue autonomously through all logically enabled steps and defect-remediation loops. It must not wait for separate approval after each ordinary result. The only intentional pause is the external installation gate and any genuinely unavailable host/device access.
+
+## Hard constraints remain in force
+
+- Preserve exactly 30 Semantic IDs, their definitions and five groups.
+- Keep Palette and Background independent.
+- No Light/Dark variants; no table cell/row/column backgrounds.
+- No 32 decorative Callouts; no `:::` syntax.
+- Do not begin new Stage 5–7 scope or Stage 8; this follow-up is acceptance and in-scope defect correction only.
+- No user vault/data/settings modifications; no force-push, branch deletion or unrelated rewrite.
+- No release/tag unless separately required and authorized.
+- Never claim PASS, publication, readback or testing without direct evidence.
+
+---
+
 # 2ESDS — ACTIVE CHECKPOINT (2026-12-07, task 2ESDS-MASTER-COMPLETION-2026-12-07 — COMPLETED / READY FOR OWNER INSTALLATION)
 
 > This checkpoint supersedes the task `2ESDS-ANDROID-INSTALLABLE-COMPLETION-01` active status below. Historical reports remain intact. Full evidence: [EXECUTION_REPORTS/GROK_MASTER_COMPLETION_REPORT_2026-12-07.md](./EXECUTION_REPORTS/GROK_MASTER_COMPLETION_REPORT_2026-12-07.md).
