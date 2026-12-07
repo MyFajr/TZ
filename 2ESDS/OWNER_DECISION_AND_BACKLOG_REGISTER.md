@@ -9,6 +9,8 @@ Statuses: **DONE** | **VERIFIED** | **NOT VERIFIED** | **NOT MEASURED** | **OWNE
 
 ---
 
+> **Owner decision update 2026-12-07:** The historical B1/B2/B3/B4/B6 and D7/D9 wording below is superseded where it conflicts with §G. The owner has now selected MIT, accepted the documented ADR-002 decision and existing design decisions, and authorized the comprehensive audit plus scoped remediation. Technical/runtime evidence statuses remain independent.
+
 ## A. Completed (evidence)
 
 | ID | Item | Status | Evidence |
@@ -83,3 +85,37 @@ Statuses: **DONE** | **VERIFIED** | **NOT VERIFIED** | **NOT MEASURED** | **OWNE
 - Read-only audits of `MyFajr/2esds`
 - Update CURRENT_CONTEXT / changelogs / reports with verified facts
 - **Not:** code changes, new stages, LICENSE text, parser/CM6 implementation, vault access
+
+
+## G. Owner approvals and delegated technical authority — 2026-12-07
+
+| Item | Owner decision | Execution / evidence status |
+|---|---|---|
+| B1 — License | **CLOSED — MIT (SPDX: MIT) selected by owner** | Implementation OPEN until root LICENSE, package.json, README and third-party notices are verified in a code PR |
+| B2 — ADR-002 | **ACCEPTED by owner** for the existing documented inline-markup contract | Executor must verify exact ADR scope and reconcile context; no syntax redesign and no `:::` |
+| B3 — Desktop QA | **AUTHORIZED** in isolated test environments | Still NOT VERIFIED until a real Obsidian Desktop run is evidenced |
+| B4 — Android QA | **AUTHORIZED** in isolated emulator/device test environments | Still NOT VERIFIED until a real Android run is evidenced; do not touch owner's personal vault/device setup |
+| B5 — Existing design/stage decisions | **ACCEPTED** as currently documented; technical choices delegated | No new product scope; stages remain sequential and each technical DoD must be evidenced |
+| B6/C6 — Dependency remediation | **AUTHORIZED** on a dedicated branch | OPEN until fresh npm audit, fixes, full quality gate and readback are evidenced |
+| Comprehensive domains A–K | **AUTHORIZED** except Release/publishing | Audit all domains; implement verified gaps within existing product scope |
+| Code branch / PR | **AUTHORIZED** | Focused branches and PRs allowed; direct default push and merge remain prohibited |
+| User data | **NOT AUTHORIZED** | No personal vault, notes, installed plugin, Obsidian settings or actual data.json access/modification |
+
+### G.1 License selection rationale
+
+MIT was selected because the owner's stated priority is maximum practical flexibility: easy adoption, modification, extension, redistribution, forks and commercial reuse, without a requirement that downstream modifications remain open source. MIT requires preservation of copyright and license notices and disclaims warranty/liability. It does not provide an express patent grant; this trade-off is accepted for this project. The license applies only to 2ESDS-owned material; third-party licenses and notices must remain intact.
+
+### G.2 Acceptance semantics
+
+Owner/design acceptance is not evidence of implementation or runtime quality. Keep these separate:
+- owner decision accepted;
+- implementation verified against source and meaningful tests;
+- real host/device runtime verified;
+- performance measured.
+
+No status may be promoted without its corresponding evidence.
+
+### G.3 Active task
+
+[ TZ_OWNER_AUTHORIZED_COMPREHENSIVE_PRODUCT_AUDIT_AND_REMEDIATION.md ](TZ_OWNER_AUTHORIZED_COMPREHENSIVE_PRODUCT_AUDIT_AND_REMEDIATION.md)
+
