@@ -1812,3 +1812,16 @@ The final GitHub compare after the spike README evidence note and final document
 - Spec acceptance commit `c7611dd4a4dc01763a01b0340197b66dd56c7a13`; spec blob `a91a413ca96214d7b0fe2650c5b72d4b5df4d42f`.
 - Documentation CI [run 47798962679](https://github.com/MyFajr/TZ/actions/runs/47798962679) SUCCESS on exact main HEAD `48cbdb342cf83d51fedf787973a5fe6582b4d9cc`.
 - No product source, user vault, notes, Obsidian settings, or actual `data.json` modified; no release/tag created.
+
+
+## 2026-12-07 — Android installable completion delegated (task 2ESDS-ANDROID-INSTALLABLE-COMPLETION-01)
+
+- Owner directive: implementation and technical choices authorized for a bounded task; no formal GitHub Release/tag; target is a working installable folder + ZIP on `delivery/android-installable`; owner phone QA explicitly excluded and Android runtime remains NOT VERIFIED.
+- Product baseline: `MyFajr/2esds` default `foundation/phase-1-project-foundation` @ `41afadad7f1e72781c6125dfd07f0654e5f5ec74`, version `0.1.1`; exact-HEAD CI [47815412635](https://github.com/MyFajr/2esds/actions/runs/47815412635) SUCCESS.
+- Source-confirmed gaps: no Reading View semantic parser; `createLivePreviewExtensions()` returns `[]`; Palette/Background apply handlers return “rendering is not connected”; preview sequence actions remain placeholders.
+- ADR-002 is ACCEPTED; new master task specifies Packages A–G, parser/CM6 architecture, application wiring, UI/data integration and delivery packaging. It preserves all fixed semantic/product constraints.
+- Published task: `2ESDS/ANDROID_INSTALLABLE_BUILD_MASTER_TASK_2026-12-07.md`; commit `39d49a29d0d104b11dcfdb01c2ad4b129ee75f1b`; blob `b68629cfa5edd3c086f08f14a58d4909ab530e6a`.
+- Backlog R19: commit `5ad0134d2a19e27bcd9e38ead966290a494404fd`; blob `7fbb14469c81b8ea31b181b96c4cd17e819127d9`.
+- Owner register §H: commit `01764fe3d420a7de351c4970a6ec3344357b9acf`; blob `8cd15767e629a4bf18b4cf55278bd2f3e209d4c9`.
+- CURRENT_CONTEXT active checkpoint: commit `c3e8561e3b171d4c06faf920035013b240f9803c`; blob `3270c8f33cd2e7888eb51c0e4729459dbc7b19d8`.
+- No product source code, user vault, notes, settings or actual `data.json` changed in this documentation task. No release or tag created.
