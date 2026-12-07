@@ -127,3 +127,24 @@ Complemented by `tests/unit/persistence/backup-restore.test.ts`, `operation-jour
 The active task [TZ_OWNER_AUTHORIZED_COMPREHENSIVE_PRODUCT_AUDIT_AND_REMEDIATION.md](TZ_OWNER_AUTHORIZED_COMPREHENSIVE_PRODUCT_AUDIT_AND_REMEDIATION.md) contains Addendum C. Independent executor-runnable work on merged HEAD is complete as of 2026-12-07 (§6). Remaining items require a real Obsidian host or device: R3 Desktop runtime, R4 Android runtime, R5 accessibility, R6 performance/failure-injection.
 
 The one-time merge authorization applied only to PRs #17–#21. Future PRs must remain open unless separately authorized. No new release, tags, Stage 5–7 implementation, production parser/CM6, semantic contract changes or user-vault access are authorized.
+
+## 8. Follow-up audit — open PRs and document consistency (2026-12-07)
+
+A fresh GitHub repository review after the post-merge validation found six additional open Dependabot PRs. These were not included in the previous "only R3–R6 remain" conclusion:
+
+| PR | Update | Head SHA | CI | Result |
+|---|---|---|---|---|
+| [#1](https://github.com/MyFajr/2esds/pull/1) | actions/setup-node 4 → 7 | `f88e7aef82edef5d3988b62b6fcf2e768e231506` | [46668832892](https://github.com/MyFajr/2esds/actions/runs/46668832892) | SUCCESS, but stale run dated 2026-12-01; refresh/retest |
+| [#2](https://github.com/MyFajr/2esds/pull/2) | actions/checkout 4 → 7 | `62e86958d5684656bc815ab76166ef1cda989ace` | [46668828773](https://github.com/MyFajr/2esds/actions/runs/46668828773) | SUCCESS, but stale run dated 2026-12-01; refresh/retest |
+| [#5](https://github.com/MyFajr/2esds/pull/5) | ESLint 9 → 10 | `cf1520d0f55ab4575a859b311962ef14ceec2c49` | [47750791379](https://github.com/MyFajr/2esds/actions/runs/47750791379) | FAILURE: lint step; six no-useless-assignment errors; peer warning from eslint-plugin-react |
+| [#6](https://github.com/MyFajr/2esds/pull/6) | TypeScript 5.8 → 7 | `b8dd43488ce16d4aedd454813b22a56cff298723` | [47750794220](https://github.com/MyFajr/2esds/actions/runs/47750794220) | FAILURE: npm ci ERESOLVE; typescript-eslint peer range is <6.1.0 |
+| [#7](https://github.com/MyFajr/2esds/pull/7) | Vitest 4 → 5 | `2ded12be4f2f3a8438673fcf1f18f0102717d69f` | [47750792734](https://github.com/MyFajr/2esds/actions/runs/47750792734) | SUCCESS: install, typecheck, lint, format, tests and build |
+| [#9](https://github.com/MyFajr/2esds/pull/9) | @types/node 22 → 26 | `abb76c60d58ff471c8fe836e4ea0cd8b88c86a41` | [47750794445](https://github.com/MyFajr/2esds/actions/runs/47750794445) | SUCCESS: all quality-gate steps |
+
+PR #5's job log shows install and typecheck succeeded, then lint failed at six assignments in `plugin.ts`, `register-actions.ts`, `package-import.ts` and `plugin-data-adapter.ts`; the log also shows ESLint 10 peer incompatibility with transitive `eslint-plugin-react@7.37.3`. PR #6 failed before tests because `typescript-eslint@8.74.0` declares TypeScript peer range `>=4.8.4 <6.1.0`; no force/legacy-peer-deps workaround is acceptable.
+
+PRs #7 and #9 have green PR-head CI, but remain open and are not authorized for automatic merge. PRs #1 and #2 require fresh CI after branch refresh because their observed successful runs predate the final remediation merge. All six must be fully reviewed; future merges require a separate owner instruction.
+
+The audit matrix, main audit report, owner register and historical context still contain pre-merge values or statements. Preserve those as history, but publish a clearly dated post-merge correction and make the active summary consistent. Detailed instructions: [TZ_2ESDS_FOLLOWUP_OPEN_PR_AND_EVIDENCE_RECONCILIATION_04.md](TZ_2ESDS_FOLLOWUP_OPEN_PR_AND_EVIDENCE_RECONCILIATION_04.md).
+
+**Current conclusion:** R1 and R10–R12 are evidenced closed at code/build/synthetic level; R3–R6 remain host/device gated; six open Dependabot PRs and document reconciliation are additional active repository tasks. No new PR has been merged.
