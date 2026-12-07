@@ -1803,3 +1803,12 @@ The final GitHub compare after the spike README evidence note and final document
 - Owner decision register update commit: `b865af656924ae4ee8bd8fe3c0d59d951e47cda8`; blob `7052b126ab42443a51ae66a26b1e3f917ca2f9fb`.
 - CURRENT_CONTEXT update commit: `2adf1dd5830fe30a02b7efa568b7cddbdc18cf75`; blob `07c30a332e1bfc9d4fde438938d5a52886a042dd`.
 - Prior Task 06 CI remains verified: [47756196019 — SUCCESS](https://github.com/MyFajr/TZ/actions/runs/47756196019) on exact head `2840865435d9530f18f275364931d513e1d34910`.
+
+
+## 2026-12-07 — Owner accepted Stage 5–7 UX/UI product specification; docs PR #3 Squash-merged
+
+- Owner acceptance recorded in `STAGE_5_7_UX_UI_PRODUCT_SPEC.md`: status OWNER-ACCEPTED / DESIGN BASELINE; acceptance is for the specification only, not implementation completion or blanket authorization to implement Stages 5–7. A separate bounded task and applicable stage gates remain required; Stage 8 remains out of scope.
+- Docs PR #3: [merged](https://github.com/MyFajr/TZ/pull/3), Squash merge, merge commit `122ebc6c5ee1b20588ddbc4e2e57d42a6a8ca3f6`; PR head `515425c2e6287bcb1afa8bfc6c3b6244261534ad`.
+- Spec acceptance commit `c7611dd4a4dc01763a01b0340197b66dd56c7a13`; spec blob `a91a413ca96214d7b0fe2650c5b72d4b5df4d42f`.
+- Documentation CI run [47798846333](https://github.com/MyFajr/TZ/actions/runs/47798846333) was in progress on the spec-acceptance commit; verify terminal result before claiming success.
+- No product source, user vault, notes, Obsidian settings, or actual `data.json` modified; no release/tag created.
