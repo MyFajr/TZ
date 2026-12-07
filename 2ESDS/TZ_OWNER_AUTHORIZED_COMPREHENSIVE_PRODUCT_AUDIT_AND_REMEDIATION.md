@@ -695,3 +695,148 @@ The following distinction is mandatory:
 
 The task's existing Release/publishing exclusion remains in force. The three areas above are engineering quality and data-safety checks, not authorization to publish or distribute a release.
 
+
+
+---
+
+# ADDENDUM B — OWNER CHECKLIST RECONCILIATION AND MODERN ENGINEERING VERIFICATION
+
+- **Added:** 2026-12-07
+- **Status:** OWNER-AUTHORIZED SCOPE CLARIFICATION
+- **Purpose:** Map the owner's explicit checklist to the existing A–K audit, identify gaps that must not be assumed complete, and delegate reasonable technical choices to the executor.
+- **Precedence:** This addendum supplements the main task and Addendum A. It does not relax any safety invariant, stage gate, or exclusion.
+
+## B1. Owner's checklist — mandatory evidence mapping
+
+The following domains must each have explicit rows in the audit matrix. A broad statement such as "security reviewed" or "tests pass" is insufficient.
+
+| Owner domain | Required evidence | Existing task mapping | Completion rule |
+|---|---|---|---|
+| Security | DOM injection sinks and tainted data flow; external requests/hosts; filesystem/vault access; secrets/logging; dependency and transitive supply-chain risks; unsafe deserialization; ZIP/path traversal; resource exhaustion | D, I, J, A, B | Source-level trace + meaningful negative tests + dependency evidence. Any unverified runtime behavior remains NOT VERIFIED |
+| Data integrity | Corrupt/missing/truncated data; schema migration; unknown fields; atomicity; backup/restore; interrupted writes; undo/redo; object versions; import/export round trips; preservation of user data | E, Addendum A2/A3 | Synthetic before/after snapshots and hashes, failure injection, recovery verification, migration matrix |
+| Performance | Startup, memory, CPU, DOM growth, large notes, long lists, large libraries, bulk actions, ZIP import/export, repeated open/close | F, H, Addendum A1 | Reproducible measurements with environment, fixtures, repetitions, median/p95 where meaningful. Otherwise NOT MEASURED |
+| Interface | Small screens, narrow panes, touch-only, keyboard-only, focus, screen reader, contrast, scaling, long labels, orientation, empty/error/progress/cancel states | G, H | Automated checks plus real host/device tests where needed. Emulation is not Android acceptance |
+| Build/package | Clean production build; manifest; versions; output files; ZIP inventory/hash; safe paths; no secrets/test files; isolated install/unload/reload | Addendum A1 | Exact source commit and artifact hashes; actual install smoke test or NOT VERIFIED |
+| Upgrade/rollback | Old-to-current schema/version matrix; settings and library preservation; idempotency; interrupted migration; backup restore; downgrade safety; re-upgrade | E, Addendum A2/A3 | Synthetic historical fixtures, failure injection, before/after comparisons, explicit unsafe downgrade behavior |
+| Error handling | Network failure if network exists; missing/unavailable resources; malformed files; permission/storage failures; cancellation; partial completion; retry; rollback; unknown outcomes | I, D, E, J | Negative-path tests and truthful UI outcome; no false success |
+| License/documentation | Project license correctness; third-party notices; internal architecture/ADR/testing/setup docs match implementation; user-facing disclosure of network/external access if any | K, D, §1.1 | Readback of source and docs. License choice is MIT as approved; third-party code is not relicensed |
+| Release-related engineering | Production artifact and ZIP correctness, manifest/version consistency, installability | Addendum A1 | INCLUDED as engineering verification |
+| Release/publishing | New release, tags, assets publication, release notes, marketplace submission, announcements or release automation | Explicit exclusion in §2 | DO NOT perform |
+
+## B2. Additional checks that are easy for AI agents to overlook
+
+These checks are mandatory where applicable; they are not permission to invent features or add unnecessary dependencies.
+
+### B2.1 Trust boundaries and threat model
+- Identify all untrusted inputs: imported JSON/ZIP, filenames, palette/background definitions, Markdown-derived text, settings, external plugin data and persisted records.
+- Draw a compact data-flow/trust-boundary map from input to parser/validator, domain model, persistence, DOM/CSS and export.
+- Identify which inputs can cause DOM creation, CSS application, path selection, file writes or bulk operations.
+- Verify validation happens at the boundary and that internal code does not repeatedly trust unchecked objects.
+- Use allowlists and bounded resource limits for archive entries, nesting, text lengths, collection sizes and expensive operations.
+- Document realistic attacker capabilities and impact. Do not claim a threat is exploitable without a source path or reproducible test.
+
+### B2.2 Dependency and build supply chain
+- Review direct and transitive dependencies, install scripts, postinstall behavior, package provenance where available, lockfile consistency and dependency update policy.
+- Check whether a production bundle accidentally includes development/test code or unexpected runtime dependencies.
+- Generate an SBOM (CycloneDX or SPDX) only if it can be produced reliably from the actual lockfile/build and maintained without adding unnecessary runtime dependencies. Prefer a CI artifact or documentation evidence over committing generated noise.
+- Consider OSV/npm audit and GitHub dependency alerts. Record database/tool date and distinguish known vulnerabilities from unsupported speculative findings.
+- Do not automatically upgrade everything. Choose the smallest supported patch/minor set; major upgrades require compatibility review and regression tests.
+
+### B2.3 Data safety and operation semantics
+- For every destructive or bulk operation, verify confirmation, scope preview, cancellation, idempotency and partial-failure behavior.
+- Verify the user can distinguish "saved", "queued", "cancelled", "partially completed" and "unknown outcome".
+- Ensure retries cannot duplicate records or corrupt ordering/references.
+- Verify backup validity by restoring it in a disposable environment; merely creating a backup file is not proof.
+- Check retention/cleanup cannot delete the only valid recovery point.
+- Verify stale UI state and concurrent operations cannot overwrite newer persisted data.
+
+### B2.4 Accessibility and usability
+- Check keyboard focus visibility and restoration after dialogs close or actions finish.
+- Check screen-reader names and state announcements for progress, errors, selection counts and destructive confirmation.
+- Ensure meaning is not conveyed by color alone.
+- Check reduced motion and text scaling; avoid mandatory animation.
+- Check touch targets and gestures on actual mobile hardware where available.
+- Test long localized strings and large accessibility font settings.
+- Do not treat an automated accessibility scanner as proof of screen-reader usability.
+
+### B2.5 Compatibility and upgrade resilience
+- Maintain an explicit compatibility table: Obsidian minAppVersion, tested stable version, Desktop OS, Android version/WebView, Node/npm used for development, persisted schema versions.
+- Distinguish declared compatibility from tested compatibility.
+- Verify unsupported/newer API paths fail safely or use documented fallbacks.
+- Verify plugin reload, app restart, workspace restoration, vault rename/relocation and missing optional resources.
+- Test the oldest actually supported persisted schema and current schema; do not invent support for undocumented historical versions.
+
+### B2.6 Observability and supportability without telemetry
+- Provide useful local error context and safe diagnostic export only if already in scope and privacy-preserving.
+- Redact note content, file contents, credentials, paths that reveal private information and imported payloads from logs.
+- Do not add analytics, telemetry, remote logging, tracking pixels or background network calls.
+- Ensure diagnostics never imply success when durable persistence/readback failed.
+
+## B3. Modern, flexible and maintainable technical decision policy
+
+The owner explicitly delegates technical choices to the executor and accepts a modern, flexible, easily changeable solution when a real ambiguity exists. Apply this policy:
+
+1. Prefer the smallest design that solves a demonstrated requirement and can evolve without breaking persisted data or public contracts.
+2. Prefer explicit typed contracts, schema validation at boundaries, feature-oriented modules, dependency inversion at real integration boundaries, and a single source of truth for IDs/schemas.
+3. Prefer additive, versioned schema evolution with explicit migrations and preservation of supported unknown fields. Never silently reset or discard user data.
+4. Prefer capability detection and narrow adapters over scattered platform checks or assumptions about Desktop-only APIs.
+5. Prefer deterministic lifecycle ownership and Obsidian-managed cleanup APIs where applicable.
+6. Prefer allowlists, safe DOM APIs, bounded input processing and fail-closed behavior for untrusted or ambiguous data.
+7. Prefer measurable performance improvements and lazy work only where evidence justifies them; avoid premature abstractions, unnecessary frameworks and runtime dependencies.
+8. Prefer stable, boring, well-supported dependencies over fashionable or abandoned packages. Review maintenance activity, license, security history, platform compatibility and bundle impact.
+9. Prefer focused changes with regression tests and small PRs over broad refactors.
+10. Record non-obvious decisions in an ADR with context, options considered, chosen option, trade-offs and migration/rollback implications.
+11. Do not modify accepted semantic IDs, group definitions, Palette/Background separation, table-background prohibition, Callout exclusions, inline syntax or stage sequencing to make implementation easier.
+12. If two safe approaches meet requirements, choose the one with lower long-term coupling, clearer migration path and better Android behavior. Do not ask the owner to choose between routine engineering alternatives already delegated here.
+13. If a choice changes product behavior, data-loss risk, legal ownership, external network behavior, or a hard project invariant, do not treat it as a routine technical choice; document the risk and stop that specific action while continuing independent work.
+
+## B4. Standards and references
+
+Use current official documentation at execution time; do not freeze the project to a tool version simply because it appears in this addendum.
+
+- Obsidian Developer Policies: https://docs.obsidian.md/community-directory/developer-policies
+- Obsidian Plugin Guidelines (safe DOM and cleanup): https://docs.obsidian.md/plugins/releasing/guidelines
+- Obsidian Lifecycle Management: https://docs.obsidian.md/plugins/guides/lifecycle-management
+- Obsidian Mobile Development: https://docs.obsidian.md/Plugins/Getting%20started/Mobile-development
+- Obsidian Plugin Load Time: https://docs.obsidian.md/plugins/guides/load-time
+- Obsidian Plugin Security: https://obsidian.md/help/Extending%2BObsidian/Plugin%2Bsecurity
+- Obsidian Plugin Self-Critique Checklist: https://docs.obsidian.md/oo/plugin
+- OWASP Top 10:2025: https://top10.owasp.org/2025/
+- OWASP Application Security Verification Standard (ASVS): https://owasp.org/www-project-application-security-verification-standard/
+- OWASP Software Assurance Maturity Model (SAMM): https://owaspsamm.org/
+- npm audit documentation: https://docs.npmjs.com/cli/audit
+- OSV vulnerability database: https://osv.dev/
+- CycloneDX specification: https://cyclonedx.org/specification/overview/
+
+Use OWASP Top 10:2025 as an awareness map, not as a claim of complete security verification. For security-sensitive code paths, select proportionate verifiable controls from ASVS and relevant OWASP cheat sheets. Do not claim "OWASP compliant" without a defined scope, version, level and evidence.
+
+## B5. Required audit-matrix fields and final verdict
+
+For every row in the owner's checklist and B2:
+- unique finding/check ID;
+- requirement and source reference;
+- affected feature/data flow;
+- threat or failure scenario;
+- source files and functions;
+- test names and assertion quality;
+- exact commit and environment;
+- evidence link;
+- status using the main task's allowed vocabulary;
+- severity and user impact;
+- remediation or reason for deferral;
+- dependency and owner;
+- exact closure criterion.
+
+Final verdict must be split into:
+- **Implemented:** code exists and is connected to the user flow;
+- **Automated verification:** meaningful tests/CI passed at an exact SHA;
+- **Host/device verification:** actual Obsidian Desktop/Android evidence;
+- **Data safety verification:** synthetic migration/backup/restore/failure tests;
+- **Performance verification:** measured results on named hardware/runtime;
+- **Documentation/compliance:** current, accurate and read back.
+
+Never collapse these into one green "PASS". A feature can be implemented while host behavior remains NOT VERIFIED. A migration test can pass while rollback remains PARTIAL. A ZIP can be generated while installability remains NOT VERIFIED.
+
+## B6. Execution instruction
+
+The owner has explicitly authorized the executor to make routine technical decisions and proceed without asking for confirmation. Reconcile this checklist with the existing A–K matrix; do not duplicate already adequate requirements. Add rows only where the existing matrix lacks traceable evidence or a clear closure criterion. Then continue the recursive execution protocol in §9, fix every in-scope reproducible defect, and publish updated evidence. Do not stop after adding this addendum.
