@@ -504,3 +504,194 @@ Use current official docs and actual repository evidence if these references cha
 ---
 
 **Execution instruction:** Start now. Do not send the owner a plan and wait. Execute the full recursive task within the permissions above.
+
+
+---
+
+# ADDENDUM A — EXPANDED BUILD PACKAGE, UPGRADE AND ROLLBACK VERIFICATION
+- **Added:** 2026-12-07
+- **Status:** OWNER-APPROVED SCOPE CLARIFICATION
+- **Purpose:** Close the explicitly identified audit gaps without authorizing release publication.
+- **Precedence:** This addendum expands §§3, 8 and 10. It does not override the Release/publishing exclusion or any hard invariant in §4.
+
+The owner confirmed that this task must be executed in detail and thoroughly. The following three areas are mandatory audit work, not optional suggestions.
+
+## A1. Production build and installable ZIP — engineering verification only
+
+Audit the actual production build pipeline and the installable plugin archive as an artifact that can be installed into an isolated test vault. This is **not** release publication.
+
+### A1.1 Build provenance and reproducibility
+- Record exact source repository, branch, commit SHA, working-tree state and timestamp.
+- Record Node.js and package-manager versions, lockfile type/hash and install command.
+- Start from a clean checkout/worktree and use the repository's documented deterministic install procedure (normally `npm ci` when a valid npm lockfile is authoritative).
+- Inspect all build scripts and their dependency chain; identify development-only and production-only steps.
+- Run the documented typecheck, lint, formatting check, unit/integration tests and production build. Do not silently omit a failing or unavailable script.
+- Verify the production build is generated from the audited commit, not a stale local `main.js` or artifact from another branch.
+- Record build exit codes, logs, output paths, file sizes and SHA-256 hashes for generated artifacts.
+- Repeat the build when practical and compare outputs. If byte-for-byte reproducibility is not expected, explain the nondeterministic inputs and verify semantic equivalence.
+- Inspect source maps, debug output, development flags, test fixtures and accidental source inclusion; do not remove useful debugging support without evidence or change approved build behavior unnecessarily.
+
+### A1.2 Manifest, package and version consistency
+Compare the actual `manifest.json`, `package.json`, lockfile metadata, build configuration and generated bundle:
+- plugin ID/name, version, minimum Obsidian version, desktop/mobile declarations and other manifest fields;
+- package version and any version injection/update script;
+- declared runtime entry points and actual emitted filenames;
+- minimum app version against APIs actually used;
+- dependency declarations against modules included in the production bundle;
+- no stale manifest copied from another branch or generated before the final version change;
+- no contradictory version strings in docs/config that are intended to describe the current implementation.
+
+For each mismatch, state which file is authoritative and why. Do not invent a new versioning policy or bump a release version merely to make values match. Version changes are allowed only when required by an approved implementation/compatibility fix and must remain on the task branch.
+
+### A1.3 ZIP content and archive safety
+Inspect the exact ZIP that the plugin build/package process would provide for installation. Produce an explicit inventory with path, size, hash and classification for every entry.
+
+Verify:
+- required runtime files are present (including the actual manifest and entry bundle, plus styles/assets only where referenced by the plugin);
+- no required file is omitted by ignore rules or packaging scripts;
+- no duplicate, stale or conflicting manifest/bundle files;
+- no nested unexpected directory level that would break installation;
+- no development-only dependencies, source repositories, local caches, test output, coverage, temporary files, editor metadata or unrelated documentation unless intentionally required;
+- no secrets, tokens, private URLs, user data, vault files, real `data.json`, settings, logs or machine-specific paths;
+- no unexpected executable/binary payloads or unreviewed third-party code;
+- archive paths are normalized and safe; reject absolute paths, parent traversal (`..`), symlink surprises and duplicate normalized paths;
+- extraction/install logic cannot overwrite files outside its intended isolated plugin destination;
+- ZIP opens and passes integrity checks, and its contents match the audited build outputs;
+- file names and casing work on case-sensitive and case-insensitive filesystems where applicable.
+
+Test the archive by installing it only into a disposable isolated test vault/profile. Verify Obsidian can load it, the plugin ID is recognized, startup succeeds, core UI appears, and unload/reload works. A successful ZIP creation alone is not an install test.
+
+### A1.4 Required evidence
+Publish:
+1. build pipeline map and exact commands;
+2. manifest/package/version consistency table;
+3. ZIP file inventory and hash manifest;
+4. packaging allowlist/denylist and any discovered risk;
+5. isolated install smoke-test evidence;
+6. exact commit, CI run and artifact identity.
+
+If no suitable isolated Obsidian runtime is available, mark install behavior `NOT VERIFIED`; do not infer it from compilation.
+
+## A2. Upgrade compatibility and settings/data preservation
+
+Audit real upgrade paths across supported historical plugin versions and persisted schema versions. Treat an upgrade as a user-data safety operation.
+
+### A2.1 Supported upgrade matrix
+First discover from repository history, manifests, migrations, schemas and documented support what versions are genuinely supported. Do not invent a support range.
+
+Create a matrix for:
+- each persisted schema version with a migration path;
+- each materially different released/plugin version that changed settings, library formats, palette/background records, history or other persistent data;
+- upgrade from the oldest explicitly supported version to current;
+- sequential upgrade through intermediate versions where migrations require it;
+- upgrade from an already-current installation;
+- unknown future schema/version;
+- missing, malformed, truncated or partially written old data.
+
+For each path, record source fixture, expected result, actual result, data-loss risk and evidence.
+
+### A2.2 Preservation invariants
+Using synthetic fixtures only, prove that upgrade preserves:
+- user settings and supported unknown/extension fields;
+- library categories and item identity/order where contractually meaningful;
+- palettes and backgrounds as separate data types;
+- semantic IDs and their exact approved definitions/groups;
+- references, stable IDs, metadata and user-created content;
+- history/undo/version records where the existing contract promises persistence;
+- settings defaults only for genuinely absent fields, not by overwriting valid existing values.
+
+Do not rewrite user Markdown, YAML/frontmatter, notes or unrelated vault files. Do not access the owner's actual vault or actual `data.json`.
+
+### A2.3 Migration correctness and failure handling
+Test:
+- migration idempotency (re-running does not duplicate or corrupt data);
+- atomicity or the documented safe-write guarantee;
+- interrupted migration at each meaningful write boundary;
+- process termination, storage-full/write failure, malformed input and permission failure;
+- retry after failure and recovery from backup/staging data;
+- concurrent or repeated startup/migration attempts;
+- unknown fields and unknown newer schema versions;
+- validation before commit and readback after commit;
+- no false success notification when persistence or verification fails.
+
+A failed migration must leave either the original data intact or a recoverable, clearly identified state. Never silently reset or discard user data to make startup succeed.
+
+### A2.4 Upgrade test procedure
+- Create isolated disposable vault/profile fixtures from synthetic old-version data.
+- Preserve immutable pre-upgrade snapshots and hashes.
+- Install the target build/ZIP into the isolated environment using a documented upgrade procedure.
+- Start Obsidian, allow migration, close/reopen, then read back persisted state.
+- Compare normalized before/after structures and hashes, accounting only for explicitly expected schema transformations.
+- Repeat the same upgrade to test idempotency.
+- Include negative and interrupted-upgrade tests using controlled fault injection where possible.
+- Record Obsidian version, OS, platform, plugin version, schema version and exact artifact SHA.
+
+## A3. Rollback and downgrade safety
+
+Rollback is a separate scenario from a successful forward migration. Do not assume replacing the plugin binary with an older build is safe after the newer build has modified persistent data.
+
+### A3.1 Rollback contract discovery
+Inspect and document:
+- what the current plugin actually persists and where;
+- whether plugin settings are stored by Obsidian separately from plugin-managed library/history files;
+- whether a migration is reversible, forward-compatible or destructive;
+- whether the plugin has backup, snapshot, export or restore capabilities already implemented;
+- which data formats an older plugin version can safely read;
+- which operations after upgrade make downgrade unsafe;
+- what the user-facing recovery path currently promises.
+
+Do not claim rollback support if only the plugin binary can be replaced.
+
+### A3.2 Required rollback scenarios
+Test with synthetic data:
+1. Install old version, upgrade to current, then roll back before any user edits.
+2. Upgrade, make representative supported edits, then attempt rollback.
+3. Upgrade where schema migration is reversible.
+4. Upgrade where schema migration is not safely reversible.
+5. Interrupt upgrade and recover to the last known-good state.
+6. Restore a pre-upgrade snapshot/backup into an isolated environment.
+7. Attempt downgrade with unknown/newer schema and verify the older build refuses safely or provides a documented recovery path rather than overwriting data.
+8. Re-upgrade after rollback and verify data integrity.
+
+For each scenario define expected behavior before running it. Compare settings, library records, palette/background records, stable IDs, history and references.
+
+### A3.3 Safety requirements
+- Never automatically downgrade or destructively rewrite a newer schema merely because an older plugin binary is installed.
+- Never delete the only known-good backup until a verified replacement exists and retention policy permits it.
+- Do not silently reset settings or library data on parse/migration failure.
+- If safe in-place rollback is impossible, document a safe recovery procedure based on a verified pre-upgrade backup/export and clearly state what changes made after upgrade would be lost.
+- Any new backup/restore behavior must be narrowly scoped, tested, and must not expand into an unapproved product feature.
+- No changes to the owner's real vault, notes, installed plugin or `data.json`.
+
+### A3.4 Required evidence
+Publish:
+- upgrade and rollback compatibility matrix;
+- data preservation assertions and before/after comparison results;
+- fault-injection outcomes;
+- exact backup/restore procedure and limitations;
+- known unsafe downgrade paths and protective behavior;
+- regression tests and their commands/results.
+
+## A4. Acceptance criteria added to Definition of Done
+
+Add the following to §10:
+- [ ] Production build is traced to an exact clean source commit and its commands/environment are recorded.
+- [ ] Manifest, package version, build output and runtime entry-point consistency is verified.
+- [ ] Installable ZIP has a complete path/size/hash inventory and passes archive-safety checks.
+- [ ] ZIP is installed and smoke-tested in an isolated disposable Obsidian vault/profile, or explicitly remains NOT VERIFIED with a precise blocker.
+- [ ] Upgrade compatibility matrix covers every supported persisted schema and materially different supported prior plugin version.
+- [ ] Synthetic old-version fixtures prove preservation of settings, library data, palette/background separation, stable IDs and supported history.
+- [ ] Migration idempotency, interruption, retry, malformed input and storage/write failures are tested.
+- [ ] Rollback/downgrade scenarios are tested; unsafe downgrade is prevented or explicitly documented with a safe recovery procedure.
+- [ ] Backup/restore claims are supported by actual source and round-trip/failure tests, not inferred from export or file copying.
+- [ ] All upgrade/rollback tests use isolated synthetic data; no real user vault, notes, installed plugin or actual `data.json` is accessed.
+- [ ] No release is published, no tag/release asset is created and no release workflow is modified.
+
+## A5. Scope boundary clarification
+
+The following distinction is mandatory:
+- **Included:** compile/build verification, manifest and version consistency, ZIP packaging correctness and safety, isolated installation smoke tests, upgrade compatibility, migration, settings/data preservation, rollback and recovery engineering.
+- **Excluded:** publishing a release, creating release tags/assets, release notes, marketplace/community submission, release announcements and release automation.
+
+The task's existing Release/publishing exclusion remains in force. The three areas above are engineering quality and data-safety checks, not authorization to publish or distribute a release.
+
