@@ -15,7 +15,7 @@
   - `CONTEXT_CHANGELOG.md` blob `c6a1bfa1961bcd145e10d6f8f76158ba52e61c2b` (191726 bytes)
   - `COMPREHENSIVE_PRODUCT_REMEDIATION_BACKLOG.md` blob `c0577f62d31b78d4e6e842daeb52c2c8041df912` (12939 bytes)
   - `OWNER_DECISION_AND_BACKLOG_REGISTER.md` blob `b839c3eee88acce257f683abc222327147cd0d7d` (24906 bytes)
-- **Terminal checkpoint:** this readback record itself is a second documentation commit; its own effect on `CONTEXT_CHANGELOG.md` is observed via GitHub API contents readback at its own commit (blob SHA recorded in the final report verification trail), and Documentation CI is verified on that exact head as well. The recursion stops here deliberately — further re-readbacks would only re-observe the same fixed history.
+- **Terminal checkpoint:** commit `836e37a8110da515a012c196ce046c38d3f905be` ("pin publication readback checkpoint for autonomous remainder report") carried the readback record above; its effect on `CONTEXT_CHANGELOG.md` was observed via GitHub API contents readback at that exact commit — blob `5aaa2ce7f830c3ad50503eec652efea8ffecbce3` (192897 bytes), byte-match confirmed against the local file — and Documentation CI [47759577364](https://github.com/MyFajr/TZ/actions/runs/47759577364) **SUCCESS** was observed on that exact head. This recording sentence is the deliberate end of the readback recursion: it is verified by GitHub API readback + Documentation CI on its own head after push, with no further file edits chained after it.
 
 ---
 
