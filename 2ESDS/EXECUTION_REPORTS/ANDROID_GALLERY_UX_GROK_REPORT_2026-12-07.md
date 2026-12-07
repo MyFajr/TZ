@@ -9,7 +9,7 @@
 | Артефакт | URL |
 |---|---|
 | Ветка Gallery UX | https://github.com/MyFajr/2esds/tree/feature/android-gallery-ux |
-| Коммит UX | https://github.com/MyFajr/2esds/commit/ef5afd7b73479a36b61d57490461193549d992e9 |
+| Коммит UX | https://github.com/MyFajr/2esds/commit/a09bdf7c118a2f773eaf25039e49410ed6021427 |
 | Ветка critical fixes (база) | https://github.com/MyFajr/2esds/tree/fix/android-0.1.2-critical |
 | Compare → delivery | https://github.com/MyFajr/2esds/compare/delivery/android-installable...feature/android-gallery-ux |
 | Установочный ZIP | https://github.com/MyFajr/2esds/raw/feature/android-gallery-ux/dist/2ESDS-Android-install-0.1.2.zip |
@@ -19,7 +19,7 @@
 
 - `delivery/android-installable` @ `ea67253`
 - `fix/android-0.1.2-critical` @ `765fd34` (ZIP/Back/Ribbon/neon/Callout)
-- `feature/android-gallery-ux` @ `ef5afd7` (Gallery bottom nav + RU i18n + chips)
+- `feature/android-gallery-ux` @ `a09bdf7` (Gallery bottom nav + RU i18n + chips)
 
 ## Выполнено в этом цикле (P0 частичный)
 
@@ -31,6 +31,7 @@
 | Увеличение превью карточек | **PASS — code** | `min-height` card/preview ~3×, cardMinWidth 18rem |
 | ZIP SIZE_MISMATCH / Back / Ribbon / neon / Callout | **PASS — automatic** | наследовано с `fix/android-0.1.2-critical` |
 | Меню с импортом/экспортом/историей | **PASS — automatic** | settings-help = Menu tab content |
+| Toolbar сортировка/сетка/список/плотность | **PASS — automatic** | `esds-view-toolbar`, RU labels |
 
 **Автотесты:** 564 PASS, typecheck clean, production build OK.
 
