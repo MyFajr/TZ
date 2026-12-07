@@ -131,3 +131,37 @@
 ## Invariants check (ТЗ §4)
 
 30 semantic IDs / 5 groups unchanged — VERIFIED (no diffs touch registry). Palette/Background separate — VERIFIED. No Light/Dark coupling — VERIFIED. No table cell/row/col fills — VERIFIED. 32 decorative callouts not implemented — VERIFIED. `:::` not used — VERIFIED. 12 native callout types unchanged — VERIFIED. No user Markdown mutation outside approved actions — VERIFIED. No vault/`data.json` access — VERIFIED (isolated environment, no vault present). No new product scope — VERIFIED. No runtime QA claimed without host evidence — VERIFIED (NOT VERIFIED kept). Release work excluded — VERIFIED.
+
+
+## L. Post-merge status and open dependency PR review — 2026-12-07
+
+**Current product baseline:** `foundation/phase-1-project-foundation` @ `052f647921a037ca94ae0654562bd43726296f8a`. This is distinct from the historical audit baseline `427689db` retained in sections above.
+
+### L1. Final-head verification
+
+- `npm ci`: EXIT 0.
+- `npm audit`: 0 vulnerabilities in full tree and production-only tree.
+- `npm run check:full`: EXIT 0; 57 test files / 440 tests.
+- Production build and four-artifact SHA-256 inventory: verified.
+- Synthetic isolated ZIP extraction/path safety smoke: PASS; actual Obsidian load/unload remains R3.
+- Migration matrix: 10/10 synthetic PASS.
+- Backup/restore/recovery matrix: 24/24 synthetic PASS.
+- Post-merge product CI: [47750591800](https://github.com/MyFajr/2esds/actions/runs/47750591800) SUCCESS.
+- Detailed evidence: [POST_MERGE_VALIDATION_AND_RECURSIVE_REMAINDER_2026-12-07.md](POST_MERGE_VALIDATION_AND_RECURSIVE_REMAINDER_2026-12-07.md) §§6.1–6.4.
+
+### L2. Open Dependabot PRs
+
+| PR | Change | CI | Classification |
+|---|---|---|---|
+| [#1](https://github.com/MyFajr/2esds/pull/1) | setup-node 4→7 | 46668832892 SUCCESS, stale | refresh/retest |
+| [#2](https://github.com/MyFajr/2esds/pull/2) | checkout 4→7 | 46668828773 SUCCESS, stale | refresh/retest |
+| [#5](https://github.com/MyFajr/2esds/pull/5) | ESLint 9→10 | 47750791379 FAILURE | peer compatibility + lint failures |
+| [#6](https://github.com/MyFajr/2esds/pull/6) | TypeScript 5.8→7 | 47750794220 FAILURE | npm ERESOLVE / typescript-eslint peer range |
+| [#7](https://github.com/MyFajr/2esds/pull/7) | Vitest 4→5 | 47750792734 SUCCESS | full review required |
+| [#9](https://github.com/MyFajr/2esds/pull/9) | @types/node 22→26 | 47750794445 SUCCESS | full review required |
+
+No future PR is authorized for automatic merge. R3–R6 remain NOT VERIFIED / NOT MEASURED until real host/device evidence.
+
+### L3. Historical rows requiring reconciliation
+
+The pre-merge matrix rows stating 55 files / 428 tests, ZIP fuzz absent/PARTIAL, license awaiting merge, or PR CI-only verification must not remain the active verdict. Preserve historical baseline context, but append corrected post-merge status with exact commit and evidence. Sections F, G, H and J remain subject to R3–R6 where host/device evidence is explicitly absent.
