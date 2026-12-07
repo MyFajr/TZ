@@ -840,3 +840,104 @@ Never collapse these into one green "PASS". A feature can be implemented while h
 ## B6. Execution instruction
 
 The owner has explicitly authorized the executor to make routine technical decisions and proceed without asking for confirmation. Reconcile this checklist with the existing A–K matrix; do not duplicate already adequate requirements. Add rows only where the existing matrix lacks traceable evidence or a clear closure criterion. Then continue the recursive execution protocol in §9, fix every in-scope reproducible defect, and publish updated evidence. Do not stop after adding this addendum.
+
+---
+
+# ADDENDUM C — POST-MERGE EXECUTION AUTHORIZATION AND REMAINDER CLOSURE
+
+**Owner instruction date:** 2026-12-07
+**Purpose:** continue the comprehensive audit after the owner-authorized merge of the existing remediation stack. This addendum is normative for the remaining work and supersedes stale statements in earlier sections that PRs #17–#21 were awaiting owner merge.
+
+## C1. One-time merge authorization — completed
+
+The owner explicitly authorized merging all necessary existing PRs in the current remediation stack. This authorization applied to PRs #17–#21 only. All five were checked against current GitHub state, had successful PR-head Quality gate runs, were mergeable/clean immediately before merge, and were merged using squash in this order:
+
+| PR | Scope | Merge commit |
+|---|---|---|
+| #18 | dependency remediation | 304ab00deb6f94d4ecc4e20e521dfba70648ed12 |
+| #17 | MIT license | 012e51b9148c92a3dc4e9bd33dfba64d616925ea |
+| #19 | popout-window safety | 354faa33fa7a348ae7f43fa8dbcc54c18da180a4 |
+| #20 | test hardening | c4df61c99eab6c6ab4d25fd33231647ca23e55da |
+| #21 | setup documentation | 052f647921a037ca94ae0654562bd43726296f8a |
+
+GitHub readback confirmed all five PRs CLOSED with merged=true. Current default branch: foundation/phase-1-project-foundation; HEAD 052f647921a037ca94ae0654562bd43726296f8a. Post-merge CI run 47750591800 for that exact HEAD completed SUCCESS. GitHub repository metadata reports SPDX MIT; default-branch package.json reports license MIT; manifest.json and versions.json report version 0.1.0, minimum Obsidian 1.5.0, and isDesktopOnly false.
+
+**Important:** this was a one-time authorization for PRs #17–#21. It does not authorize merging any future PR. Future implementation fixes must use dedicated branches and focused PRs; leave them open for owner review unless the owner explicitly authorizes another merge.
+
+## C2. Immediate post-merge verification — mandatory
+
+Do not treat PR-head CI as a substitute for validating the merged default branch. Against the exact current HEAD, independently perform and publish:
+
+1. Fresh checkout/fetch and clean dependency installation using the documented supported Node/npm combination.
+2. Full quality gate: formatting, typecheck, lint, all tests, production build and package validation.
+3. Fresh npm audit for the full dependency tree and production-only tree; inspect any new Dependabot/advisory signal. Do not blindly upgrade dependencies.
+4. Verify the MIT license file, package metadata, README notice and GitHub license detection; preserve third-party notices.
+5. Read back the final commit, relevant source files, generated outputs and CI evidence. If any check fails, diagnose and repair on a focused branch, add regression coverage, rerun the full gate, and publish a PR.
+
+## C3. Remaining engineering verification — close every feasible item
+
+### C3.1 Production build, manifest and installable ZIP (Addendum A1)
+- Trace the production bundle to the exact clean source commit.
+- Verify manifest/package/lockfile/build version consistency, required files, entry point and mobile declaration.
+- Produce an installable ZIP as an engineering test artifact only; record complete path/size/hash inventory.
+- Check for duplicate/stale manifests, stale bundles, unsafe paths, secrets, test fixtures, data.json, backups and unrelated files.
+- Install, load, unload, reload and remove the exact artifact in an isolated temporary Obsidian vault if a real host is available.
+- A successful build or package validator alone does not prove ZIP installability. If no host is available, mark installation NOT VERIFIED and provide exact owner steps.
+
+### C3.2 Upgrade and migration compatibility (Addendum A2)
+- Derive supported historical plugin and persisted-schema versions from repository history, manifests, migrations and documentation; do not invent a support range.
+- Build a compatibility matrix for every supported persisted schema and materially different supported prior plugin version.
+- Use synthetic fixtures only. Compare immutable before/after snapshots and hashes for settings, library items/categories, palette/background data, history, versions and supported unknown fields.
+- Test sequential migration, current-version restart, idempotency, malformed/truncated data, interrupted migration, retry, repeated startup and controlled storage/write failures.
+- Verify a failed migration leaves original data intact or a clearly recoverable state. Never silently reset or discard data.
+- Add focused regression tests for any gap and rerun the full gate.
+
+### C3.3 Rollback, downgrade and recovery (Addendum A3)
+- Establish from actual code/schema history whether each migration is reversible, forward-compatible or destructive.
+- Test synthetic scenarios: upgrade then immediate rollback; upgrade plus representative edits then downgrade; interrupted upgrade; backup restore; re-upgrade after rollback; older build encountering a newer/unknown schema.
+- Verify that unsafe downgrade is refused safely or accompanied by a truthful recovery path. Do not claim rollback support merely because an older plugin binary can be copied back.
+- Verify backup restore by actually restoring into a disposable environment. Do not delete the only known-good recovery point.
+- Document data-loss boundaries and exact recovery procedure where in-place rollback is not safe.
+
+### C3.4 Desktop runtime QA (R3)
+Run the full isolated-vault checklist: install/load, settings, view lifecycle, Reading View and Live Preview apply/remove, repeated open/close, import/export round trip, undo/redo, object versions, popout windows, error handling, unload and reload. Record Obsidian version, OS, plugin commit/artifact hash, steps, expected/observed results and evidence.
+
+### C3.5 Android runtime QA (R4)
+Use a real Android device or a genuine Android emulator running Obsidian; desktop emulation is not Android acceptance. Test manual installation, load, touch-only flows, narrow screens, orientation, suspend/resume, low-memory recovery, large libraries/notes, import/export, unload/reload and errors. Record Android/WebView/Obsidian versions and artifact hash. Never access the owner's personal vault or installed plugin.
+
+### C3.6 Accessibility (R5)
+Combine automated checks with manual host tests: keyboard-only navigation, focus order and restoration, screen reader labels/announcements, touch target size, contrast, text scaling, narrow panes, long/localized labels, empty/loading/error/progress/cancel states. Automated scans alone do not prove screen-reader usability.
+
+### C3.7 Performance and failure injection (R6)
+Use reproducible small/typical/large/stress synthetic fixtures. Measure cold/warm startup, first render, update latency, large note rendering, search/filter, bulk operations, import/export, CPU/memory and repeated open/close/reload cycles. Report environment, repetitions, median/p95 where meaningful. Exercise interrupted writes, cancellation, retry, partial completion and recovery. Separate Node/unit microbenchmarks from real Obsidian Desktop/Android measurements; never substitute one for the other.
+
+## C4. Recursive execution rule — continue without waiting
+
+After every completed check, failure, fix, CI result, PR, readback or newly discovered gap:
+1. Reconcile the result with the audit matrix and backlog.
+2. Identify all newly unblocked, logically dependent actions.
+3. Execute every independent authorized action immediately.
+4. For a reproducible defect, identify root cause, implement the smallest maintainable fix on a dedicated branch, add regression tests, run targeted and full quality gates, open/update a focused PR, and read it back.
+5. Re-audit affected dependencies and adjacent failure paths after each fix.
+6. Publish one consolidated GitHub report per meaningful execution wave, with evidence links and exact SHAs; update backlog, matrix, register, CURRENT_CONTEXT and changelog.
+7. Read back every published document and verify its content/commit SHA.
+8. Repeat until all in-scope work is verified or only genuine host/device/credential/owner-only blockers remain.
+
+Do not stop after a plan, one successful CI, one report, opening a PR or discovering a blocker. A blocker in one environment must not stop independent source, test, packaging, migration-fixture, documentation or static-analysis work.
+
+## C5. Authority boundaries
+- Existing comprehensive audit and scoped remediation authority remains active for code fixes on dedicated branches and focused PRs.
+- The one-time merge permission above applies only to PRs #17–#21. Do not merge future PRs without another explicit owner instruction.
+- No direct push to the default branch.
+- No release/tag/asset publication, marketplace submission or release automation; Release remains excluded.
+- Do not begin Stage 5–7 implementation or unrelated future-stage work. Respect current stage gates.
+- Do not change approved semantic IDs/definitions/groups, Palette/Background separation, fixed appearance rules, table-background prohibition or Callout contract.
+- No production parser/CM6 implementation; no ::: syntax; no 32 decorative Callouts.
+- Never access or modify the owner's personal vault, notes, installed plugin, actual data.json or Obsidian settings.
+- Do not invent host/device results. If an environment is unavailable after reasonable alternatives, mark the item NOT VERIFIED/NOT MEASURED, publish exact evidence gap and concise owner procedure, then continue every other possible task.
+
+## C6. GitHub-only reporting contract
+
+All detailed reports, test evidence, matrices, remediation notes and context updates must be committed to MyFajr/TZ and read back. In the chat, return only GitHub links to the updated task/report/context (no long explanation or pasted report text). Provide a copyable link for each relevant deliverable. Never claim a task or check is complete without matching GitHub evidence.
+
+**Start from merged HEAD 052f647921a037ca94ae0654562bd43726296f8a and continue now. Do not wait for another owner message between authorized steps.**
