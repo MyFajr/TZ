@@ -2,58 +2,30 @@
 
 **Date:** 2026-12-07  
 **Task:** ANDROID_GALLERY_UX_REMAINING_WORK_CONTINUATION_2026-12-07  
-**Product HEAD:** `feature/android-gallery-ux` @ `d02cfea303c904eb98283010f4bafc22c9e24ba7`  
-**Base delivery:** `delivery/android-installable` @ `ea67253`
+**Product HEAD:** `feature/android-gallery-ux` @ `78b5241770a3f559033b4dc64afb092435a5c56e`  
 
 ## Links
 
-- Branch: https://github.com/MyFajr/2esds/tree/feature/android-gallery-ux
-- HEAD: https://github.com/MyFajr/2esds/commit/d02cfea303c904eb98283010f4bafc22c9e24ba7
-- Compare: https://github.com/MyFajr/2esds/compare/delivery/android-installable...feature/android-gallery-ux
-- Install ZIP: https://github.com/MyFajr/2esds/raw/feature/android-gallery-ux/dist/2ESDS-Android-install-0.1.2.zip
-- ZIP SHA-256: `33290932832f3416095f698b492ef00af413aac6ea5bf3746e6578921fedccb9`
+- https://github.com/MyFajr/2esds/tree/feature/android-gallery-ux
+- https://github.com/MyFajr/2esds/commit/78b5241770a3f559033b4dc64afb092435a5c56e
+- https://github.com/MyFajr/2esds/compare/delivery/android-installable...feature/android-gallery-ux
+- ZIP: https://github.com/MyFajr/2esds/raw/feature/android-gallery-ux/dist/2ESDS-Android-install-0.1.2.zip
+- SHA-256: `15a38a0b253dd0a6746796c858bd8653ff74e4bbc9d2ec13cfba166f59119252`
 
-## Pipeline (local @ d02cfea)
+## Local pipeline @ 78b5241
 
-| Step | Result |
-|---|---|
-| typecheck | PASS |
-| lint | PASS (0 errors; 1 pre-existing deprecation warning) |
-| unit tests | **570 PASS** |
-| production build | PASS |
-| validate-package | PASS (prior commits; rebuild done) |
-| GitHub Actions CI URL | NOT VERIFIED |
-| Android device | **BLOCKED** |
+typecheck PASS · lint 0 errors · **570 tests PASS** · build PASS
 
-## Closed this cycle
+## Closed
 
-| Requirement | Status |
-|---|---|
-| ESLint zip-container | PASS |
-| Albums grid + create/delete | PASS |
-| Rename / pin / hide category UI | PASS |
-| Covers (coverItemId or first item) | PASS |
-| Bulk selection bar | PASS |
-| Density large/comfortable/compact | PASS |
-| Group-by category headers | PASS |
-| Large details preview | PASS |
-| Preferences sync density/sort | PASS |
-| Full RU catalog chrome | PASS |
-| Bottom nav + chips (prior) | PASS |
+Albums grid + rename/pin/hide/delete (double-confirm) · covers · bulk bar · density 3 levels · grouping headers · large preview with live roleColors/baseColor · prefs sync · full RU chrome · prior ZIP/Back/Ribbon/Callout/bottom-nav
 
-## Still open / blocked
+## Blocked / residual
 
-| Item | Status | Next |
-|---|---|---|
-| Reorder categories (UI drag) | partial — action.category.reorder exists, no drag UI | optional drag handles |
-| Confirm dialog before delete | partial — deletes with uncategorized disposition, no second confirm | createDialogShell |
-| Live palette role colors in large preview | incomplete | bind RenderPlan |
-| Background multi-layer preview | incomplete | background engine layers |
-| Android runtime acceptance | BLOCKED | owner device |
-| PR merge | BLOCKED by token scope | compare URL |
+- Android device acceptance: BLOCKED
+- GitHub PR create: use compare URL (token cannot open PR)
+- Optional: drag-reorder categories UI, virtualized huge grids
 
-## Next READY action
+## Next for owner
 
-1. Wire confirm dialog on category delete via `createDialogShell`.
-2. Bind large palette preview to actual role colors from focused palette record when library present.
-3. Owner: open Android ZIP on device and run acceptance checklist.
+Install ZIP on Android Obsidian and run acceptance checklist from Master Task.
