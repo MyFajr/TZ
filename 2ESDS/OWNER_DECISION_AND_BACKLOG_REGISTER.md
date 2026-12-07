@@ -161,18 +161,46 @@ This section supersedes stale pre-merge statements in sections E/H. The six PRs 
 
 Active follow-up task: [TZ_2ESDS_FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_RECONCILIATION_05.md](TZ_2ESDS_FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_RECONCILIATION_05.md). Do not merge any of the six PRs without a new owner instruction.
 
-## J. Owner-only decisions remaining after final closeout — 2026-12-07
+## J. Owner-delegated decisions and outcomes — 2026-12-07
 
-These are decisions reserved to the owner; no consent is inferred and none was exercised by the executor.
+The owner's latest instruction in chat (2026-12-07) delegates technical choices, merge decisions and further authorized engineering work to the executor. The executor should choose modern, extensible, maintainable and easily changeable solutions without asking the owner to repeat decisions already delegated. This supersedes the earlier owner-only reservation for the six Dependabot PRs listed below.
 
-| # | Decision | Input evidence | Options |
-|---|---|---|---|
-| 1 | PR [#1](https://github.com/MyFajr/2esds/pull/1) (setup-node v7), head `e3087aa2`, CI SUCCESS | [FOLLOWUP_PR_REVIEW…§2](FOLLOWUP_PR_REVIEW_AND_EVIDENCE_RECONCILIATION_REPORT_2026-12-07.md); compatibility assessed SAFE | merge / keep open / close |
-| 2 | PR [#2](https://github.com/MyFajr/2esds/pull/2) (checkout v7), head `1600be9a`, CI SUCCESS | same | merge / keep open / close |
-| 3 | PR [#5](https://github.com/MyFajr/2esds/pull/5) (ESLint 10) — DEFER recommended | CI FAILURE reproduced locally; no compatible upstream plugin chain (`eslint-plugin-react` 7.37.5 peer cap `^9.7`; sdl/import plugins cap `^9`) | close (defer) / keep open / explicit new direction (e.g. upstream plugin updates) |
-| 4 | PR [#6](https://github.com/MyFajr/2esds/pull/6) (TypeScript 7) — DEFER recommended | ERESOLVE reproduced locally; `typescript-eslint` latest caps `<6.1.0` | close (defer) / keep open / explicit new direction |
-| 5 | PR [#7](https://github.com/MyFajr/2esds/pull/7) (Vitest 5), head `2ded12be`, CI SUCCESS + local gate EXIT 0 / 57 files / 440 tests, audit 0/0 | [FOLLOWUP_PR_REVIEW…§5](FOLLOWUP_PR_REVIEW_AND_EVIDENCE_RECONCILIATION_REPORT_2026-12-07.md) | merge / keep open / close |
-| 6 | PR [#9](https://github.com/MyFajr/2esds/pull/9) (@types/node 26), head `abb76c60`, CI SUCCESS + local gate green; caveat types 26 vs runtime 24 | [FOLLOWUP_PR_REVIEW…§6](FOLLOWUP_PR_REVIEW_AND_EVIDENCE_RECONCILIATION_REPORT_2026-12-07.md) | merge / keep open / close (or align types to Node 24 first) |
-| 7 | Host/device acceptance sessions R3/R4 + R5 manual + R6 host measurements | [FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_REPORT_2026-12-07.md §4–§7](FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_REPORT_2026-12-07.md) checklists and protocol with artifact SHA-256 `5634a5b9…` | run on real host/device and record E-RT-DESKTOP / E-RT-ANDROID / E-A11Y / E-PERF |
-| 8 | Stage 5–7 next-stage authorization | stage-gate matrix: code for Stages 1–7 integrated on default (verified by ancestry/blob evidence); Stage-5 acceptance conditions owner-open; **hard gate: no Stage 5–7 continuation without explicit owner acceptance** | explicit owner instruction (none granted by task 05) |
-| 9 | Optional branch cleanup (backup/*, superseded feature branches) | branch classification in FINAL report §3 — no branch contains unreviewed work | delete or retain (zero product effect) |
+### J.1 Dependency PR decisions
+
+| PR | Decision | Evidence / result |
+|---|---|---|
+| [#1](https://github.com/MyFajr/2esds/pull/1) — actions/setup-node v7 | **MERGED (Squash)** | Head `e3087aa2e2782310b461313a1c1a53405528d2a5`; PR CI [47753549504](https://github.com/MyFajr/2esds/actions/runs/47753549504) SUCCESS; merge commit `091a45e8978456e614ef580e155f9485e36b0cb3`; post-merge CI [47756692696](https://github.com/MyFajr/2esds/actions/runs/47756692696) SUCCESS. |
+| [#2](https://github.com/MyFajr/2esds/pull/2) — actions/checkout v7 | **MERGED (Squash)** | Rebased head `638421774a0eb20e911347ec8408e82ec0b9f45e`; PR CI [47756812578](https://github.com/MyFajr/2esds/actions/runs/47756812578) SUCCESS; merge commit `905650eff51914135b5dc693296430de2e28e98e`; post-merge CI [47756924951](https://github.com/MyFajr/2esds/actions/runs/47756924951) SUCCESS. |
+| [#7](https://github.com/MyFajr/2esds/pull/7) — Vitest 5 | **MERGED (Squash)** | Rebased head `036791f8ebf01f7b888c85a237a20d1978af88fc`; PR CI [47756950943](https://github.com/MyFajr/2esds/actions/runs/47756950943) SUCCESS; merge commit `23ff66d82723fd0d8080d06063d0b9e44bafbf84`; post-merge CI [47757060954](https://github.com/MyFajr/2esds/actions/runs/47757060954) SUCCESS. |
+| [#5](https://github.com/MyFajr/2esds/pull/5) — ESLint 10 | **CLOSED UNMERGED — DEFER** | Exact-head CI [47750791379](https://github.com/MyFajr/2esds/actions/runs/47750791379) FAILURE; current ESLint plugin peer dependency chain does not support ESLint 10. Revisit after upstream compatibility and a passing focused gate. |
+| [#6](https://github.com/MyFajr/2esds/pull/6) — TypeScript 7 | **CLOSED UNMERGED — DEFER** | Exact-head CI [47750794220](https://github.com/MyFajr/2esds/actions/runs/47750794220) FAILURE from dependency resolution in the current typescript-eslint toolchain. TypeScript 7 requires a deliberate compiler-API compatibility migration; no force/legacy peer install. |
+| [#9](https://github.com/MyFajr/2esds/pull/9) — @types/node 26 | **CLOSED UNMERGED — DEFER** | Exact-head CI [47750794445](https://github.com/MyFajr/2esds/actions/runs/47750794445) SUCCESS, but package types target Node 26 while the package declares `node >=22` and `.nvmrc` pins Node 24.23.0. Keep type definitions aligned with the supported baseline until a deliberate Node support matrix is adopted. |
+
+All six PRs were re-fetched after the operations. Search for open PRs returned **zero**. Product default HEAD is `23ff66d82723fd0d8080d06063d0b9e44bafbf84`; post-merge CI [47757060954](https://github.com/MyFajr/2esds/actions/runs/47757060954) is SUCCESS. Current `package.json` and lockfile root metadata both declare MIT; Vitest is 5.1.2.
+
+### J.2 Technical direction selected under delegated authority
+
+- Architecture: **modular monolith with ports-and-adapters at external boundaries**, organized by cohesive feature/domain modules. Keep domain logic independent of Obsidian APIs, DOM, persistence and file I/O; isolate those integrations in adapters.
+- Use explicit module contracts and a single composition root for dependency wiring. Prefer constructor injection and typed interfaces over global service locators or hidden mutable state.
+- Extend through focused feature modules, typed commands/handlers and registries only where a real extension point exists. Do not introduce microservices, global CQRS/event sourcing, plugin frameworks or abstractions without measured need.
+- Preserve the existing Stage 1 architecture intent and all fixed product contracts: 30 semantic IDs / 5 groups, independent Palette and Background domains, accepted ADR-002 syntax, native Obsidian Callouts, and table text-only styling constraints.
+- Merge policy: squash short-lived single-purpose PRs; use merge commits for long-lived stage/integration branches to preserve ancestry; do not routinely rebase published feature branches or force-push. Rebase Dependabot branches only to refresh their base before review.
+- Keep CI and source-diff review mandatory before merging, then verify CI on the resulting default HEAD.
+
+### J.3 Boundaries that remain active
+
+- No direct push to the product default branch; use focused branches and PRs for code changes.
+- No release, tag, asset or marketplace publication.
+- Do not touch the owner's personal vault, notes, installed plugin, actual `data.json` or Obsidian settings.
+- Do not change approved semantic IDs/definitions/groups; do not mix Palette and Background; no Light/Dark variants; no table cell/row/column backgrounds; no 32 decorative Callouts; no `:::` syntax.
+- Do not create a production parser before ADR-002 acceptance.
+- Stage 5–7 work remains behind the applicable stage gates; this delegation is not a substitute for technical acceptance.
+- Desktop/Android host runtime, manual accessibility and device performance checks remain NOT VERIFIED / NOT MEASURED until real host/device evidence exists.
+
+### J.4 Research basis
+
+- GitHub PR merge strategies: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/about-pull-request-merges
+- GitHub protected branches and required checks: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches
+- AWS hexagonal architecture / ports and adapters: https://docs.aws.amazon.com/prescriptive-guidance/latest/hexagonal-architectures/overview.html
+- Vitest 5 migration requirements: https://vitest.dev/guide/migration/
+- TypeScript 7 compiler API transition: https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/
