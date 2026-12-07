@@ -26,6 +26,14 @@
 
 The one-time merge authorization covered only existing PRs #17–#21, all now merged. Future PRs remain open for owner review unless separately authorized.
 
+## R15 — Re-verification on the moved default HEAD (2026-12-07, task 2ESDS-OWNER-AUTONOMOUS-REMAINDER-07)
+
+| ID | P | Item | Status | Owner | Next step | Closure criterion |
+|---|---|---|---|---|---|---|
+| R15 | P1 | Re-evidence the full gate, findings and benchmarks on default HEAD `23ff66d82723fd0d8080d06063d0b9e44bafbf84` (baseline moved from `052f647` by dependency merges #1/#2/#7) | **DONE 2026-12-07** — `npm ci` clean; `npm audit` 0/0 (full + prod); `check:full` EXIT 0 / 57 files / 440 tests; build artifacts byte-identical to `052f647` (main.js `5634a5b9…`, styles.css `d1472103…`, manifest.json `69e2e206…`, versions.json `0c728dba…`); AUD-001…009 statuses re-verified in source; R6 Node-level re-measured (serialize/parse 2000 records median 2.99/3.34 ms; migrate 2.876 ms; rename-EACCES → `WRITE_FAILED`). Evidence: [AUTONOMOUS_REMAINING_WORK_FINAL_REPORT_2026-12-07.md](AUTONOMOUS_REMAINING_WORK_FINAL_REPORT_2026-12-07.md) | — | — | Gate green on exact current HEAD with no unverified status promotion — **met** |
+
+R3–R6 host/device residuals and the owner decision on docs PR #3 remain the only open items.
+
 ## Explicitly out of scope (unchanged)
 
 Release/publication work (excluded by ТЗ), Stage 8 / production parser / CM6 start, semantic contract changes, vault/`data.json` access.

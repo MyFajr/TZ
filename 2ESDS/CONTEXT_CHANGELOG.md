@@ -1,3 +1,18 @@
+## 2026-12-07 — Autonomous remaining-work final report and Task 06 traceability correction (2ESDS-OWNER-AUTONOMOUS-REMAINDER-07)
+
+**Scope:** documentation-only publication in `MyFajr/TZ` executing [TZ_2ESDS_AUTONOMOUS_REMAINING_WORK_AND_FINAL_ACCEPTANCE_07.md](TZ_2ESDS_AUTONOMOUS_REMAINING_WORK_AND_FINAL_ACCEPTANCE_07.md). Live GitHub state read first (both repos, exact SHAs, PRs, CI); product repo touched read-only; no PR merge/close/approval, no release/tag, no Stage 5–8 work, no vault/`data.json`/settings access.
+
+- Added [AUTONOMOUS_REMAINING_WORK_FINAL_REPORT_2026-12-07.md](AUTONOMOUS_REMAINING_WORK_FINAL_REPORT_2026-12-07.md): live SHAs, branch/PR inventory (product 0 open PRs / 45 branches; docs 1 open owner PR #3 CONFLICTING), finding-by-finding AUD-001…009 re-verification on exact HEAD `23ff66d827…`, full gate re-execution (`npm ci` clean, audit 0/0 full+prod, `check:full` EXIT 0 / 57 files / 440 tests), artifact SHA-256 (byte-identical to `052f647` values), R3–R6 statuses, stop-gate determination, classification **PARTIAL-HOST-OWNER-VERIFICATION**.
+- **Mandatory Task 06 traceability correction (was missing):** appended the required record for commit `428ec29c914b444d7188ae68b0037adbb87d6a48` ("pin readback-checkpoint commit SHA in final closeout report") — at that commit and at live main, the blob of `FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_REPORT_2026-12-07.md` is `f43c3df5964e60ba0c8e94e779e2436796e08d20` (verified via GitHub API readback, not guessed); Documentation CI [47755768325](https://github.com/MyFajr/TZ/actions/runs/47755768325) SUCCESS on that exact head. The earlier `693dbde…`-era blob `22d8a36f…` remains historically valid for its own commit and is not overwritten.
+- Recorded that the Task 06 deliverable `FINAL_EVIDENCE_TRACEABILITY_AND_STOP_GATE_REPORT_2026-12-07.md` was never published; its required content is covered by the new final report (no retroactive file fabricated).
+- R6 Node-level re-measured on exact HEAD `23ff66d827…` (Node v22.23.5, vitest 5.1.2 runner, 30 repetitions): serialize 2000-record snapshot median 2.99 ms / p95 4.80 ms (1 766 137 bytes); parse median 3.34 ms / p95 7.27 ms; `migrateSnapshot` on the same snapshot median 2.876 ms; failure injection rename-EACCES → typed `{ok:false, code:"WRITE_FAILED", message:"EACCES: permission denied, rename"}`; raw `fs.rename` ENOENT propagates. Host/device figures remain NOT MEASURED.
+- Updated CURRENT_CONTEXT.md (new top checkpoint), backlog (R15 addendum row), owner register (new §K); no historical rows rewritten.
+- Product repository: no code change, branch or PR created — 0 open PRs, no open finding fixable within scope; leftover branch `dependabot/npm_and_yarn/typescript-7.0.2` (closed PR #6) recorded as owner-cleanup candidate.
+- Docs PR [#3](https://github.com/MyFajr/TZ/pull/3) classified: owner-authored 2026-12-02, head `f52b34949a`, CI 46955107394/46955000708 SUCCESS, currently CONFLICTING with main — owner decision required; not touched.
+- **Checkpoint (GitHub readback 2026-12-07):** publication commit and blob SHAs recorded below after push; Documentation CI verified on the exact final head before any PASS claim.
+
+---
+
 ## 2026-12-07 — Owner-authorized merge of PR #17–#21 and recursive post-merge checkpoint
 
 - Owner explicitly authorized merging the existing remediation stack #17–#21. This was a one-time authorization for these five PRs only.

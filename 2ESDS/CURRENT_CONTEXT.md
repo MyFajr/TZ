@@ -1,6 +1,21 @@
+# 2ESDS — AUTONOMOUS REMAINDER CHECKPOINT (2026-12-07, task 2ESDS-OWNER-AUTONOMOUS-REMAINDER-07)
+
+> This is the newest active checkpoint and supersedes the status markers of the sections below (history retained).
+
+- Product repository: [MyFajr/2esds](https://github.com/MyFajr/2esds), default `foundation/phase-1-project-foundation`, verified HEAD `23ff66d82723fd0d8080d06063d0b9e44bafbf84` (Vitest 5.1.2 merge); exact-HEAD CI [47757060954](https://github.com/MyFajr/2esds/actions/runs/47757060954) SUCCESS; **0 open PRs**; 45 branches inventoried (no unreviewed work; `dependabot/npm_and_yarn/typescript-7.0.2` is a leftover of closed PR #6 — owner cleanup optional).
+- Full gate re-executed on exact HEAD: `npm ci` clean, `npm audit` 0/0 (full + prod), `check:full` EXIT 0 — 57 files / 440 tests, build + validate OK; production artifact SHA-256 byte-identical to the `052f647` values, so the published R3/R4 owner checklists remain valid.
+- Findings AUD-001…009 re-verified in source on `23ff66d827…`: AUD-006–009 CLOSED (121 `reg()` handlers; AUD-007 handlers at `register-actions.ts:239/243/701/726/1149`; durable activity `library-repository.ts:81–84` + handlers 2349/2436/2456/2481; undo/redo + object versions handlers 2161/2182/2217/2229); AUD-001 INFO (merge decision = owner); AUD-002/003 owner-accepted deferrals; AUD-004/005 CLOSED.
+- R6 Node-level re-measured on exact HEAD (Node v22.23.5): serialize/parse 2000 records median 2.99/3.34 ms (p95 4.80/7.27 ms); `migrateSnapshot` on the same snapshot 2.876 ms; failure injection rename-EACCES → typed `{ok:false, code:"WRITE_FAILED"}`. R3/R4/R5-manual/R6-host remain **NOT VERIFIED / NOT MEASURED** (no physical host/device).
+- Task 06 mandatory items closed: the missing changelog traceability entry for commit `428ec29c…` (report blob `f43c3df5…`, Documentation CI [47755768325](https://github.com/MyFajr/TZ/actions/runs/47755768325) SUCCESS) is appended; the never-published Task 06 stop-gate report content is covered by [AUTONOMOUS_REMAINING_WORK_FINAL_REPORT_2026-12-07.md](AUTONOMOUS_REMAINING_WORK_FINAL_REPORT_2026-12-07.md).
+- Docs repository: open PR [#3](https://github.com/MyFajr/TZ/pull/3) is owner-authored (Callout visual contract v1.2), CI SUCCESS on its head, currently CONFLICTING with main — owner decision required; not touched by the executor.
+- Remaining residuals are exactly: owner host/device sessions (R3, R4, R5-manual, R6-host), owner decision on docs PR #3, optional branch cleanup, stage-gated Stage 5–7 continuation. Classification: **PARTIAL-HOST-OWNER-VERIFICATION**.
+- No personal vault, notes, installed plugin, actual `data.json` or Obsidian settings accessed; no release/tag/asset/marketplace action; no Stage 5–8 implementation; no semantic contract changes; no direct push to product default.
+
+---
+
 # 2ESDS — OWNER DELEGATION AND ENGINEERING DECISIONS (2026-12-07)
 
-> This is the newest active checkpoint and supersedes earlier owner-only PR decision wording below. Historical records are retained.
+> Superseded as the active checkpoint by the AUTONOMOUS REMAINDER CHECKPOINT above (status markers updated; history retained).
 
 ## Owner delegation
 
