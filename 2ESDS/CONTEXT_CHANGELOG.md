@@ -1653,3 +1653,18 @@ The final GitHub compare after the spike README evidence note and final document
 - Updated task commit: `91ad3594fedaf4bdff90a9fbd85a9e7d937d5573`; task blob SHA: `2eb37603961ea2d5627ef3f87e880ff3bed3ee53`; readback verification: VERIFIED.
 - Updated CURRENT_CONTEXT commit: `9e83eb2db269b4694c54bc59fbfc281b4c6ecbf0`; blob SHA: `f4fbe46334770a2bf2e14772a533edb055f81f9a`; readback verification: VERIFIED.
 - No source code, tests, build artifacts, ZIP, release, user data or Obsidian configuration changed. No implementation/runtime PASS is claimed.
+
+
+## 2026-12-07 — Post-merge follow-up review: open Dependabot PRs and document reconciliation
+
+- Read back post-merge report, backlog, matrix, audit report, register, CURRENT_CONTEXT and main task from GitHub.
+- Verified report content commit `5f0c6bdf0d2aa5a0953d3ed4218ce6b37fba7805` and checkpoint/TZ HEAD `7be276a7acd3205727d0d909ee2643107467a8f4`.
+- Verified Documentation CI run 47751737180 SUCCESS on content commit and 47751847566 SUCCESS on readback checkpoint.
+- Reconfirmed product HEAD `052f647921a037ca94ae0654562bd43726296f8a`, product CI 47750591800 SUCCESS.
+- Found six open Dependabot PRs: #1 setup-node 7 (old CI 46668832892); #2 checkout 7 (old CI 46668828773); #5 ESLint 10 (CI 47750791379 FAILURE: lint/peer compatibility); #6 TypeScript 7 (CI 47750794220 FAILURE: npm ERESOLVE / typescript-eslint peer <6.1.0); #7 Vitest 5 (CI 47750792734 SUCCESS); #9 @types/node 26 (CI 47750794445 SUCCESS).
+- No future PR merge was performed or authorized.
+- Found stale active statements in audit report/matrix/register; added R14 document reconciliation requirement while preserving historical baseline data.
+- Published follow-up task [TZ_2ESDS_FOLLOWUP_OPEN_PR_AND_EVIDENCE_RECONCILIATION_04.md](TZ_2ESDS_FOLLOWUP_OPEN_PR_AND_EVIDENCE_RECONCILIATION_04.md).
+- Remaining host/device gates: R3 Desktop, R4 Android, R5 accessibility, R6 performance/failure injection.
+- Follow-up task and all context/report updates require GitHub readback and Documentation CI verification.
+
