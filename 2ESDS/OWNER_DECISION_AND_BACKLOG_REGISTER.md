@@ -156,7 +156,23 @@ This section supersedes stale pre-merge statements in sections E/H. The six PRs 
 | PR #7 | OPEN — CI SUCCESS | Vitest 5 candidate; review diff/toolchain/security before owner decision — **reviewed 2026-12-07 at head `2ded12be`: lockfile delta strictly Vitest toolchain (0 runtime deps), local audit 0/0 and `check:full` EXIT 0 / 57 files / 440 tests; remains OPEN for owner** |
 | PR #9 | OPEN — CI SUCCESS | @types/node 26 candidate; review full compatibility before owner decision — **reviewed 2026-12-07 at head `abb76c60`: lockfile delta exactly 2 entries, local audit 0/0 and `check:full` EXIT 0 / 57 files / 440 tests; caveat types 26 ahead of `.nvmrc` runtime 24; remains OPEN for owner** |
 | R13/R14 | **CLOSED 2026-12-07** (review/document level) | R13: all six PRs evidence-classified in [FOLLOWUP_PR_REVIEW_AND_EVIDENCE_RECONCILIATION_REPORT_2026-12-07.md](FOLLOWUP_PR_REVIEW_AND_EVIDENCE_RECONCILIATION_REPORT_2026-12-07.md); R14: report/matrix/register/backlog/CURRENT_CONTEXT/changelog reconciled; history preserved; readback in CONTEXT_CHANGELOG |
-| R3–R6 | NOT VERIFIED / NOT MEASURED | Real Desktop, Android, accessibility and performance/failure-injection evidence required |
-| Documentation consistency | OPEN | audit report/matrix still contain historical pre-merge statements; R14 |
+| R3–R6 | NOT VERIFIED / NOT MEASURED | Real Desktop, Android, accessibility and performance/failure-injection evidence required — **final closeout 2026-12-07: owner-run checklists prepared with exact artifact SHA-256; R5 automated/static part DONE; R6 Node-level part DONE with failure injection; see [FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_REPORT_2026-12-07.md](FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_REPORT_2026-12-07.md) §4–§7** |
+| Documentation consistency | ~~OPEN~~ **CLOSED 2026-12-07** | R14 completed (report §7, matrix §L4/L5, register, backlog, CURRENT_CONTEXT, changelog); final stage-gate reconciliation in FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_REPORT_2026-12-07.md |
 
-Active follow-up task: [TZ_2ESDS_FOLLOWUP_OPEN_PR_AND_EVIDENCE_RECONCILIATION_04.md](TZ_2ESDS_FOLLOWUP_OPEN_PR_AND_EVIDENCE_RECONCILIATION_04.md). Do not merge any of the six PRs without a new owner instruction.
+Active follow-up task: [TZ_2ESDS_FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_RECONCILIATION_05.md](TZ_2ESDS_FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_RECONCILIATION_05.md). Do not merge any of the six PRs without a new owner instruction.
+
+## J. Owner-only decisions remaining after final closeout — 2026-12-07
+
+These are decisions reserved to the owner; no consent is inferred and none was exercised by the executor.
+
+| # | Decision | Input evidence | Options |
+|---|---|---|---|
+| 1 | PR [#1](https://github.com/MyFajr/2esds/pull/1) (setup-node v7), head `e3087aa2`, CI SUCCESS | [FOLLOWUP_PR_REVIEW…§2](FOLLOWUP_PR_REVIEW_AND_EVIDENCE_RECONCILIATION_REPORT_2026-12-07.md); compatibility assessed SAFE | merge / keep open / close |
+| 2 | PR [#2](https://github.com/MyFajr/2esds/pull/2) (checkout v7), head `1600be9a`, CI SUCCESS | same | merge / keep open / close |
+| 3 | PR [#5](https://github.com/MyFajr/2esds/pull/5) (ESLint 10) — DEFER recommended | CI FAILURE reproduced locally; no compatible upstream plugin chain (`eslint-plugin-react` 7.37.5 peer cap `^9.7`; sdl/import plugins cap `^9`) | close (defer) / keep open / explicit new direction (e.g. upstream plugin updates) |
+| 4 | PR [#6](https://github.com/MyFajr/2esds/pull/6) (TypeScript 7) — DEFER recommended | ERESOLVE reproduced locally; `typescript-eslint` latest caps `<6.1.0` | close (defer) / keep open / explicit new direction |
+| 5 | PR [#7](https://github.com/MyFajr/2esds/pull/7) (Vitest 5), head `2ded12be`, CI SUCCESS + local gate EXIT 0 / 57 files / 440 tests, audit 0/0 | [FOLLOWUP_PR_REVIEW…§5](FOLLOWUP_PR_REVIEW_AND_EVIDENCE_RECONCILIATION_REPORT_2026-12-07.md) | merge / keep open / close |
+| 6 | PR [#9](https://github.com/MyFajr/2esds/pull/9) (@types/node 26), head `abb76c60`, CI SUCCESS + local gate green; caveat types 26 vs runtime 24 | [FOLLOWUP_PR_REVIEW…§6](FOLLOWUP_PR_REVIEW_AND_EVIDENCE_RECONCILIATION_REPORT_2026-12-07.md) | merge / keep open / close (or align types to Node 24 first) |
+| 7 | Host/device acceptance sessions R3/R4 + R5 manual + R6 host measurements | [FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_REPORT_2026-12-07.md §4–§7](FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_REPORT_2026-12-07.md) checklists and protocol with artifact SHA-256 `5634a5b9…` | run on real host/device and record E-RT-DESKTOP / E-RT-ANDROID / E-A11Y / E-PERF |
+| 8 | Stage 5–7 next-stage authorization | stage-gate matrix: code for Stages 1–7 integrated on default (verified by ancestry/blob evidence); Stage-5 acceptance conditions owner-open; **hard gate: no Stage 5–7 continuation without explicit owner acceptance** | explicit owner instruction (none granted by task 05) |
+| 9 | Optional branch cleanup (backup/*, superseded feature branches) | branch classification in FINAL report §3 — no branch contains unreviewed work | delete or retain (zero product effect) |

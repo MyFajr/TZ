@@ -1,6 +1,23 @@
-# 2ESDS — LATEST VERIFIED FOLLOW-UP CHECKPOINT (2026-12-07)
+# 2ESDS — FINAL CLOSEOUT CHECKPOINT (2026-12-07, task 2ESDS-OWNER-FINAL-CLOSEOUT-05)
 
-> This is the latest active checkpoint. Historical entries below are preserved; use this section for current status.
+> This is the latest active checkpoint. All entries below are historical/superseded; use this section for current status.
+
+- Product repository: [MyFajr/2esds](https://github.com/MyFajr/2esds), default branch `foundation/phase-1-project-foundation`, verified HEAD `052f647921a037ca94ae0654562bd43726296f8a`; latest default-HEAD CI runs [47753468362](https://github.com/MyFajr/2esds/actions/runs/47753468362) / [47753466954](https://github.com/MyFajr/2esds/actions/runs/47753466954) / [47750686593](https://github.com/MyFajr/2esds/actions/runs/47750686593) all SUCCESS.
+- **Stage/branch truth (git ancestry + blob comparison, not prose):** Stage 1 (PR #3, merge `cede5955`), Stage 7/1–7 integration (PR #16, merge `138a46d`) are true ancestors of default. Stage 2 (PR #10 MERGED) and Stage 6 (PR #15 MERGED) merge commits are not in ancestry because their content was re-landed through the integration lineage — file-level equality verified (0 files missing). **Stage 4 PR #14 is CLOSED UNMERGED by owner as superseded — its 59 files are all present on default (44 byte-identical to `ebe4123e`, 15 evolved, 0 missing); do not describe Stage 4 as merged via #14, and do not describe it as lost work.** Stage 5 remains specification-only; Stage 5–7 continuation stays PROHIBITED without explicit owner acceptance. Full matrix: [FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_REPORT_2026-12-07.md §3](FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_REPORT_2026-12-07.md).
+- **PR state:** exactly six OPEN Dependabot PRs (#1, #2, #5, #6, #7, #9) — none merged/closed/approved; merge/keep/close for each is an owner-only decision ([register §J](OWNER_DECISION_AND_BACKLOG_REGISTER.md)). Closed-unmerged PRs #4, #8, #11–#14 are all classified as superseded with content verified on default where applicable.
+- **R3 Desktop runtime: NOT VERIFIED** — no host available; owner checklist with exact artifact SHA-256 (`main.js` `5634a5b93f75a50428d2c510eb92c1fb3e8552896c51526d9ed03783a2d7e9cf`, built EXIT 0 at `052f6479`) in [FINAL report §4](FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_REPORT_2026-12-07.md).
+- **R4 Android runtime: NOT VERIFIED** — no device/emulator available; owner checklist in [FINAL report §5](FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_REPORT_2026-12-07.md).
+- **R5 accessibility: automated/static part DONE** (aria/focus/target-size/contrast evidence + 7 files / 43 tests PASS; all text contrast pairs ≥4.5; `outline-accessible on surface-2` 4.40 passes the 3:1 non-text boundary); **manual part NOT VERIFIED** — owner matrix in [FINAL report §6](FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_REPORT_2026-12-07.md).
+- **R6 performance: Node-level synthetic part DONE** (serialize/parse 2000 records median 3.73/2.90 ms; failure injection rename-EACCES → typed `WRITE_FAILED`; Node v22.23.5, exact HEAD); **host/device figures NOT MEASURED** — owner protocol in [FINAL report §7](FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_REPORT_2026-12-07.md).
+- Remaining block is exactly: owner host/device sessions (R3/R4/R5-manual/R6-host) + owner-only PR decisions + optional branch cleanup. No further safe, authorized executor action exists.
+- Active task: [TZ_2ESDS_FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_RECONCILIATION_05.md](TZ_2ESDS_FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_RECONCILIATION_05.md) → detailed report [FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_REPORT_2026-12-07.md](FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_REPORT_2026-12-07.md).
+- No personal vault, notes, installed plugin, actual `data.json` or Obsidian settings accessed. No PR merge/close/approval, no release/tag/asset/marketplace action, no Stage 5–7 implementation, no production parser/CM6, no semantic contract changes, no direct push to product default branch.
+
+---
+
+# 2ESDS — LATEST VERIFIED FOLLOW-UP CHECKPOINT (2026-12-07, task 04 — historical, superseded by the FINAL CLOSEOUT CHECKPOINT above)
+
+> Historical checkpoint. Superseded by the FINAL CLOSEOUT CHECKPOINT above; preserved for history.
 
 - Product repository: [MyFajr/2esds](https://github.com/MyFajr/2esds), default branch `foundation/phase-1-project-foundation`, verified HEAD `052f647921a037ca94ae0654562bd43726296f8a`.
 - Product CI on that exact HEAD: [47750591800](https://github.com/MyFajr/2esds/actions/runs/47750591800) SUCCESS.

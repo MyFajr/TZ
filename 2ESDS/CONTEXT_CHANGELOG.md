@@ -17,6 +17,27 @@
 ---
 # 2ESDS — Context changelog
 
+## 2026-12-07 — Final host acceptance, PR decision register and stage-gate reconciliation (2ESDS-OWNER-FINAL-CLOSEOUT-05)
+
+**Scope:** documentation-only updates in `MyFajr/TZ` executing [TZ_2ESDS_FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_RECONCILIATION_05.md](TZ_2ESDS_FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_RECONCILIATION_05.md). Live GitHub state re-read first; product repo untouched except read-only worktrees; no PR merge/close/approval, no release/tag, no Stage 5–7 work, no vault/`data.json`/settings access.
+
+- Added [FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_REPORT_2026-12-07.md](FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_REPORT_2026-12-07.md):
+  - live baseline re-verified (default HEAD `052f6479`, CI runs 47750686593 / 47753466954 / 47753468362 all SUCCESS); delta vs task-05 baseline: none, plus PR #8 now CLOSED unmerged (Dependabot auto-close; target version delivered by PR #18);
+  - **all 21 PRs classified** — merged (#3, #10, #15, #16, #17–#21 with merge commits and ancestry flags), open (#1/#2/#5/#6/#7/#9, none merge-authorized), closed-unmerged (#4, #8, #11/#12/#13, #14) with reasons;
+  - **PR #14 truth established by git blob comparison:** closed by owner as superseded 2026-12-06T22:36:37Z; all 59 files present on default HEAD — 44 byte-identical to `ebe4123e`, 15 evolved via later merged remediation, 0 missing; merge point `138a46d` (PR #16) IS an ancestor of default; Stage 4 is integrated content-wise but NOT merged via #14;
+  - **stage/branch/ancestry matrix for Stages 1–7** separating branch-exists / code-on-default / PR-closed / merged / checks-pass / owner-accepted; all 46 remote branches classified — no unreviewed work outside default or open PRs;
+  - **R3/R4 NOT VERIFIED** (no host/device) with owner-run checklists including exact artifact SHA-256 built at HEAD (`main.js` `5634a5b9…`, `styles.css` `d1472103…`, `manifest.json` `69e2e206…`, `versions.json` `0c728dba…`);
+  - **R5 automated/static DONE** (9 aria sites, alert/status roles, dialog focus-open/restoration test-asserted, 48px targets, 2px focus-visible outline, no custom keydown handlers, contrast audit: all text pairs ≥4.5, outline-accessible on surface-2 4.40 passes 3:1 non-text boundary; 7 files / 43 tests PASS) with manual part NOT VERIFIED + owner matrix;
+  - **R6 Node-level DONE** (serialize/parse 2000 records median 3.73/2.90 ms; migrate passthrough <0.001 ms; registry validation 0.014 ms; contrast matrix 0.142 ms; failure injection rename-EACCES → typed `{ok:false,code:"WRITE_FAILED"}`; Node v22.23.5, exact HEAD) with host/device part NOT MEASURED + owner protocol;
+  - remaining-work table with blocker/owner/dependency/closure criterion and completion classification **PARTIAL**; explicit loop-end statement (only owner physical host, owner decisions or new scope authorization remain).
+- Updated [OWNER_DECISION_AND_BACKLOG_REGISTER.md](OWNER_DECISION_AND_BACKLOG_REGISTER.md) with new §J — nine owner-only decisions (PR #1/#2/#5/#6/#7/#9 dispositions, host/device sessions, Stage 5–7 authorization, optional branch cleanup); no consent inferred.
+- Updated [COMPREHENSIVE_PRODUCT_REMEDIATION_BACKLOG.md](COMPREHENSIVE_PRODUCT_REMEDIATION_BACKLOG.md) R3–R6 rows (executor-feasible parts closed with evidence; owner parts point to FINAL report checklists) and R14 → CLOSED.
+- Updated [CURRENT_CONTEXT.md](CURRENT_CONTEXT.md) top checkpoint (FINAL CLOSEOUT) with stage truth, PR #14 closed-unmerged prominence, six open PRs, R3–R6 statuses; task-04 checkpoint preserved below, labeled historical/superseded.
+- Completion classification: **PARTIAL** — all executor-feasible work complete; only owner host/device acceptance and owner-only decisions remain.
+- **Checkpoint (GitHub readback 2026-12-07):** recorded after publication below.
+
+---
+
 ## 2026-12-07 — Follow-up: six open Dependabot PRs reviewed with local reproduction; R13/R14 closed (2ESDS-OWNER-COMPREHENSIVE-AUDIT-03)
 
 **Scope:** documentation-only updates in `MyFajr/TZ` executing [TZ_2ESDS_FOLLOWUP_OPEN_PR_AND_EVIDENCE_RECONCILIATION_04.md](TZ_2ESDS_FOLLOWUP_OPEN_PR_AND_EVIDENCE_RECONCILIATION_04.md). Product repo touched only via read-only inspection, PR-head worktrees in isolated directories and Dependabot-sanctioned `@dependabot rebase` comments on PRs #1/#2; no default-branch push, no merge, no release/tag; no vault/`data.json`/settings access.
