@@ -2237,3 +2237,16 @@ Owner host-smoke on Desktop/Android (real dialogs, reload, device streams, crash
 ### Next step
 
 Prepare a bounded remediation task for AUD-006…009 (Stage 6/7 action coverage and durable history semantics) before any Stage 8 work; keep all owner host/device checks deferred until after Stage 8.
+
+
+## 9.81 — Owner acceptance of new-taxonomy Stage 5–7 UX/UI specification and docs PR #3 merge (2026-12-07)
+
+- Owner explicitly accepted `STAGE_5_7_UX_UI_PRODUCT_SPEC.md` as the approved product/design baseline. File status: **OWNER-ACCEPTED / DESIGN BASELINE**; acceptance date 2026-12-07. This is specification acceptance only, not implementation acceptance or evidence that Stage 5/6/7 deliverables are complete. It does not by itself authorize code implementation; implementation must use a separate bounded task and honor all stage gates. Stage 8 remains NOT STARTED / OUT OF SCOPE.
+- Docs PR [#3](https://github.com/MyFajr/TZ/pull/3) successfully Squash-merged by explicit owner instruction. GitHub readback: closed, merged=true; merge commit `122ebc6c5ee1b20588ddbc4e2e57d42a6a8ca3f6`; merged PR head `515425c2e6287bcb1afa8bfc6c3b6244261534ad`.
+- Spec acceptance documentation commit: `c7611dd4a4dc01763a01b0340197b66dd56c7a13`; spec blob `a91a413ca96214d7b0fe2650c5b72d4b5df4d42f`.
+- Documentation CI [run 47798846333](https://github.com/MyFajr/TZ/actions/runs/47798846333) was in progress at the time of this checkpoint; terminal conclusion must be verified before claiming SUCCESS.
+- No product code, installed plugin, vault, notes, Obsidian settings, or actual `data.json` changed. No release/tag created.
+
+### Next step
+
+Verify Documentation CI on the current main HEAD. Then prepare the next bounded Stage 5 execution task from the owner-accepted specification, without starting Stage 6/7 implementation or Stage 8 prematurely.
