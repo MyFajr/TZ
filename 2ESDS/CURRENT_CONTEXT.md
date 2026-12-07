@@ -1,14 +1,31 @@
 # 2ESDS — CURRENT_CONTEXT
 
-**Версия формата:** 1.14  
-**Обновлено:** 7 декабря 2026 (FOLLOWUP-02 full reconcile)  
-**Последняя проверка GitHub:** 7 декабря 2026 (FOLLOWUP-02 full readback)  
+**Версия формата:** 1.15  
+**Обновлено:** 7 декабря 2026 (owner authorization + comprehensive audit task)  
+**Последняя проверка GitHub:** 7 декабря 2026 (owner authorization checkpoint)  
 **Назначение:** единственная краткая точка входа для нового чата по проекту 2ESDS.  
 **Подробная спецификация автосохранения:** [ТЗ_АВТОСОХРАНЕНИЕ_КОНТЕКСТА_ИИ.md](./ТЗ_АВТОСОХРАНЕНИЕ_КОНТЕКСТА_ИИ.md)
 
 > Этот файл — рабочая карта, а не замена первичных ТЗ и ADR. Факты разделены по статусам. Предлагаемая дорожная карта Stage 5–8 не является разрешением начинать разработку.
 
 ## 1. Краткое состояние
+
+### 1.0.1 Новое решение владельца и активное задание (2026-12-07)
+
+> Этот блок — более позднее решение владельца. Он дополняет канонический статус ниже; исторические записи не должны переопределять его.
+
+- **MIT License:** ВЛАДЕЛЕЦ УТВЕРДИЛ. Выбрана MIT (SPDX: MIT) ради максимально простого разрешительного режима, широкого повторного использования, модификации, расширения и форков. Внедрение в `MyFajr/2esds` ещё не подтверждено; до фактического PR/проверки LICENSE и package.json статус implementation = NOT VERIFIED.
+- **B1 / LICENSE:** owner decision CLOSED (выбор MIT); implementation remains OPEN until LICENSE, package.json, README and third-party notices are checked on a code branch.
+- **B6/C6 / devDependencies:** remediation AUTHORIZED. Нужен свежий npm audit и анализ текущих зависимостей; никаких слепых merge Dependabot и `npm audit fix --force`.
+- **ADR-002:** владелец подтверждает ACCEPTED для существующего документированного inline-контракта. Исполнитель обязан перечитать ADR и точно зафиксировать границы разрешённой реализации; это не разрешение менять синтаксис, семантические ID или использовать `:::`.
+- **Owner design acceptance:** владелец принимает все текущие документированные продуктовые/дизайнерские решения и делегирует выбор технических вариантов исполнителю с приоритетом расширяемости, совместимости, поддерживаемости, безопасного хранения и Android performance.
+- **Acceptance distinction:** owner/design acceptance не означает, что код, runtime, accessibility или performance проверены. Не менять NOT VERIFIED / NOT MEASURED на PASS без реальных доказательств.
+- **Stage sequencing:** ранее утверждённые спецификации принимаются владельцем; технические этапы выполнять строго последовательно после проверки DoD предыдущего этапа. Не пропускать stage gates и не начинать несвязанный Stage 8.
+- **Comprehensive audit/remediation:** AUTHORIZED для доменов architecture, Obsidian API compatibility, lifecycle/cleanup, security/privacy/dependencies, data integrity/recovery, performance/scalability, UI/accessibility, Desktop/Android compatibility, resilience/error handling, automated test quality и internal documentation. Домен Release/publishing исключён.
+- **Runtime scope:** разрешены тесты на изолированном временном vault/emulator/test environment. Личный vault, пользовательские заметки, установленный плагин, Obsidian settings и реальный `data.json` не трогать.
+- **Code scope:** разрешены исправления на отдельных feature/task branches и создание focused PRs. Прямые push в default и merge PR не разрешены.
+- **Task:** [TZ_OWNER_AUTHORIZED_COMPREHENSIVE_PRODUCT_AUDIT_AND_REMEDIATION.md](TZ_OWNER_AUTHORIZED_COMPREHENSIVE_PRODUCT_AUDIT_AND_REMEDIATION.md), GitHub task commit `6d2476d4e0cfd3b3ac27735558bfaafd9f9ee0d9`.
+- **Executor output:** подробный отчёт, audit matrix, remediation backlog и обновления CURRENT_CONTEXT/register/changelog — только в GitHub; в чат пользователю только ссылки.
 
 ### 1.0 Канонический статус (единственный актуальный блок)
 
