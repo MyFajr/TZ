@@ -325,3 +325,153 @@ Stage 5 — источник требований, не подгоняй UI по
 
 Acceptance: каждый Stage 5 flow связан с экраном, action, typed contract, success/cancel/error tests. Design coverage сама по себе не означает runtime completion.
 
+
+## 9. Stage 6 — каталоги, действия, selection и интеграция
+
+### 9.1. Catalog query contract
+
+Использовать STAGE_6/SPECIFICATION/06_3_CATALOGS.md:
+- Typed Palette/Background catalog scope.
+- Grid и List — P0; density variants согласно stage priority.
+- Initial pageSize = 50.
+- Deterministic cursor pagination, без duplicates/skips.
+- Page size — window chunk, не artificial total library cap.
+- Upper bound задаётся centrally capability policy.
+- Не загружать весь каталог в DOM.
+- Virtualization только после измерения и проверки focus/accessibility/selection.
+- Selection model независима от DOM/page load.
+- Search/cache keyed by typed scope + query/filter/sort + data revision.
+- Cancellation/debounce/stale-response protection.
+- Empty query показывает каталог, не error.
+- Empty/filtered-empty/error/partial preview/stale/retry states.
+
+Исправить pageSize 12 на initial pageSize 50 и внедрить deterministic cursor flow. Если текущий repository API основан на pageIndex, адаптировать без тихой потери сортировки/selection; не выдавать pageIndex за cursor. Не вводить max size библиотеки. Доказать отсутствие duplicate/skip между страницами и сохранение selection на больших данных.
+
+### 9.2. Category quick access
+
+Чип показывает name и count. Hidden category отсутствует в quick strip, но остаётся в full index/search. Pinned/order стабильны. Не показывать category ID вместо label. Все категории доступны независимо от количества; никаких скрытых .slice(0,N) для полного списка. Не монтировать сотни сложных previews сразу.
+
+### 9.3. Sorting / filters / preferences
+
+Сверить полный set supported sort fields с Stage 5. Name ascending/descending не теряют direction при sync/hydrate. Updated/created/last-used независимы. Category sort отдельно от item sort. Filters соответствуют approved contract; не придумывать новые. Reset filters не очищает query/category/sort. Preferences Palette и Background раздельные и полностью round-trip.
+
+### 9.4. Selection / Bulk
+
+Использовать 06_6_SELECTION_BULK.md:
+- typed refs, category scope, query snapshot, filters, deterministic sort/revision;
+- Select all включает все элементы frozen query scope, включая незагруженные и не смонтированные;
+- invert работает только если полный scope известен;
+- смена query/category/filter не меняет target незаметно;
+- checkbox/command/keyboard path помимо long press;
+- Move destination ограничен тем же type;
+- Bulk preview показывает count, source/target и affected relations;
+- BulkResult содержит attempted/succeeded/unchanged/skipped/failed/cancelled, per-item ID и reason;
+- cancel останавливает запуск новых operations; unknown outcome требует journal reconciliation;
+- partial failure не маскируется одним success.
+Проверить move/favorite/tags/trash/duplicate по утверждённому registry, bulk toolbar не перекрывает nav/focus.
+
+### 9.5. Action registry / capability
+
+Сохраняются все 121 canonical Action IDs и 13 feedback profiles согласно Stage 5/6 contracts. Для каждого action проверить availability, capability, stage ceiling, real handler, input validation, operation result, UI entry point и accessible label. dispatcher.hasHandler() недостаточен: handler может быть no-op. Все placeholders типа “not implemented”, “not stored”, “needs explicit input”, “in-memory only” устранить, если функция approved; иначе показывать честный disabled/unavailable state. Никакого ложного success и удаления ID без owner approval.
+
+### 9.6. Responsive Gallery UX
+
+Bottom nav имеет 5 ожидаемых destinations и не перекрывает content/safe area. Узкий экран без horizontal overflow, touch targets сохранены. Tablet/Desktop используют адаптивный layout, а не просто растянутый mobile bottom bar. Cards достаточно крупные; Grid/List сохраняет scope/selection. Details/Preview не выходят за viewport. Favorites, Recents, History и Menu — отдельные рабочие destinations с Back/Home и return state.
+
+Drag-and-drop reorder — optional enhancement, если up/down reorder полностью удовлетворяет accepted contract. Не делать его blocker без явного обязательного требования. Up/down должен быть accessible, durable и иметь disabled boundary states.
+
+Acceptance: все 121 action IDs mapped, каждый approved flow имеет работающий E2E путь или explicit unavailable state. Catalog paging соответствует contract; selection не зависит от DOM; types не смешиваются.
+
+---
+
+## 10. Stage 7 — durable storage, CRUD, ZIP, backup, undo/redo
+
+Stage 7 проверяется по реальному data path и reload/readback, не только repository unit tests.
+
+### 10.1. Schema / compatibility
+
+Проверить versioned persistence envelope, полные typed Palette/Background payloads, typed categories, preferences per kind, content hashes, provenance, реальные timestamps, Trash snapshots/references, Activity, Recents, object versions, undo/redo, operation journal/recovery metadata. Unknown/future schema не затирается старой версией. Проверить duplicate IDs, malformed fields, invalid references, nulls, optional unknown fields, backward compatibility и round-trip. Каждая поддерживаемая migration — полная цепочка с backup и rollback.
+
+### 10.2. Durable mutation path
+
+Единая граница:
+UI → typed Action Dispatcher → application use case → validator/policy → repository port → storage adapter → host persistence → reload/readback → OperationResult.
+
+- Никаких direct UI/renderer repository mutations для persistent/destructive operations.
+- Все mutations используют central persistent-write gate.
+- No success before durable persistence/readback.
+- Revision/CAS/generation checks защищают от stale writes/lost updates.
+- Write failure, readback mismatch, external changes, partial result и unknown outcome имеют безопасный результат.
+- Rollback не должен менять in-memory state, если durable rollback не подтверждён.
+- Activity/journal/operation report синхронизированы с фактическим результатом.
+
+**P0 finding:** Category delete UI вызывает library.trashCategory() непосредственно из renderCategories(). Перевести на typed action/use case через существующий dispatcher wrapper и проверить persistent write guard, rollback, readback и durable activity. Найти все остальные прямые repository mutations из UI/renderer.
+
+### 10.3. CRUD и category lifecycle
+
+Проверить create/read/update/duplicate/copy/rename/trash/restore/permanent delete для обеих сущностей:
+- stable IDs при update, новый ID при duplicate/copy;
+- same-kind category constraints;
+- revision check при каждом update;
+- favorites, notes, tags, applied state, cover reference сохраняются;
+- Category create/rename/pin/hide/show/order/merge/trash/restore/delete;
+- move items в same-kind destination или Uncategorized по policy;
+- item counts и cover refs обновляются transactionally;
+- bulk operations дают per-item report.
+
+### 10.4. Trash и recoverability
+
+Object Trash и Category Trash — разные операции, но единая понятная recovery policy. Restore восстанавливает валидные references и original category/order либо сообщает точный conflict и безопасную стратегию. Permanent delete требует explicit confirmation. Empty Trash — отдельная destructive operation. Category deletion disposition реально выполняется. Нельзя терять объекты/категории при cancel/error/stale revisions.
+
+### 10.5. Undo/redo/object versions
+
+ADR-003 ACCEPTED и требует durable snapshot-based undo/redo и object versions.
+- Проверить реальные UI paths, Action IDs, CAS, persistence и reload round-trip.
+- Проверить version restore, branch/history retention и max limits.
+- Undo/redo безопасно отклоняет stale/trashed/missing/incompatible record.
+- Trash/untrash recovery не дублирует reversible history, если это исключено ADR.
+- Не путать OperationJournal (recovery) с undo history.
+- UI показывает только реально доступные undo/redo операции.
+
+### 10.6. ZIP import/export
+
+Полный путь: file picker → archive preflight → manifest validation → entry validation → dry-run/conflict resolution → typed plan → commit → durable persistence → readback → per-item report. Проверить export и cancellation.
+
+Проверить:
+- Palette-only / Background-only / mixed bundle scopes;
+- manifest — package metadata, не Palette/Background object;
+- SHA-256 content integrity и CRC32 archive integrity;
+- duplicate paths/IDs, name conflicts, path traversal/Zip Slip, absolute/drive/UNC paths, symlinks/special files, overlaps, invalid UTF-8, encryption, multi-volume, unsupported method;
+- ZIP64 и unsupported flags согласно принятому package contract;
+- bounded sequential processing, защита от decompression bombs и uncontrolled allocation;
+- лимиты canonical Stage7 spec: ZIP 50 MiB, total uncompressed tree 150 MiB, max 10,000 file entries, nested depth 3 including source ZIP; nested budgets global, не сбрасываются на каждом уровне;
+- boundary tests limit и limit+1;
+- cancellation до и после commit boundary;
+- no incomplete export artifact;
+- import modes/conflicts, no silent replacement duplicate records;
+- failed entry vs whole package failure;
+- retry только после reconciliation при unknown outcome.
+
+### 10.7. Backup / restore
+
+Backup staging, archive validation, hashes, finalization and receipt. Restore inspect/dry-run, exact replacement plan, explicit confirmation. Создать и проверить новую generation до atomic switch. Предыдущую generation оставить recovery point. Failure до switch оставляет оригинал активным. Unknown outcome — journal reconciliation. Нужны restart/readback tests after backup and restore.
+
+Acceptance: durable writes, recovery, imports, exports, migrations, Trash, undo/redo проходят adapter + reload/readback tests. Memory-only operation нельзя называть saved.
+
+---
+
+## 11. Дополнительные риски, требующие targeted tests
+
+Эти риски не объявлять доказанными runtime failures до воспроизведения, но обязательно проверить:
+
+1. Multiple panes/leaves: onSessionChanged очищает ESDS roots во всех найденных documents, затем active apply может обновить только most recent leaf. Проверить, не остаются ли другие открытые notes без per-note styles до повторного render.
+2. Per-note assignment save: commitPending awaited в финальном Save result. Fault injection доказывает, что при ошибке остаётся предыдущий assignment или доступный draft.
+3. Unapply rollback: при ports.save failure controller/saved возвращаются к достоверному durable state.
+4. Selection snapshot при page changes, query/filter/sort.
+5. Category cover ref при удалении/перемещении item.
+6. Preference round-trip: name-asc/name-desc, updated-desc, last-used-desc, list/grid/density отдельно для Palette и Background после switch и reopen.
+7. Category delete: per-item movement, restore category/items, no orphan references, history и readback.
+8. Operation outcomes: partial/cancelled/failed/unknown с реальными typed reports.
+9. Search stale request: медленный старый запрос не перезаписывает новый.
+10. Editor lifecycle: dirty exit, save conflict, save failure, copy, validation, focus restoration.
+
