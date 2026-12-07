@@ -121,3 +121,21 @@ No status may be promoted without its corresponding evidence.
 
 [ TZ_OWNER_AUTHORIZED_COMPREHENSIVE_PRODUCT_AUDIT_AND_REMEDIATION.md ](TZ_OWNER_AUTHORIZED_COMPREHENSIVE_PRODUCT_AUDIT_AND_REMEDIATION.md)
 
+
+
+## H. Post-merge authoritative update — 2026-12-07
+
+This section supersedes earlier rows that described PR #17–#21 as awaiting merge.
+
+| Item | Current status | Evidence / next step |
+|---|---|---|
+| PR #17 MIT | MERGED | 012e51b9148c92a3dc4e9bd33dfba64d616925ea; GitHub repository SPDX and package.json both read MIT |
+| PR #18 dependencies | MERGED | 304ab00deb6f94d4ecc4e20e521dfba70648ed12; fresh npm audit on final HEAD still required |
+| PR #19 popout safety | MERGED | 354faa33fa7a348ae7f43fa8dbcc54c18da180a4; runtime confirmation is part of R3 |
+| PR #20 test hardening | MERGED | c4df61c99eab6c6ab4d25fd33231647ca23e55da; post-merge CI succeeded |
+| PR #21 setup documentation | MERGED | 052f647921a037ca94ae0654562bd43726296f8a; readback on default HEAD |
+| Default branch HEAD | VERIFIED | 052f647921a037ca94ae0654562bd43726296f8a; CI 47750591800 SUCCESS |
+| Desktop / Android / a11y / performance | NOT VERIFIED / NOT MEASURED | Continue R3–R6; do not invent host/device evidence |
+| Build ZIP / upgrade / rollback | OPEN | Addendum A1–A3 and backlog R10–R12 remain to be executed and evidenced |
+
+Active recursive task: [TZ_OWNER_AUTHORIZED_COMPREHENSIVE_PRODUCT_AUDIT_AND_REMEDIATION.md](TZ_OWNER_AUTHORIZED_COMPREHENSIVE_PRODUCT_AUDIT_AND_REMEDIATION.md), Addendum C. Future PRs are not authorized for automatic merge; keep them open for owner review.
