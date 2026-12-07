@@ -51,7 +51,7 @@
 ### B. Obsidian API correctness
 
 - API surface concentrated in 5 platform files (inventory in matrix). No internal/private API usage found; `eslint-plugin-obsidianmd` (official ruleset) reports **0 errors**.
-- **New informational warnings (16) after upgrade to eslint-plugin-obsidianmd 0.6.0:** `prefer-instanceof` (cross-window safe type checks, 4 sites) and `prefer-active-doc` (popout window compatibility, 3 sites) in `reading-view-adapter.ts` / `esds-main-view.ts`, plus deprecated `setWarning` notices (2 sites) in `package-file-io.ts`. These are popout-window robustness hints; code currently targets the main document. **Logged as findings P3, not blindly changed** (runtime behavior would need host verification).
+- **New informational warnings (16) after upgrade to eslint-plugin-obsidianmd 0.6.0:** `prefer-instanceof` (cross-window safe type checks, 4 sites) and `prefer-active-doc` (popout window compatibility, 3 sites) in `reading-view-adapter.ts` / `esds-main-view.ts`, plus deprecated `setWarning` notices (2 sites) in `package-file-io.ts`. These are popout-window robustness hints; **addressed at code level on [PR #19](https://github.com/MyFajr/2esds/pull/19)** (cross-window `instanceOf`, `activeDocument` scoping, guarded `setDestructive` with `requireApiVersion("1.13.0")` fallback to `setWarning`, window-scoped timers, popout-aware `onunload` sweep); runtime popout confirmation remains host QA (R3).
 - `manifest.json`: `minAppVersion 1.5.0`, `isDesktopOnly:false` — consistent with API usage found (post-processor, editor extensions, workspace views, vault/adapter IO); runtime confirmation remains host QA.
 
 ### C. Lifecycle, resource ownership, cleanup
@@ -127,6 +127,9 @@
 |---|---|---|
 | MIT license: root `LICENSE` (standard text, © 2026 MyFajr), `package.json` license `MIT`, README License section aligned | `task/mit-license-2esds-owner-audit-02` → [PR #17](https://github.com/MyFajr/2esds/pull/17) | CI 47720659353 SUCCESS; `npm run validate` OK; no third-party vendored code found; no release/tag changes |
 | B6/C6 dependency remediation (§ above) | `task/dev-deps-remediation-2esds-owner-audit-02` → [PR #18](https://github.com/MyFajr/2esds/pull/18) | 0 vulnerabilities (full + prod trees); check:full EXIT 0 / 428 tests; CI 47721093831 SUCCESS |
+| R7 popout-window safety: cross-window `instanceOf`, `activeDocument` scoping, guarded destructive button (`requireApiVersion("1.13.0")` → `setDestructive()`), window-scoped debounce timers, popout-aware `onunload` document sweep | `task/popout-safety-obsidianmd-2esds-owner-audit-02` → [PR #19](https://github.com/MyFajr/2esds/pull/19) (stack on #18) | CI 47749364441 SUCCESS; independent re-verification 2026-12-07: local `npm ci` + `npm run check:full` EXIT 0 / 440 tests; final popout confirmation on host folds into R3 |
+| R8 test hardening: double-dispose idempotency suite + ZIP entry-name fuzz suite (minimal STORE-only ZIP writer; `..`/absolute/backslash/unicode); 428 → 440 tests | `task/test-hardening-2esds-owner-audit-02` → [PR #20](https://github.com/MyFajr/2esds/pull/20) (stack on #19) | CI 47749377347 SUCCESS |
+| R9 setup doc: npm 10.9.9 arborist bug + npm-11 lockfile workflow note in `docs/development/setup.md` | `task/setup-doc-npm-lockfile-2esds-owner-audit-02` → [PR #21](https://github.com/MyFajr/2esds/pull/21) (stack on #20) | CI 47749390974 SUCCESS |
 | Canonical context reconciliation: ADR-002 ACCEPTED; B1/B6/C6/B2 status updates; audit links | TZ documents (this package) | readback recorded in CONTEXT_CHANGELOG |
 
 ## 4. Defects found → disposition
@@ -136,7 +139,7 @@
 | 1 | npm audit: 2 critical + 8 moderate in dev chain | P1 | **Fixed** on PR #18 (0 vulnerabilities, gate green); closes on merge |
 | 2 | No LICENSE / `UNLICENSED` blocks community submission | P1 | **Fixed** on PR #17 per owner §1.1 (MIT); closes on merge |
 | 3 | ADR-002 status contradiction (file ACCEPTED vs historical PROPOSED text) | P2 | **Reconciled** to ACCEPTED in canonical context per owner §1.3 |
-| 4 | 16 eslint warnings from obsidianmd 0.6.0 (popout-window `instanceof`/`document` hints, deprecated `setWarning`) | P3 | Documented; fix requires runtime verification on host with popouts — backlog R7 |
+| 4 | 16 eslint warnings from obsidianmd 0.6.0 (popout-window `instanceof`/`document` hints, deprecated `setWarning`) | P3 | **Fixed at code level** on [PR #19](https://github.com/MyFajr/2esds/pull/19) (CI SUCCESS); final popout-window behavior confirmation on host folds into R3 |
 | 5 | Desktop/Android runtime QA, a11y host QA, perf measurement | P2 | **BLOCKED (owner host/device)** — exact checklists in backlog R3–R6 |
 | 6 | `register-actions.ts` size / plugin.ts nullable fields | P3 | Documented architecture notes; no defect; refactor not justified now |
 

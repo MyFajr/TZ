@@ -1,5 +1,18 @@
 # 2ESDS — Context changelog
 
+## 2026-12-07 — Follow-up closure: R7–R9 PRs ready, TZ Documentation CI fixed (2ESDS-OWNER-COMPREHENSIVE-AUDIT-02)
+
+**Scope:** documentation-only updates in `MyFajr/TZ`; code/test/doc changes only on dedicated task branches in `MyFajr/2esds` (no default-branch pushes, no merges, no releases/tags).
+
+- Backlog items R7–R9 executed and published as ready-for-review PRs (previously drafts), stacked on the PR #18 remediation tree, merge order #18 → #19 → #20 → #21:
+  - [PR #19](https://github.com/MyFajr/2esds/pull/19) — R7 popout-window safety: cross-window `instanceOf` checks, `activeDocument` scoping, destructive button guarded by `requireApiVersion("1.13.0")` (`setDestructive()` with `setWarning()` fallback for minApp 1.5.0), window-scoped debounce timers, popout-aware `onunload` document sweep; CI 47749364441 SUCCESS.
+  - [PR #20](https://github.com/MyFajr/2esds/pull/20) — R8 test hardening: double-dispose idempotency suite + ZIP entry-name fuzz suite (minimal STORE-only ZIP writer; `..`/absolute/backslash/unicode); 428 → 440 tests; CI 47749377347 SUCCESS.
+  - [PR #21](https://github.com/MyFajr/2esds/pull/21) — R9 setup doc: npm 10.9.9 arborist bug + npm-11 lockfile workflow note in `docs/development/setup.md`; CI 47749390974 SUCCESS.
+- Independent re-verification (not trusting prior claims): fresh `npm ci` under npm 10.9.9/Node 22.23.5 on the stack head; `npm audit` = 0 vulnerabilities (full tree); `npm run check:full` EXIT 0 with 440 tests PASS, production build OK, package validation OK; PR #17 branch re-checked (standard MIT text, package.json `MIT`, README aligned with third-party notice preservation).
+- **TZ Documentation CI fixed.** The validator failed on every push since commit `d147bac` because `2ESDS_ТЗ_семантические_классы_и_визуальная_система.md` (v1.1) listed 13 Callout types, contradicting the approved contract (12 families + `failure → danger` rule) enforced by the validator and by invariant 7 of the audit TZ. Document reconciled to v1.2: section 11.1 states the exact 12 palette families, section 11.2 is the mandatory `failure → danger` rule (Markdown left unchanged, no 13th family). Invariants preserved: 30 IDs / 5 groups, exclusion of the 32 decorative Callouts. Validator logic re-run locally: PASS.
+- Deliverables updated: report §B/§3/§4 (R7 fixed at code level), backlog R7–R9 → READY FOR REVIEW with merge order, register A10 added, CURRENT_CONTEXT §1.0 rows (Follow-up PRs #19–#21; TZ Documentation CI FIXED) and open-decisions line updated.
+- Remaining open items unchanged in nature: owner merges the PR stack; host/device sessions R3–R6 (Desktop, Android, a11y, performance) remain NOT VERIFIED / NOT MEASURED until real runs.
+
 ## 2026-12-07 — Comprehensive product audit & remediation (2ESDS-OWNER-COMPREHENSIVE-AUDIT-02)
 
 **Scope:** documentation-only updates in `MyFajr/TZ`; code changes only on dedicated task branches in `MyFajr/2esds` as focused PRs (no default-branch pushes, no merges, no releases/tags).
