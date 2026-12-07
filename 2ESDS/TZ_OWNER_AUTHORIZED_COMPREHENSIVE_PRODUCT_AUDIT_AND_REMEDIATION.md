@@ -1,0 +1,506 @@
+# 2ESDS — OWNER-AUTHORIZED COMPREHENSIVE PRODUCT AUDIT & REMEDIATION
+
+- **Task ID:** 2ESDS-OWNER-COMPREHENSIVE-AUDIT-02
+- **Executor:** Grok (autonomous execution)
+- **Repositories:** `MyFajr/2esds` (implementation), `MyFajr/TZ` (specifications, evidence and canonical context)
+- **Priority:** P0 — establish actual product readiness and close verified gaps
+- **Date authorized:** 2026-12-07
+- **Status:** AUTHORIZED — execute recursively within the boundaries below
+- **Canonical context:** [CURRENT_CONTEXT.md](CURRENT_CONTEXT.md)
+- **Existing audit/backlog:** [AUTONOMOUS_REMAINDER_AUDIT_REPORT.md](AUTONOMOUS_REMAINDER_AUDIT_REPORT.md), [AUTONOMOUS_REMAINDER_BACKLOG.md](AUTONOMOUS_REMAINDER_BACKLOG.md), [OWNER_DECISION_AND_BACKLOG_REGISTER.md](OWNER_DECISION_AND_BACKLOG_REGISTER.md)
+
+---
+
+## 1. Owner instruction and authority
+
+The owner delegates technical research, selection of implementation approaches, architecture decisions within the existing product scope, detailed audit, and authorized remediation to the executor. The owner accepts the currently documented product/design decisions and gives the following explicit decisions and permissions.
+
+### 1.1 License decision — APPROVED: MIT
+
+Use the **MIT License (SPDX: MIT)** for the 2ESDS project.
+
+Reason: the project owner prioritizes broad reuse, modification, extension, forks, integrations and low-friction adoption. MIT is a short, permissive, widely recognized license. It allows commercial and private use, modification, distribution and sublicensing, subject to retaining copyright and license notices. It does not require downstream modifications to be published under MIT. This is the best fit for the stated flexibility goal.
+
+Known trade-off: MIT does not contain the express patent grant found in Apache-2.0. Do not silently substitute Apache-2.0 or a copyleft license. If source inspection discovers a material patent/licensing issue, document it as a risk; do not change the selected license without a new owner decision.
+
+Authorized implementation:
+- Add the standard, unmodified MIT license text as root `LICENSE`.
+- Use the verified project copyright holder from repository ownership/maintainer records; do not invent a person's legal name. If the repository does not establish a safe copyright-holder string, use the project owner/organization identifier `MyFajr` and record that choice.
+- Set `package.json` `license` to `MIT`.
+- Align README license statement and any project metadata that currently says `UNLICENSED`.
+- Inventory bundled/copied third-party code and retain its original notices/licenses. MIT applies to the 2ESDS-owned project code only to the extent the project has the rights to license it. Do not relicense third-party code or Obsidian itself.
+- Verify SPDX identifier and license-file detection.
+- Do not publish a new release as part of this task.
+
+### 1.2 Dependency security decision — APPROVED
+
+The owner authorizes a dedicated remediation of the previously reported dev-dependency audit findings B6/C6, including changes to `package.json` and the lockfile on a dedicated working branch, if fresh evidence confirms the findings still exist.
+
+Do not blindly merge Dependabot PRs or run `npm audit fix --force`. Re-read current PRs, advisories, package ranges, lockfile, Node/npm requirements and CI. Choose the smallest maintainable supported update set. Major-version updates are allowed only after changelog/API/engine compatibility review and targeted regression testing. Do not update unrelated dependencies just to make version numbers newer.
+
+### 1.3 Product/design decisions — OWNER ACCEPTANCE
+
+The owner confirms acceptance of the currently documented product/design decisions and delegates selection of unresolved technical options to the executor, prioritizing extensibility, maintainability, compatibility, safe data handling and mobile performance.
+
+This acceptance:
+- resolves owner-choice blockers for existing, already documented design proposals, including the ADR-002 decision recorded in the code repository; the executor must verify the exact ADR text and reconcile the canonical context to **ADR-002 ACCEPTED** if the repository's current ADR and its acceptance evidence support that status;
+- authorizes the executor to apply the already approved Stage specifications in their intended order after verifying their dependencies and acceptance criteria;
+- does **not** make unrun tests pass, turn NOT VERIFIED into VERIFIED, or turn NOT MEASURED into MEASURED;
+- does not authorize inventing new product scope, changing fixed semantic contracts, or bypassing a technical acceptance gate.
+
+Do not ask the owner to reconfirm decisions already delegated here. Ask only if a genuinely new legal ownership fact, irreversible product-scope expansion, or destructive/ambiguous data operation cannot be resolved from project sources.
+
+### 1.4 Implementation authority
+
+The owner authorizes:
+- source, test, documentation and configuration changes required to close gaps found in this audit;
+- dependency and lockfile remediation described in §1.2;
+- the MIT license changes described in §1.1;
+- new feature branches, commits and focused pull requests in `MyFajr/2esds`;
+- test infrastructure or scripts only when the audit demonstrates a real need and the solution is proportionate.
+
+The owner does **not** authorize:
+- direct pushes to the code repository default branch;
+- merging PRs into the default branch;
+- publishing releases, tags or release assets;
+- changing the user's vault, notes, Obsidian settings, plugin installation or `data.json`;
+- changing approved semantic IDs, their definitions or groups;
+- redefining Palette/Background boundaries or table styling constraints;
+- adding the 32 decorative Callouts;
+- using `:::` as 2ESDS syntax;
+- changing the accepted product scope without documenting the reason and obtaining a separate decision.
+
+All code changes must be on dedicated task branches and submitted as focused PRs. Do not merge them. If a PR is already open for the exact task, update that branch only after verifying its ancestry and ownership.
+
+---
+
+## 2. Mission
+
+Perform a **deep, source-based, clause-by-clause audit** of the complete 2ESDS plugin and its engineering process, using the following quality domains. The user explicitly excludes the separate **Release / publishing** domain; do not audit or execute release publication, release assets, release notes, tags, community submission workflow or release automation in this task. The MIT license decision remains in scope as a separate legal/compliance requirement.
+
+Do not assume that a feature exists because a stage report says it exists, a test name mentions it, a handler is registered, a build succeeds, or a checklist was written. Verify actual source implementation, call paths, UI wiring, runtime behavior where possible, tests and evidence.
+
+For every requirement, record:
+- exact requirement and source/spec reference;
+- actual code location(s), data flow and UI entry point;
+- test file and test name(s), or explicit absence;
+- whether the test is meaningful and asserts observable behavior;
+- exact command / environment / version / commit used;
+- result and evidence link;
+- status: **VERIFIED**, **PARTIAL**, **NOT VERIFIED**, **NOT IMPLEMENTED**, **NOT APPLICABLE**, **BLOCKED** or **NOT MEASURED**;
+- risk/severity and user impact;
+- remediation, owner and closure criterion.
+
+Use the default branch HEAD as a read-only baseline. Never infer the current HEAD from old reports. Record exact SHA and date before inspection.
+
+---
+
+## 3. Mandatory audit domains (Release excluded)
+
+### A. Architecture, modularity and extensibility
+
+Inspect:
+- module boundaries, responsibility cohesion and dependency direction;
+- circular dependencies, hidden global state, service-locator patterns and excessive coupling;
+- separation of pure domain logic from Obsidian API, DOM, UI and persistence;
+- composition root and lifecycle ownership;
+- duplication of business rules, schema definitions, IDs, constants and validators;
+- public/internal contracts and compatibility boundaries;
+- extension points for future features without premature abstractions;
+- error model, typed results, cancellation and concurrency handling;
+- source-map/debuggability and maintainability of generated code;
+- whether module size and abstraction complexity are justified by actual change boundaries.
+
+Preserve the Stage 1 architecture intent: thin entry point; pure core; feature-oriented modules; Obsidian platform adapters; infrastructure behind explicit contracts; UI separated from persistence. Do not reorganize code for aesthetics alone.
+
+Deliver a dependency graph and a concise architecture risk register. Fix only concrete defects with a focused diff.
+
+### B. Obsidian API correctness and compatibility
+
+Inspect every Obsidian API usage and plugin integration:
+- correct public API usage; no unnecessary reliance on internal/private APIs;
+- minimum app version justified by APIs actually used;
+- manifest fields consistent with real supported behavior;
+- Reading View, Live Preview and editor behavior match the accepted contract;
+- workspace/view registration, state restoration, command and settings integration;
+- metadata cache and vault events, file operations and Markdown rendering;
+- theme/style integration without hardcoded assumptions;
+- platform checks use Obsidian abstractions where appropriate;
+- no assumptions about fixed `.obsidian` path or desktop-only Node/Electron APIs;
+- no unsafe casts or unguarded platform-specific behavior;
+- behavior when APIs return null, stale cache data, closed views or renamed/deleted files.
+
+Build an API inventory: API, call site, purpose, platform support, lifecycle owner, test coverage, risk.
+
+### C. Lifecycle, resource ownership and cleanup
+
+Trace the complete lifecycle:
+- plugin load, partial initialization failure, unload, reload and repeated enable/disable;
+- views, modals, components, DOM nodes, observers, event handlers, intervals/timeouts;
+- workspace/vault listeners, editor extensions, decorations, CSS/style elements;
+- workers, subscriptions, promises and external connections if any;
+- cleanup after view close, navigation, file rename/delete, workspace change and plugin unload;
+- idempotency and double-dispose behavior;
+- orphaned event handlers, duplicate registrations, stale references and memory leaks;
+- async tasks completing after their owner/view has been destroyed.
+
+Create tests for lifecycle behavior where missing. Use Obsidian-managed registration/Component lifecycle APIs where appropriate. Every resource must have a clear owner and deterministic cleanup.
+
+### D. Security, privacy and dependency supply chain
+
+Inspect actual executable paths and dependencies for:
+- unsafe DOM construction (`innerHTML`, `outerHTML`, `insertAdjacentHTML`) and untrusted input handling;
+- path traversal, ZIP Slip, unsafe archive extraction, arbitrary file writes and file overwrite risks;
+- prototype pollution, injection, unsafe deserialization, regex denial-of-service and resource exhaustion;
+- external network calls, telemetry, remote assets, analytics, tracking, update/download behavior;
+- secrets, tokens, credentials or sensitive vault content in logs, errors, test fixtures or source;
+- permission boundaries and access outside the vault;
+- dependency vulnerabilities, transitive dependency paths, package provenance, lockfile integrity and unnecessary packages;
+- license compatibility and retained notices for third-party code;
+- security of import/export, backup, restore, undo/redo and persistence boundaries;
+- denial-of-service from large/untrusted input, malformed JSON/ZIP/CSS or deeply nested content.
+
+Run current `npm audit` and, where available, GitHub dependency/security checks and OSV/SCA checks. Distinguish runtime dependencies from devDependencies, but do not dismiss dev-chain vulnerabilities: they affect contributor/CI build integrity. Record direct and transitive paths and severity. No telemetry or remote behavior may be added.
+
+Remediate B6/C6 using the approved approach in §1.2. Re-run the audit on the resulting branch and prove that the finding is resolved, not merely moved to a different package.
+
+### E. Data integrity, persistence, migration and recovery
+
+Inspect all data read/write flows, including plugin settings, library data, palettes/backgrounds, imports/exports, history, undo/redo and object versions:
+- schema versioning and migration chains;
+- backward compatibility and forward/unknown-field handling;
+- atomicity or safe write strategy;
+- interrupted writes, partial failures, retries and duplicate operations;
+- malformed/corrupt/missing data and recovery behavior;
+- backup/restore correctness and retention boundaries;
+- undo/redo semantic correctness, ordering, branching and stale snapshots;
+- durable activity history versus transient diagnostics;
+- object-version restore integrity;
+- concurrent operations and race conditions;
+- ID uniqueness, reference integrity and orphan cleanup;
+- import/export round trips and preservation of unknown compatible fields;
+- safe cancellation and rollback after partial completion;
+- no mutation of user Markdown/frontmatter unless explicitly part of an approved user action.
+
+Use synthetic isolated fixtures only. Do not access or modify the owner's real vault or `data.json`.
+
+Build a failure-injection matrix: failure point, expected state, observed state, recovery result, test evidence.
+
+### F. Performance, scalability and memory
+
+Do not use subjective statements such as “fast” or “lightweight.” Measure:
+- plugin startup and `onload` work;
+- first render and subsequent render/update costs;
+- large notes, many semantic spans, large palettes/backgrounds;
+- library growth across categories/items (including the intended expansion beyond the initial batch size);
+- search, filtering, sorting, selection and bulk actions;
+- import/export of large and malformed archives;
+- repeated apply/remove/switch operations;
+- memory growth across open/close/reload cycles;
+- DOM node counts, listener counts, CPU work and layout/reflow hotspots;
+- caching effectiveness, invalidation and stale-cache risk;
+- lazy loading, batching, virtualization only where measurements justify it;
+- Android low-memory and lower-performance constraints.
+
+Use reproducible fixture sizes (small/typical/large/stress), repeated runs, warm/cold distinction, median and p95 where meaningful. Record device/runtime details. If hardware is unavailable, mark NOT MEASURED and provide a reproducible procedure; do not fabricate measurements.
+
+### G. User interface, interaction and accessibility
+
+Inspect every primary screen, dialog, menu, settings view and action flow:
+- information architecture and discoverability;
+- empty/loading/error/success/partial-success states;
+- progress, cancellation, retry and conflict resolution;
+- destructive action confirmation and safe defaults;
+- keyboard navigation, focus order, focus restoration and escape behavior;
+- accessible names, roles, labels and screen-reader semantics;
+- contrast, text scaling, zoom, touch target size and responsive layout;
+- keyboard-only and touch-only operation;
+- small screens, orientation and narrow panes;
+- long names, localized text, truncation and overflow;
+- consistent feedback for success, failure and unknown outcome;
+- bulk selection boundaries and prevention of accidental mass operations;
+- no misleading “success” when persistence/readback failed.
+
+Check the accepted 2ESDS visual constraints. Do not redesign approved semantics or color contracts during this audit.
+
+### H. Desktop, Android and platform compatibility
+
+Verify support declared by `manifest.json` against actual source:
+- Desktop supported baseline and current stable Obsidian;
+- Android actual runtime, WebView differences and constrained resources;
+- mobile-safe dependencies and absence of top-level Node/Electron imports;
+- file adapter assumptions and path handling;
+- platform-specific dialogs, pickers, drag/drop, clipboard and keyboard behavior;
+- app suspend/resume, orientation changes and low-memory recovery;
+- behavior under different vault locations/config directories;
+- minimum supported Obsidian version and a newer version where practical.
+
+Use real Obsidian runtime/E2E tooling where feasible. Desktop mobile emulation is supplementary, never a substitute for Android. Do not touch the owner's installed Obsidian or personal vault; use an isolated temporary test vault/device/emulator.
+
+### I. Error handling, resilience and observability
+
+Inspect:
+- typed and actionable errors;
+- error boundaries at UI/application/infrastructure edges;
+- no swallowed exceptions or false-positive success;
+- user-safe messages without leaking sensitive content;
+- logging levels and redaction;
+- network/storage failures and timeout behavior if applicable;
+- cancellation, retry, idempotency and unknown outcome;
+- partial completion and reconciliation;
+- corrupted input and unsupported versions;
+- recovery guidance and support diagnostics.
+
+Add tests for negative paths, not only happy paths. Diagnostics must be opt-in or local and must not collect telemetry.
+
+### J. Automated test quality and coverage
+
+Audit existing tests for behavior, not just quantity:
+- unit tests for pure rules and validators;
+- integration tests for repositories, services, handlers and UI wiring;
+- real Obsidian runtime tests for host APIs and editor/view integration where feasible;
+- end-to-end flows for critical user journeys;
+- regression tests for every confirmed defect;
+- property/fuzz tests for parsers, schemas, import/export and untrusted input where proportionate;
+- deterministic fixtures, isolated temporary vault and cleanup;
+- race/concurrency tests for async persistence and repeated actions;
+- negative tests for errors, cancellation, malformed input and rollback;
+- test assertions that fail when the implementation is removed or replaced by a stub;
+- coverage gaps around high-risk code, not only aggregate percentage;
+- CI parity with local quality checks.
+
+Report meaningful coverage by critical subsystem and identify tests that are brittle, redundant or vacuous. Do not inflate test counts to create a false sense of quality.
+
+### K. Documentation and maintainability (not release documentation)
+
+Inspect internal architecture docs, ADRs, code comments, testing instructions, data schemas, migration notes and contributor/developer guidance:
+- documentation matches actual code and current branch;
+- one canonical definition per contract;
+- decisions have rationale, alternatives and consequences;
+- no stale or contradictory instructions;
+- reproducible local test and isolated runtime setup;
+- clear module ownership and extension guidance;
+- explicit platform constraints and failure semantics.
+
+Do not audit release notes, release automation or publication process.
+
+---
+
+## 4. Required source documents and project-specific invariants
+
+Before any change, read from GitHub the current versions of:
+- `CURRENT_CONTEXT.md`;
+- `OWNER_DECISION_AND_BACKLOG_REGISTER.md`;
+- `AUTONOMOUS_REMAINDER_AUDIT_REPORT.md`;
+- `AUTONOMOUS_REMAINDER_BACKLOG.md`;
+- `STAGE_1_7_MASTER_AUDIT_2026-12-06.md`;
+- all seven detailed Stage audits and evidence index;
+- `STAGE_5_7_UX_UI_PRODUCT_SPEC.md`;
+- ADR-002 and its test note;
+- the relevant Stage 1–4 specifications and approved semantic-class/callout contracts;
+- existing security/performance/runtime evidence ledgers;
+- the current code repository README, architecture docs, manifest, package manifest/lockfile and workflows.
+
+The latest GitHub file content and code HEAD supersede old chat summaries. Resolve contradictions explicitly; never silently choose whichever statement is convenient.
+
+### Hard invariants — must remain unchanged
+
+1. Exactly 30 approved semantic IDs and their definitions and five groups.
+2. Palette and Background remain separate systems.
+3. No Light/Dark variants and no coupling to Obsidian/OS/device theme.
+4. No table cell, row or column background fills; text-role styling only.
+5. Do not implement the 32 decorative Callouts.
+6. Do not use `:::` as 2ESDS syntax.
+7. Only the agreed 12 native Obsidian Callout types remain in the existing contract.
+8. No mutation of user Markdown/YAML/frontmatter outside explicit approved user actions.
+9. No access to personal vault, notes, actual `data.json`, installed plugin folder or Obsidian settings.
+10. No new product feature or semantic contract without a documented decision.
+11. Do not claim runtime QA or performance PASS without actual host/device evidence.
+12. Release/publication work is excluded from this task.
+
+---
+
+## 5. Stage acceptance and execution order
+
+The owner now accepts the currently documented product/design decisions and delegates technical choices. The executor must distinguish three different things:
+
+- **Owner design acceptance:** a product decision or specification is accepted by the owner.
+- **Technical implementation verification:** source and tests demonstrate the requirement is implemented.
+- **Host/device verification:** the plugin actually behaves correctly in Obsidian Desktop/Android.
+
+Never collapse these into one status.
+
+Reconcile the apparent contradictions among the current canonical context, historical sections, Stage reports and backlog:
+- whether Stages 1–7 are integrated on the current default HEAD;
+- which stages have owner acceptance recorded;
+- whether Stage 5 is accepted with conditions or still awaiting a formal record;
+- whether Stage 6/7 technical acceptance criteria are met;
+- whether ADR-002 is ACCEPTED and exactly which parser/editor work it unlocks;
+- which Desktop/Android/runtime checks are deferred, NOT VERIFIED or NOT MEASURED.
+
+Record the owner's current acceptance of existing documented design decisions. Preserve technical evidence gaps as open. Do not mark a stage technically complete solely because the owner accepts its design.
+
+Execution order:
+1. Baseline and document reconciliation.
+2. Deep audit of the current integrated product and all domains in §3.
+3. Close P0/P1 correctness, security, persistence and dependency defects on a dedicated branch.
+4. Close high-impact UI, lifecycle, compatibility and test gaps.
+5. Verify the acceptance criteria of each current stage against source and evidence.
+6. Only after the preceding stage's technical DoD is met, proceed sequentially to the next already specified/owner-accepted stage. Do not skip stage gates or start multiple dependent stages in parallel.
+7. If real hardware or owner-only interaction is required, complete all independent work first and leave a precise blocked checklist.
+
+No Stage 8 or unrelated product expansion is authorized.
+
+---
+
+## 6. Dependency remediation procedure (B6/C6)
+
+1. Re-query current open Dependabot PRs and exact default-branch dependency tree; the previously reported PR versions may have changed.
+2. Capture baseline `npm audit --json`, `npm ls --all`, Node/npm versions, package.json and lockfile SHA.
+3. Map each advisory to direct/transitive dependency, vulnerable range, severity, exploitability context, fixed version and SemVer impact.
+4. Evaluate PRs individually; do not merge PRs merely because their CI is green.
+5. Prefer supported non-breaking upgrades. For major upgrades, read official migration notes, update code/config as needed and run targeted tests.
+6. Do not use `--force` without a written compatibility analysis and explicit evidence that safer paths are unavailable.
+7. Update lockfile reproducibly using the repository's package manager and pinned runtime.
+8. Run full quality gate, targeted regression suite, production build and fresh audit.
+9. Confirm both full dependency tree and production dependency tree. Report dev-only findings separately, but target zero known exploitable vulnerabilities in the full development tree where supported fixes exist.
+10. If an advisory has no fix, document mitigation, exposure and a dated recheck plan. Do not call it closed.
+11. Commit changes on a dedicated branch and open a focused PR; do not merge.
+
+---
+
+## 7. MIT implementation and verification
+
+1. Verify current repository ownership and existing contributor/copyright notices.
+2. Check for third-party copied code/assets and their license compatibility before adding the project license.
+3. Add standard MIT text to root `LICENSE`; do not paraphrase or alter license clauses.
+4. Set `package.json` license to `MIT`; align README and applicable metadata.
+5. Preserve third-party license notices and attribution obligations.
+6. Validate that the file is detected as MIT by GitHub/SPDX tooling or an equivalent license checker.
+7. Document that MIT permits broad modification/distribution but does not force downstream forks to publish their modifications; it does not grant Obsidian trademark rights.
+8. Do not change any release or community-submission settings in this task.
+
+---
+
+## 8. Required deliverables in MyFajr/TZ
+
+Create and publish:
+1. `2ESDS/COMPREHENSIVE_PRODUCT_AUDIT_REPORT.md` — detailed audit with baseline SHAs, methodology, evidence, status by requirement, risks, confirmed gaps, fixes and test results.
+2. `2ESDS/COMPREHENSIVE_PRODUCT_AUDIT_MATRIX.md` — requirement-by-requirement matrix for domains A–K, each mapped to code/tests/evidence/status/next step.
+3. `2ESDS/COMPREHENSIVE_PRODUCT_REMEDIATION_BACKLOG.md` — prioritized actionable remaining work with owner, dependencies, risk, acceptance criteria and status.
+4. Update `2ESDS/CURRENT_CONTEXT.md` — canonical short status only: decisions, current code HEAD/working branches/PRs, stage acceptance distinctions, top blockers, links to report/matrix/backlog, next single action.
+5. Update `2ESDS/OWNER_DECISION_AND_BACKLOG_REGISTER.md` — close B1 and B6/C6 only after evidence; record owner-approved MIT and design decisions; preserve open host/device evidence gaps.
+6. Append a dated entry to `2ESDS/CONTEXT_CHANGELOG.md` with exact commit and verification evidence.
+7. Update the existing Stage findings/evidence index only where a new finding or closure is evidenced. Do not duplicate the whole report into several documents.
+
+Use CURRENT_CONTEXT as the single concise source of current status. The report and matrix hold detail. The register tracks decisions and outstanding owner-only actions. The changelog records history. If a fact changes, update the canonical context and the one relevant detailed ledger; do not scatter duplicate summaries across unrelated documents.
+
+After each document write:
+- fetch the published file back from GitHub;
+- verify exact expected content and blob SHA;
+- record the commit SHA and file blob SHAs in the changelog;
+- do not claim readback PASS until performed.
+
+---
+
+## 9. Recursive autonomous execution protocol — mandatory
+
+The executor must work as a recursive agent, not as a one-shot report generator.
+
+After **every** result, discovery, test run, audit finding, PR update or document publication:
+
+1. Interpret the result.
+2. Identify the next logically dependent action.
+3. Check that the action is within the authority in §1 and preserves §4.
+4. Execute it immediately if possible.
+5. Verify the result.
+6. Update the relevant working notes/evidence.
+7. Repeat.
+
+Do not stop after:
+- reading the task;
+- producing a plan;
+- discovering a vulnerability;
+- writing an audit report;
+- creating a backlog;
+- running one test suite;
+- opening a PR;
+- receiving a CI result;
+- encountering a fixable failure.
+
+If CI fails, inspect the failure, fix it on the authorized task branch, rerun the narrow test, then the full gate. If a test exposes a defect, trace it to source, fix it, add a regression test and rerun. If a fix changes an assumption, re-audit dependent areas. If a document is stale, update it and read it back.
+
+Continue until one of these conditions is reached:
+- all authorized work is verified complete;
+- remaining tasks require the owner's physical device, credentials, legal identity/copyright fact, or a decision outside this authorization;
+- a destructive or ambiguous action would risk user data or approved project contracts;
+- a genuine external service/tool limitation blocks progress after reasonable alternatives are tried.
+
+When blocked, do not simply stop. Complete all independent authorized tasks, document exact blocker and evidence, and provide the smallest actionable owner checklist.
+
+Do not repeatedly ask for confirmation of decisions already given here. Do not wait for the user to send a new prompt between logically connected steps.
+
+---
+
+## 10. Verification and Definition of Done
+
+This task is complete only when:
+
+- [ ] Baseline HEAD and all relevant source documents were re-read from GitHub.
+- [ ] All domains A–K were audited at source/test/evidence level; Release domain was excluded.
+- [ ] Each matrix row has a grounded status, code references, test evidence or explicit gap.
+- [ ] No test count or handler registration is used as a substitute for behavior verification.
+- [ ] MIT decision implemented correctly with third-party notices preserved, or a concrete legal ownership blocker documented.
+- [ ] B6/C6 freshly re-audited and remediated where fixes exist; full audit and quality gate rerun.
+- [ ] Regression tests added for each confirmed code defect.
+- [ ] Architecture, lifecycle, data integrity, security, performance, UI/accessibility, platform compatibility, resilience and test quality gaps are addressed or precisely classified.
+- [ ] Desktop and Android checks are performed in isolated environments where available; otherwise remain NOT VERIFIED with exact owner steps.
+- [ ] Performance is measured on real host/device where available; otherwise remains NOT MEASURED.
+- [ ] Stage/design owner acceptance is separated from technical and host/device verification.
+- [ ] No prohibited semantic or visual contract changed.
+- [ ] All code changes are on task branches with focused PRs; no default-branch merge.
+- [ ] No vault, user notes, Obsidian settings or actual `data.json` accessed/modified.
+- [ ] Report, matrix, backlog, CURRENT_CONTEXT, register and changelog are published and read back.
+- [ ] Exact code branch/commit/PR, CI run IDs, TZ commit SHA and file blob SHAs are reported.
+
+A task can be **PARTIALLY COMPLETE / BLOCKED** if owner-only runtime/device checks remain. Never label the entire plugin fully verified while any critical domain remains NOT VERIFIED or NOT MEASURED.
+
+---
+
+## 11. Final response contract
+
+The executor's final chat response must contain **only**:
+- links to the published report;
+- links to the audit matrix and remediation backlog;
+- link to the updated CURRENT_CONTEXT;
+- link to the relevant PR(s), if any;
+- copyable URL(s) or a short link list.
+
+Do not paste report details, long summaries, raw logs or task text into chat. Do not claim completion unless all applicable Definition of Done checks are evidenced. Include exact final commit SHA in the GitHub report and CURRENT_CONTEXT.
+
+---
+
+## 12. Research references used to define this task
+
+Official Obsidian documentation:
+- [Developer policies](https://docs.obsidian.md/community-directory/developer-policies) — privacy, no client-side telemetry, network/external-file disclosures, licensing and code transparency.
+- [Submission requirements](https://docs.obsidian.md/community-directory/submission-requirements-for-plugins) — manifest and compatibility requirements.
+- [Plugin guidelines](https://docs.obsidian.md/plugins/releasing/guidelines) — safe DOM construction and lifecycle cleanup.
+- [Lifecycle management](https://docs.obsidian.md/plugins/guides/lifecycle-management) — listeners, intervals, components and cleanup.
+- [Mobile development](https://docs.obsidian.md/Plugins/Getting%20started/Mobile-development) — Node/Electron restrictions and platform-specific behavior.
+- [Plugin load time](https://docs.obsidian.md/plugins/guides/load-time) — startup and production-build performance.
+- [Plugin security](https://obsidian.md/help/Extending%2BObsidian/Plugin%2Bsecurity) — broad plugin capabilities and independent security audit.
+- [Plugin self-critique checklist](https://docs.obsidian.md/oo/plugin) — mobile, security, API and dependency review.
+- [Obsidian CLI](https://obsidian.md/help/cli) — agent-oriented real-app debugging/testing support.
+
+Security and licensing references:
+- [npm dependency security audit](https://docs.npmjs.com/getting-started/running-a-security-audit/) — audit interpretation and SemVer warnings.
+- [npm audit command](https://docs.npmjs.com/cli/audit.html) — fix behavior and the risks of `--force`.
+- [MIT License](https://choosealicense.com/licenses/mit/) — permissions, conditions and limitations.
+- [SPDX MIT identifier and text](https://spdx.org/licenses/MIT.html).
+
+Use current official docs and actual repository evidence if these references change.
+
+---
+
+**Execution instruction:** Start now. Do not send the owner a plan and wait. Execute the full recursive task within the permissions above.
