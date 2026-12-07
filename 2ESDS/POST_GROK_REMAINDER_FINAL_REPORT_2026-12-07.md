@@ -118,6 +118,8 @@ Checked against [FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_REPORT_2026-12-07.md §3](
 - **Stage 5 (UX/UI spec):** specification exists; acceptance conditions remain owner-open; **no Stage 5 product code exists — gate honored**.
 - **Stage 5–7 implementation:** **not started** — prior stages' formal technical acceptance gates stand; Stage 8 **not started**. This delegation does not substitute for stage acceptance.
 
+> **Addendum 2026-12-07 (task 09, dated clarification — original text above retained):** the last two bullets use **two different stage taxonomies**, which read as a contradiction only when mixed. "Stage 5 (UX/UI spec)" and "no Stage 5 product code" refer to the **legacy taxonomy** of FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_REPORT §3 (Stage 5 = spec-only placeholder), while "Stage 5–7 implementation not started" refers to the **new taxonomy** of [STAGE_5_7_UX_UI_PRODUCT_SPEC.md](STAGE_5_7_UX_UI_PRODUCT_SPEC.md) (DRAFT/PROPOSED: Stage 5 = UX/UI spec, 6 = UI scenarios, 7 = data/library/exchange UX, 8 = final release) — that DRAFT explicitly does not authorize implementation, so "not started" is the gate-honored state, not a defect. In the legacy taxonomy Stages 1/2/4/6/7 code **is** on default (re-verified in source at `23ff66d827…`). Full resolution and the stage-by-stage truth table: [POST_GROK_DEEP_VERIFICATION_AND_RECURSIVE_CLOSEOUT_REPORT_2026-12-07.md](POST_GROK_DEEP_VERIFICATION_AND_RECURSIVE_CLOSEOUT_REPORT_2026-12-07.md).
+
 ---
 
 ## 7. Documentation reconciliation and publication (this deliverable)

@@ -43,6 +43,12 @@ R3–R6 host/device residuals and the owner decision on docs PR #3 remain the on
 
 R3–R6 host/device residuals (R3/R4/R5-manual/R6-host) and the R16 owner merge click remain the only open items after this task.
 
+## R18 — Documentation consistency: Stage 5–7 taxonomy contradiction (2026-12-07, task 2ESDS-POST-GROK-DEEP-VERIFICATION-09)
+
+| ID | P | Item | Status | Owner | Next step | Closure criterion |
+|---|---|---|---|---|---|---|
+| R18 | P2 | Resolve the documentation contradiction "Stages 1/2/4/6/7 code on default" vs "Stage 5–7 implementation not started" (recorded DISPUTED in the task-09 opening checkpoint; present in report 08 §6 and register §L) | **CLOSED 2026-12-07** — root cause: two stage taxonomies. Legacy (FINAL_HOST_ACCEPTANCE_AND_STAGE_GATE_REPORT §3: Stage 6 = action remediation, 7 = persistence): code presence re-verified in source at product default `23ff66d827…` (`src/features/actions/`, `src/features/persistence/` + `src/platform/obsidian/persistence/`, rendering engine; 57 test files; exact-HEAD CI SUCCESS). New ([STAGE_5_7_UX_UI_PRODUCT_SPEC.md](STAGE_5_7_UX_UI_PRODUCT_SPEC.md), DRAFT/PROPOSED: Stage 5 = UX/UI spec, 6 = UI scenarios, 7 = data/library/exchange UX): implementation **correctly not started** — the DRAFT does not authorize implementation and has no owner acceptance; zero virtualization/UX-implementation code in the product tree. Dated clarifications added to report 08 §6 and register §L (originals retained); stage-by-stage truth table published in [POST_GROK_DEEP_VERIFICATION_AND_RECURSIVE_CLOSEOUT_REPORT_2026-12-07.md](POST_GROK_DEEP_VERIFICATION_AND_RECURSIVE_CLOSEOUT_REPORT_2026-12-07.md) | — | — | Every active document names its taxonomy explicitly; DISPUTED status removed from the active checkpoint; no Stage 5–7 (new taxonomy) implementation started — **met** |
+
 ## Explicitly out of scope (unchanged)
 
 Release/publication work (excluded by ТЗ), Stage 8 / production parser / CM6 start, semantic contract changes, vault/`data.json` access.
