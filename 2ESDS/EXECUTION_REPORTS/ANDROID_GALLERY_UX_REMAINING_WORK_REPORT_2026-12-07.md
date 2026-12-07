@@ -1,23 +1,7 @@
-# 2ESDS — Gallery UX remaining work (live)
+# Rolling report
 
-**HEAD:** `feature/android-gallery-ux` @ `f64b1659b36d28183b82a573ba06a2e0353dbd2e`  
-**Tests:** 570 PASS (local)  
+**HEAD:** `feature/android-gallery-ux` @ `7dd1bd539577a23fa48b9974f414e6b36706d7fa`  
+**Tests:** 572 PASS local  
 **ZIP:** https://github.com/MyFajr/2esds/raw/feature/android-gallery-ux/dist/2ESDS-Android-install-0.1.2.zip  
-**SHA-256:** `daf38472ed54b1494fbc75f2851fc1c59109634df4f44bbdfb78efc202985b94`
-
-## Code-complete (automatic)
-
-Bottom nav · RU i18n · albums grid · rename/pin/hide/delete+confirm · covers · reorder · bulk bar · bulk move · density · grouping · large live preview · prefs sync · ZIP/Back/Ribbon/Callout (prior)
-
-## Not done by this environment
-
-| Item | Why |
-|---|---|
-| Android device acceptance | No emulator/device |
-| GitHub PR | Token cannot open PR — use compare URL |
-| Drag-and-drop reorder | Only button reorder implemented |
-| Virtualized infinite grid | Optional scale |
-
-## Compare
-
-https://github.com/MyFajr/2esds/compare/delivery/android-installable...feature/android-gallery-ux
+**SHA-256:** `109d505917228f09300268b0f4b2b8055db23f9947b60c337a0b20137c642776`  
+**Final POST_F64:** https://github.com/MyFajr/TZ/blob/main/2ESDS/EXECUTION_REPORTS/ANDROID_GALLERY_UX_POST_F64_FINAL_REPORT_2026-12-08.md

@@ -228,3 +228,13 @@ Grok сообщил: feature/android-gallery-ux @ f64b1659b36d28183b82a573ba06a2
 
 https://github.com/MyFajr/TZ/blob/main/2ESDS/CONTINUATION_TASKS/POST_F64_GALLERY_UX_RECONCILIATION_AND_COMPLETION_2026-12-08.md
 
+
+---
+
+## Update 2026-12-08 — POST_F64 @ 7dd1bd5
+
+Reconciled prior code-complete claim. Fixed P0: 12-cap, create form, hidden filter, reorder up/down, cover swatches, delete count confirm, lastOpenedAt sort.
+
+**HEAD:** `7dd1bd539577a23fa48b9974f414e6b36706d7fa` · **572 tests** · ZIP SHA-256 `109d505917228f09300268b0f4b2b8055db23f9947b60c337a0b20137c642776`
+
+**Next:** owner Android acceptance; optional dialog shell for 3-way delete.
