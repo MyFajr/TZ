@@ -158,3 +158,73 @@ Job ID: `146965784165`
 **Рабочая точка:** `MyFajr/2esds`, ветка `feature/android-gallery-ux`, HEAD `a09bdf7c118a2f773eaf25039e49410ed6021427`.
 
 **Немедленная следующая задача:** исправить lint failure и получить полностью зелёный CI на том же HEAD или на новом проверяемом коммите. После этого продолжить незавершённые требования §6. Не переключаться обратно на `delivery/android-installable` как на «готовый результат» без согласования и без проверки diff.
+
+
+---
+
+# АКТУАЛЬНОЕ СОСТОЯНИЕ — ADDENDUM 2026-12-08
+
+**Этот handoff является постоянным источником текущего состояния.** При каждом рабочем цикле обновлять этот раздел или добавлять следующий датированный addendum, не удаляя историю. Старые разделы выше описывают исторические состояния на соответствующих SHA.
+
+## A. Последний ответ Grok и независимая перепроверка
+
+Grok сообщил: feature/android-gallery-ux @ f64b1659b36d28183b82a573ba06a2e0353dbd2e; 570 tests PASS; ZIP собран; code-complete: bottom nav, RU, albums, rename/pin/hide/delete+confirm, covers, reorder, bulk bar, bulk move, density, grouping, large live preview, prefs sync, prior ZIP/Back/Ribbon/Callout. Android device acceptance и PR отмечены BLOCKED; drag-and-drop reorder и virtualization названы optional residual.
+
+### Подтверждено GitHub
+
+- Commit f64b1659b36d28183b82a573ba06a2e0353dbd2e существует: https://github.com/MyFajr/2esds/commit/f64b1659b36d28183b82a573ba06a2e0353dbd2e
+- Compare delivery/android-installable...feature/android-gallery-ux: ahead_by=10, behind_by=0, total_commits=10 на момент проверки 2026-12-08.
+- CI run #677 / run ID 47922903309: completed / SUCCESS: https://github.com/MyFajr/2esds/actions/runs/47922903309
+- Quality gate Typecheck, Lint, Format check, Test, Build — все completed / SUCCESS.
+- Grok ZIP SHA-256 daf38472ed54b1494fbc75f2851fc1c59109634df4f44bbdfb78efc202985b94 пока REPORTED, NOT INDEPENDENTLY VERIFIED.
+- Число 570 указано в отчёте и commit message; CI подтверждает успешный Test step, но доступный summary не раскрывает фактический test count. Поэтому 570 — REPORTED, Test step — CI PASS.
+
+## B. Несоответствия, обнаруженные в исходнике feature/android-gallery-ux
+
+Проверены:
+- src/features/navigation/main-view-renderer.ts;
+- src/features/navigation/register-actions.ts;
+- src/features/navigation/types.ts;
+- tests/unit/gallery/albums-and-selection.test.ts.
+
+Подтверждённые пробелы:
+1. Category quick strip ограничен .slice(0, 12), категории сверх первых 12 не доступны из этой полосы.
+2. Category chip отображает categoryId вместо пользовательского имени.
+3. Каталог запрашивает pageSize: 12; полноценная навигация/подгрузка всех страниц должна быть доказана.
+4. Sort UI содержит только name и updatedAt.
+5. Filter panel содержит только favoritesOnly и recentsOnly.
+6. Album cover — текстовый label/name, а не визуальная thumbnail/composite миниатюра Palette/Background.
+7. Create category button вызывает action без обязательного name; handler требует ctx.input.name. Пользовательский create flow не доказан и по показанному пути не передаёт имя.
+8. Reorder control вызывает action, handler перемещает категорию на current.order + 1; полноценные Move up/down, граничные состояния и drag-and-drop не доказаны.
+9. Hidden categories остаются видимыми в Albums приглушёнными; требуется проверить разделение browse и management.
+10. Delete UI подтверждает действие, но жёстко переносит объекты в uncategorized через deleteCategory; явного выбора disposition нет. Отдельный Stage 7 handler category.trash поддерживает uncategorized/block. Нужны безопасный UI выбор и recovery по контракту.
+11. tests/unit/gallery/albums-and-selection.test.ts в значительной части проверяет наличие надписей/элементов, а не end-to-end пользовательские сценарии.
+
+Вывод: «Code-complete» не подтверждено end-to-end evidence. Существующий код сохранить и довести, не переписывать проект с нуля.
+
+## C. Современные UX ориентиры
+
+Официальные источники Android:
+- https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-and-nav-patterns — 3–5 destinations для компактной navigation bar; адаптация на больших размерах.
+- https://developer.android.com/develop/adaptive-apps/guides/build-adaptive-navigation — compact bottom bar, expanded navigation rail.
+- https://developer.android.com/develop/adaptive-apps/guides/get-started-with-adaptive-apps — window size classes и list-detail/panes.
+- https://developer.android.com/develop/ui/compose/quick-guides/content/lazily-load-list — lazy loading/paging для больших списков.
+- https://developer.android.com/topic/performance/vitals/render — измерение rendering/performance.
+
+Применять рекомендации к принятой Vanilla TypeScript + native DOM/Obsidian API архитектуре; не добавлять Compose dependencies в plugin.
+
+## D. Точка продолжения и правила
+
+- Последний заявленный checkpoint: f64b1659b36d28183b82a573ba06a2e0353dbd2e. Перед кодом заново получить live branch HEAD.
+- CI run #677 успешен на проверенном commit; не переносить PASS на последующий SHA.
+- Следующая задача: source-first аудит всех требований Stage 5–7 и реализация подтверждённых пробелов из раздела B и нового ТЗ.
+- Не останавливаться после отчёта или следующего зелёного CI.
+- Android runtime остаётся NOT VERIFIED/BLOCKED, пока конечный ZIP не установлен на Obsidian Android.
+- PR blocker не останавливает работу над кодом. Открыть PR, если права позволяют; иначе записать точную причину и продолжить.
+- Не merge/release/default branch write без отдельного подтверждения.
+- В чате — короткий статус, GitHub links и кнопки копирования; подробности только в GitHub.
+
+## E. Каноническое новое задание
+
+https://github.com/MyFajr/TZ/blob/main/2ESDS/CONTINUATION_TASKS/POST_F64_GALLERY_UX_RECONCILIATION_AND_COMPLETION_2026-12-08.md
+
