@@ -1,4 +1,66 @@
-# 2ESDS — ACTIVE CHECKPOINT (2026-12-07, task 2ESDS-POST-GROK-DEEP-VERIFICATION-09 — EXECUTED)
+# 2ESDS — ACTIVE CHECKPOINT (2026-12-07, task 2ESDS-ANDROID-INSTALLABLE-COMPLETION-01 — AUTHORIZED / READY)
+
+> This checkpoint supersedes the task-09 active status below. Historical reports remain intact. Canonical execution brief: [ANDROID_INSTALLABLE_BUILD_MASTER_TASK_2026-12-07.md](./ANDROID_INSTALLABLE_BUILD_MASTER_TASK_2026-12-07.md).
+
+## Owner directive — 2026-12-07
+
+- The owner delegated technical and architectural decisions and authorized implementation of the bounded Android-installable completion task. Choose modern, extensible, maintainable solutions; record material decisions in ADRs.
+- The owner does **not** want a formal GitHub Release or tag. The deliverable is a working plugin folder and ZIP on a dedicated branch, for manual copying into Obsidian Android.
+- The owner will **not** perform phone testing. Physical Android runtime QA is an accepted deferral and remains **NOT VERIFIED**; CI must never be represented as device proof.
+- No access or changes to the owner's personal vault, notes, frontmatter, Obsidian settings or real `data.json`.
+- Existing hard constraints remain in force: 30 Semantic IDs / 5 groups unchanged; Palette and Background separate; no Light/Dark variants; no table cell/row/column backgrounds; no 32 decorative Callouts; no `:::` syntax; no unsafe global styling.
+
+## Live product baseline — re-read 2026-12-07
+
+- Product repository: [MyFajr/2esds](https://github.com/MyFajr/2esds).
+- Default branch: `foundation/phase-1-project-foundation`.
+- Exact current product HEAD after PR #22 squash merge: `41afadad7f1e72781c6125dfd07f0654e5f5ec74`.
+- PR #22: [chore(release): prepare 2ESDS 0.1.1](https://github.com/MyFajr/2esds/pull/22) — merged; merge commit is the current default HEAD.
+- Product version: `0.1.1`; `manifest.json`, `package.json`, lockfile root and `versions.json` agree; `minAppVersion=1.5.0`, `isDesktopOnly=false`.
+- Exact-HEAD CI: [run 47815412635](https://github.com/MyFajr/2esds/actions/runs/47815412635) — SUCCESS; install, TypeScript, lint, formatting, tests and production build all passed.
+- Git tag / formal Release 0.1.1: **not created and not required**. The old 0.1.0 release is not the target artifact.
+
+## Confirmed functional gaps on product HEAD 41afadad
+
+1. `src/platform/obsidian/live-preview/live-preview-adapter.ts`: `createLivePreviewExtensions()` returns an empty array; no semantic CM6 decorations.
+2. `src/platform/obsidian/reading-view/reading-view-adapter.ts`: scoped styles are applied to existing class-bearing elements, but bracketed semantic markup is not parsed.
+3. `src/features/navigation/register-actions.ts`: `action.palette.apply` and `action.background.apply` explicitly return “rendering is not connected”; no actual apply/unapply path.
+4. Preview sample selection/next/previous handlers are still placeholders.
+5. The end-to-end chain from saved Palette/Background payload → validators → StylingController → current note's Reading View/Live Preview is incomplete.
+6. Therefore green CI on 0.1.1 proves build/test quality only; it does not prove that the user-facing styling workflow is complete or that Android runtime has been verified.
+
+## Decisions and technical direction
+
+- ADR-002 is **ACCEPTED** in the product repository (Task 32 addendum, 2026-12-06). Production parser and CM6 work are now authorized by the owner for this new task.
+- Accepted UX/UI baseline: [STAGE_5_7_UX_UI_PRODUCT_SPEC.md](./STAGE_5_7_UX_UI_PRODUCT_SPEC.md), OWNER-ACCEPTED / DESIGN BASELINE (2026-12-07). The new implementation task now provides the separate execution authorization.
+- Continue modular monolith + ports/adapters; keep core pure; use Vanilla TypeScript/native DOM (G-04); reuse existing repository, validators, StyleSession and StylingController.
+- The task brief chooses inline bracketed spans for the 30 existing IDs, with existing combination-matrix statuses preserved; native Obsidian Callouts remain the only block containers. Record this scope in ADR-004/addendum without modifying IDs, definitions or groups.
+- Reading View: public Markdown post-processor. Live Preview: public Obsidian editor extension + CM6 ViewPlugin/decorations, bounded by visibleRanges and Markdown syntax tree. No custom full Markdown parser, no full-document rescans on every keystroke.
+- Palette/Background apply independently to the current note; persist separate note assignments in plugin metadata, not in Markdown/frontmatter.
+
+## Authorized execution task and delivery target
+
+- Master task: [ANDROID_INSTALLABLE_BUILD_MASTER_TASK_2026-12-07.md](./ANDROID_INSTALLABLE_BUILD_MASTER_TASK_2026-12-07.md) — Packages A–G (ADR/parser, Reading View, CM6, apply wiring, UI workflows, data/package regression, delivery branch).
+- Backlog row R19 records the task: [COMPREHENSIVE_PRODUCT_REMEDIATION_BACKLOG.md](./COMPREHENSIVE_PRODUCT_REMEDIATION_BACKLOG.md).
+- Owner directive is recorded in [OWNER_DECISION_AND_BACKLOG_REGISTER.md §H](./OWNER_DECISION_AND_BACKLOG_REGISTER.md).
+- Final delivery branch target: `delivery/android-installable`, containing `dist/2esds/main.js`, `manifest.json`, `styles.css`, `versions.json`, a ZIP, install guide and SHA256 manifest.
+- No Git tag, GitHub Release or community submission required.
+- Android physical runtime / TalkBack / hardware performance remain explicitly deferred / not verified. Do not claim PASS without real evidence.
+
+## Documentation state
+
+- Task specification committed to TZ main: commit `39d49a29d0d104b11dcfdb01c2ad4b129ee75f1b`; blob `b68629cfa5edd3c086f08f14a58d4909ab530e6a`.
+- Backlog update commit: `5ad0134d2a19e27bcd9e38ead966290a494404fd`.
+- Owner register update commit: `01764fe3d420a7de351c4970a6ec3344357b9acf`.
+- This checkpoint is being updated in the current documentation operation; its final commit/blob and exact-head Documentation CI must be recorded in the terminal changelog entry after readback.
+
+## Next action
+
+Execute Packages A–G from the master task on focused product feature branches and PRs. First re-read exact product HEAD and ADR/contracts, then implement the parser/render/apply path. Do not restart completed audits, do not make a formal release, and do not require phone testing. The task is complete only after the dedicated delivery branch and ZIP are read back and verified.
+
+---
+
+# 2ESDS — HISTORICAL CHECKPOINT (task 09; superseded 2026-12-07 by task 10)
 
 > This is the newest active checkpoint. The task-09 opening checkpoint below is retained as history; its DISPUTED item is now RESOLVED by primary evidence. Full detail: [POST_GROK_DEEP_VERIFICATION_AND_RECURSIVE_CLOSEOUT_REPORT_2026-12-07.md](POST_GROK_DEEP_VERIFICATION_AND_RECURSIVE_CLOSEOUT_REPORT_2026-12-07.md).
 
