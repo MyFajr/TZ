@@ -1,4 +1,22 @@
-# 2ESDS — ACTIVE CHECKPOINT (2026-12-07, task 2ESDS-ANDROID-INSTALLABLE-COMPLETION-01 — AUTHORIZED / READY)
+# 2ESDS — ACTIVE CHECKPOINT (2026-12-07, task 2ESDS-MASTER-COMPLETION-2026-12-07 — COMPLETED / READY FOR OWNER INSTALLATION)
+
+> This checkpoint supersedes the task `2ESDS-ANDROID-INSTALLABLE-COMPLETION-01` active status below. Historical reports remain intact. Full evidence: [EXECUTION_REPORTS/GROK_MASTER_COMPLETION_REPORT_2026-12-07.md](./EXECUTION_REPORTS/GROK_MASTER_COMPLETION_REPORT_2026-12-07.md).
+
+## Result — 2026-12-07
+
+- **PRs #23–#26 MERGED** (Packages A–D: ADR-004 parser, Reading View post-processor, CM6 Live Preview, per-note palette/background + UI/persistence) into `foundation/phase-1-project-foundation`; **PR #27 MERGED** (workflow least-privilege + SHA-pinned actions). Final product default HEAD: `82f29079ed4dc9c302418dbb095b4281c80c65b9`; exact-HEAD CI [47835616690](https://github.com/MyFajr/2esds/actions/runs/47835616690) SUCCESS.
+- **Blocking integration defect found and fixed:** `registerNavigationActions` received `noteStyling` before construction, so palette/background apply/unapply and save-commit always reported "styling unavailable". Fixed in `src/app/lifecycle/plugin.ts` with regression test `tests/unit/package-d-plugin-wiring.test.ts` (commits `fb6de3f`, `41457c9`, merged via PR #26). Full gate: 67 files / 537 tests, `check:full` EXIT 0.
+- **Stale references reconciled:** `AGENTS.md` Stage-2 pointers (ADR-002 ACCEPTED + ADR-004 inline contract; 352 matrix pairs UNDECIDED) and the reading-view adapter header. ADR-004 confirmed ACCEPTED in the product repo; historical docs not rewritten.
+- **Delivery rebuilt from integrated source:** `delivery/android-installable` @ `ea672539fa6c3fe5b19bf9bac6d89c7493fc35ca`; dist 0.1.2 rebuilt (dist commit `aedd32e`), ZIP + SHA-256 regenerated; Package workflow [47835752072](https://github.com/MyFajr/2esds/actions/runs/47835752072) SUCCESS (rebuild-from-source + inventory + checksum + ZIP verification). ZIP: [2ESDS-Android-install-0.1.2.zip](https://github.com/MyFajr/2esds/blob/delivery/android-installable/dist/2ESDS-Android-install-0.1.2.zip), SHA-256 `95d2c6059b946a00c7d9e26de1b0f97dc60f4817e2c2a7467b4668ec8020f2d9`.
+- **Version decision:** 0.1.2 retained (never published as Release/tag; wiring fix is a defect closure inside the same pre-publication build).
+- **Supply-chain:** `npm audit` and `npm audit --omit=dev` = 0 vulnerabilities; CI `actions: write` removed; checkout/setup-node pinned to immutable commit SHAs (PR #27).
+- **AUD-006…009:** CLOSED (re-verified in source on integrated HEAD via `feature/aud-006-009-closure` ancestry and handler greps). No open in-scope findings.
+- **Owner-deferred / NOT VERIFIED:** physical Obsidian Desktop/Android runtime, TalkBack, real-device performance. CI is not device evidence.
+- **Next action:** owner installs the ZIP per [INSTALL-ANDROID.txt](https://github.com/MyFajr/2esds/blob/delivery/android-installable/dist/INSTALL-ANDROID.txt). No executor work remains in scope.
+
+---
+
+# 2ESDS — HISTORICAL CHECKPOINT (superseded 2026-12-07 by task 2ESDS-MASTER-COMPLETION-2026-12-07) (2026-12-07, task 2ESDS-ANDROID-INSTALLABLE-COMPLETION-01 — AUTHORIZED / READY)
 
 > This checkpoint supersedes the task-09 active status below. Historical reports remain intact. Canonical execution brief: [ANDROID_INSTALLABLE_BUILD_MASTER_TASK_2026-12-07.md](./ANDROID_INSTALLABLE_BUILD_MASTER_TASK_2026-12-07.md).
 

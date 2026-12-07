@@ -1,4 +1,20 @@
-## 2026-12-07 — Task 09 executed: deep verification, Stage 5–7 contradiction resolved, recursive closeout (2ESDS-POST-GROK-DEEP-VERIFICATION-09)
+## 2026-12-07 — Task 2ESDS-MASTER-COMPLETION-2026-12-07 executed to completion: Packages A–D merged, wiring defect fixed, delivery 0.1.2 rebuilt
+
+**Scope:** full execution of [MASTER_RECURSIVE_COMPLETION_TASK_2026-12-07.md](MASTER_RECURSIVE_COMPLETION_TASK_2026-12-07.md) in the product repository (implementation, audit, integration, packaging) plus documentation publication in `MyFajr/TZ`. No vault/`data.json`/settings access; no force-push; no Release/tag; no semantic-contract changes (30 IDs / 5 groups / matrix untouched).
+
+- **PRs merged (all with GraphQL `expectedHeadOid` protection, merge commits, history preserved):** #23 A/parser `30e8641`, #24 B/reading-view `8c05900`, #25 C/live-preview `4bf896b`, #26 D/styling `41457c9` (includes executor fix commits `fb6de3f` + `41457c9`), #27 workflow hardening `c11ac95`. Final product default HEAD `82f29079ed4dc9c302418dbb095b4281c80c65b9`; exact-HEAD CI [47835616690](https://github.com/MyFajr/2esds/actions/runs/47835616690) SUCCESS.
+- **Blocking defect fixed (WP-2):** `plugin.ts` passed `this.noteStyling ?? undefined` to `registerNavigationActions` before constructing the service — apply/unapply/save-commit always honestly reported "styling unavailable". Fixed with construction-order change + `tests/unit/package-d-plugin-wiring.test.ts` (verified failing pre-fix, passing post-fix).
+- **ADR-004 verified ACCEPTED** in the product repo (`docs/architecture/decisions/004-semantic-inline-scope.md`); stale ADR-002 pointers in `AGENTS.md` and the reading-view adapter header reconciled (commit `41457c9`); historical records not rewritten.
+- **AUD-006…009 re-verified CLOSED** on the integrated HEAD (ancestry of `feature/aud-006-009-closure`; handler greps). No new in-scope findings.
+- **Full gate on integrated source:** `npm ci` EXIT 0; `check:full` EXIT 0 — 67 files / 537 tests, lint 0 errors (1 pre-existing warning), build + `validate` OK (`Package OK: 2esds@0.1.2 (minApp 1.5.0)`); build byte-reproducible (double-run `cmp` OK); `npm audit` and `npm audit --omit=dev` = 0 vulnerabilities.
+- **Delivery rebuilt from integrated source:** `delivery/android-installable` @ `ea672539fa6c3fe5b19bf9bac6d89c7493fc35ca` (dist commit `aedd32e`); Package workflow [47835752072](https://github.com/MyFajr/2esds/actions/runs/47835752072) SUCCESS (rebuild-from-source, inventory, SHA-256, ZIP structure). ZIP [2ESDS-Android-install-0.1.2.zip](https://github.com/MyFajr/2esds/blob/delivery/android-installable/dist/2ESDS-Android-install-0.1.2.zip) SHA-256 `95d2c6059b946a00c7d9e26de1b0f97dc60f4817e2c2a7467b4668ec8020f2d9`; main.js `3deec56756a601059492d9a56973f57a5d9a07557ed02e5cf67ba21b93b74098`.
+- **Version decision:** 0.1.2 retained — never published (no Release/tag); the wiring fix is a defect closure inside the same pre-publication build.
+- **Supply-chain (PR #27):** CI `actions: write` removed (least-privilege `contents: read`); `actions/checkout` and `actions/setup-node` pinned to immutable commit SHAs in both workflows.
+- **Owner-deferred / NOT VERIFIED:** physical Desktop/Android runtime, TalkBack, real-device performance. CI is not device evidence.
+- Updated [EXECUTION_REPORTS/GROK_MASTER_COMPLETION_REPORT_2026-12-07.md](EXECUTION_REPORTS/GROK_MASTER_COMPLETION_REPORT_2026-12-07.md) (full WP-0…WP-8 evidence) and [CURRENT_CONTEXT.md](CURRENT_CONTEXT.md) (new top checkpoint; previous task-10 checkpoint retained as history).
+- **Verdict: READY FOR OWNER INSTALLATION.** Next action: owner installs the ZIP per [INSTALL-ANDROID.txt](https://github.com/MyFajr/2esds/blob/delivery/android-installable/dist/INSTALL-ANDROID.txt); no executor work remains in scope.
+
+# 2026-12-07 — Task 09 executed: deep verification, Stage 5–7 contradiction resolved, recursive closeout (2ESDS-POST-GROK-DEEP-VERIFICATION-09)
 
 **Scope:** documentation-only publication in `MyFajr/TZ` executing [TZ_2ESDS_POST_GROK_DEEP_VERIFICATION_AND_RECURSIVE_CLOSEOUT_09.md](TZ_2ESDS_POST_GROK_DEEP_VERIFICATION_AND_RECURSIVE_CLOSEOUT_09.md). Product repo touched read-only; no force-push; no release/tag; no Stage 5–7 (new taxonomy) implementation; no Stage 8; no semantic-contract changes; no vault/`data.json`/settings access.
 
