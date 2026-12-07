@@ -1,5 +1,16 @@
 # 2ESDS — Context changelog
 
+## 2026-12-07 — Comprehensive product audit & remediation (2ESDS-OWNER-COMPREHENSIVE-AUDIT-02)
+
+**Scope:** documentation-only updates in `MyFajr/TZ`; code changes only on dedicated task branches in `MyFajr/2esds` as focused PRs (no default-branch pushes, no merges, no releases/tags).
+
+- Baseline re-read from GitHub: default `foundation/phase-1-project-foundation` @ `427689db308ea70772d24e8c976bd7d477f9d648`; all §4 source documents re-read; release domain excluded per ТЗ.
+- Published [2ESDS/COMPREHENSIVE_PRODUCT_AUDIT_REPORT.md](2ESDS/COMPREHENSIVE_PRODUCT_AUDIT_REPORT.md), [2ESDS/COMPREHENSIVE_PRODUCT_AUDIT_MATRIX.md](2ESDS/COMPREHENSIVE_PRODUCT_AUDIT_MATRIX.md), [2ESDS/COMPREHENSIVE_PRODUCT_REMEDIATION_BACKLOG.md](2ESDS/COMPREHENSIVE_PRODUCT_REMEDIATION_BACKLOG.md).
+- Owner decisions applied: **MIT APPROVED (§1.1)** → implemented on [PR #17](https://github.com/MyFajr/2esds/pull/17) (LICENSE © 2026 MyFajr, package.json MIT, README; CI 47720659353 SUCCESS); **B6/C6 remediation authorized (§1.2)** → [PR #18](https://github.com/MyFajr/2esds/pull/18) (vitest 4.1.12, eslint-plugin-obsidianmd 0.6.0, eslint-plugin-n 17.21.2 override; npm audit 10→**0** vulnerabilities; check:full EXIT 0 / 428 tests; CI 47721093831 SUCCESS); **ADR-002 reconciled ACCEPTED (§1.3)**.
+- Audit evidence highlights: no circular dependencies (madge, 68 files); Obsidian boundary = 5 files; 0 unsafe-DOM/network/Node constructs; ZIP-slip guard `zip-container.ts:287–293`; onunload cleanup verified; typed error model; 55 files / 428 tests PASS on both vitest 3.2.4 (baseline) and 4.1.12 (remediation branch).
+- Register updated: A9 added; B1 RESOLVED (pending PR #17 merge), B2 CLOSED (ACCEPTED), B6/C6 REMEDIATED/CLOSED (pending PR #18 merge). CURRENT_CONTEXT §1.0 updated (MIT row, remediation row, audit row, ADR-002 row, report links, open decisions).
+- Remaining (owner host/device): Desktop QA, Android QA, a11y, perf measurement — checklists in the remediation backlog R3–R6; lint-warning popout fixes R7. Final status: PARTIALLY COMPLETE / BLOCKED only for host-device items.
+
 ## 2026-12-07 — Autonomous remainder audit (2ESDS-AUTONOMOUS-REMAINDER-01)
 
 **Scope:** documentation-only updates in `MyFajr/TZ`, branch `main`.

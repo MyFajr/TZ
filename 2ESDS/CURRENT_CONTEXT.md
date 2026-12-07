@@ -64,7 +64,10 @@
 | Android runtime QA | **NOT VERIFIED** |
 | Accessibility host QA | **NOT VERIFIED** |
 | Performance | **NOT MEASURED** |
-| ADR-002 (markup) | File in code repo states ACCEPTED (Task 32 addendum); CURRENT_CONTEXT historically said PROPOSED — **owner should confirm** whether production parser/CM6 work is unlocked |
+| ADR-002 (markup) | **ACCEPTED** — reconciled 7 декабря 2026 по решению владельца (2ESDS-OWNER-COMPREHENSIVE-AUDIT-02 §1.3): файл ADR в кодовом репозитории ACCEPTED (Task 32 addendum), evidence подтверждает; inline-кандидат (Pandoc bracketed spans) остаётся документированным PROPOSED-расширением, production parser/CM6 не начат |
+| MIT license | **APPROVED владельцем (§1.1)** — реализовано: root `LICENSE` (© 2026 MyFajr), `package.json` license `MIT`, README согласован; PR [#17](https://github.com/MyFajr/2esds/pull/17), CI SUCCESS; закрывается merge |
+| Dev-dependency remediation (B6/C6) | **РЕАЛИЗОВАНО** — npm audit 0 уязвимостей (было 10: 2 critical, 8 moderate): vitest 4.1.12, eslint-plugin-obsidianmd 0.6.0, override eslint-plugin-n 17.21.2; check:full EXIT 0 / 428 тестов; PR [#18](https://github.com/MyFajr/2esds/pull/18), CI SUCCESS; закрывается merge |
+| Comprehensive product audit (2ESDS-OWNER-COMPREHENSIVE-AUDIT-02) | **DONE 7 декабря 2026** — домены A–K на базовом HEAD `427689db…`; отчёт: [COMPREHENSIVE_PRODUCT_AUDIT_REPORT.md](./COMPREHENSIVE_PRODUCT_AUDIT_REPORT.md); матрица: [COMPREHENSIVE_PRODUCT_AUDIT_MATRIX.md](./COMPREHENSIVE_PRODUCT_AUDIT_MATRIX.md); остаток: [COMPREHENSIVE_PRODUCT_REMEDIATION_BACKLOG.md](./COMPREHENSIVE_PRODUCT_REMEDIATION_BACKLOG.md). Release-домен исключён ТЗ |
 | Semantic IDs / groups | 30 IDs, 5 groups — unchanged |
 | Stage 1–7 code | integrated on default branch |
 | Branch integration audit (BRANCH-INTEGRATION-RELEASE-01) | **DONE 7 декабря 2026** — все ветки классифицированы по ancestry; `feature/stage-6-2-to-6-6` (10 commits / 9 файлов) полностью присутствует/устарел в default → **NO MERGE**; отчёт: [GROK_BRANCH_INTEGRATION_AND_RELEASE_REPORT.md](./GROK_BRANCH_INTEGRATION_AND_RELEASE_REPORT.md); backup: `backup/default-before-stage6-integration-2026-12-07` @ `427689db…` |
@@ -78,9 +81,10 @@
 - Recursive meta: [GROK_AUTONOMOUS_RECURSIVE_EXECUTION_REPORT.md](./GROK_AUTONOMOUS_RECURSIVE_EXECUTION_REPORT.md)
 - This follow-up: [GROK_FOLLOWUP_02_RECONCILE_AND_BACKLOG_REPORT.md](./GROK_FOLLOWUP_02_RECONCILE_AND_BACKLOG_REPORT.md)
 - Remainder audit (2ESDS-AUTONOMOUS-REMAINDER-01): [AUTONOMOUS_REMAINDER_AUDIT_REPORT.md](./AUTONOMOUS_REMAINDER_AUDIT_REPORT.md) + [AUTONOMOUS_REMAINDER_BACKLOG.md](./AUTONOMOUS_REMAINDER_BACKLOG.md)
+- Comprehensive product audit (2ESDS-OWNER-COMPREHENSIVE-AUDIT-02): [COMPREHENSIVE_PRODUCT_AUDIT_REPORT.md](./COMPREHENSIVE_PRODUCT_AUDIT_REPORT.md) + [COMPREHENSIVE_PRODUCT_AUDIT_MATRIX.md](./COMPREHENSIVE_PRODUCT_AUDIT_MATRIX.md) + [COMPREHENSIVE_PRODUCT_REMEDIATION_BACKLOG.md](./COMPREHENSIVE_PRODUCT_REMEDIATION_BACKLOG.md)
 - Backlog register: [OWNER_DECISION_AND_BACKLOG_REGISTER.md](./OWNER_DECISION_AND_BACKLOG_REGISTER.md)
 
-**Открытые решения владельца (кратко):** LICENSE; dev-dependency remediation (Dependabot PR #5–#9, см. B6/C6); post-release Desktop/Android smoke; подтверждение статуса ADR-002; scroll-виртуализация и условия приёмки Stage 5; любое начало нового Stage сверх уже интегрированного.
+**Открытые решения владельца (кратко):** merge PR #17 (MIT) и PR #18 (remediation); post-release Desktop/Android smoke; a11y/perf host-сессии; scroll-виртуализация и условия приёмки Stage 5; любое начало нового Stage сверх уже интегрированного.
 
 ### 1.1 Историческая запись (до публикации 0.1.0) — не использовать как текущий статус
 

@@ -23,6 +23,7 @@ Statuses: **DONE** | **VERIFIED** | **NOT VERIFIED** | **NOT MEASURED** | **OWNE
 | A6 | Unit/integration automated tests | VERIFIED | 428 tests PASS at release time (see release report) |
 | A7 | CURRENT_CONTEXT release contradictions | DONE | Fixed in v1.14 under FOLLOWUP-02 |
 | A8 | AUD-006–009 closure verified on default HEAD `427689db` | **CLOSED 2026-12-07** | Verified by sources + UI wiring (not commit titles): 121 `reg()` handlers, AUD-007 handlers at `register-actions.ts:239/243/701/726/1149`, durable activity history (`library-repository.ts` + handlers 2349/2436/2456/2481), durable undo/redo + object versions (`undoLast/redoNext`, handlers 2161/2182/2217/2229); 90 AUD tests PASS; full `check:full` EXIT 0 (428 tests); delivery chain `feature/aud-006-009-closure` → PR #16 merge `138a46d8` → default; PR #14 confirmed CLOSED-not-merged; report: [AUTONOMOUS_REMAINDER_AUDIT_REPORT.md](./AUTONOMOUS_REMAINDER_AUDIT_REPORT.md) |
+| A9 | Comprehensive product audit A–K (2ESDS-OWNER-COMPREHENSIVE-AUDIT-02) | **DONE 2026-12-07** | Baseline `427689db`; domains A–K audited at source/test/evidence level (Release excluded); MIT implemented (PR #17), B6/C6 remediated to 0 vulnerabilities (PR #18), ADR-002 reconciled ACCEPTED; report/matrix/backlog: [COMPREHENSIVE_PRODUCT_AUDIT_REPORT.md](./COMPREHENSIVE_PRODUCT_AUDIT_REPORT.md) |
 
 ---
 
@@ -30,12 +31,12 @@ Statuses: **DONE** | **VERIFIED** | **NOT VERIFIED** | **NOT MEASURED** | **OWNE
 
 | ID | Decision | Why blocked | Unblock condition | Independent of |
 |----|----------|-------------|-------------------|----------------|
-| B1 | **LICENSE** | No LICENSE file; `package.json` = UNLICENSED; community submission forbidden without license | Owner chooses license, adds `LICENSE`, updates package.json | Host QA, ADR |
-| B2 | **Confirm ADR-002 status** | Code ADR file says ACCEPTED (Task 32 addendum); long-running CONTEXT text said PROPOSED; production parser/CM6 must not start on ambiguity | Owner confirms ACCEPTED or reverts to PROPOSED explicitly | LICENSE |
+| B1 | ~~**LICENSE**~~ **RESOLVED 2026-12-07 — MIT APPROVED by owner (2ESDS-OWNER-COMPREHENSIVE-AUDIT-02 §1.1)**; implemented: root `LICENSE` (© 2026 MyFajr), `package.json` `MIT`, README aligned — [PR #17](https://github.com/MyFajr/2esds/pull/17), CI 47720659353 SUCCESS | Implemented on task branch; merge not authorized to executor | Owner (or next authorized step) merges PR #17 | Host QA |
+| B2 | ~~**Confirm ADR-002 status**~~ **CLOSED 2026-12-07 — ACCEPTED** | Owner §1.3 delegated reconciliation; ADR file verified ACCEPTED (Task 32 addendum, evidence supports); canonical context reconciled to ACCEPTED; inline bracketed-span candidate remains documented PROPOSED; production parser/CM6 still requires separate stage authorization (D7 in force) | — | — |
 | B3 | **Authorize post-release Desktop smoke** | E-RT-DESKTOP NOT VERIFIED | Owner runs or authorizes Desktop checklist and records results | LICENSE |
 | B4 | **Authorize Android / phone smoke** | E-RT-ANDROID NOT VERIFIED; prior TZ deferred phone until after release (release now published) | Owner runs phone checklist and records results | LICENSE |
 | B5 | **Any new Stage / product scope** | Stages beyond integrated 1–7 need explicit authorization | Written owner authorization for the specific stage | — |
-| B6 | **Authorize dev-dependency remediation** | npm audit FAIL (dev-only): 2 critical (tinypool RCE gadgets via vitest), 8 moderate; fix requires vitest@3.2.7 outside stated range = Dependabot PRs #5–#9. **Update 2026-12-07 (remainder audit):** Dependabot rebased — current proposals: #5 eslint 10.16.0 (clean), #6 typescript 7.0.2 (**unstable**, CI FAIL), #7 **vitest 5.1.2** (clean; no longer 3.2.7), #8 eslint-plugin-obsidianmd 0.6.0 (clean), #9 @types/node 26.6.11 (clean) | Owner authorizes a dedicated dependency-update task (merge/rebase Dependabot PRs or manual bump + full quality gate) | — |
+| B6 | ~~**Authorize dev-dependency remediation**~~ **REMEDIATED 2026-12-07 (owner §1.2 authorized this task)** | Fresh advisory re-read: vitest fixes require ≥4.1.11/4.1.12 (no fixed 3.x); applied vitest 4.1.12 + eslint-plugin-obsidianmd 0.6.0 + eslint-plugin-n 17.21.2 override → **npm audit = 0 vulnerabilities** (full + prod trees); check:full EXIT 0 / 428 tests; [PR #18](https://github.com/MyFajr/2esds/pull/18), CI 47721093831 SUCCESS. Dependabot #5–#9 superseded by this PR (eslint 10 / typescript 7 / @types/node 26 not required by any advisory and deliberately not taken) | Merge of PR #18 (executor not authorized to merge) | — |
 
 ---
 
@@ -48,7 +49,7 @@ Statuses: **DONE** | **VERIFIED** | **NOT VERIFIED** | **NOT MEASURED** | **OWNE
 | C3 | Accessibility host QA | NOT VERIFIED | E-A11Y: not run | Host access |
 | C4 | Performance measurements | NOT MEASURED | E-PERF: not run | Host + fixtures |
 | C5 | ~~npm audit on public registry~~ | **CLOSED 2026-12-07**: audit выполнен на registry.npmjs.org — **FAIL** (10 уязвимостей: 8 moderate, 2 critical tinypool через vitest dev-цепочку); `--omit=dev` → 0 (runtime чист) | Полный вывод в [GROK_BRANCH_INTEGRATION_AND_RELEASE_REPORT.md §8](./GROK_BRANCH_INTEGRATION_AND_RELEASE_REPORT.md) | Заменён на B6 |
-| C6 | Dev-dependency vulnerability remediation (vitest 3.x / tinypool / minimatch / moment) | Обновления вне заявленных диапазонов; пересекается с Dependabot PR #5–#9. **Update 2026-12-07:** актуальные предложения — #7 vitest 5.1.2, #6 typescript 7.0.2 (unstable), #5 eslint 10.16.0, #8 eslint-plugin-obsidianmd 0.6.0, #9 @types/node 26.6.11; остаток отслеживается в [AUTONOMOUS_REMAINDER_BACKLOG.md](./AUTONOMOUS_REMAINDER_BACKLOG.md) (R1) | Owner authorization to handle dependency updates in a dedicated task (B6) | — |
+| C6 | ~~Dev-dependency vulnerability remediation~~ **CLOSED 2026-12-07 (pending merge of PR #18)** | B6/C6 remediation implemented per owner §1.2: 0 vulnerabilities, evidence in B6 row; остаток (host/device QA, lint warnings) отслеживается в [COMPREHENSIVE_PRODUCT_REMEDIATION_BACKLOG.md](./COMPREHENSIVE_PRODUCT_REMEDIATION_BACKLOG.md) | Merge of PR #18 | — |
 
 ---
 
