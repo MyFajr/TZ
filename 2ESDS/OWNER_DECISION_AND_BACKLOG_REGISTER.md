@@ -139,3 +139,23 @@ This section supersedes earlier rows that described PR #17–#21 as awaiting mer
 | Build ZIP / upgrade / rollback | OPEN | Addendum A1–A3 and backlog R10–R12 remain to be executed and evidenced |
 
 Active recursive task: [TZ_OWNER_AUTHORIZED_COMPREHENSIVE_PRODUCT_AUDIT_AND_REMEDIATION.md](TZ_OWNER_AUTHORIZED_COMPREHENSIVE_PRODUCT_AUDIT_AND_REMEDIATION.md), Addendum C. Future PRs are not authorized for automatic merge; keep them open for owner review.
+
+## I. Follow-up audit checkpoint — 2026-12-07
+
+This section supersedes stale pre-merge statements in sections E/H. The six PRs below are open; none is approved for merge by this checkpoint.
+
+| Item | Status | Evidence / next step |
+|---|---|---|
+| Product default HEAD | VERIFIED | `052f647921a037ca94ae0654562bd43726296f8a`; product CI 47750591800 SUCCESS |
+| Fresh npm audit + full gate | CLOSED | full/prod audit 0/0; `npm ci` clean; `check:full` 57 files / 440 tests |
+| ZIP/build smoke | VERIFIED code/build/synthetic | artifact inventory + hash; actual Obsidian load/unload still R3 |
+| Migration/recovery | VERIFIED synthetic | migration 10/10; recovery 24/24; genuine old-binary downgrade not tested |
+| PR #1/#2 | OPEN — stale CI | runs 46668832892 / 46668828773; refresh/retest against current default |
+| PR #5 | OPEN — CI FAILURE | ESLint 10 lint errors + transitive peer warning; do not merge |
+| PR #6 | OPEN — CI FAILURE | TypeScript 7 npm ERESOLVE because typescript-eslint peer <6.1.0; do not force |
+| PR #7 | OPEN — CI SUCCESS | Vitest 5 candidate; review diff/toolchain/security before owner decision |
+| PR #9 | OPEN — CI SUCCESS | @types/node 26 candidate; review full compatibility before owner decision |
+| R3–R6 | NOT VERIFIED / NOT MEASURED | Real Desktop, Android, accessibility and performance/failure-injection evidence required |
+| Documentation consistency | OPEN | audit report/matrix still contain historical pre-merge statements; R14 |
+
+Active follow-up task: [TZ_2ESDS_FOLLOWUP_OPEN_PR_AND_EVIDENCE_RECONCILIATION_04.md](TZ_2ESDS_FOLLOWUP_OPEN_PR_AND_EVIDENCE_RECONCILIATION_04.md). Do not merge any of the six PRs without a new owner instruction.
