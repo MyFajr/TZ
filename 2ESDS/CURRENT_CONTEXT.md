@@ -7,8 +7,8 @@
 - Current default HEAD: 052f647921a037ca94ae0654562bd43726296f8a.
 - Post-merge CI run [47750591800](https://github.com/MyFajr/2esds/actions/runs/47750591800) completed SUCCESS on that exact HEAD.
 - GitHub repository SPDX license = MIT; default-branch package.json license = MIT; package/manifest/version metadata = 0.1.0; minAppVersion = 1.5.0; isDesktopOnly = false.
-- Not yet independently verified on final HEAD: fresh npm audit + clean npm ci/check:full readback; exact production ZIP inventory/hash and isolated installation; complete supported upgrade/migration matrix; rollback/downgrade/restore matrix.
-- Still NOT VERIFIED / NOT MEASURED: Desktop runtime, Android runtime, accessibility host tests, performance measurements and host failure-injection.
+- Verified on final HEAD 2026-12-07 (executor, synthetic/isolated only): fresh `npm ci` clean; `npm audit` = 0 vulnerabilities on full AND production trees; `npm run check:full` EXIT 0 / 440 tests; production build + 4-artifact inventory (SHA-256 + git blob SHAs) + synthetic isolated install smoke PASS; 10/10 upgrade/migration matrix and 24/24 rollback/recovery matrix PASS. Evidence: [POST_MERGE_VALIDATION_AND_RECURSIVE_REMAINDER_2026-12-07.md §6](POST_MERGE_VALIDATION_AND_RECURSIVE_REMAINDER_2026-12-07.md).
+- Still NOT VERIFIED / NOT MEASURED (owner/real-host gated, the only remaining block): Desktop runtime (R3), Android runtime (R4), accessibility host tests (R5), performance measurements and host failure-injection (R6). All executor-runnable independent work on merged HEAD is complete as of 2026-12-07.
 - Active task with recursive post-merge instructions: [TZ_OWNER_AUTHORIZED_COMPREHENSIVE_PRODUCT_AUDIT_AND_REMEDIATION.md](TZ_OWNER_AUTHORIZED_COMPREHENSIVE_PRODUCT_AUDIT_AND_REMEDIATION.md) — Addendum C.
 - Future code fixes: dedicated branches + focused PRs; no future merges without a separate owner instruction. The one-time merge permission for #17–#21 is fully consumed.
 - No personal vault, user notes, installed plugin, actual data.json or Obsidian settings accessed or modified. No new release/tag, no Stage 5–7 implementation, no production parser/CM6, no semantic contract changes.

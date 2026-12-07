@@ -50,7 +50,7 @@ Statuses: **DONE** | **VERIFIED** | **NOT VERIFIED** | **NOT MEASURED** | **OWNE
 | C3 | Accessibility host QA | NOT VERIFIED | E-A11Y: not run | Host access |
 | C4 | Performance measurements | NOT MEASURED | E-PERF: not run | Host + fixtures |
 | C5 | ~~npm audit on public registry~~ | **CLOSED 2026-12-07**: audit выполнен на registry.npmjs.org — **FAIL** (10 уязвимостей: 8 moderate, 2 critical tinypool через vitest dev-цепочку); `--omit=dev` → 0 (runtime чист) | Полный вывод в [GROK_BRANCH_INTEGRATION_AND_RELEASE_REPORT.md §8](./GROK_BRANCH_INTEGRATION_AND_RELEASE_REPORT.md) | Заменён на B6 |
-| C6 | ~~Dev-dependency vulnerability remediation~~ **CLOSED 2026-12-07 (pending merge of PR #18)** | B6/C6 remediation implemented per owner §1.2: 0 vulnerabilities, evidence in B6 row; остаток (host/device QA, lint warnings) отслеживается в [COMPREHENSIVE_PRODUCT_REMEDIATION_BACKLOG.md](./COMPREHENSIVE_PRODUCT_REMEDIATION_BACKLOG.md) | Merge of PR #18 | — |
+| C6 | ~~Dev-dependency vulnerability remediation~~ **CLOSED 2026-12-07 (PR #18 merged; final audit re-evidenced on merged HEAD 052f647)** | B6/C6 remediation implemented per owner §1.2: 0 vulnerabilities, evidence in B6 row; post-merge re-verification: npm audit 0/0 (full + prod), check:full EXIT 0 / 440 tests — [POST_MERGE_VALIDATION_AND_RECURSIVE_REMAINDER_2026-12-07.md §6.1](./POST_MERGE_VALIDATION_AND_RECURSIVE_REMAINDER_2026-12-07.md); остаток (host/device QA) отслеживается в [COMPREHENSIVE_PRODUCT_REMEDIATION_BACKLOG.md](./COMPREHENSIVE_PRODUCT_REMEDIATION_BACKLOG.md) | — | — |
 
 ---
 
@@ -93,12 +93,12 @@ Statuses: **DONE** | **VERIFIED** | **NOT VERIFIED** | **NOT MEASURED** | **OWNE
 
 | Item | Owner decision | Execution / evidence status |
 |---|---|---|
-| B1 — License | **CLOSED — MIT (SPDX: MIT) selected by owner** | Implementation OPEN until root LICENSE, package.json, README and third-party notices are verified in a code PR |
+| B1 — License | **CLOSED — MIT (SPDX: MIT) selected by owner; implementation CLOSED 2026-12-07** | [PR #17](https://github.com/MyFajr/2esds/pull/17) merged (commit 012e51b) into merged HEAD 052f647: root LICENSE (© 2026 MyFajr), package.json `MIT`, README aligned, third-party notices preserved; GitHub repository SPDX = MIT |
 | B2 — ADR-002 | **ACCEPTED by owner** for the existing documented inline-markup contract | Executor must verify exact ADR scope and reconcile context; no syntax redesign and no `:::` |
 | B3 — Desktop QA | **AUTHORIZED** in isolated test environments | Still NOT VERIFIED until a real Obsidian Desktop run is evidenced |
 | B4 — Android QA | **AUTHORIZED** in isolated emulator/device test environments | Still NOT VERIFIED until a real Android run is evidenced; do not touch owner's personal vault/device setup |
 | B5 — Existing design/stage decisions | **ACCEPTED** as currently documented; technical choices delegated | No new product scope; stages remain sequential and each technical DoD must be evidenced |
-| B6/C6 — Dependency remediation | **AUTHORIZED** on a dedicated branch | OPEN until fresh npm audit, fixes, full quality gate and readback are evidenced |
+| B6/C6 — Dependency remediation | **CLOSED 2026-12-07 with final evidence on merged default HEAD** | [PR #18](https://github.com/MyFajr/2esds/pull/18) merged (commit 304ab00); on exact merged HEAD 052f647: fresh `npm ci` clean, `npm audit` = 0 vulnerabilities on both full and production trees, `npm run check:full` EXIT 0 / 440 tests PASS |
 | Comprehensive domains A–K | **AUTHORIZED** except Release/publishing | Audit all domains; implement verified gaps within existing product scope |
 | Code branch / PR | **AUTHORIZED** | Focused branches and PRs allowed; direct default push and merge remain prohibited |
 | User data | **NOT AUTHORIZED** | No personal vault, notes, installed plugin, Obsidian settings or actual data.json access/modification |

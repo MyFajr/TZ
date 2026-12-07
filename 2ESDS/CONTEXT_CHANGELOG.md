@@ -17,6 +17,18 @@
 ---
 # 2ESDS — Context changelog
 
+## 2026-12-07 — Post-merge validation executed: R1/R10–R12 closed at code/build/synthetic level (2ESDS-OWNER-COMPREHENSIVE-AUDIT-02, Addendum C)
+
+**Scope:** documentation-only updates in `MyFajr/TZ`. All verification ran on the exact merged default HEAD `052f647921a037ca94ae0654562bd43726296f8a` in `MyFajr/2esds` with synthetic/isolated fixtures only; no real vault, user notes, installed plugin, `data.json` or Obsidian settings accessed; no new release/tag; no code changes (hence no new PRs).
+
+- **Fresh dependency audit + gate on merged HEAD** (Node v22.23.5, npm 10.9.9, clean `npm ci` from npm-11 lockfile): `npm audit` = **0 vulnerabilities on both full and production trees** (EXIT 0 each); `npm run check:full` **EXIT 0, 57 test files / 440 tests PASS**; package validation OK. This completes the B1/B6/C6 closure criteria on the final default branch, not only on PR branches.
+- **R10 (production build / installable ZIP / isolated install):** `npm run build` EXIT 0; 4-artifact inventory with SHA-256 + git blob SHAs published (main.js 417351 B; manifest 0.1.0 / minApp 1.5.0 / isDesktopOnly false; versions.json 0.1.0→1.5.0); bundle audit: only `require("obsidian")`, zero network/eval/unsafe-DOM matches; synthetic isolated install smoke PASS (ZIP 80927 B, no path-traversal entries, hash-identical extraction into a temp `<vault>/.obsidian/plugins/2esds/` layout). Real in-host load/unload remains R3.
+- **R11 (upgrade/migration matrix):** 10/10 synthetic checks PASS through `migrateSnapshot` (v0→v2, v1→v2, identity, `SCHEMA_TOO_NEW` refusal, unknown-field preservation, tag filtering, trashRecords derivation, v2 passthrough), complemented by the in-repo migrations/plugin-data-adapter/startup-recovery/json-library-io suites.
+- **R12 (rollback/downgrade/recovery matrix):** 24/24 synthetic checks PASS (backup→restore replace/merge, tampered-backup rejection `BACKUP_SNAPSHOT_MISMATCH`, `NOT_EMPTY` delete guard, legacy v1 backup auto-migration on restore, `SCHEMA_TOO_NEW` refusal at `migrateSnapshot`/`parseSnapshot`/`importSnapshot`, malformed-input rejection, atomic write failure/success, operation-journal interruption/restart/resume). Genuine older-binary downgrade is untestable without old artifacts; the newer-data refusal is verified at all three read layers.
+- Deliverables updated: [POST_MERGE_VALIDATION_AND_RECURSIVE_REMAINDER_2026-12-07.md](POST_MERGE_VALIDATION_AND_RECURSIVE_REMAINDER_2026-12-07.md) §4 statuses + new §6 with full evidence; backlog R1/R10/R11/R12 rows and next actions; register B1 and B6/C6 rows closed with final evidence; CURRENT_CONTEXT post-merge checkpoint updated.
+- Remaining owner/real-host gated block (unchanged, honest statuses): R3 Desktop runtime, R4 Android runtime, R5 accessibility, R6 performance/failure-injection — NOT VERIFIED / NOT MEASURED.
+- Readback of all changed TZ files verified via GitHub blob SHAs after publication (checkpoint below).
+
 ## 2026-12-07 — Follow-up closure: R7–R9 PRs ready, TZ Documentation CI fixed (2ESDS-OWNER-COMPREHENSIVE-AUDIT-02)
 
 **Scope:** documentation-only updates in `MyFajr/TZ`; code/test/doc changes only on dedicated task branches in `MyFajr/2esds` (no default-branch pushes, no merges, no releases/tags).
