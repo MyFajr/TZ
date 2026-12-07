@@ -1872,3 +1872,5 @@ The final GitHub compare after the spike README evidence note and final document
 - Published [POST_INSTALL_ACCEPTANCE_RECURSIVE_TASK_2026-12-07.md](./POST_INSTALL_ACCEPTANCE_RECURSIVE_TASK_2026-12-07.md), task ID `2ESDS-POST-INSTALL-ACCEPTANCE-2026-12-07`, task commit `ba449026d95fec5ee49afd17c72ae57b5eb2cb0f`.
 - No product source, development branch, PR, user vault, live `data.json`, settings or installed plugin was modified in this documentation operation.
 - Host/device QA remains OWNER-DEFERRED / NOT VERIFIED / NOT MEASURED until owner installation is confirmed. The new task directs the next agent to continue autonomously through all logically enabled checks and in-scope defect fixes after that gate opens.
+
+- Post-publication verification: Documentation CI run `47838282946` completed SUCCESS on documentation commit `421aaf95befea9fdd42d1221b5f7d6a81275e49f`; checkout, Python setup and semantic catalog / Callout contract validation steps all succeeded.
