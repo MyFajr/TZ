@@ -1886,3 +1886,13 @@ The final GitHub compare after the spike README evidence note and final document
 - Exact-commit CI `47835616690` (source HEAD) and Package `47835752072` (delivery HEAD) rechecked live — both completed SUCCESS; no other runs on these SHAs.
 - Static release-blocking review: none found. No product source, branches, PRs, user vault, live `data.json`, settings or installed plugin modified in this documentation/verification operation.
 - Verdict: **READY — WAITING FOR OWNER INSTALLATION.** Host/device QA remains OWNER-DEFERRED / NOT VERIFIED / NOT MEASURED until the owner confirms installation.
+
+
+## 2026-12-08 — Full Stage 1–7 audit task after ad655de published
+
+- Added canonical continuation specification: [STAGE_1_7_DEEP_AUDIT_AND_RESIDUAL_CLOSURE_AFTER_AD655DE_2026-12-08.md](./CONTINUATION_TASKS/STAGE_1_7_DEEP_AUDIT_AND_RESIDUAL_CLOSURE_AFTER_AD655DE_2026-12-08.md), task blob SHA c37447dcbdd12cfc362205ce14ced13f6602181e, commit 46f899ef2d6f26e4edb89c451cc3f37f1089b056.
+- Updated persistent audit handoff with ad655de evidence, observed Stage 5/6/7 gaps, safety constraints and recursive execution mandate. Commit 1aee96fea5e13563858cefa5d5d81cefa99984f6.
+- Updated CURRENT_CONTEXT with the new active task and status. Commit a93ca4b6bc03e82799d25564ec68d40fd6590274.
+- Baseline verification: exact product commit ad655decf7ada9649289dabe8241fa02e8dc1694 has CI run #679 / 47925709380 SUCCESS for Typecheck, Lint, Format, Test and Build. The reported local test count 573 and ZIP SHA-256 remain unverified independently.
+- Scope authorizes verified residual audit/fixes across Stage 1–7 on feature/android-gallery-ux while preserving accepted decisions; no Stage 8, no default/delivery changes, merge, PR, release or tag without separate approval. No user vault, real notes or data.json may be touched.
+- Grok was not started by this documentation update; the published task must be handed to the executor.
