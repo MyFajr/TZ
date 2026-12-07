@@ -10,6 +10,7 @@
 - Audit evidence highlights: no circular dependencies (madge, 68 files); Obsidian boundary = 5 files; 0 unsafe-DOM/network/Node constructs; ZIP-slip guard `zip-container.ts:287–293`; onunload cleanup verified; typed error model; 55 files / 428 tests PASS on both vitest 3.2.4 (baseline) and 4.1.12 (remediation branch).
 - Register updated: A9 added; B1 RESOLVED (pending PR #17 merge), B2 CLOSED (ACCEPTED), B6/C6 REMEDIATED/CLOSED (pending PR #18 merge). CURRENT_CONTEXT §1.0 updated (MIT row, remediation row, audit row, ADR-002 row, report links, open decisions).
 - Remaining (owner host/device): Desktop QA, Android QA, a11y, perf measurement — checklists in the remediation backlog R3–R6; lint-warning popout fixes R7. Final status: PARTIALLY COMPLETE / BLOCKED only for host-device items.
+- **Checkpoint (GitHub readback 2026-12-07):** publication commit `acc54f0dcad54179fced7cff02fb417c06b62fe1`; blob SHAs — report `ec5516619e89b85ac53400075bba923e353e223b`, matrix `dfa1ae1d2e3548675836f5fc2c1d8c3d4c4aba8b`, remediation backlog `5c306d7f244e798291d2481c20f41b26e2442df4`, CURRENT_CONTEXT `3bdcf676e538a3ce4b18dcd852b7dd3f3582fa31`, register `67f5ff44067d53a716b161984c6d4fe09405148d`, this changelog at that commit `097b66e08a464e38b2f77c3655b40fcdc19b6be9` — all identical local vs GitHub (readback PASS).
 
 ## 2026-12-07 — Autonomous remainder audit (2ESDS-AUTONOMOUS-REMAINDER-01)
 
