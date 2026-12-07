@@ -213,3 +213,115 @@ Acceptance: Core не зависит от Obsidian/DOM/storage; unload не ос
 
 Acceptance: один список из 30 IDs во всех layers; counts совпадают; нет дополнительных ролей, alias IDs или потери одного символа.
 
+
+## 6. Stage 3 — визуальная система, токены и контраст
+
+Проверить Palette schema/role tokens, Background schema/layers/effects, validators, реальные соседние surfaces и контраст. Проверить все 12 Callout families и alias mapping. Сохранять native Obsidian Callout behavior. Проверить theme independence: изменение темы Obsidian/Android не должно менять выбранную Palette/Background. Не вводить Light/Dark variants. Не применять global selector overrides к чужим callouts, таблицам, blockquotes, headings и note content. Проверить CSS variable ownership и очистку при unapply/unload.
+
+Проверить overlays с opacity, nested callouts, длинный текст, ссылки, code blocks, tables, lists, headings. В полной Palette Preview показывать все роли; card preview может иметь 4–6 различимых ролей. Background preview должен отражать реальную композицию, а не синтетическую подстановку одного baseColor.
+
+Исправлять неверные role values, контраст, отсутствующие style mappings и несовместимые CSS values. CSS изменения scoped и покрыты contrast/structural tests.
+
+Acceptance: 12 callout families читабельны; failure/fail/missing → danger; нет ESDS table cell/row/column backgrounds; theme switch не меняет выбранную композицию; нет 32 decorative callouts и новых semantic IDs.
+
+---
+
+## 7. Stage 4 — parser, render engines и Obsidian adapters
+
+### 7.1. Semantic inline markup
+
+Проверить фактический контракт ADR-002:
+- только принятый ограниченный bracketed-span syntax;
+- разрешены только IDs из 30;
+- неизвестный ID не удаляется и не ломает текст;
+- повреждённая конструкция безопасно остаётся обычным Markdown/text;
+- inline code/fenced code/protected scopes не парсятся;
+- overlap запрещён, если так установлено ADR; adjacent spans работают;
+- bold/italic/link/code внутри span сохраняют семантику;
+- исходный Markdown не изменяется при open/render/close;
+- CM6 processing viewport-bounded, без full document scan при каждом вводе.
+
+### 7.2. Reading View
+
+Проверить реальный Obsidian Markdown post-processor, порядок вызовов и повторный render. DOM wrappers создаются безопасно, без innerHTML. Idempotency при повторных вызовах. Не повреждаются ссылки, таблицы, списки, callouts и HTML inline scopes. Учитываются code blocks, code spans, malformed syntax, empty spans, multi-node ranges. Cleanup не удаляет исходные пользовательские classes.
+
+### 7.3. Live Preview
+
+Проверить CM6 extension lifecycle и parser behavior на актуальном Obsidian API. Использовать visibleRanges/viewport-bounded strategy. Не изменять document text, cursor, selection, composition, undo stack или source mode. Проверить code node exclusions, recompute только при document/viewport changes, teardown при unload и отсутствие дублирования после reload.
+
+### 7.4. Palette/Background rendering и per-note assignments
+
+1. Palette и Background применяются/удаляются независимо.
+2. Apply одной ветви сохраняет вторую; Unapply одной сохраняет вторую.
+3. Preview draft не меняет persisted assignment, active applied state или реальную заметку.
+4. Save/commit assignment должен быть awaited; нельзя использовать void и затем сообщать success без результата сохранения assignment.
+5. Persistence failure требует rollback или сохранения draft/recovery state.
+6. Rename/delete note paths не теряют unrelated assignments.
+7. Multiple panes/leaves: стили не должны пропадать у соседних открытых заметок при переключении leaf.
+8. Stale object restore даёт точную диагностику и не очищает валидную вторую ветвь.
+9. Plugin unload/reload сохраняет независимые assignments.
+10. Apply/unapply никогда не меняют Markdown/frontmatter/Properties.
+
+### 7.5. G-11-C per-surface Background plans
+
+Хранить полный Background layer plan. Reading View и Live Preview имеют отдельные AdapterCapabilities и deterministic RenderPlans. Source baseline: 8 слоёв для Reading View/controller и 6 для Live Preview — считать surface-specific данными, а не performance guarantees; перепроверить актуальный источник. Capability clipping не уничтожает сохранённые слои. Каждый omitted layer виден в diagnostics со стабильным layer ID и причиной. Tests используют одни fixtures на обе поверхности, сравнивают rendered IDs, omission reasons и сохранность полного source plan.
+
+Acceptance: разделять unit/integration/host runtime evidence. ADR-002 ACCEPTED не доказывает работу в Obsidian. Desktop/Android результаты отмечать только при реальной проверке; при отсутствии среды — NOT VERIFIED/BLOCKED, но продолжать независимую работу.
+
+---
+
+## 8. Stage 5 — UX/product contracts и user flows
+
+Stage 5 — источник требований, не подгоняй UI под текущую реализацию.
+
+Проверить полный инвентарь экранов и сценариев: Palette Library, Background Library, Category Index/Library, Palette Details, Background Details, Sort & Filter, Selection Mode/Bulk Actions, Palette Editor, Background Editor, Preview, Category Editor, Favorites, Recents, Activity History, operation result, Trash, import/export и settings/help в пределах утверждённого Stage 5–7 scope.
+
+### Details / Preview
+
+- Details содержит type, name, category, разрешённые metadata, корректные timestamps, favorites и applied state.
+- Preview использует нейтральную sandbox note model, не реальную заметку пользователя.
+- В Preview доступны Next/Previous, Apply, Close, Details/Edit/Favorite/overflow по доступности.
+- Preview сам не меняет applied state; только явный Apply.
+- Apply доступен для существующего сохранённого Palette/Background, а не только из редактора draft.
+- Apply/unapply строго typed и независимы.
+- Success только после confirmed handler result.
+- Unknown outcome требует reconciliation.
+- Full Palette Preview показывает все 30 semantic roles и четыре стандартных Callout examples согласно Gallery master task; маленькая карточка может показывать 4–6 ролей по Stage 5 visual spec.
+
+### Category / Album
+
+- Category scope строго typed Palette либо Background.
+- Hidden from quick bar скрывает только quick access; категория остаётся в полном списке и global search.
+- Pin, hide, reorder и cover имеют durable semantics.
+- Cover item того же type и той же категории.
+- При удалении/перемещении cover item — clear или deterministic fallback.
+- Category count согласован с фактическими relations.
+- Empty category имеет понятный placeholder и create action.
+- Create требует реального имени, с валидацией пустого/дублированного/слишком длинного значения.
+- Category management доступен очевидным способом.
+- Delete confirmation показывает type, name, item count и consequences.
+- Возможные действия: перенести items в другую категорию того же типа; перенести в Uncategorized, если контракт поддерживает; отправить items в Trash; отменить.
+- Для пустой категории возможен упрощённый delete.
+- Одна транзакция обновляет категорию и все relations.
+- Если affected set поменялся между preview и commit — повторная проверка/подтверждение.
+
+### Search / Sort / Filter
+
+- Exact match выше partial; ranking по name/category/tags/description согласно Stage 5.
+- User sort применяется как tie-break по contract, не уничтожает relevance rank.
+- Unknown timestamps остаются unknown, не заменяются текущей датой.
+- Filters conjunctive; active filters видны chips; reset не очищает query.
+- Смена category/search/filter/page отменяет старые запросы; late result не перезаписывает новый.
+- Возврат из details/preview безопасно восстанавливает catalog state.
+
+### Accessibility / interaction
+
+- Каждый control имеет accessible name.
+- Touch targets соответствуют visual spec; физическая проверка отдельно.
+- Long press не единственный вход в selection.
+- Focus, keyboard, screen reader, escape/back, dirty editor confirmation, destructive confirmation.
+- Hover/desktop не единственный путь к функции.
+- Loading/error/empty/stale states не маскируют ошибку пустой страницей.
+
+Acceptance: каждый Stage 5 flow связан с экраном, action, typed contract, success/cancel/error tests. Design coverage сама по себе не означает runtime completion.
+
