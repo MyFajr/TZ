@@ -1,4 +1,21 @@
-# 2ESDS — ACTIVE CHECKPOINT (2026-12-07, post-install acceptance task prepared; waiting for owner installation)
+# 2ESDS — ACTIVE CHECKPOINT (2026-12-07, task 2ESDS-POST-INSTALL-ACCEPTANCE-2026-12-07 Phase A executed — READY — WAITING FOR OWNER INSTALLATION)
+
+> This is the newest checkpoint. It records the executed Phase A pre-install verification of the post-install acceptance task. It supersedes the checkpoint below only by updating the gate status from "task prepared" to "Phase A verified, artifact confirmed, waiting for owner installation". It does not reopen completed implementation packages. Historical checkpoints remain below unchanged. Session evidence: [EXECUTION_REPORTS/POST_INSTALL_ACCEPTANCE_REPORT_2026-12-07.md](./EXECUTION_REPORTS/POST_INSTALL_ACCEPTANCE_REPORT_2026-12-07.md).
+
+## Phase A result — 2026-12-07 (all checks re-executed from primary GitHub evidence this session)
+
+- **Live heads re-read:** product source HEAD `82f29079ed4dc9c302418dbb095b4281c80c65b9` and delivery HEAD `ea672539fa6c3fe5b19bf9bac6d89c7493fc35ca` match the task baseline exactly; PRs #23–#27 confirmed MERGED live; no open PRs in either repository.
+- **ZIP checksum verified:** downloaded delivery artifact hashes to `95d2c6059b946a00c7d9e26de1b0f97dc60f4817e2c2a7467b4668ec8020f2d9` — exact match with the published expected value; package is not stale and not rebuilt.
+- **ZIP structure verified:** root `2ESDS-Android-install/` with plugin folder `2esds/` containing exactly `main.js`, `manifest.json`, `styles.css`, `versions.json`; inner `SHA256SUMS.txt` verified OK for all four files; `manifest.json` id `2esds`, version `0.1.2`, `minAppVersion 1.5.0`, `isDesktopOnly=false`; `package.json`/`manifest.json`/versions.json/install guide all agree on 0.1.2.
+- **Install guide re-checked:** matches the actual ZIP layout; unambiguous no-PC installation steps; honest deferred-runtime statement.
+- **Provenance proven:** rebuilt `main.js` from exact source HEAD `82f2907…` (clean `npm ci`, esbuild production, Node ≥22) — byte-identical to the ZIP contents (`3deec567…`); `styles.css`/`manifest.json`/`versions.json` also identical. Build is reproducible; `main.js` was never hand-edited.
+- **Exact-commit CI/Package rechecked live:** CI run [47835616690](https://github.com/MyFajr/2esds/actions/runs/47835616690) SUCCESS on `82f2907…`; Package run [47835752072](https://github.com/MyFajr/2esds/actions/runs/47835752072) SUCCESS on `ea67253…`; no other runs exist on these exact SHAs.
+- **Static release-blocking review:** none found; no closed package reopened; no code changed.
+- **Verdict: READY — WAITING FOR OWNER INSTALLATION.** Desktop/Android/TalkBack/performance remain OWNER-DEFERRED / NOT VERIFIED / NOT MEASURED. Next action after the owner confirms installation: resume from the first unverified test in task §5 with disposable test vaults only.
+
+---
+
+# 2ESDS — HISTORICAL CHECKPOINT (superseded 2026-12-07 by the executed Phase A checkpoint above) (2026-12-07, post-install acceptance task prepared; waiting for owner installation)
 
 > This is the newest checkpoint. It supersedes the older task-10 “no executor work remains” next-step wording only by defining the next gated acceptance task. It does not reopen completed implementation packages. Historical checkpoints remain below unchanged.
 

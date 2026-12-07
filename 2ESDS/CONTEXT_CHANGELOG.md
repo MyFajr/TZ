@@ -1874,3 +1874,15 @@ The final GitHub compare after the spike README evidence note and final document
 - Host/device QA remains OWNER-DEFERRED / NOT VERIFIED / NOT MEASURED until owner installation is confirmed. The new task directs the next agent to continue autonomously through all logically enabled checks and in-scope defect fixes after that gate opens.
 
 - Post-publication verification: Documentation CI run `47838282946` completed SUCCESS on documentation commit `421aaf95befea9fdd42d1221b5f7d6a81275e49f`; checkout, Python setup and semantic catalog / Callout contract validation steps all succeeded.
+
+
+## 2026-12-07 — Post-install acceptance Phase A executed (READY — WAITING FOR OWNER INSTALLATION)
+
+- Task `2ESDS-POST-INSTALL-ACCEPTANCE-2026-12-07` Phase A completed this session; full evidence in [EXECUTION_REPORTS/POST_INSTALL_ACCEPTANCE_REPORT_2026-12-07.md](./EXECUTION_REPORTS/POST_INSTALL_ACCEPTANCE_REPORT_2026-12-07.md) (Session A).
+- Live baseline re-read: product HEAD `82f29079ed4dc9c302418dbb095b4281c80c65b9`, delivery HEAD `ea672539fa6c3fe5b19bf9bac6d89c7493fc35ca`, PRs #23–#27 MERGED — all match the task baseline.
+- Delivery ZIP re-hashed: `95d2c6059b946a00c7d9e26de1b0f97dc60f4817e2c2a7467b4668ec8020f2d9` — exact match with the expected value.
+- ZIP structure, inner SHA256SUMS, manifest (`id=2esds`, `0.1.2`, `isDesktopOnly=false`) and version consistency verified; install guide matches the actual ZIP layout.
+- Provenance verified: `main.js` rebuilt from exact source HEAD is byte-identical to the ZIP contents (`3deec567…`); reproducible build confirmed.
+- Exact-commit CI `47835616690` (source HEAD) and Package `47835752072` (delivery HEAD) rechecked live — both completed SUCCESS; no other runs on these SHAs.
+- Static release-blocking review: none found. No product source, branches, PRs, user vault, live `data.json`, settings or installed plugin modified in this documentation/verification operation.
+- Verdict: **READY — WAITING FOR OWNER INSTALLATION.** Host/device QA remains OWNER-DEFERRED / NOT VERIFIED / NOT MEASURED until the owner confirms installation.
