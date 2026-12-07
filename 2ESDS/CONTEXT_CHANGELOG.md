@@ -1810,5 +1810,5 @@ The final GitHub compare after the spike README evidence note and final document
 - Owner acceptance recorded in `STAGE_5_7_UX_UI_PRODUCT_SPEC.md`: status OWNER-ACCEPTED / DESIGN BASELINE; acceptance is for the specification only, not implementation completion or blanket authorization to implement Stages 5–7. A separate bounded task and applicable stage gates remain required; Stage 8 remains out of scope.
 - Docs PR #3: [merged](https://github.com/MyFajr/TZ/pull/3), Squash merge, merge commit `122ebc6c5ee1b20588ddbc4e2e57d42a6a8ca3f6`; PR head `515425c2e6287bcb1afa8bfc6c3b6244261534ad`.
 - Spec acceptance commit `c7611dd4a4dc01763a01b0340197b66dd56c7a13`; spec blob `a91a413ca96214d7b0fe2650c5b72d4b5df4d42f`.
-- Documentation CI run [47798846333](https://github.com/MyFajr/TZ/actions/runs/47798846333) was in progress on the spec-acceptance commit; verify terminal result before claiming success.
+- Documentation CI [run 47798962679](https://github.com/MyFajr/TZ/actions/runs/47798962679) SUCCESS on exact main HEAD `48cbdb342cf83d51fedf787973a5fe6582b4d9cc`.
 - No product source, user vault, notes, Obsidian settings, or actual `data.json` modified; no release/tag created.
