@@ -1,27 +1,21 @@
-# Independent audit closure
+# Independent audit closure (updated)
 
-**HEAD:** `9e41099e3d6dbc7f9c2f44d14e25211cf32f1d39`  
-**CI SUCCESS:** https://github.com/MyFajr/2esds/actions/runs/47984279605  
-**Tests:** 590 PASS  
-**Version:** **0.1.3**  
+**HEAD:** `1563150a36de1d1a388f446d198d0fdab6c28b9d`  
+**CI:** https://github.com/MyFajr/2esds/actions/runs (feature/android-gallery-ux)  
+**Tests:** 591 PASS · **v0.1.3**  
 **ZIP:** https://github.com/MyFajr/2esds/raw/feature/android-gallery-ux/dist/2ESDS-Android-install-0.1.3.zip  
-**SHA-256:** `1b14918a7d1cbabcbb44645703f03b063307ddbc36880516ba18cead00fdeb85`  
-**Compare:** https://github.com/MyFajr/2esds/compare/delivery/android-installable...feature/android-gallery-ux
+**SHA-256:** `1fe77daef1bd19f072814535105e6735102961a48bad067b6738de6cc7e52ba9`  
+**Compare / PR:** https://github.com/MyFajr/2esds/compare/delivery/android-installable...feature/android-gallery-ux  
+*(PR API: token lacks pull_requests:write)*
 
-## Corrected false-closure gaps
+## Done without Android
 
-| Gap | Fix |
-|---|---|
-| Role weight/size/surface/accent dropped in validate | **preserved** |
-| Stale/trashed/cross-kind cover IDs accepted | **rejected + fallback** |
-| Version stuck at 0.1.2 after code change | **0.1.3** |
-| CI missing validate | **`npm run validate` after build** |
+- Role weight/size/surface/accent preserved → plan → CSS  
+- Cover validation (trash/cross-kind)  
+- Callout palette colours · no invented BG gradients  
+- Structural: links focus, body line-height, tasks, media max-width  
+- CI + validate · version 0.1.3  
 
-## Still genuine blockers
+## Blocked
 
-- Android / Desktop host runtime
-- PR create (compare URL)
-- Token-level syntax highlighter theme (beyond code chrome)
-- Full Callout v1.2 geometry/icon matrix beyond colour tokens
-
-Independent code READY items from this audit pass: closed at HEAD above.
+Android/Desktop host · GitHub PR create
