@@ -419,3 +419,31 @@ https://github.com/MyFajr/TZ/blob/main/2ESDS/EXECUTION_REPORTS/POST_0_1_3_PACKAG
 
 В чате владельцу отправлять только короткий статус и GitHub links с возможностью копирования. Подробности, логи и отчёты — только в GitHub.
 
+
+
+---
+
+## Актуальное дополнение — независимая перепроверка после ea4f24f (2026-12-08)
+
+**Последняя доказанная точка:**
+- Product branch: \`feature/android-gallery-ux\`
+- Exact HEAD: \`ea4f24f09720556b09476474d9f96cf5e22e6235\`
+- PR #28: OPEN / DRAFT / NOT MERGED; base \`delivery/android-installable\`
+- Branch comparison: 33 commits ahead, 0 behind
+- CI run 48031610181 — SUCCESS на exact HEAD
+- Raw Vitest log: 77 test files passed, 594 tests passed
+- Package run 48031622260 — SUCCESS на exact HEAD; rebuild, full checks, manifest/version, dist inventory, reproducible build, SHA-256 и ZIP structure/integrity прошли.
+- Отдельный downloadable Actions artifact не найден; архив проверен внутри workflow runner.
+
+**Важное исправление предыдущего статуса:** заявление «осталось только Android/Desktop host QA» неверно. Физическая Android-проверка и ручной Desktop QA владельцем сняты и не блокируют работу. При этом остаются функциональные P0/P1 задачи из нового continuation task: полный Callout v1.2, совместимость \`--callout-color\`, строгая nested Palette Schema и end-to-end field traceability, безопасный CSS emitter, alpha/surface/gradient-aware contrast pipeline, structural adapters, meaningful gallery preview, проверка ZIP interoperability/fuzz, effect budget, CI failure propagation и синхронизация документации/старых G01–G23.
+
+**Новые обязательные ссылки:**
+- Актуальное подробное задание с автономным рекурсивным циклом: https://github.com/MyFajr/TZ/blob/main/2ESDS/CONTINUATION_TASKS/POST_0_1_3_GAP_CLOSURE_AFTER_EA4F24_AUTONOMOUS_TASK_2026-12-08.md
+- Независимый аудит cycle 02: https://github.com/MyFajr/TZ/blob/main/2ESDS/EXECUTION_REPORTS/POST_0_1_3_INDEPENDENT_REAUDIT_EA4F24_CYCLE_02_2026-12-08.md
+- PR #28: https://github.com/MyFajr/2esds/pull/28
+- Exact CI: https://github.com/MyFajr/2esds/actions/runs/48031610181
+- Exact package verification: https://github.com/MyFajr/2esds/actions/runs/48031622260
+
+**Решение по архитектуре:** сохранять существующий modular TypeScript monolith, pure core, RenderPlan и отдельные Obsidian adapters. Формализовать Palette Schema v2.0 через JSON Schema Draft 2020-12; оценить Ajv standalone generation на build-time, без runtime compilation/eval. Для callout colors использовать публичный Obsidian \`apiVersion\` и версионный serializer, если совместимость доказана тестами; minAppVersion поднимать только при невозможности безопасной адаптации. Сохранить текущий ZIP codec до объективных interoperability/performance оснований для замены.
+
+Следующий исполнитель обязан работать по новому continuation task без ожидания нового задания владельца. PR остаётся Draft; merge/release/tag запрещены. Не просить владельца о физической проверке и не заявлять её выполненной.
