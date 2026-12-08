@@ -313,3 +313,109 @@ G23. Наличие handler для canonical Action ID не доказывает
 
 Ветка feature/android-gallery-ux — единственная рабочая ветка для этой работы. Не менять main/default или delivery/android-installable; не делать PR/merge/release/tag без отдельного разрешения. Stage8 не начинать.
 
+
+
+---
+
+## Актуальное состояние — post-0.1.3 независимый аудит и PR #28 (2026-12-08)
+
+**Этот addendum — самый новый handoff checkpoint.** Он supersedes более ранние статусы по f64, 7dd1bd, ad655de и предыдущим Gallery UX циклам. Историю выше не удалять.
+
+### 1. Где находится проект и что это за файл
+
+- Этот файл \`2ESDS/HANDOFF/2ESDS_GALLERY_UX_GROK_AUDIT_HANDOFF_2026-12-07.md\` — постоянный handoff / контекстный паспорт проекта для следующего ИИ и исполнителя. Это **не исходный код плагина** и не сам репозиторий проекта.
+- Исходный код и рабочие ветки находятся в \`MyFajr/2esds\`.
+- Задания, аудиты и отчёты находятся в \`MyFajr/TZ\`.
+- В дальнейшем обновлять этот handoff после каждого значимого цикла: текущая ветка/HEAD, PR, CI, package, отчёты, открытые gaps и следующий шаг. Не переписывать старые записи и не оставлять старые checkpoint как будто они актуальны.
+
+### 2. Текущая проверенная точка
+
+- Product repository: https://github.com/MyFajr/2esds
+- Working branch: \`feature/android-gallery-ux\`
+- Target branch: \`delivery/android-installable\`
+- Последний проверенный HEAD: \`db9cc64782aef94bddb060c40fcb1cec9e587c45\`
+- Package version: \`0.1.3\`
+- PR: https://github.com/MyFajr/2esds/pull/28
+- PR state: OPEN / DRAFT; base \`delivery/android-installable\`, head \`feature/android-gallery-ux\`; mergeable=true при последней проверке.
+- Автоматический merge запрещён. PR создан и обновлён подключённым GitHub-доступом, не Grok.
+
+### 3. CI и ZIP — проверенный результат
+
+Исходный quality gate на HEAD \`d8d9ad7\`:
+https://github.com/MyFajr/2esds/actions/runs/47985958652
+
+- SUCCESS; 76 test files / 591 tests в доступном логе.
+- Typecheck, lint, format, tests, build, package validation прошли.
+
+Во время проверки PR #28 выявлен дефект package workflow:
+- Run 48015846457 упал на SHA-256 verification.
+- Причина: checksum file содержит пути относительно \`dist\`, а workflow проверял их из \`dist/2esds\`, создавая неверный путь \`dist/2esds/2esds/...\`.
+- Исправлено в \`.github/workflows/package.yml\`: проверка выполняется из корня \`dist\`.
+- Исправление commit: \`db9cc64782aef94bddb060c40fcb1cec9e587c45\`.
+
+На exact HEAD \`db9cc64782aef94bddb060c40fcb1cec9e587c45\`:
+- Quality Gate run 48016111387 — SUCCESS.
+- Installable package workflow run 48016119252 — SUCCESS.
+- Package workflow подтвердил rebuild, quality gate, manifest/version consistency, dist inventory, build reproducibility, SHA-256 checksums и ZIP structure/entry integrity.
+- Использовать именно эти run IDs для подтверждения package verification. Не ссылаться на старый failing run как на актуальный результат.
+
+### 4. Актуальные задания и отчёты
+
+**Главное продолжение / полноценное ТЗ:**
+https://github.com/MyFajr/TZ/blob/main/2ESDS/CONTINUATION_TASKS/POST_0_1_3_DEEP_AUDIT_AND_PRODUCT_GAP_CLOSURE_2026-12-08.md
+
+**Независимый аудит текущих пробелов:**
+https://github.com/MyFajr/TZ/blob/main/2ESDS/EXECUTION_REPORTS/INDEPENDENT_AUDIT_POST_0_1_3_CYCLE_00_2026-12-08.md
+
+**Отчёт об исправлении checksum workflow и успешной повторной проверке:**
+https://github.com/MyFajr/TZ/blob/main/2ESDS/EXECUTION_REPORTS/POST_0_1_3_PACKAGE_WORKFLOW_FIX_CYCLE_01_2026-12-08.md
+
+Все три файла опубликованы в \`MyFajr/TZ\` и перечитаны через GitHub после сохранения. Подробные отчёты не дублировать в чате.
+
+### 5. Незакрытые продуктовые пробелы — статус НЕ закрыто
+
+Несмотря на успешный CI и package workflow, полный продуктовый контракт ещё не закрыт. В первую очередь:
+
+1. Полная реализация стандартных 12 Obsidian Callout families по согласованной Callout v1.2: независимые цветовые роли, surfaces, geometry, states, RTL, reduced motion, accessibility, aliases и preview.
+2. Совместимость \`--callout-color\` с изменением контракта в Obsidian 1.13.0; проверить minAppVersion 1.5.0 и выбрать корректную версионную стратегию.
+3. Строгая nested Palette Schema v2.0; устранить потерю \`paletteEffects\`, обеспечить сквозное сохранение каждого разрешённого поля JSON → normalized model → RenderPlan → CSS/diagnostics.
+4. Безопасный typed CSS emitter; импортированные строки не должны попадать в CSS напрямую.
+5. Реальный contrast pipeline: alpha compositing, фактические surfaces, token resolution, худший участок градиента и WCAG AA diagnostics.
+6. Полный structural visual contract: typography, H1–H6, inline/block code, syntax token categories, Mermaid, tables, links, formulas, footnotes, embeds и прочее по исходному ТЗ.
+7. Доказать, что все поддерживаемые semantic palette roles действительно отображаются в обоих adapters. Сохранить ровно 30 semantic IDs, включая \`st-fo\` и \`st-lt\` с одиночной буквой/графемой.
+8. Синхронизировать README, ADR, registry comments, worklogs и evidence ledger с 0.1.3 и ADR-004; историю не стирать.
+9. Проверить category cover validation и meaningful palette preview, не нарушая lazy loading.
+10. Сверить Background effect budget с ADR-007/008/009.
+11. Усилить ZIP interoperability/property/fuzz testing. Не менять custom ZIP engine на библиотеку без доказанной причины.
+12. Убедиться, что lint tool failure не маскируется \`|| true\`.
+13. Поддерживать CI/package evidence на каждом новом точном SHA.
+
+Полный список требований, критерии тестов и предпочтительная архитектура — в основном continuation task. Этот handoff содержит сводку, а не заменяет ТЗ.
+
+### 6. Обязательные ограничения владельца
+
+- **Не просить и не планировать физическую проверку на Android-телефоне.** Владелец явно снял это требование. Android physical runtime: NOT VERIFIED — OWNER WAIVED / NON-BLOCKING. Выполнять только автоматические/static Android compatibility checks. Не утверждать, что телефонная проверка была пройдена.
+- Не запрашивать ручную установку, скриншоты или Android QA у владельца.
+- Не делать merge автоматически.
+- Не выпускать tag/release и не менять default branch.
+- Не менять пользовательские заметки, YAML/frontmatter, Obsidian Properties или \`data.json\` без отдельного разрешения.
+- Сохранить 30 semantic IDs, 12 standard Callout families, исключение 32 decorative callouts, фиксированный внешний вид без Light/Dark variants, независимость Palette/Background, отсутствие table cell/row/column backgrounds, scoped CSS и существующую архитектуру.
+
+### 7. Рекурсивное исполнение — обязательное
+
+Исполнитель обязан продолжать после каждого результата, не ожидая нового сообщения владельца:
+1. выполнить следующую приоритетную доступную задачу;
+2. проверить diff и провести focused tests;
+3. выполнить полный \`npm run check:full\` и package checks;
+4. исправить ошибки, повторить проверки;
+5. commit/push;
+6. проверить remote HEAD и дождаться CI именно этого SHA;
+7. проверить логи и артефакты;
+8. опубликовать новый immutable report в \`MyFajr/TZ/2ESDS/EXECUTION_REPORTS/\`;
+9. перечитать отчёт через GitHub;
+10. обновить этот handoff датированным addendum и сразу перейти к следующей READY-задаче.
+
+Не останавливаться на одном зелёном CI, одном отчёте или package success. Остановиться можно только когда P0 закрыты, P1 выполнены или обоснованно отложены через ADR, полный pipeline проходит, документы согласованы, PR имеет честный статус и остаются только реальные внешние blockers. Android phone QA не является blocker.
+
+В чате владельцу отправлять только короткий статус и GitHub links с возможностью копирования. Подробности, логи и отчёты — только в GitHub.
+
