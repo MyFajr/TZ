@@ -1,44 +1,58 @@
-# Cycle 04 — F09 Stage5/6 wireframe re-audit (code-backed)
+# Cycle 04 — F09 Stage5 wireframe re-audit
 
-**Against HEAD:** `059b108`  
-**Method:** Source inventory of `main-view-renderer.ts`, `navigation/types.ts`, catalog sorts/filters, action registration. Not a host visual QA (OWNER-WAIVED).
+**Code HEAD at audit:** `1a036a3` (`feature/android-gallery-ux`)  
+**Method:** source-first against `main-view-renderer.ts`, `navigation/types.ts`, `i18n-ru.ts`, catalog query surface.
 
-## Destinations implemented
+## Navigation destinations (Stage 6 IA)
 
-| Destination | Renderer path | Status |
-|-------------|---------------|--------|
-| library-home | switch case + chrome | VERIFIED (code) |
-| palette-library / background-library | catalog list/grid | VERIFIED (code) |
-| favorites / recents | catalog filters | VERIFIED (code) |
-| search-results | query + catalog | VERIFIED (code) |
-| category | category view | VERIFIED (code) |
-| details-preview | preview path | VERIFIED (code) |
-| palette-editor / background-editor | editor destinations | VERIFIED (code) |
-| selection-mode | bulk actions | VERIFIED (code) |
-| activity-history | activity path | VERIFIED (code) |
-| settings-help | settings/help menu | VERIFIED (code) |
+| Destination | Present | Notes |
+|-------------|---------|-------|
+| library-home | YES | Entry with kind switch |
+| palette-library | YES | Catalog + chips + sort/filter |
+| background-library | YES | Same chrome |
+| category | YES | Category-scoped catalog |
+| favorites | YES | Destination + filterFavoritesOnly |
+| recents | YES | Destination + filterRecentsOnly |
+| search-results | YES | Query-driven |
+| details-preview | YES | Large preview surface |
+| palette-editor | YES | Stage7-gated fields |
+| background-editor | YES | Stage7-gated fields |
+| selection-mode | YES | Bulk bar + multi-select |
+| settings-help | YES | Session diagnostics |
+| activity-history | YES | Event list + filters |
 
-## Chrome / controls
+Trash **screen** is not a NavigationDestination (Stage7 product actions only) — intentional.
 
-| Control | Status | Notes |
-|---------|--------|-------|
-| Bottom/nav: Palettes, Backgrounds, Favorites, Recents, Menu | VERIFIED (code) | |
-| Back / Home | VERIFIED (code) | |
-| Sort select (9 Stage5 keys) | VERIFIED (code) | F03 |
-| Filter panel: favorites, recents, modifiedWithinDays 1/7/30 | VERIFIED (code) | F03 |
-| Layout grid/list | VERIFIED (code) | |
-| Density toggle action | VERIFIED (code) | action.view.set-density |
-| Search open/query/clear | VERIFIED (code) | history clear unavailable honest |
+## Library chrome vs Stage5 expectations
 
-## Gaps vs full Stage5 wireframe ideal
+| Wireframe element | Status | Evidence |
+|-------------------|--------|----------|
+| Bottom/top primary nav tabs | YES | palettes / backgrounds / favorites / recents / menu |
+| Search field + focus action | YES | action.search.open / query / clear |
+| Sort control (9 choices) | YES | CatalogSortKey + RU labels |
+| Filter panel favorites/recents | YES | filter panel + data-esds-filter-state |
+| Modified-within date filter | YES | 1 / 7 / 30 days |
+| Category chip strip | YES | esds-category-strip; 48px targets @ 81cccee |
+| Grid / list layout toggle | YES | action.view.set-grid/list |
+| Density large/comfortable/compact | YES | data-esds-density + card min-heights |
+| Album/category cards with cover | YES | category-cover + album card |
+| Selection mode + bulk actions | YES | selection-mode destination |
+| Apply / favorite / preview CTAs | YES | item card actions |
+| Activity history | YES | dedicated destination |
+| Settings/help | YES | diagnostics copy |
 
-| Gap | Severity | Disposition |
-|-----|----------|-------------|
-| Dedicated trash UI destination | Medium | Stage7 product; actions report counts / require Stage7 |
-| Search history persistence UI | Low | Honest unavailable; not stored |
-| Pixel-perfect owner wireframe screenshots | — | OWNER-WAIVED host QA |
-| Chips density residual (F08) | Low | READY residual |
+## Gaps / PARTIAL (not false-closed)
 
-## Conclusion
+| Item | Status | Residual |
+|------|--------|----------|
+| Custom absolute date-range filter | MISSING | only relative 1/7/30 |
+| Dedicated trash IA screen | NOT APPLICABLE / Stage7 | listTrash via actions only |
+| Full visual parity with owner mockups | NOT MEASURED | host OWNER-WAIVED |
+| Chip horizontal scroll affordance | PARTIAL | overflow-x auto; no scroll buttons |
+| Empty-state illustrations | PARTIAL | text empty states only |
 
-Primary Stage5/6 navigation destinations and catalog chrome are present in code and wired to actions. Residual is host visual confirmation (waived) and Stage7 trash surface.
+## Verdict
+
+Stage5 structural wireframe **mostly VERIFIED** in code for navigation IA, library chrome, sort/filter, density, selection, editors entry points. Remaining residuals are date-range custom filter, host visual QA, and Stage7 trash screen.
+
+No merge/release/tag. Host QA OWNER-WAIVED.
