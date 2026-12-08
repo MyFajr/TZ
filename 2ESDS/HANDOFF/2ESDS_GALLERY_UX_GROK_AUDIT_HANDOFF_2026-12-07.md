@@ -447,3 +447,20 @@ https://github.com/MyFajr/TZ/blob/main/2ESDS/EXECUTION_REPORTS/POST_0_1_3_PACKAG
 **Решение по архитектуре:** сохранять существующий modular TypeScript monolith, pure core, RenderPlan и отдельные Obsidian adapters. Формализовать Palette Schema v2.0 через JSON Schema Draft 2020-12; оценить Ajv standalone generation на build-time, без runtime compilation/eval. Для callout colors использовать публичный Obsidian `apiVersion` и версионный serializer, если совместимость доказана тестами; minAppVersion поднимать только при невозможности безопасной адаптации. Сохранить текущий ZIP codec до объективных interoperability/performance оснований для замены.
 
 Следующий исполнитель обязан работать по новому continuation task без ожидания нового задания владельца. PR остаётся Draft; merge/release/tag запрещены. Не просить владельца о физической проверке и не заявлять её выполненной.
+
+---
+
+## Дополнение 2026-12-08 — cycle 03: P0/P1 закрыты, package verification SUCCESS
+
+**Последняя доказанная точка:**
+- Product branch: `feature/android-gallery-ux`
+- Package-verified code SHA: `676bf23d0178e618a48af8f77873bcc3bcb43411`
+- Финальный docs HEAD: `4bba290d89071a6fc574afa738be357c0ef9d259`
+- PR #28: OPEN / DRAFT / NOT MERGED; base `delivery/android-installable`; ahead 50 / behind 0
+- Quality gate run 48075850698 — SUCCESS на exact SHA 4bba290; raw Vitest log: 89 test files / 807 tests passed (прочитано из лога job 147510513626, не перенесено)
+- Package run 48075860841 — SUCCESS на exact SHA; reproducible build, dist inventory, SHA-256 и ZIP entry integrity — все шаги completed (не skipped)
+- Все P0 (A–E) и P1 (A–H) единицы закрыты; dispositions G01–G23 — ADR-018; отложено только ADR-011 (синтакс-тема, полная Callout geometry матрица)
+- Evidence ledger rebind на 676bf23; исторические каунты 591/594 помечены superseded
+- Отчёт cycle 03: https://github.com/MyFajr/TZ/blob/main/2ESDS/EXECUTION_REPORTS/POST_0_1_3_INDEPENDENT_REAUDIT_EA4F24_CYCLE_03_2026-12-08.md
+
+Host runtime: PHYSICAL HOST RUNTIME NOT VERIFIED — OWNER WAIVED / NON-BLOCKING. Merge/release/tag запрещены; PR остаётся Draft. Внешних blockers нет.
