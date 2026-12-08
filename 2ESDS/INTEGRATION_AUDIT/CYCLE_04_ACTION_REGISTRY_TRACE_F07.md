@@ -139,3 +139,10 @@ Handler column: `YES` = registered in `register-actions.ts`. Test column: test f
 | `action.object.update-metadata` | Real typed tags input persisted via `updateTags` with revision CAS; notes are routed to the object editor with an honest warn | F04 commit `f83e020` + `aud009-capture-and-bulk.test.ts` |
 
 No merge/release/tag. Host QA OWNER-WAIVED.
+
+## Behavioral evidence addendum — 2026-12-08 (commit e9d63d4)
+
+Beyond the static table above, all 121 canonical IDs are now behaviorally verified against the wired runtime:
+
+- `tests/unit/actions/f07-registry-behavioral.test.ts` asserts every canonical ID has a live registered handler (`dispatcher.hasHandler` sweep over `CANONICAL_ACTION_IDS`, length 121), the deprecated alias `action.library.open.trash` dispatches to the `action.trash.open` handler with identical feedback, and unknown IDs return honest `danger` feedback ("Unknown action: …").
+- Direct per-action behavioral outcomes for representative actions (refresh, metadata tags, capture/bulk) are covered by the Cycle04 F04 and aud009 test suites referenced in the table.

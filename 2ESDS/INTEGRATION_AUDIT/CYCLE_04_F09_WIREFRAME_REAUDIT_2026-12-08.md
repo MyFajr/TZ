@@ -56,3 +56,12 @@ Trash **screen** is not a NavigationDestination (Stage7 product actions only) �
 Stage5 structural wireframe **mostly VERIFIED** in code for navigation IA, library chrome, sort/filter, density, selection, editors entry points. Remaining residuals are date-range custom filter, host visual QA, and Stage7 trash screen.
 
 No merge/release/tag. Host QA OWNER-WAIVED.
+
+## Addendum — 2026-12-08 (checkpoint e9d63d4)
+
+Both PARTIAL residuals above are closed on `feature/android-gallery-ux`:
+
+- **Chip horizontal scroll affordance → CLOSED.** `esds-category-strip-wrap` with dedicated back/forward buttons (48px minimum targets, RU `aria-label`s, 80%-page `scrollBy`, overflow-aware disabled state updated on scroll). Evidence: `tests/unit/gallery/chip-scroll-and-empty-state.test.ts` (4 tests), commit [`e9d63d4`](https://github.com/MyFajr/2esds/commit/e9d63d4).
+- **Empty-state illustrations → CLOSED.** Structured-CSS swatch composition (`esds-empty-state` / `esds-empty-illustration`, `aria-hidden` decorative swatches, hint text) rendered for empty catalog pages instead of a bare text message. Same test file, same commit.
+
+CI + Package SUCCESS at [`5a44d99`](https://github.com/MyFajr/2esds/commit/5a44d99) — [CI run](https://github.com/MyFajr/2esds/actions/runs/48155954295) · [Package run](https://github.com/MyFajr/2esds/actions/runs/48155971199). Full visual parity re-audit of the remaining wireframe flows still requires host evidence (OWNER-WAIVED).

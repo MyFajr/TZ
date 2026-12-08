@@ -55,3 +55,22 @@ Sandboxed git was a wrapper binary (`/home/appuser/.local/bin/git`) whose global
 ## Invariants (unchanged)
 
 Work only on `feature/android-gallery-ux`. PR #28 must stay OPEN. No merge, no release, no tag, no Stage 8. Architecture invariants: exactly 30 semantic IDs / 435 pairs / 12 callout families; no new dependencies; no runtime eval/dynamic code; structured CSS only. Update dated addenda, never rewrite history.
+
+## Second unit — 2026-12-08 (checkpoint 5a44d99)
+
+Recursion continued without idle stops; the following READY items closed on top of `40208c0`:
+
+| Item | Commit | Evidence |
+|------|--------|----------|
+| C3-CAL-11 separator-color contrast (last contrast slice) | [`e9d63d4`](https://github.com/MyFajr/2esds/commit/e9d63d4) | 4 tests, path `callouts.<family>.separatorColor` |
+| F09 chip scroll buttons + empty-state illustrations | `e9d63d4` | `tests/unit/gallery/chip-scroll-and-empty-state.test.ts` (4 tests); F09 reaudit addendum |
+| F11 adapter-boundary escape/unknown-class behavior | `e9d63d4` | 4 tests across Reading View and Live Preview suites |
+| F07 registry behavioral sweep (121 live handlers, alias dispatch, honest unknown) | `e9d63d4` | `tests/unit/actions/f07-registry-behavioral.test.ts` (3 tests) |
+| C3-CAL-04 header/content emission sweep (12 families) | [`f856de1`](https://github.com/MyFajr/2esds/commit/f856de1) | 1 sweep test |
+| dist/styles/sums/zip sync (Package reproducibility) | [`5a44d99`](https://github.com/MyFajr/2esds/commit/5a44d99) | fixed failed runs 48155030171 / 48155245290 |
+
+**HEAD:** `5a44d99` · [CI](https://github.com/MyFajr/2esds/actions/runs/48155954295) + [Package](https://github.com/MyFajr/2esds/actions/runs/48155971199) SUCCESS · **859 tests** (CI raw-log verified).
+
+**Pipeline note for future executors:** `npm run build` writes only the root `main.js`. The publishable `dist/2esds/main.js` must be refreshed with `cp main.js dist/2esds/main.js`, and `styles.css` regenerated via `scripts/regen-styles.mjs` (needs a TS-capable loader; the module uses extensionless imports). Then regenerate `dist/SHA256SUMS.txt` and the Android-install zip. The Package workflow's reproducibility gate fails loudly when any of these steps is skipped — treat its failure as a real dist drift signal.
+
+Remaining READY items are host-evidence-bound (manual Android/Desktop QA, icon version matrix, backup host measurement) — OWNER-WAIVED, and deeper F09 flow parity re-audit which requires the same host evidence.

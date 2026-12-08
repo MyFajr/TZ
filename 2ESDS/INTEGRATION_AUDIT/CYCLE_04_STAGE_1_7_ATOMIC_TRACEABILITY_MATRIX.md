@@ -2,7 +2,7 @@
 
 **Status:** IN PROGRESS  
 **Baseline HEAD at matrix start:** `4bba290`  
-**Current HEAD:** [`40208c0`](https://github.com/MyFajr/2esds/commit/40208c0) on `feature/android-gallery-ux` (publication restored; CI + Package SUCCESS at 40208c0 — see checkpoint report) 
+**Current HEAD:** [`5a44d99`](https://github.com/MyFajr/2esds/commit/5a44d99) on `feature/android-gallery-ux` (CI + Package SUCCESS at 5a44d99, 859 tests — see checkpoint report) 
 **Last pushed/CI-verified HEAD:** `1a036a3` ([CI](https://github.com/MyFajr/2esds/actions/runs/48133943439) / [Package](https://github.com/MyFajr/2esds/actions/runs/48133973176) SUCCESS)  
 **Date opened:** 2026-12-08
 
@@ -16,14 +16,14 @@ One row = one atomic requirement from primary sources. Statuses only:
 | C3-CAL-01 | Callout v1.2 §3–4 | Exactly 12 visual families + aliases, case-insensitive | `callout-styles.ts` CALLOUT_FAMILIES + ALIAS map | callout-v12-contract | VERIFIED | |
 | C3-CAL-02 | Callout v1.2 | failure/fail/missing → danger, Markdown unchanged | alias map | callout-v12-contract | VERIFIED | |
 | C3-CAL-03 | Callout v1.2 | Unknown/custom types not forced | isSupportedCalloutType + no CSS | callout-v12-contract | VERIFIED | |
-| C3-CAL-04 | Callout v1.2 §§3–8 | Independent header/content surfaces | CalloutFamilyStyle headerSurface/contentSurface | contract tests | PARTIAL | emission paths need full audit |
+| C3-CAL-04 | Callout v1.2 §§3–8 | Independent header/content surfaces | CalloutFamilyStyle headerSurface/contentSurface | contract tests + Cycle04 emission sweep | VERIFIED | 12-family header/content surface emission sweep closed f856d…/e9d63d4 unit (commit f856de1) |
 | C3-CAL-05 | Callout v1.2 | titleAlign start/center/end | typography.titleAlign + CSS | callout-v12-contract Cycle04 | VERIFIED | added 6c1cc7d |
 | C3-CAL-06 | Callout v1.2 | bodyLineHeight | typography.bodyLineHeight + CSS | callout-v12-contract Cycle04 | VERIFIED | added 6c1cc7d |
 | C3-CAL-07 | Callout v1.2 | Extended spacing (header/content padding, margin) | spacing.*Px fields | callout-v12-contract Cycle04 | VERIFIED | added 6c1cc7d |
 | C3-CAL-08 | Callout v1.2 | Independent per-side borders | border.mode sides/logical + per-side widthPx/style/color/opacity objects | callout-v12-contract Cycle04 F01 | VERIFIED | per-side objects + emission + fallbacks closed d3f22c8 |
 | C3-CAL-09 | Callout v1.2 | Density presets compact/standard/spacious | CalloutDensity + padding/font emission | callout-v12-contract Cycle04 density | VERIFIED | closed in Cycle04 (F01 density report) |
 | C3-CAL-10 | Callout v1.2 | Nested depth visual distinction | .callout .callout depth rules (indent width + opacity steps) | callout-v12-contract nested | VERIFIED | depth 2/3+ distinct border width and opacity |
-| C3-CAL-11 | Callout v1.2 / F02 | Contrast title vs header surface, body vs content, links, icons, borders | callout-contrast.ts + border check + icon check | callout-contrast.test.ts Cycle04 | PARTIAL | icons/borders/gradient closed d3f22c8; separator-color contrast still open |
+| C3-CAL-11 | Callout v1.2 / F02 | Contrast title vs header surface, body vs content, links, icons, borders | callout-contrast.ts + border check + icon check | callout-contrast.test.ts Cycle04 | VERIFIED | icons/borders/gradient d3f22c8; separator-color contrast closed e9d63d4 (4 tests, path callouts.<family>.separatorColor) |
 | C3-CAL-12 | Callout v1.2 | Gradients + alpha compositing diagnostics | gradient continuous sampling (stops + 25/50/75% interpolants, both page bounds) | callout-contrast.test.ts Cycle04 F02 | VERIFIED | conservative sRGB interpolation documented in code |
 
 ## Stage 5 Core-03 Sort/Filter (F03)
@@ -59,7 +59,7 @@ Matrix will be expanded continuously as source intake and findings close. Do not
 | Req ID | Source | Requirement | Status | Notes |
 |--------|--------|-------------|--------|-------|
 | S1-MOD | Stage1 / AGENTS | Modular monolith, pure core, platform adapters | VERIFIED | architecture overview + import graph |
-| S1-CI | package scripts | typecheck/lint/format/test/build/validate | VERIFIED | local 815 tests @ 0f0ffd6 |
+| S1-CI | package scripts | typecheck/lint/format/test/build/validate | VERIFIED | 859 tests @ 5a44d99 (local + CI raw-log) |
 | S1-HOST | Task §10 | Android/Desktop host QA | OWNER-WAIVED | non-blocking |
 
 ## Stage 2 Semantic (sample)
