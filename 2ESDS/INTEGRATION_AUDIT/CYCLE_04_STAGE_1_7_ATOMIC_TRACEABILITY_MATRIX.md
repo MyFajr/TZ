@@ -2,7 +2,8 @@
 
 **Status:** IN PROGRESS  
 **Baseline HEAD at matrix start:** `4bba290`  
-**Current HEAD:** `ce48b50`  
+**Current HEAD:** [`40208c0`](https://github.com/MyFajr/2esds/commit/40208c0) on `feature/android-gallery-ux` (publication restored; CI + Package SUCCESS at 40208c0 — see checkpoint report) 
+**Last pushed/CI-verified HEAD:** `1a036a3` ([CI](https://github.com/MyFajr/2esds/actions/runs/48133943439) / [Package](https://github.com/MyFajr/2esds/actions/runs/48133973176) SUCCESS)  
 **Date opened:** 2026-12-08
 
 One row = one atomic requirement from primary sources. Statuses only:
@@ -19,11 +20,11 @@ One row = one atomic requirement from primary sources. Statuses only:
 | C3-CAL-05 | Callout v1.2 | titleAlign start/center/end | typography.titleAlign + CSS | callout-v12-contract Cycle04 | VERIFIED | added 6c1cc7d |
 | C3-CAL-06 | Callout v1.2 | bodyLineHeight | typography.bodyLineHeight + CSS | callout-v12-contract Cycle04 | VERIFIED | added 6c1cc7d |
 | C3-CAL-07 | Callout v1.2 | Extended spacing (header/content padding, margin) | spacing.*Px fields | callout-v12-contract Cycle04 | VERIFIED | added 6c1cc7d |
-| C3-CAL-08 | Callout v1.2 | Independent per-side borders | border.mode sides + top/bottom/start/end | callout-v12-contract | PARTIAL | sides mode added 031eee1; independent per-side width/style/color still open |
-| C3-CAL-09 | Callout v1.2 | Density presets compact/standard/spacious | — | — | MISSING | |
-| C3-CAL-10 | Callout v1.2 | Nested depth visual distinction | — | — | MISSING | |
-| C3-CAL-11 | Callout v1.2 / F02 | Contrast title vs header surface, body vs content, links, icons, borders | callout-contrast.ts | visualization suite | PARTIAL | header/content/links + UNKNOWN 0eeed78; icons/borders/gradient continuous min open |
-| C3-CAL-12 | Callout v1.2 | Gradients + alpha compositing diagnostics | surface types + contrast | — | PARTIAL | |
+| C3-CAL-08 | Callout v1.2 | Independent per-side borders | border.mode sides/logical + per-side widthPx/style/color/opacity objects | callout-v12-contract Cycle04 F01 | VERIFIED | per-side objects + emission + fallbacks closed d3f22c8 |
+| C3-CAL-09 | Callout v1.2 | Density presets compact/standard/spacious | CalloutDensity + padding/font emission | callout-v12-contract Cycle04 density | VERIFIED | closed in Cycle04 (F01 density report) |
+| C3-CAL-10 | Callout v1.2 | Nested depth visual distinction | .callout .callout depth rules (indent width + opacity steps) | callout-v12-contract nested | VERIFIED | depth 2/3+ distinct border width and opacity |
+| C3-CAL-11 | Callout v1.2 / F02 | Contrast title vs header surface, body vs content, links, icons, borders | callout-contrast.ts + border check + icon check | callout-contrast.test.ts Cycle04 | PARTIAL | icons/borders/gradient closed d3f22c8; separator-color contrast still open |
+| C3-CAL-12 | Callout v1.2 | Gradients + alpha compositing diagnostics | gradient continuous sampling (stops + 25/50/75% interpolants, both page bounds) | callout-contrast.test.ts Cycle04 F02 | VERIFIED | conservative sRGB interpolation documented in code |
 
 ## Stage 5 Core-03 Sort/Filter (F03)
 
@@ -31,7 +32,7 @@ One row = one atomic requirement from primary sources. Statuses only:
 |--------|--------|-------------|----------------|------|--------|----------|
 | S5-C03-01 | Stage5 §9 | 9 sort choices (default, name↑↓, modified recent/old, created recent/old, used recent/old) | CatalogSortKey nine values | catalog tests | VERIFIED | 104ede5 |
 | S5-C03-02 | Stage5 §9 | lastUsedAt not lastOpenedAt for "used" | lastUsedAt field + sort | catalog tests | VERIFIED | 104ede5 |
-| S5-C03-03 | Stage5 §10 | Filters: category, favorite, date ranges, … | favorites/recents + modifiedWithinDays 1/7/30 | catalog tests | PARTIAL | custom range still open; 7df3133 |
+| S5-C03-03 | Stage5 §10 | Filters: category, favorite, date ranges | favorites/recents + modifiedWithinDays 1/7/30 + custom absolute modifiedFromMs/modifiedToMs with preset exclusivity | catalog-repository.test.ts Cycle04 F03 | VERIFIED | custom range closed (F03 commit); source/provenance filter NOT APPLICABLE (provenance not user-filterable per schema) |
 
 ## Stage 6 Actions / Icons (F04–F05)
 
@@ -39,8 +40,8 @@ One row = one atomic requirement from primary sources. Statuses only:
 |--------|--------|-------------|----------------|------|--------|----------|
 | S6-ACT-ICON | Stage6 6.4 / F05 | iconKey rendered in buttons | createButton + setIcon | button-icon.test | VERIFIED | host version matrix open |
 | S6-ACT-REFRESH | Stage5 Action Record | library.refresh real re-read or unavailable | catalogItemsFromLibrary + replaceAll | 247d42d | VERIFIED | |
-| S6-ACT-HIST | Stage5 | search.history.clear real or unavailable | honest warn | — | PARTIAL | history not persisted |
-| S6-ACT-META | Stage5 | object/category update-metadata real fields or hide | honest warn | — | PARTIAL | schema fields absent |
+| S6-ACT-HIST | Stage5 | search.history.clear real or unavailable | honest unavailable (history optional per Stage5, not persisted) | F07 trace disposition table | VERIFIED | truthful reason; no UI fake-clear |
+| S6-ACT-META | Stage5 | object/category update-metadata real fields or hide | object: real typed tags via updateTags + CAS; category: honest unavailable (no schema fields, cover.set exists) | aud009-capture-and-bulk.test.ts Cycle04 F04 | VERIFIED | object tags closed f83e020; category disposition documented in F07 trace |
 
 ## Host QA
 
@@ -79,5 +80,5 @@ Matrix will be expanded continuously as source intake and findings close. Do not
 
 ## Action registry (F07 pointer)
 
-Full 121-ID per-action table is a separate deliverable under this matrix or companion CSV. Status: NOT STARTED as exhaustive table; individual handlers audited ad-hoc in F04/F05.
+Full 121-ID per-action table: [CYCLE_04_ACTION_REGISTRY_TRACE_F07.md](./CYCLE_04_ACTION_REGISTRY_TRACE_F07.md) — exhaustive, generated from canonical registry + visual metadata + handler registration + test scan at HEAD `f83e020`. 121 IDs / 13 profiles / 121 visual records / 120 direct handlers (1 deprecated alias resolved to `action.trash.open`).
 
