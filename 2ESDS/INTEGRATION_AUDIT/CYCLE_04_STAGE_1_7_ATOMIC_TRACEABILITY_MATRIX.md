@@ -2,7 +2,7 @@
 
 **Status:** IN PROGRESS  
 **Baseline HEAD at matrix start:** `4bba290`  
-**Current HEAD:** `7df3133`  
+**Current HEAD:** `467c9f9`  
 **Date opened:** 2026-12-08
 
 One row = one atomic requirement from primary sources. Statuses only:
