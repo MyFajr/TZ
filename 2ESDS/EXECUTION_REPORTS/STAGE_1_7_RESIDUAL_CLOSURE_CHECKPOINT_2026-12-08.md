@@ -1,22 +1,19 @@
 # Residual closure checkpoint
 
-**HEAD:** `feature/android-gallery-ux` @ push after `96c7f76` + test fix  
-**Local gate:** typecheck PASS · lint 0 errors · **578 tests PASS** · build PASS · validate PASS  
+**HEAD:** `feature/android-gallery-ux` @ `76651964a336cd6511d2cc74d653db818a196809`  
+**Local:** typecheck PASS · lint 0 errors · **578 tests PASS** · build/validate PASS  
+**GitHub CI:** **SUCCESS** — https://github.com/MyFajr/2esds/actions/runs/47978976271  
 **ZIP:** https://github.com/MyFajr/2esds/raw/feature/android-gallery-ux/dist/2ESDS-Android-install-0.1.2.zip  
+**Compare:** https://github.com/MyFajr/2esds/compare/delivery/android-installable...feature/android-gallery-ux
 
-## Done
+## Closed
 
-- CI lint **error** fixed (`byId` unused)
-- Background preview/covers via **production** `buildRenderPlan` + engine CSS vars
-- Host class `.esds-bg-preview-host` (no banned static style assignment)
+- P0 CI lint error (unused `byId`)
+- Background preview/covers via production engine (`buildRenderPlan` + CSS vars)
+- Full local + remote quality gate green
 
-## Residual / BLOCKED
+## Still residual / blocked
 
-- GitHub Actions SUCCESS for exact HEAD: **re-check after push** (NOT VERIFIED in this environment)
-- Palette canvas covers beyond swatches: PARTIAL
-- Android device acceptance: BLOCKED
-- PR: compare URL only
-
-## Compare
-
-https://github.com/MyFajr/2esds/compare/delivery/android-installable...feature/android-gallery-ux
+- Palette canvas covers beyond role swatches (PARTIAL)
+- Android device runtime acceptance (BLOCKED)
+- PR open (token / use compare URL)
