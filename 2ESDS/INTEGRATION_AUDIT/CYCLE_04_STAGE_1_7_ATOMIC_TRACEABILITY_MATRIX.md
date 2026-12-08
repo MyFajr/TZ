@@ -2,7 +2,7 @@
 
 **Status:** IN PROGRESS  
 **Baseline HEAD at matrix start:** `4bba290`  
-**Current HEAD:** `104ede5`  
+**Current HEAD:** `7df3133`  
 **Date opened:** 2026-12-08
 
 One row = one atomic requirement from primary sources. Statuses only:
@@ -31,7 +31,7 @@ One row = one atomic requirement from primary sources. Statuses only:
 |--------|--------|-------------|----------------|------|--------|----------|
 | S5-C03-01 | Stage5 §9 | 9 sort choices (default, name↑↓, modified recent/old, created recent/old, used recent/old) | CatalogSortKey nine values | catalog tests | VERIFIED | 104ede5 |
 | S5-C03-02 | Stage5 §9 | lastUsedAt not lastOpenedAt for "used" | lastUsedAt field + sort | catalog tests | VERIFIED | 104ede5 |
-| S5-C03-03 | Stage5 §10 | Filters: category, favorite, date ranges, … | favoritesOnly/recentsOnly | — | PARTIAL | |
+| S5-C03-03 | Stage5 §10 | Filters: category, favorite, date ranges, … | favorites/recents + modifiedWithinDays 1/7/30 | catalog tests | PARTIAL | custom range still open; 7df3133 |
 
 ## Stage 6 Actions / Icons (F04–F05)
 
