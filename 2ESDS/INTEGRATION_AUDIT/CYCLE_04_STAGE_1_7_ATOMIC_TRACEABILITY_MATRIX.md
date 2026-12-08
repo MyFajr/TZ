@@ -2,7 +2,7 @@
 
 **Status:** IN PROGRESS  
 **Baseline HEAD at matrix start:** `4bba290`  
-**Current HEAD:** `0eeed78`  
+**Current HEAD:** `0f0ffd6`  
 **Date opened:** 2026-12-08
 
 One row = one atomic requirement from primary sources. Statuses only:
@@ -52,3 +52,32 @@ One row = one atomic requirement from primary sources. Statuses only:
 ---
 
 Matrix will be expanded continuously as source intake and findings close. Do not treat PARTIAL/MISSING rows as closed.
+
+## Stage 1 Foundation (sample rows — expand continuously)
+
+| Req ID | Source | Requirement | Status | Notes |
+|--------|--------|-------------|--------|-------|
+| S1-MOD | Stage1 / AGENTS | Modular monolith, pure core, platform adapters | VERIFIED | architecture overview + import graph |
+| S1-CI | package scripts | typecheck/lint/format/test/build/validate | VERIFIED | local 815 tests @ 0f0ffd6 |
+| S1-HOST | Task §10 | Android/Desktop host QA | OWNER-WAIVED | non-blocking |
+
+## Stage 2 Semantic (sample)
+
+| Req ID | Source | Requirement | Status |
+|--------|--------|-------------|--------|
+| S2-30 | Stage2 | Exactly 30 semantic IDs | VERIFIED |
+| S2-435 | Stage2 | 435 pair matrix distribution preserved | VERIFIED (registry) |
+| S2-STLT | Stage2 | st-lt single grapheme | VERIFIED (tests) |
+
+## Stage 7 Persistence (sample)
+
+| Req ID | Source | Requirement | Status | Residual |
+|--------|--------|-------------|--------|----------|
+| S7-REPO | 7.2 | Single repository/session boundary | VERIFIED | |
+| S7-ZIP | 7.5/7.7 | ZIP limits, integrity, path safety | VERIFIED | fuzz corpus expand open |
+| S7-BACKUP | 7.6 | Library-only backup, atomic restore | VERIFIED | host not measured |
+
+## Action registry (F07 pointer)
+
+Full 121-ID per-action table is a separate deliverable under this matrix or companion CSV. Status: NOT STARTED as exhaustive table; individual handlers audited ad-hoc in F04/F05.
+
