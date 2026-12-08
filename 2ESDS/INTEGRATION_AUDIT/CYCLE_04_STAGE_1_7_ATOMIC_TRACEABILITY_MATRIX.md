@@ -2,7 +2,7 @@
 
 **Status:** IN PROGRESS  
 **Baseline HEAD at matrix start:** `4bba290`  
-**Current HEAD:** `afc7468`  
+**Current HEAD:** `031eee1`  
 **Date opened:** 2026-12-08
 
 One row = one atomic requirement from primary sources. Statuses only:
@@ -19,7 +19,7 @@ One row = one atomic requirement from primary sources. Statuses only:
 | C3-CAL-05 | Callout v1.2 | titleAlign start/center/end | typography.titleAlign + CSS | callout-v12-contract Cycle04 | VERIFIED | added 6c1cc7d |
 | C3-CAL-06 | Callout v1.2 | bodyLineHeight | typography.bodyLineHeight + CSS | callout-v12-contract Cycle04 | VERIFIED | added 6c1cc7d |
 | C3-CAL-07 | Callout v1.2 | Extended spacing (header/content padding, margin) | spacing.*Px fields | callout-v12-contract Cycle04 | VERIFIED | added 6c1cc7d |
-| C3-CAL-08 | Callout v1.2 | Independent per-side borders | border model | — | PARTIAL | start/end flags exist; full per-side width/style/color still open |
+| C3-CAL-08 | Callout v1.2 | Independent per-side borders | border.mode sides + top/bottom/start/end | callout-v12-contract | PARTIAL | sides mode added 031eee1; independent per-side width/style/color still open |
 | C3-CAL-09 | Callout v1.2 | Density presets compact/standard/spacious | — | — | MISSING | |
 | C3-CAL-10 | Callout v1.2 | Nested depth visual distinction | — | — | MISSING | |
 | C3-CAL-11 | Callout v1.2 / F02 | Contrast title vs header surface, body vs content, links, icons, borders | callout-contrast.ts | existing | PARTIAL | F02 residual |
