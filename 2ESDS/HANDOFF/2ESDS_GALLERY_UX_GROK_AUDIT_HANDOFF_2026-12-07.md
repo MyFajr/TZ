@@ -464,3 +464,50 @@ https://github.com/MyFajr/TZ/blob/main/2ESDS/EXECUTION_REPORTS/POST_0_1_3_PACKAG
 - Отчёт cycle 03: https://github.com/MyFajr/TZ/blob/main/2ESDS/EXECUTION_REPORTS/POST_0_1_3_INDEPENDENT_REAUDIT_EA4F24_CYCLE_03_2026-12-08.md
 
 Host runtime: PHYSICAL HOST RUNTIME NOT VERIFIED — OWNER WAIVED / NON-BLOCKING. Merge/release/tag запрещены; PR остаётся Draft. Внешних blockers нет.
+
+
+---
+
+## Актуальное дополнение — независимый реаудит cycle 03 и PR review (2026-12-08)
+
+### Точный результат CI/package на текущем code HEAD
+
+- Product branch: feature/android-gallery-ux
+- Exact HEAD: 4bba290d89071a6fc574afa738be357c0ef9d259
+- PR #28: OPEN / DRAFT на момент аудита; base delivery/android-installable; head 4bba290
+- Compare: 50 ahead / 0 behind
+- CI run 48075850698 — SUCCESS на exact HEAD; job 147510513626
+- Raw Vitest: 89 test files / 807 tests passed
+- Package run 48075860841 — SUCCESS на exact HEAD; job 147510548940
+- Package rebuild, full check, manifest/version, inventory, reproducible build, SHA-256 и ZIP structure/integrity — все шаги PASS, skipped нет
+- ZIP проверен внутри workflow runner; отдельный downloadable Actions artifact не найден
+- Android physical runtime / manual Desktop host QA: NOT VERIFIED — OWNER WAIVED / NON-BLOCKING
+
+### Независимые findings, противоречащие claims cycle 03
+
+Cycle 03 заявляет все P0/P1 закрыты, однако повторная проверка первичных файлов владельца и Stage5–7 показала незакрытые пробелы:
+1. Callout v1.2: недостаёт части обязательной геометрии §§4–8 (per-side border top/bottom, title alignment, body line-height, separate title/body padding, vertical margins/presets, max-width/alignment); contrast pipeline не покрывает все реальные surfaces/links/icons/borders/focus и worst-case interpolation gradient.
+2. ADR-011 касается только token-level syntax highlighting. Он не может обосновывать defer Callout geometry. Evidence ledger и PR description смешивают эти области.
+3. ADR-013 ссылается на отсутствие owner Callout spec, но исходный файл предоставлен владельцем и имеет SHA-256 185793623615c3b009f6ac0bc31b1eda830515ff8fd7fecfb3c05239654ca8fc.
+4. Stage5 §9/§10/§29.1 требует 9 вариантов сортировки и базовые фильтры как P0 Core-03. Текущий UI показывает 3 варианта сортировки и 2 фильтра. ADR-018 G05/G06 не может объявлять этот контракт неприменимым.
+5. action.object.update-metadata, action.category.update-metadata, action.search.history.clear и action.library.refresh остаются warnings/no-op/in-memory semantics. Проверить реальные UI availability; не показывать активную кнопку для заглушки.
+6. ButtonProps.iconKey определён, но createButton не отображает iconKey; визуальная metadata 121 действий не доказана как реально используемая.
+7. ADR-014 оставляет Draft 2020-12 «по поведению» без canonical JSON Schema file. Рекомендуется единая JSON Schema 2020-12 + build-time Ajv2020 standalone, без Ajv runtime/eval, с измерением bundle/build impact.
+8. Phase-2/Phase-4 worklogs/acceptance/traceability содержат устаревшие статусы относительно текущих ADR/adapters; исправлять только dated addenda, историю не стирать.
+
+Persistence note: internal handlers often call void session.afterMutation(), but registered-action wrapper awaits flushPending and performs snapshot rollback on persistence failure. Не объявлять эти вызовы дефектом без проверки центрального wrapper. Сохранить существующий durable boundary.
+
+### Новое задание и отчёт
+
+- Full Stage 1–7 conformance + PR completion task:
+  https://github.com/MyFajr/TZ/blob/main/2ESDS/CONTINUATION_TASKS/POST_CYCLE_03_FULL_STAGE_1_7_SPEC_CONFORMANCE_AND_PR_COMPLETION_2026-12-08.md
+- Independent cycle04 audit:
+  https://github.com/MyFajr/TZ/blob/main/2ESDS/EXECUTION_REPORTS/POST_CYCLE_03_INDEPENDENT_LINE_BY_LINE_REAUDIT_2026-12-08.md
+
+Это задание требует полного requirement-by-requirement matrix для каждого заголовка, пункта, таблицы и Action ID Stages 1–7; не допускает закрывать пункты наличием label/handler или зелёным CI. Исполнитель должен после каждого результата запускать следующий READY work item без нового сообщения владельца.
+
+### PR decision
+
+PR #28 уже существовал, но был Draft. По новому запросу владельца его нужно сделать reviewable: обновить PR body правдивыми findings и перевести в Ready for Review. Это не означает merge. Не выполнять merge/release/tag, пока F01–F06 и остальные P0 не закрыты доказательствами.
+
+Историю handoff выше сохранять, append-only.
