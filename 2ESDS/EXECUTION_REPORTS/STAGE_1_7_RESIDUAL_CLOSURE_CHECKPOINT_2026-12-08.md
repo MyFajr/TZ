@@ -1,19 +1,15 @@
 # Residual closure checkpoint
 
-**HEAD:** `feature/android-gallery-ux` @ `76651964a336cd6511d2cc74d653db818a196809`  
-**Local:** typecheck PASS · lint 0 errors · **578 tests PASS** · build/validate PASS  
-**GitHub CI:** **SUCCESS** — https://github.com/MyFajr/2esds/actions/runs/47978976271  
+**HEAD:** `feature/android-gallery-ux` @ `28924f5428ed946899a7fe3ea07dbb23a222c00e`  
+**Local:** 581 tests PASS · lint 0 errors · build PASS  
+**CI:** **SUCCESS** — https://github.com/MyFajr/2esds/actions/runs/47979964216  
 **ZIP:** https://github.com/MyFajr/2esds/raw/feature/android-gallery-ux/dist/2ESDS-Android-install-0.1.2.zip  
 **Compare:** https://github.com/MyFajr/2esds/compare/delivery/android-installable...feature/android-gallery-ux
 
 ## Closed
 
-- P0 CI lint error (unused `byId`)
-- Background preview/covers via production engine (`buildRenderPlan` + CSS vars)
-- Full local + remote quality gate green
+Canvas category covers · engine BG preview · CI green · prior P0/P1 gallery fixes
 
-## Still residual / blocked
+## BLOCKED
 
-- Palette canvas covers beyond role swatches (PARTIAL)
-- Android device runtime acceptance (BLOCKED)
-- PR open (token / use compare URL)
+Android device · PR open
