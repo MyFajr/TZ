@@ -2,7 +2,7 @@
 
 **Status:** IN PROGRESS  
 **Baseline HEAD at matrix start:** `4bba290`  
-**Current HEAD:** `031eee1`  
+**Current HEAD:** `0eeed78`  
 **Date opened:** 2026-12-08
 
 One row = one atomic requirement from primary sources. Statuses only:
@@ -22,7 +22,7 @@ One row = one atomic requirement from primary sources. Statuses only:
 | C3-CAL-08 | Callout v1.2 | Independent per-side borders | border.mode sides + top/bottom/start/end | callout-v12-contract | PARTIAL | sides mode added 031eee1; independent per-side width/style/color still open |
 | C3-CAL-09 | Callout v1.2 | Density presets compact/standard/spacious | — | — | MISSING | |
 | C3-CAL-10 | Callout v1.2 | Nested depth visual distinction | — | — | MISSING | |
-| C3-CAL-11 | Callout v1.2 / F02 | Contrast title vs header surface, body vs content, links, icons, borders | callout-contrast.ts | existing | PARTIAL | F02 residual |
+| C3-CAL-11 | Callout v1.2 / F02 | Contrast title vs header surface, body vs content, links, icons, borders | callout-contrast.ts | visualization suite | PARTIAL | header/content/links + UNKNOWN 0eeed78; icons/borders/gradient continuous min open |
 | C3-CAL-12 | Callout v1.2 | Gradients + alpha compositing diagnostics | surface types + contrast | — | PARTIAL | |
 
 ## Stage 5 Core-03 Sort/Filter (F03)
