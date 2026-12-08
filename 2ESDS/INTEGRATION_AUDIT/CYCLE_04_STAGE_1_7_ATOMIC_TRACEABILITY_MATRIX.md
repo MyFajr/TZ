@@ -38,7 +38,7 @@ One row = one atomic requirement from primary sources. Statuses only:
 | Req ID | Source | Requirement | Implementation | Test | Status | Residual |
 |--------|--------|-------------|----------------|------|--------|----------|
 | S6-ACT-ICON | Stage6 6.4 / F05 | iconKey rendered in buttons | createButton + setIcon | button-icon.test | VERIFIED | host version matrix open |
-| S6-ACT-REFRESH | Stage5 Action Record | library.refresh real re-read or unavailable | honest warn | — | PARTIAL | no authoritative re-read yet |
+| S6-ACT-REFRESH | Stage5 Action Record | library.refresh real re-read or unavailable | catalogItemsFromLibrary + replaceAll | 247d42d | VERIFIED | |
 | S6-ACT-HIST | Stage5 | search.history.clear real or unavailable | honest warn | — | PARTIAL | history not persisted |
 | S6-ACT-META | Stage5 | object/category update-metadata real fields or hide | honest warn | — | PARTIAL | schema fields absent |
 
