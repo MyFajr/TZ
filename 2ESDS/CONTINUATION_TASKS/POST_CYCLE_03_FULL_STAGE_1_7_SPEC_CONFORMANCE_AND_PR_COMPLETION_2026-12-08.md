@@ -398,8 +398,8 @@ PR #28 already exists; do not create a duplicate.
 - Keep base delivery/android-installable and head feature/android-gallery-ux.
 - Update PR body with exact final SHA, CI run, Package run, test count, actual scope, open issues and owner-waived host status.
 - The current PR body overstates completion: it marks P0-A full Callout DONE while deferring full geometry via ADR-011, which is not the Callout ADR; it also treats G05/G06 as outside the Gallery contract although Stage5 §9/§10/§29.1 requires them.
-- Keep the PR Draft until the true P0 gaps (F01–F06) are closed and exact-SHA package verification is green. Then mark Ready for Review through the GitHub PR API.
-- Do not merge, release or tag in this task. A Ready PR is not a merged PR.
+- The owner explicitly asked that the PR be made rather than left waiting as Draft. PR #28 already exists; update its body with the exact current evidence and the known open findings, then mark the existing PR Ready for Review through the GitHub PR API. Do not create a duplicate.
+- Ready for Review is only a request for technical review; it is not acceptance of the unresolved findings. Do not merge, release or tag. Merge is prohibited until the P0 gaps and evidence are closed.
 
 ## 9. GitHub reporting contract
 
