@@ -146,3 +146,278 @@ Beyond the static table above, all 121 canonical IDs are now behaviorally verifi
 
 - `tests/unit/actions/f07-registry-behavioral.test.ts` asserts every canonical ID has a live registered handler (`dispatcher.hasHandler` sweep over `CANONICAL_ACTION_IDS`, length 121), the deprecated alias `action.library.open.trash` dispatches to the `action.trash.open` handler with identical feedback, and unknown IDs return honest `danger` feedback ("Unknown action: …").
 - Direct per-action behavioral outcomes for representative actions (refresh, metadata tags, capture/bulk) are covered by the Cycle04 F04 and aud009 test suites referenced in the table.
+
+
+
+## Cycle 04 expanded per-action evidence — 2026-12-09
+
+This generated crosswalk is based on the current feature branch source:
+`ACTION_VISUAL_METADATA`, `ACTION_RECORDS`, `register-actions.ts`,
+`ActionInteractionPolicy`, and `i18n-ru.ts`. It is a source audit, not an
+owner approval or a claim of host-runtime verification.
+
+- Visual metadata: 121/121 records; 120 direct handler registrations. The remaining record
+  `action.library.open.trash` is a deprecated alias of `action.trash.open`, has no direct handler and is now hidden by availability policy.
+- Message metadata: 100 generated keys. The RU dictionary currently contains 0 matching `ui.message.*` keys; handler feedback still uses inline strings. All generated message keys therefore remain untranslated/unintegrated.
+- Confirmation: 8 handlers enforce `ctx.input.confirmed === true`; 14 additional records declare a `confirm-title` key without a matching handler gate; the remaining records declare no confirmation rule.
+- Undo/redo: only the editor undo, operation undo and operation redo controls are explicit. Per-action undoability is not declared for other records.
+- Retry: no per-action retry policy is declared.
+- Cancellation: import and export cancellation are active-operation-only. Backup cancellation has no active operation implementation and is hidden. Other actions have no cancellation rule.
+- Icon keys exist on all records but `iconSource` remains `stage5-proposal`; runtime validation against the exact Obsidian/Lucide icon catalog is NOT VERIFIED.
+
+**F07 status: PARTIAL.** The 121-row policy surface and hidden alias/unsupported
+backup-cancel behavior are now explicit and tested. Remaining blockers are
+RU message-key integration, the 14 prompt-key/handler-gate mismatches, missing
+per-action undo/retry declarations, and icon-catalog verification.
+
+### Visual, accessibility and availability record (121 actions)
+
+| Action ID | Visible label | Accessible name | Icon key / source | Placement | Priority | Destructive | Stage | Availability rule | Feedback profile | Handler |
+|---|---|---|---|---|---|---:|---:|---|---|---|
+| action.library.open.palette | Открыть библиотеку Palette | Открыть библиотеку Palette | palette / stage5-proposal | Основная навигация / Меню | primary | no | 6 | Stage 6; handler must be registered | NAV | registered |
+| action.library.open.background | Открыть библиотеку Background | Открыть библиотеку Background | image / stage5-proposal | Основная навигация / Меню | primary | no | 6 | Stage 6; handler must be registered | NAV | registered |
+| action.library.open.favorites | Открыть избранное | Открыть избранное | heart / stage5-proposal | Основная навигация / Меню | primary | no | 6 | Stage 6; handler must be registered | NAV | registered |
+| action.library.open.recents | Открыть недавние | Открыть недавние | clock / stage5-proposal | Основная навигация / Меню | primary | no | 6 | Stage 6; handler must be registered | NAV | registered |
+| action.library.open.categories | Открыть управление категориями | Открыть управление категориями | folder / stage5-proposal | Основная навигация / Меню | primary | no | 6 | Stage 6; handler must be registered | NAV | registered |
+| action.library.open.settings | Открыть настройки библиотеки | Открыть настройки библиотеки | settings / stage5-proposal | Основная навигация / Меню | primary | no | 6 | Stage 6; handler must be registered | NAV | registered |
+| action.library.open.help | Открыть справку/информацию о формате | Открыть справку/информацию о формате | circle-help / stage5-proposal | Основная навигация / Меню | primary | no | 6 | Stage 6; handler must be registered | NAV | registered |
+| action.library.open.activity-log | Открыть журнал операций | Открыть журнал операций | activity / stage5-proposal | Menu → Журнал операций | primary | no | 7 | Stage 7; handler must be registered | NAV | registered |
+| action.library.refresh | Явно перечитать библиотеку | Явно перечитать библиотеку | refresh-cw / stage5-proposal | Context-specific menu | tertiary | no | 6 | Stage 6; handler must be registered | READ | registered |
+| action.search.open | Открыть ввод поиска | Открыть ввод поиска | search / stage5-proposal | Top bar / поле поиска | tertiary | no | 6 | Stage 6; handler must be registered | VIEW | registered |
+| action.search.query | Изменить поисковый запрос | Изменить поисковый запрос | search / stage5-proposal | Top bar / поле поиска | tertiary | no | 6 | Stage 6; handler must be registered | VIEW | registered |
+| action.search.clear | Очистить запрос | Очистить запрос | search / stage5-proposal | Top bar / поле поиска | tertiary | no | 6 | Stage 6; handler must be registered | VIEW | registered |
+| action.search.history.clear | Очистить историю запросов | Очистить историю запросов | search / stage5-proposal | Top bar / поле поиска | secondary | yes | 6 | Stage 6; handler must be registered | DESTRUCTIVE | registered |
+| action.sort.set | Установить порядок сортировки | Установить порядок сортировки | arrow-up-down / stage5-proposal | Overflow / Sort-Filter / View sheet | tertiary | no | 6 | Stage 6; handler must be registered | VIEW | registered |
+| action.filter.open | Открыть панель фильтров | Открыть панель фильтров | list-filter / stage5-proposal | Overflow / Sort-Filter / View sheet | tertiary | no | 6 | Stage 6; handler must be registered | VIEW | registered |
+| action.filter.set | Применить фильтр | Применить фильтр | list-filter / stage5-proposal | Overflow / Sort-Filter / View sheet | tertiary | no | 6 | Stage 6; handler must be registered | VIEW | registered |
+| action.filter.reset | Сбросить фильтры | Сбросить фильтры | list-filter / stage5-proposal | Overflow / Sort-Filter / View sheet | tertiary | no | 6 | Stage 6; handler must be registered | VIEW | registered |
+| action.view.set-grid | Переключить каталог в сетку | Переключить каталог в сетку | layout-grid / stage5-proposal | Overflow / Sort-Filter / View sheet | tertiary | no | 6 | Stage 6; handler must be registered | VIEW | registered |
+| action.view.set-list | Переключить каталог в список | Переключить каталог в список | list / stage5-proposal | Overflow / Sort-Filter / View sheet | tertiary | no | 6 | Stage 6; handler must be registered | VIEW | registered |
+| action.view.set-density | Изменить плотность отображения | Изменить плотность отображения | sliders-horizontal / stage5-proposal | Overflow / Sort-Filter / View sheet | tertiary | no | 6 | Stage 6; handler must be registered | SETTINGS | registered |
+| action.view.toggle-metadata | Показать/скрыть метаданные карточек | Показать/скрыть метаданные карточек | sliders-horizontal / stage5-proposal | Overflow / Sort-Filter / View sheet | tertiary | no | 6 | Stage 6; handler must be registered | SETTINGS | registered |
+| action.selection.enter | Войти в режим выделения | Войти в режим выделения | list-checks / stage5-proposal | Selection toolbar / bulk menu | tertiary | no | 6 | Stage 6; handler must be registered | VIEW | registered |
+| action.selection.toggle-item | Выбрать/снять один элемент | Выбрать/снять один элемент | list-checks / stage5-proposal | Selection toolbar / bulk menu | tertiary | no | 6 | Stage 6; handler must be registered | VIEW | registered |
+| action.selection.select-all-results | Выбрать все элементы текущего результата | Выбрать все элементы текущего результата | list-checks / stage5-proposal | Selection toolbar / bulk menu | tertiary | no | 6 | Stage 6; handler must be registered | VIEW | registered |
+| action.selection.clear | Снять всё выделение | Снять всё выделение | list-checks / stage5-proposal | Selection toolbar / bulk menu | tertiary | no | 6 | Stage 6; selection required | VIEW | registered |
+| action.selection.invert | Инвертировать выбор в точно определённой области | Инвертировать выбор в точно определённой области | flip-horizontal / stage5-proposal | Selection toolbar / bulk menu | tertiary | no | 6 | Stage 6; handler must be registered | VIEW | registered |
+| action.selection.exit | Выйти из режима выделения | Выйти из режима выделения | x / stage5-proposal | Selection toolbar / bulk menu | tertiary | no | 6 | Stage 6; handler must be registered | VIEW | registered |
+| action.object.open | Открыть объект соответствующего типа | Открыть объект соответствующего типа | circle / stage5-proposal | Карточка / Details → overflow | tertiary | no | 6 | Stage 6; handler must be registered | NAV | registered |
+| action.object.open-details | Открыть подробности объекта | Открыть подробности объекта | circle / stage5-proposal | Карточка / Details → overflow | tertiary | no | 6 | Stage 6; handler must be registered | NAV | registered |
+| action.object.preview | Открыть изолированный предпросмотр | Открыть изолированный предпросмотр | eye / stage5-proposal | Карточка / Details → overflow | tertiary | no | 6 | Stage 6; handler must be registered | READ | registered |
+| action.palette.apply | Применить выбранную Palette | Применить выбранную Palette | paintbrush / stage5-proposal | Typed Details → primary | tertiary | no | 6 | Stage 6; canApplyPreview required | TOGGLE | registered |
+| action.background.apply | Применить выбранный Background | Применить выбранный Background | image / stage5-proposal | Typed Details → primary | tertiary | no | 6 | Stage 6; canApplyPreview required | TOGGLE | registered |
+| action.palette.unapply | Снять применение Palette | Снять применение Palette | circle-x / stage5-proposal | Typed Details → primary | tertiary | no | 6 | Stage 6; handler must be registered | TOGGLE | registered |
+| action.background.unapply | Снять применение Background | Снять применение Background | circle-x / stage5-proposal | Typed Details → primary | tertiary | no | 6 | Stage 6; handler must be registered | TOGGLE | registered |
+| action.object.favorite.add | Добавить объект в избранное | Добавить объект в избранное | star / stage5-proposal | Карточка / Details → overflow | tertiary | no | 6 | Stage 6; handler must be registered | TOGGLE | registered |
+| action.object.favorite.remove | Убрать объект из избранного | Убрать объект из избранного | star / stage5-proposal | Карточка / Details → overflow | tertiary | no | 6 | Stage 6; handler must be registered | TOGGLE | registered |
+| action.object.create | Создать объект текущего явно выбранного типа | Создать объект текущего явно выбранного типа | plus / stage5-proposal | Карточка / Details → overflow | secondary | no | 6 | Stage 6; handler must be registered | EDIT | registered |
+| action.object.create-from | Создать объект на основе существующего | Создать объект на основе существующего | plus / stage5-proposal | Карточка / Details → overflow | secondary | no | 6 | Stage 6; handler must be registered | EDIT | registered |
+| action.object.edit | Открыть редактор объекта | Открыть редактор объекта | paintbrush / stage5-proposal | Карточка / Details → overflow | tertiary | no | 6 | Stage 6; handler must be registered | NAV | registered |
+| action.object.duplicate | Дублировать один объект с новым ID | Дублировать один объект с новым ID | copy / stage5-proposal | Карточка / Details → overflow | secondary | no | 6 | Stage 6; handler must be registered | EDIT | registered |
+| action.object.rename | Переименовать объект | Переименовать объект | pencil / stage5-proposal | Карточка / Details → overflow | secondary | no | 6 | Stage 6; handler must be registered | EDIT | registered |
+| action.object.update-metadata | Изменить описание/теги объекта | Изменить описание/теги объекта | sliders-horizontal / stage5-proposal | Карточка / Details → overflow | secondary | no | 6 | Stage 6; handler must be registered | EDIT | registered |
+| action.object.move-category | Переместить объект в категорию того же типа | Переместить объект в категорию того же типа | folder-input / stage5-proposal | Карточка / Details → overflow | secondary | yes | 6 | Stage 6; handler must be registered | DESTRUCTIVE | registered |
+| action.object.trash | Переместить объект в Trash | Переместить объект в Trash | trash-2 / stage5-proposal | Карточка / Details → overflow | secondary | yes | 6 | Stage 6; handler must be registered | DESTRUCTIVE | registered |
+| action.object.copy-id | Скопировать ID объекта | Скопировать ID объекта | copy / stage5-proposal | Карточка / Details → overflow | tertiary | no | 6 | Stage 6; handler must be registered | READ | registered |
+| action.object.inspect-json | Показать JSON объекта в read-only режиме | Показать JSON объекта в read-only режиме | braces / stage5-proposal | Карточка / Details → overflow | tertiary | no | 6 | Stage 6; handler must be registered | READ | registered |
+| action.selection.move-category | Переместить выбранные объекты | Переместить выбранные объекты | folder-input / stage5-proposal | Selection toolbar / bulk menu | secondary | no | 6 | Stage 6; handler must be registered | BULK | registered |
+| action.selection.favorite.add | Добавить выбранные объекты в избранное | Добавить выбранные объекты в избранное | star / stage5-proposal | Selection toolbar / bulk menu | secondary | no | 6 | Stage 6; handler must be registered | BULK | registered |
+| action.selection.favorite.remove | Убрать выбранные объекты из избранного | Убрать выбранные объекты из избранного | star / stage5-proposal | Selection toolbar / bulk menu | secondary | no | 6 | Stage 6; handler must be registered | BULK | registered |
+| action.selection.tags.add | Массово назначить теги | Массово назначить теги | tags / stage5-proposal | Selection toolbar / bulk menu | secondary | no | 6 | Stage 6; handler must be registered | BULK | registered |
+| action.selection.tags.remove | Массово снять теги | Массово снять теги | tags / stage5-proposal | Selection toolbar / bulk menu | secondary | no | 6 | Stage 6; handler must be registered | BULK | registered |
+| action.selection.duplicate | Дублировать выбранные объекты с новыми ID | Дублировать выбранные объекты с новыми ID | copy / stage5-proposal | Selection toolbar / bulk menu | secondary | no | 6 | Stage 6; handler must be registered | BULK | registered |
+| action.selection.trash | Переместить выбранные объекты в Trash | Переместить выбранные объекты в Trash | trash-2 / stage5-proposal | Selection toolbar / bulk menu | secondary | yes | 6 | Stage 6; handler must be registered | BULK | registered |
+| action.category.create.palette | Создать категорию Palette | Создать категорию Palette | plus / stage5-proposal | Category index / category overflow | secondary | no | 6 | Stage 6; handler must be registered | EDIT | registered |
+| action.category.create.background | Создать категорию Background | Создать категорию Background | plus / stage5-proposal | Category index / category overflow | secondary | no | 6 | Stage 6; handler must be registered | EDIT | registered |
+| action.category.open | Открыть категорию | Открыть категорию | folder-open / stage5-proposal | Category index / category overflow | tertiary | no | 6 | Stage 6; handler must be registered | NAV | registered |
+| action.category.rename | Переименовать категорию | Переименовать категорию | pencil / stage5-proposal | Category index / category overflow | secondary | no | 6 | Stage 6; handler must be registered | EDIT | registered |
+| action.category.update-metadata | Изменить описание/значок/обложку при поддержке моделью | Изменить описание/значок/обложку при поддержке моделью | sliders-horizontal / stage5-proposal | Category index / category overflow | secondary | no | 6 | Stage 6; handler must be registered | EDIT | registered |
+| action.category.reorder | Изменить порядок категории | Изменить порядок категории | grip-vertical / stage5-proposal | Category index / category overflow | tertiary | no | 6 | Stage 6; handler must be registered | TOGGLE | registered |
+| action.category.sort | Изменить сортировку списка категорий | Изменить сортировку списка категорий | arrow-up-down / stage5-proposal | Category index / category overflow | tertiary | no | 6 | Stage 6; handler must be registered | VIEW | registered |
+| action.category.move-items | Переместить элементы категории в другую категорию того же типа | Переместить элементы категории в другую категорию того же типа | folder-input / stage5-proposal | Category index / category overflow | secondary | no | 6 | Stage 6; handler must be registered | BULK | registered |
+| action.category.merge | Объединить категории после preview | Объединить категории после preview | git-merge / stage5-proposal | Category index / category overflow | secondary | yes | 6 | Stage 6; handler must be registered | DESTRUCTIVE | registered |
+| action.category.trash | Удалить категорию с явным выбором судьбы элементов | Удалить категорию с явным выбором судьбы элементов | trash-2 / stage5-proposal | Category index / category overflow | secondary | yes | 6 | Stage 6; handler must be registered | DESTRUCTIVE | registered |
+| action.category.pin | Переключить закрепление/открепление категории | Переключить закрепление/открепление категории | pin / stage5-proposal | Category index / category overflow | tertiary | no | 6 | Stage 6; handler must be registered | TOGGLE | registered |
+| action.category.hide | Скрыть категорию только из quick access | Скрыть категорию только из quick access | eye-off / stage5-proposal | Category index / category overflow | tertiary | no | 6 | Stage 6; handler must be registered | TOGGLE | registered |
+| action.category.show | Показать скрытую категорию | Показать скрытую категорию | eye / stage5-proposal | Category index / category overflow | tertiary | no | 6 | Stage 6; handler must be registered | TOGGLE | registered |
+| action.editor.save | Сохранить изменения текущего объекта | Сохранить изменения текущего объекта | save / stage5-proposal | Editor toolbar / field / exit dialog | secondary | no | 6 | Stage 6; handler must be registered | EDIT | registered |
+| action.editor.save-copy | Сохранить редактор как новый объект | Сохранить редактор как новый объект | copy / stage5-proposal | Editor toolbar / field / exit dialog | secondary | no | 6 | Stage 6; handler must be registered | EDIT | registered |
+| action.editor.discard | Отбросить несохранённый черновик | Отбросить несохранённый черновик | undo-2 / stage5-proposal | Editor toolbar / field / exit dialog | secondary | yes | 6 | Stage 6; handler must be registered | DESTRUCTIVE | registered |
+| action.editor.undo | Отменить последнее изменение редактора | Отменить последнее изменение редактора | undo-2 / stage5-proposal | Editor toolbar / field / exit dialog | tertiary | no | 6 | Stage 6; handler must be registered | TOGGLE | registered |
+| action.editor.redo | Повторить отменённое изменение редактора | Повторить отменённое изменение редактора | redo-2 / stage5-proposal | Editor toolbar / field / exit dialog | tertiary | no | 6 | Stage 6; handler must be registered | TOGGLE | registered |
+| action.editor.reset-field | Сбросить выбранное поле | Сбросить выбранное поле | rotate-ccw / stage5-proposal | Editor toolbar / field / exit dialog | secondary | no | 6 | Stage 6; handler must be registered | EDIT | registered |
+| action.editor.reset | Сбросить редактор к исходному значению | Сбросить редактор к исходному значению | rotate-ccw / stage5-proposal | Editor toolbar / field / exit dialog | secondary | yes | 6 | Stage 6; handler must be registered | DESTRUCTIVE | registered |
+| action.editor.validate | Запустить валидацию | Запустить валидацию | shield-check / stage5-proposal | Editor toolbar / field / exit dialog | tertiary | no | 6 | Stage 6; handler must be registered | READ | registered |
+| action.editor.validation.toggle-details | Показать/скрыть детали валидации | Показать/скрыть детали валидации | clipboard-list / stage5-proposal | Editor toolbar / field / exit dialog | tertiary | no | 6 | Stage 6; handler must be registered | VIEW | registered |
+| action.editor.preview | Открыть preview из редактора без потери ввода | Открыть preview из редактора без потери ввода | eye / stage5-proposal | Editor toolbar / field / exit dialog | tertiary | no | 6 | Stage 6; handler must be registered | READ | registered |
+| action.editor.exit | Выйти из редактора с проверкой черновика | Выйти из редактора с проверкой черновика | log-out / stage5-proposal | Editor toolbar / field / exit dialog | secondary | no | 6 | Stage 6; handler must be registered | EDIT | registered |
+| action.trash.open | Открыть Trash | Открыть Trash | trash-2 / stage5-proposal | Trash screen (Stage 7) | secondary | yes | 7 | Stage 7; handler must be registered | NAV | registered |
+| action.trash.restore | Восстановить объект | Восстановить объект | trash-2 / stage5-proposal | Trash screen (Stage 7) | secondary | yes | 7 | Stage 7; handler must be registered | EDIT | registered |
+| action.trash.delete-permanently | Безвозвратно удалить один объект | Безвозвратно удалить один объект | trash-2 / stage5-proposal | Trash screen (Stage 7) | secondary | yes | 7 | Stage 7; handler must be registered | DESTRUCTIVE | registered |
+| action.trash.empty | Очистить Trash | Очистить Trash | trash-2 / stage5-proposal | Trash screen (Stage 7) | secondary | yes | 7 | Stage 7; handler must be registered | DESTRUCTIVE | registered |
+| action.selection.export | Экспортировать выбранные объекты | Экспортировать выбранные объекты | file-output / stage5-proposal | Selection toolbar / bulk menu | tertiary | no | 7 | Stage 7; handler must be registered | EXPORT | registered |
+| action.object.export | Экспортировать один объект | Экспортировать один объект | file-output / stage5-proposal | Карточка / Details → overflow | tertiary | no | 7 | Stage 7; handler must be registered | EXPORT | registered |
+| action.category.export | Экспортировать категорию/набор | Экспортировать категорию/набор | file-output / stage5-proposal | Category index / category overflow | tertiary | no | 7 | Stage 7; handler must be registered | EXPORT | registered |
+| action.library.export | Экспортировать весь раздел или библиотеку | Экспортировать весь раздел или библиотеку | file-output / stage5-proposal | Context-specific menu | tertiary | no | 7 | Stage 7; handler must be registered | EXPORT | registered |
+| action.import.inspect | Открыть архив и выполнить preflight/dry-run | Открыть архив и выполнить preflight/dry-run | folder-search / stage5-proposal | Import wizard (Stage 7) | tertiary | no | 7 | Stage 7; handler must be registered | IMPORT | registered |
+| action.import.choose-entries | Выбрать объекты/ветви для импорта | Выбрать объекты/ветви для импорта | list-checks / stage5-proposal | Import wizard (Stage 7) | tertiary | no | 7 | Stage 7; handler must be registered | VIEW | registered |
+| action.import.palette | Импортировать Palette | Импортировать Palette | file-up / stage5-proposal | Import wizard (Stage 7) | tertiary | no | 7 | Stage 7; handler must be registered | IMPORT | registered |
+| action.import.background | Импортировать Background | Импортировать Background | image-up / stage5-proposal | Import wizard (Stage 7) | tertiary | no | 7 | Stage 7; handler must be registered | IMPORT | registered |
+| action.import.bundle | Импортировать пакет с раздельными типами | Импортировать пакет с раздельными типами | package / stage5-proposal | Import wizard (Stage 7) | tertiary | no | 7 | Stage 7; handler must be registered | IMPORT | registered |
+| action.import.resolve-conflict | Применить выбранную стратегию конфликта | Применить выбранную стратегию конфликта | git-merge / stage5-proposal | Import wizard (Stage 7) | tertiary | no | 7 | Stage 7; handler must be registered | CONFLICT | registered |
+| action.import.commit | Подтвердить и выполнить commit импорта | Подтвердить и выполнить commit импорта | git-merge / stage5-proposal | Import wizard (Stage 7) | tertiary | no | 7 | Stage 7; handler must be registered | IMPORT | registered |
+| action.import.cancel | Отменить импорт на безопасной границе | Отменить импорт на безопасной границе | x-circle / stage5-proposal | Import wizard (Stage 7) | tertiary | no | 7 | Stage 7; active import only | LONG | registered |
+| action.backup.create | Создать и проверить backup | Создать и проверить backup | plus / stage5-proposal | Backup/restore wizard (Stage 7) | tertiary | no | 7 | Stage 7; handler must be registered | LONG | registered |
+| action.backup.restore.inspect | Проверить backup и показать план восстановления | Проверить backup и показать план восстановления | archive-restore / stage5-proposal | Backup/restore wizard (Stage 7) | tertiary | no | 7 | Stage 7; handler must be registered | READ | registered |
+| action.backup.restore.commit | Подтвердить атомарное восстановление | Подтвердить атомарное восстановление | archive-restore / stage5-proposal | Backup/restore wizard (Stage 7) | tertiary | no | 7 | Stage 7; handler must be registered | RESTORE | registered |
+| action.migration.run | Выполнить миграцию данных | Выполнить миграцию данных | database / stage5-proposal | Maintenance screen (Stage 7) | tertiary | no | 7 | Stage 7; handler must be registered | RESTORE | registered |
+| action.operation.report.open | Открыть итог операции | Открыть итог операции | file-text / stage5-proposal | Operation report / history (Stage 7) | tertiary | no | 7 | Stage 7; handler must be registered | READ | registered |
+| action.operation.report.copy | Скопировать безопасный отчёт | Скопировать безопасный отчёт | copy / stage5-proposal | Operation report / history (Stage 7) | tertiary | no | 7 | Stage 7; handler must be registered | READ | registered |
+| action.activity-log.filter | Фильтровать журнал | Фильтровать журнал | activity / stage5-proposal | Activity Log (Stage 7) | tertiary | no | 7 | Stage 7; handler must be registered | VIEW | registered |
+| action.activity-log.event.open | Открыть запись журнала | Открыть запись журнала | activity / stage5-proposal | Activity Log (Stage 7) | tertiary | no | 7 | Stage 7; handler must be registered | READ | registered |
+| action.activity-log.clear | Очистить выбранную часть журнала | Очистить выбранную часть журнала | activity / stage5-proposal | Activity Log (Stage 7) | secondary | yes | 7 | Stage 7; handler must be registered | DESTRUCTIVE | registered |
+| action.settings.preference.set | Изменить отдельную настройку интерфейса | Изменить отдельную настройку интерфейса | settings / stage5-proposal | Settings | tertiary | no | 6 | Stage 6; handler must be registered | SETTINGS | registered |
+| action.settings.reset | Сбросить настройки к значениям по умолчанию | Сбросить настройки к значениям по умолчанию | settings / stage5-proposal | Settings | secondary | yes | 6 | Stage 6; handler must be registered | DESTRUCTIVE | registered |
+| action.settings.hotkey.configure | Назначить hotkey через возможности Obsidian | Назначить hotkey через возможности Obsidian | settings / stage5-proposal | Settings | tertiary | no | 6 | Stage 6; handler must be registered | SETTINGS | registered |
+| action.diagnostics.copy-report | Скопировать безопасную диагностику | Скопировать безопасную диагностику | copy / stage5-proposal | Diagnostics / Help | tertiary | no | 6 | Stage 6; handler must be registered | READ | registered |
+| action.command.availability.explain | Показать причину недоступности команды | Показать причину недоступности команды | circle-help / stage5-proposal | Disabled command helper / contextual hint | tertiary | no | 6 | Stage 6; handler must be registered | READ | registered |
+| action.library.open.trash | Открыть Trash | Открыть Trash | trash-2 / stage5-proposal | Основная навигация / Меню | primary | yes | 7 | hidden; deprecated alias → action.trash.open | NAV | deprecated alias → action.trash.open |
+| action.preview.previous | Перейти к предыдущему объекту в preview | Перейти к предыдущему объекту в preview | arrow-left / stage5-proposal | Preview toolbar / preview controls | tertiary | no | 6 | Stage 6; handler must be registered | READ | registered |
+| action.preview.next | Перейти к следующему объекту в preview | Перейти к следующему объекту в preview | arrow-right / stage5-proposal | Preview toolbar / preview controls | tertiary | no | 6 | Stage 6; handler must be registered | READ | registered |
+| action.preview.example.set | Переключить пример preview | Переключить пример preview | file-text / stage5-proposal | Preview toolbar / preview controls | tertiary | no | 6 | Stage 6; handler must be registered | VIEW | registered |
+| action.preview.scale.set | Изменить масштаб preview | Изменить масштаб preview | zoom-in / stage5-proposal | Preview toolbar / preview controls | tertiary | no | 6 | Stage 6; handler must be registered | VIEW | registered |
+| action.category.cover.set | Установить обложку категории | Установить обложку категории | image-plus / stage5-proposal | Category index / category overflow | secondary | no | 6 | Stage 6; handler must be registered | EDIT | registered |
+| action.category.cover.remove | Убрать обложку категории | Убрать обложку категории | folder-input / stage5-proposal | Category index / category overflow | tertiary | no | 6 | Stage 6; handler must be registered | TOGGLE | registered |
+| action.operation.undo | Отменить последнюю подтверждённо обратимую операцию библиотеки | Отменить последнюю подтверждённо обратимую операцию библиотеки | undo-2 / stage5-proposal | Operation report / history (Stage 7) | secondary | yes | 7 | Stage 7; handler must be registered | DESTRUCTIVE | registered |
+| action.operation.redo | Повторить отменённую операцию библиотеки | Повторить отменённую операцию библиотеки | redo-2 / stage5-proposal | Operation report / history (Stage 7) | secondary | yes | 7 | Stage 7; handler must be registered | DESTRUCTIVE | registered |
+| action.export.cancel | Отменить экспорт и удалить временный файл | Отменить экспорт и удалить временный файл | file-output / stage5-proposal | Export progress (Stage 7) | tertiary | no | 7 | Stage 7; active export only | LONG | registered |
+| action.backup.cancel | Отменить создание backup на безопасной границе | Отменить создание backup на безопасной границе | x-circle / stage5-proposal | Backup/restore wizard (Stage 7) | tertiary | no | 7 | hidden; no cancellable backup operation exists | LONG | registered |
+| action.activity-log.rotate | Выполнить ротацию журнала по политике хранения | Выполнить ротацию журнала по политике хранения | activity / stage5-proposal | Activity Log (Stage 7) | secondary | yes | 7 | Stage 7; handler must be registered | DESTRUCTIVE | registered |
+| action.object.versions.open | Открыть доступные версии/снимки объекта, если реализованы | Открыть доступные версии/снимки объекта, если реализованы | history / stage5-proposal | Карточка / Details → overflow | tertiary | no | 7 | Stage 7; handler must be registered | READ | registered |
+| action.object.version.restore | Восстановить выбранную версию объекта после сравнения | Восстановить выбранную версию объекта после сравнения | history / stage5-proposal | Карточка / Details → overflow | tertiary | no | 7 | Stage 7; handler must be registered | RESTORE | registered |
+
+### Interaction, message and recovery policy (121 actions)
+
+| Action ID | Message outcomes | Generated message keys | RU catalog | Confirmation | Undo / redo | Retry | Cancel |
+|---|---|---|---|---|---|---|---|
+| action.library.open.palette | failed | ui.message.library.open.palette.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.library.open.background | failed | ui.message.library.open.background.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.library.open.favorites | failed | ui.message.library.open.favorites.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.library.open.recents | failed | ui.message.library.open.recents.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.library.open.categories | failed | ui.message.library.open.categories.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.library.open.settings | failed | ui.message.library.open.settings.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.library.open.help | failed | ui.message.library.open.help.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.library.open.activity-log | failed | ui.message.library.open.activity-log.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.library.refresh | failed | ui.message.library.refresh.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.search.open | failed | ui.message.search.open.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.search.query | failed | ui.message.search.query.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.search.clear | failed | ui.message.search.clear.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.search.history.clear | confirm-title | ui.message.search.history.clear.confirm-title | MISSING (0/1) | prompt key declared; handler gate not found | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.sort.set | failed | ui.message.sort.set.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.filter.open | failed | ui.message.filter.open.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.filter.set | failed | ui.message.filter.set.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.filter.reset | failed | ui.message.filter.reset.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.view.set-grid | failed | ui.message.view.set-grid.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.view.set-list | failed | ui.message.view.set-list.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.view.set-density | — | — | N/A | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.view.toggle-metadata | — | — | N/A | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.selection.enter | failed | ui.message.selection.enter.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.selection.toggle-item | failed | ui.message.selection.toggle-item.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.selection.select-all-results | failed | ui.message.selection.select-all-results.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.selection.clear | failed | ui.message.selection.clear.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.selection.invert | failed | ui.message.selection.invert.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.selection.exit | failed | ui.message.selection.exit.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.object.open | failed | ui.message.object.open.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.object.open-details | failed | ui.message.object.open-details.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.object.preview | failed | ui.message.object.preview.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.palette.apply | success | ui.message.palette.apply.success | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.background.apply | success | ui.message.background.apply.success | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.palette.unapply | success | ui.message.palette.unapply.success | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.background.unapply | success | ui.message.background.unapply.success | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.object.favorite.add | success | ui.message.object.favorite.add.success | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.object.favorite.remove | success | ui.message.object.favorite.remove.success | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.object.create | success | ui.message.object.create.success | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.object.create-from | success | ui.message.object.create-from.success | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.object.edit | failed | ui.message.object.edit.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.object.duplicate | success | ui.message.object.duplicate.success | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.object.rename | success | ui.message.object.rename.success | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.object.update-metadata | success | ui.message.object.update-metadata.success | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.object.move-category | confirm-title | ui.message.object.move-category.confirm-title | MISSING (0/1) | prompt key declared; handler gate not found | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.object.trash | confirm-title | ui.message.object.trash.confirm-title | MISSING (0/1) | required; handler checks confirmed=true | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.object.copy-id | failed | ui.message.object.copy-id.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.object.inspect-json | failed | ui.message.object.inspect-json.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.selection.move-category | confirm-title | ui.message.selection.move-category.confirm-title | MISSING (0/1) | prompt key declared; handler gate not found | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.selection.favorite.add | confirm-title | ui.message.selection.favorite.add.confirm-title | MISSING (0/1) | prompt key declared; handler gate not found | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.selection.favorite.remove | confirm-title | ui.message.selection.favorite.remove.confirm-title | MISSING (0/1) | prompt key declared; handler gate not found | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.selection.tags.add | confirm-title | ui.message.selection.tags.add.confirm-title | MISSING (0/1) | prompt key declared; handler gate not found | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.selection.tags.remove | confirm-title | ui.message.selection.tags.remove.confirm-title | MISSING (0/1) | prompt key declared; handler gate not found | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.selection.duplicate | confirm-title | ui.message.selection.duplicate.confirm-title | MISSING (0/1) | prompt key declared; handler gate not found | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.selection.trash | confirm-title | ui.message.selection.trash.confirm-title | MISSING (0/1) | required; handler checks confirmed=true | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.category.create.palette | success | ui.message.category.create.palette.success | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.category.create.background | success | ui.message.category.create.background.success | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.category.open | failed | ui.message.category.open.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.category.rename | success | ui.message.category.rename.success | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.category.update-metadata | success | ui.message.category.update-metadata.success | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.category.reorder | success | ui.message.category.reorder.success | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.category.sort | failed | ui.message.category.sort.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.category.move-items | confirm-title | ui.message.category.move-items.confirm-title | MISSING (0/1) | prompt key declared; handler gate not found | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.category.merge | confirm-title | ui.message.category.merge.confirm-title | MISSING (0/1) | required; handler checks confirmed=true | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.category.trash | confirm-title | ui.message.category.trash.confirm-title | MISSING (0/1) | required; handler checks confirmed=true | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.category.pin | success | ui.message.category.pin.success | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.category.hide | success | ui.message.category.hide.success | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.category.show | success | ui.message.category.show.success | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.editor.save | success | ui.message.editor.save.success | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.editor.save-copy | success | ui.message.editor.save-copy.success | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.editor.discard | confirm-title | ui.message.editor.discard.confirm-title | MISSING (0/1) | prompt key declared; handler gate not found | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.editor.undo | success | ui.message.editor.undo.success | MISSING (0/1) | not declared | editor-local undo control | not declared | not applicable / no per-action cancel rule |
+| action.editor.redo | success | ui.message.editor.redo.success | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.editor.reset-field | success | ui.message.editor.reset-field.success | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.editor.reset | confirm-title | ui.message.editor.reset.confirm-title | MISSING (0/1) | prompt key declared; handler gate not found | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.editor.validate | failed | ui.message.editor.validate.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.editor.validation.toggle-details | failed | ui.message.editor.validation.toggle-details.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.editor.preview | failed | ui.message.editor.preview.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.editor.exit | success | ui.message.editor.exit.success | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.trash.open | failed | ui.message.trash.open.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.trash.restore | success | ui.message.trash.restore.success | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.trash.delete-permanently | confirm-title | ui.message.trash.delete-permanently.confirm-title | MISSING (0/1) | prompt key declared; handler gate not found | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.trash.empty | confirm-title | ui.message.trash.empty.confirm-title | MISSING (0/1) | required; handler checks confirmed=true | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.selection.export | — | — | N/A | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.object.export | — | — | N/A | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.category.export | — | — | N/A | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.library.export | — | — | N/A | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.import.inspect | — | — | N/A | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.import.choose-entries | failed | ui.message.import.choose-entries.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.import.palette | — | — | N/A | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.import.background | — | — | N/A | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.import.bundle | — | — | N/A | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.import.resolve-conflict | — | — | N/A | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.import.commit | — | — | N/A | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.import.cancel | — | — | N/A | not declared | not declared per action | not declared | supported only during active import |
+| action.backup.create | — | — | N/A | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.backup.restore.inspect | failed | ui.message.backup.restore.inspect.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.backup.restore.commit | — | — | N/A | required; handler checks confirmed=true | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.migration.run | — | — | N/A | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.operation.report.open | failed | ui.message.operation.report.open.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.operation.report.copy | failed | ui.message.operation.report.copy.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.activity-log.filter | failed | ui.message.activity-log.filter.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.activity-log.event.open | failed | ui.message.activity-log.event.open.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.activity-log.clear | confirm-title | ui.message.activity-log.clear.confirm-title | MISSING (0/1) | required; handler checks confirmed=true | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.settings.preference.set | — | — | N/A | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.settings.reset | confirm-title | ui.message.settings.reset.confirm-title | MISSING (0/1) | required; handler checks confirmed=true | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.settings.hotkey.configure | — | — | N/A | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.diagnostics.copy-report | failed | ui.message.diagnostics.copy-report.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.command.availability.explain | failed | ui.message.command.availability.explain.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.library.open.trash | failed | ui.message.library.open.trash.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.preview.previous | failed | ui.message.preview.previous.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.preview.next | failed | ui.message.preview.next.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.preview.example.set | failed | ui.message.preview.example.set.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.preview.scale.set | failed | ui.message.preview.scale.set.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.category.cover.set | success | ui.message.category.cover.set.success | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.category.cover.remove | success | ui.message.category.cover.remove.success | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.operation.undo | confirm-title | ui.message.operation.undo.confirm-title | MISSING (0/1) | prompt key declared; handler gate not found | library operation undo control | not declared | not applicable / no per-action cancel rule |
+| action.operation.redo | confirm-title | ui.message.operation.redo.confirm-title | MISSING (0/1) | prompt key declared; handler gate not found | library operation redo control | not declared | not applicable / no per-action cancel rule |
+| action.export.cancel | — | — | N/A | not declared | not declared per action | not declared | supported only during active export |
+| action.backup.cancel | — | — | N/A | not declared | not declared per action | not declared | not applicable; hidden, handler warns |
+| action.activity-log.rotate | confirm-title | ui.message.activity-log.rotate.confirm-title | MISSING (0/1) | prompt key declared; handler gate not found | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.object.versions.open | failed | ui.message.object.versions.open.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+| action.object.version.restore | — | — | N/A | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
