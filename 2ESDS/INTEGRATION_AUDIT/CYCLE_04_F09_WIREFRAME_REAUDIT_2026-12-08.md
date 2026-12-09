@@ -65,3 +65,27 @@ Both PARTIAL residuals above are closed on `feature/android-gallery-ux`:
 - **Empty-state illustrations → CLOSED.** Structured-CSS swatch composition (`esds-empty-state` / `esds-empty-illustration`, `aria-hidden` decorative swatches, hint text) rendered for empty catalog pages instead of a bare text message. Same test file, same commit.
 
 CI + Package SUCCESS at [`5a44d99`](https://github.com/MyFajr/2esds/commit/5a44d99) — [CI run](https://github.com/MyFajr/2esds/actions/runs/48155954295) · [Package run](https://github.com/MyFajr/2esds/actions/runs/48155971199). Full visual parity re-audit of the remaining wireframe flows still requires host evidence (OWNER-WAIVED).
+
+
+## Cycle 04 source re-audit — 2026-12-09
+
+The earlier `Custom absolute date-range filter | MISSING` row is superseded by
+the current feature-branch implementation. The filter panel now exposes custom
+From/To date inputs, validates calendar dates, converts the inclusive end date
+to an end-of-day timestamp, persists both bounds in navigation state, and
+passes them to the catalog query. The active range is represented by a
+removable filter chip. Relative 1/7/30-day shortcuts remain available.
+
+| Item | Current status | Evidence / limit |
+|---|---|---|
+| Custom absolute date range | CLOSED at source level | `main-view-renderer.ts` date input parsing and active-chip rendering; `navigation/types.ts` state; catalog query `modifiedFromMs/modifiedToMs` bounds |
+| Chip horizontal scroll | CLOSED at source level | Dedicated back/forward controls, overflow-aware disabled state and scroll listener; existing unit coverage |
+| Empty-state illustrations | CLOSED at source level | Structured CSS swatch illustration and hint text; existing unit coverage |
+| Sort and filter chrome | IMPLEMENTED | Nine canonical sort keys, relative shortcuts, custom range and removable active chips |
+| Full owner-wireframe visual parity | NOT MEASURED | No authorized Obsidian host screenshot/session |
+| Android/Desktop focus, enlarged text and screen-reader behavior | NOT VERIFIED | Owner-waived host QA remains separate from automated tests |
+| Large-library performance | NOT MEASURED | No device frame-time/heap benchmark |
+
+The earlier report's "custom date range missing" is therefore no longer a
+current code gap. The visual parity and runtime rows remain open; source-level
+closure does not claim host acceptance.
