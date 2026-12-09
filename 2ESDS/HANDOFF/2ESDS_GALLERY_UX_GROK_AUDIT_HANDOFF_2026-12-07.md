@@ -511,3 +511,68 @@ Persistence note: internal handlers often call void session.afterMutation(), but
 PR #28 уже существовал, но был Draft. По новому запросу владельца его нужно сделать reviewable: обновить PR body правдивыми findings и перевести в Ready for Review. Это не означает merge. Не выполнять merge/release/tag, пока F01–F06 и остальные P0 не закрыты доказательствами.
 
 Историю handoff выше сохранять, append-only.
+
+
+---
+
+## Owner-directed repository review and merge decision — 2026-12-09
+
+### Owner instruction
+
+The owner explicitly authorized an independent decision to merge branches if the code is safe and adequately verified. This instruction supersedes the older blanket "do not merge" instruction for this review. It does not authorize an unverified merge, release, or tag.
+
+### Verified GitHub state
+
+- Product repository: `MyFajr/2esds`
+- Product branch: `feature/android-gallery-ux`
+- Exact published HEAD: `5a44d99986c9b620bdb24061082507de0413b446`
+- PR #28: OPEN, not merged; base `delivery/android-installable`; head `feature/android-gallery-ux`
+- Branch comparison: feature branch is 100 commits ahead and 0 behind the delivery branch.
+- CI run `48155954295`: SUCCESS on exact HEAD; raw test evidence recorded in PR as 859/859 tests across 95 files.
+- Package run `48155971199`: SUCCESS on exact HEAD. The job completed rebuild, full checks, manifest/version validation, four-file install inventory, reproducible-build comparison, SHA-256 verification, and ZIP integrity/inventory verification.
+- Android physical runtime and manual Desktop host QA remain NOT VERIFIED / OWNER-WAIVED; they are not represented as PASS.
+
+### Installable package verified on the published branch
+
+The current branch contains:
+
+`dist/2ESDS-Android-install-0.1.3.zip`
+
+Direct download:
+https://raw.githubusercontent.com/MyFajr/2esds/feature/android-gallery-ux/dist/2ESDS-Android-install-0.1.3.zip
+
+The repository tree confirms the file exists (Git blob `a30613e0780d29ecb63ccd605d5ab82981deff1b`). Package workflow `48155971199` verified the archive's expected six entries, the four plugin files, and checksums. This is the installable ZIP; it is not the Mistral handoff ZIP.
+
+### Mistral handoff archive — review result
+
+The uploaded `Сдаю.zip` is a transfer package, not a plugin installation package. It contains two patches and a nested ZIP renamed with a `.txt` extension. The nested ZIP contains the same patch set plus documentation copies.
+
+The unpublished code patch is based on `5a44d99` and targets five paths:
+- `schemas/palette-v2.schema.json`
+- `schemas/background-v1.schema.json`
+- `tests/unit/schema-conformance.test.ts`
+- `tests/unit/bundle-hygiene.test.ts`
+- `tests/unit/persistence/zip-entry-name-fuzz.test.ts`
+
+The documentation patch is based on TZ `6d26997` and targets the Cycle 04 report, traceability matrix, and handoff addendum. Neither local commit `7176958` nor local docs commit `7d2bd0d` is part of the published branch state verified above.
+
+### Findings that prevent merging now
+
+1. The proposed schema test calls its implementation a Draft 2020-12 conformance validator, but it implements only a subset of JSON Schema. In particular, typed branches return before the generic `const` check, so string `const` constraints (including schema version/type literals) are not actually enforced by this test helper. The test therefore does not prove full Draft 2020-12 conformance.
+2. The schema documents may still be useful as structural contracts, but the report must not claim full schema-validator conformance until they are tested with a real Draft 2020-12 implementation or the scope is explicitly narrowed and accurately named.
+3. The ZIP fuzz additions are useful, but the new case-collision test only checks for a typed failure; it does not assert the specific collision policy or failure code.
+4. The unpublished patch has no GitHub CI/Package evidence. The reported local result (880 tests / 97 files) is not remote CI evidence and cannot be substituted for it.
+
+### Decision
+
+**DO NOT MERGE PR #28 yet.** The published branch itself has successful CI and Package evidence, but the owner-provided handoff contains additional unpublished changes and a schema-conformance claim that is not substantiated by its test implementation. Merging now would either omit that work or silently accept an inadequately verified contract.
+
+Next safe sequence:
+1. Correct or narrow the schema-conformance test so its assertions match what it truly validates.
+2. Apply the code patch against the current exact branch HEAD, after checking every base blob.
+3. Publish the code and documentation changes as commits; do not rewrite history.
+4. Wait for CI and Package on the exact new HEAD; inspect raw logs and package ZIP verification.
+5. Re-read the updated report, matrix, and this handoff from GitHub.
+6. Re-check PR #28 head, base, mergeability, and all required checks. Merge only if the findings above are closed and the evidence is green.
+
+No merge, release, tag, or force-push was performed in this review.
