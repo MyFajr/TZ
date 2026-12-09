@@ -199,3 +199,24 @@ PR #28 OPEN / NOT MERGED.
 No product behavior regression; coverage only forward.
 
 PR #28 OPEN / NOT MERGED.
+
+---
+
+## Follow-on — 2026-12-09 (HEAD d1b8b41)
+
+**HEAD:** [`d1b8b416`](https://github.com/MyFajr/2esds/commit/d1b8b416)
+
+| Gate | Run | Conclusion |
+|------|-----|------------|
+| CI | [48332320855](https://github.com/MyFajr/2esds/actions/runs/48332320855) | **SUCCESS** |
+| Package | [48332326026](https://github.com/MyFajr/2esds/actions/runs/48332326026) | **SUCCESS** |
+
+### Tests added
+
+- `action.category.pin` toggles `isPinned`
+- `action.category.hide` / `show` round-trip `isHidden`
+- `action.selection.tags.add` requires input; writes tag when provided
+- `action.selection.favorite.remove` clears favorite
+- `action.selection.duplicate` increases palette count by 1
+
+Gallery bulk + album management durable boundary coverage expanded. PR #28 OPEN.
