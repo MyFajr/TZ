@@ -1,9 +1,9 @@
 # Cycle 04 — Stage 1–7 Atomic Traceability Matrix
 
-**Status:** IN PROGRESS  
+**Status:** IN PROGRESS — partial checkpoint only; exhaustive Stage 1–7 atomic coverage NOT COMPLETE  
 **Baseline HEAD at matrix start:** `4bba290`  
-**Current HEAD:** [`5a44d99`](https://github.com/MyFajr/2esds/commit/5a44d99) on `feature/android-gallery-ux` (CI + Package SUCCESS at 5a44d99, 859 tests — see checkpoint report) 
-**Last pushed/CI-verified HEAD:** `1a036a3` ([CI](https://github.com/MyFajr/2esds/actions/runs/48133943439) / [Package](https://github.com/MyFajr/2esds/actions/runs/48133973176) SUCCESS)  
+**Current HEAD:** [`46f4092`](https://github.com/MyFajr/2esds/commit/46f4092494af7c935e4cd667354ea79a0a4733b2) on `feature/android-gallery-ux` (CI + Package SUCCESS on exact SHA; 96 files / 909 tests) 
+**Last pushed/CI-verified HEAD:** [`46f4092494af7c935e4cd667354ea79a0a4733b2`](https://github.com/MyFajr/2esds/commit/46f4092494af7c935e4cd667354ea79a0a4733b2) ([CI](https://github.com/MyFajr/2esds/actions/runs/48276095442) / [Package](https://github.com/MyFajr/2esds/actions/runs/48276103300) SUCCESS; raw log 96 files / 909 tests)  
 **Date opened:** 2026-12-08
 
 One row = one atomic requirement from primary sources. Statuses only:
@@ -59,7 +59,7 @@ Matrix will be expanded continuously as source intake and findings close. Do not
 | Req ID | Source | Requirement | Status | Notes |
 |--------|--------|-------------|--------|-------|
 | S1-MOD | Stage1 / AGENTS | Modular monolith, pure core, platform adapters | VERIFIED | architecture overview + import graph |
-| S1-CI | package scripts | typecheck/lint/format/test/build/validate | VERIFIED | 859 tests @ 5a44d99 (local + CI raw-log) |
+| S1-CI | package scripts | typecheck/lint/format/test/build/validate | VERIFIED | exact HEAD `46f4092`: CI 48276095442, all steps PASS, 96 files / 909 tests; Package 48276103300 all steps PASS |
 | S1-HOST | Task §10 | Android/Desktop host QA | OWNER-WAIVED | non-blocking |
 
 ## Stage 2 Semantic (sample)
@@ -82,3 +82,40 @@ Matrix will be expanded continuously as source intake and findings close. Do not
 
 Full 121-ID per-action table: [CYCLE_04_ACTION_REGISTRY_TRACE_F07.md](./CYCLE_04_ACTION_REGISTRY_TRACE_F07.md) — exhaustive, generated from canonical registry + visual metadata + handler registration + test scan at HEAD `f83e020`. 121 IDs / 13 profiles / 121 visual records / 120 direct handlers (1 deprecated alias resolved to `action.trash.open`).
 
+
+
+---
+
+## Cycle 04 checkpoint — 2026-12-09 test/package recovery (not full audit)
+
+**Exact product evidence:** `MyFajr/2esds` `feature/android-gallery-ux` @ `46f4092494af7c935e4cd667354ea79a0a4733b2`.
+
+- [CI run 48276095442](https://github.com/MyFajr/2esds/actions/runs/48276095442): SUCCESS. Raw Vitest: 96/96 files and 909/909 tests passed; typecheck, lint, format, tests, build and package validation completed.
+- [Package run 48276103300](https://github.com/MyFajr/2esds/actions/runs/48276103300): SUCCESS on the same SHA. Fresh build, manifest/version, exact inventory, source reproducibility, SHA-256 and ZIP structure/integrity all completed.
+- Android installable 0.1.3 ZIP blob: `02fa3fcd327fa0d6f74dab909a5b1c0893da2102`.
+- PR #28 remains OPEN / NOT MERGED. Host QA remains OWNER-WAIVED / NOT VERIFIED.
+
+| Req ID | Source | Requirement / behavior verified in this checkpoint | Implementation / test evidence | Exact run | Status | Residual |
+|--------|--------|-----------------------------------------------------|---------------------------------|-----------|--------|----------|
+| C4-S7-RESTORE-ROLLBACK | Stage7 restore / operation journal | A failed durable restore commit marker returns library to pre-restore snapshot and records rolled-back operation; no incomplete journal entry remains | `tests/integration/stage7-package-actions.test.ts`; restore action + LibrarySession durable boundary | CI 48276095442 | VERIFIED | Test-level behavior verified; broader fault-injection matrix remains under S7 audit |
+| C4-S7-READBACK-FAIL-CLOSED | Stage7 persistence failure contract | When write and authoritative readback both fail, session reports unsafe storage and blocks subsequent persistent edits | `tests/integration/stage7-persistence-faults.test.ts`; LibrarySession reconciliation path | CI 48276095442 | VERIFIED | Does not replace full Stage7 fault-boundary coverage |
+| C4-S6-FILTER-INTERACTION | Stage6 catalog/filter interaction | Removing a filter uses accessible label; reset clears applied filters without clearing search; rendered DOM is checked after async redraw | `tests/unit/catalog-query-seam.test.ts`, test DOM harness | CI 48276095442 | VERIFIED | Other Stage5 filter/source atoms still need full source-to-code matrix rows |
+| C4-S6-SORT-PREFERENCE | Stage5 §9 / Stage6 catalog preferences | Sort preference round-trip is tested against the re-rendered control and rehydrated view state | `tests/unit/gallery/albums-and-selection.test.ts` | CI 48276095442 | VERIFIED | Nine-sort mapping, timestamps and tie-break source atoms require exhaustive row-level audit |
+| C4-S3-CALLOUT-CSS-LOGICAL | Callout v1.2 §§4–8 | CSS assertions cover logical inline/block padding and responsive layout, not obsolete physical shorthand | `tests/unit/visualization/callout-v12-contract.test.ts` | CI 48276095442 | VERIFIED | Full end-to-end Callout source/schema/parser/renderer/contrast mapping remains part of F01/F02 audit |
+| C4-S1-QUALITY-GATE | Cycle04 task §7.5 | Exact final SHA passes full quality gate with no skipped required step | CI job 148206181777; 96 files / 909 tests | [48276095442](https://github.com/MyFajr/2esds/actions/runs/48276095442) | VERIFIED | Performance and host measurements are not implied |
+| C4-S7-PACKAGE-REPRO | Cycle04 task §7.4–7.5 | Production dist matches fresh source build; manifest/version, four-file install payload, SHA-256 and six-entry ZIP integrity verified | Package job 148206220663; `dist/SHA256SUMS.txt`; install ZIP blob `02fa3fcd327fa0d6f74dab909a5b1c0893da2102` | [48276103300](https://github.com/MyFajr/2esds/actions/runs/48276103300) | VERIFIED | Archive verification does not establish physical Android runtime behavior |
+| C4-F06-SCHEMA-CONFORMANCE | Cycle04 F06 / ADR-014 | Real Draft 2020-12 meta-schema validation and shared valid/invalid conformance corpus between schema and runtime validator | `schemas/palette-v2.schema.json`, `background-v1.schema.json`, `callout-v12-contract.schema.json`; `tests/unit/schema-documents.test.ts` | CI 48276095442 (structural checks only) | PARTIAL | Current test verifies dialect IDs, known structure and local refs only; it does not run the Draft 2020-12 meta-schema or shared runtime/schema corpus |
+
+### Coverage boundary
+
+This addendum records only behaviors and CI/package evidence actually checked at the exact SHA above. It does **not** make this matrix exhaustive. The matrix still lacks one row for every paragraph, nested bullet, table row, action, command, source decision and acceptance criterion across Stage 1–7. F01–F13 must continue to be reconciled against primary source files, implementation symbols, exact tests and evidence. Do not mark Stage 1–7 complete while that coverage remains incomplete.
+
+### Current global state
+
+- CI: VERIFIED / PASS on exact `46f4092`.
+- Package and Android ZIP: VERIFIED / PASS on exact `46f4092`.
+- F06 schema conformance: PARTIAL.
+- Full Stage 1–7 atomic matrix: IN PROGRESS / NOT COMPLETE.
+- PR #28: OPEN / NOT MERGED.
+- Android/Desktop host QA: OWNER-WAIVED / NOT VERIFIED / NON-BLOCKING.
+- No merge, release, tag or Stage 8 work.
