@@ -2,8 +2,8 @@
 
 **Status:** IN PROGRESS — partial checkpoint only; exhaustive Stage 1–7 atomic coverage NOT COMPLETE  
 **Baseline HEAD at matrix start:** `4bba290`  
-**Current HEAD:** [`46f4092`](https://github.com/MyFajr/2esds/commit/46f4092494af7c935e4cd667354ea79a0a4733b2) on `feature/android-gallery-ux` (CI + Package SUCCESS on exact SHA; 96 files / 909 tests) 
-**Last pushed/CI-verified HEAD:** [`46f4092494af7c935e4cd667354ea79a0a4733b2`](https://github.com/MyFajr/2esds/commit/46f4092494af7c935e4cd667354ea79a0a4733b2) ([CI](https://github.com/MyFajr/2esds/actions/runs/48276095442) / [Package](https://github.com/MyFajr/2esds/actions/runs/48276103300) SUCCESS; raw log 96 files / 909 tests)  
+**Current HEAD:** [`eb0984b`](https://github.com/MyFajr/2esds/commit/eb0984b16a613715fbd8eb718aafdc4d96bc9721) on `feature/android-gallery-ux` (CI + Package SUCCESS on exact SHA; 96 files / 914 tests) 
+**Last pushed/CI-verified HEAD:** [`eb0984b16a613715fbd8eb718aafdc4d96bc9721`](https://github.com/MyFajr/2esds/commit/eb0984b16a613715fbd8eb718aafdc4d96bc9721) ([CI](https://github.com/MyFajr/2esds/actions/runs/48279451714) / [Package](https://github.com/MyFajr/2esds/actions/runs/48279465769) SUCCESS; raw log 96 files / 914 tests)  
 **Date opened:** 2026-12-08
 
 One row = one atomic requirement from primary sources. Statuses only:
@@ -38,10 +38,10 @@ One row = one atomic requirement from primary sources. Statuses only:
 
 | Req ID | Source | Requirement | Implementation | Test | Status | Residual |
 |--------|--------|-------------|----------------|------|--------|----------|
-| S6-ACT-ICON | Stage6 6.4 / F05 | iconKey rendered in buttons | createButton + setIcon | button-icon.test | VERIFIED | host version matrix open |
-| S6-ACT-REFRESH | Stage5 Action Record | library.refresh real re-read or unavailable | catalogItemsFromLibrary + replaceAll | 247d42d | VERIFIED | |
-| S6-ACT-HIST | Stage5 | search.history.clear real or unavailable | honest unavailable (history optional per Stage5, not persisted) | F07 trace disposition table | VERIFIED | truthful reason; no UI fake-clear |
-| S6-ACT-META | Stage5 | object/category update-metadata real fields or hide | object: real typed tags via updateTags + CAS; category: honest unavailable (no schema fields, cover.set exists) | aud009-capture-and-bulk.test.ts Cycle04 F04 | VERIFIED | object tags closed f83e020; category disposition documented in F07 trace |
+| S6-ACT-ICON | Stage6 6.4 / F05 | iconKey rendered in buttons | createButton → UiLifecycleOwner.renderIcon → Obsidian setIcon adapter; visible text and aria-label retained | button-icon.test | VERIFIED | full icon/minimum-host-version compatibility matrix remains open |
+| S6-ACT-REFRESH | Stage5 Action Record | library.refresh real re-read or unavailable | LibrarySession.reloadFromHost() authoritative readback + catalog sync | Cycle04 F04 handler/test audit | VERIFIED | |
+| S6-ACT-HIST | Stage5 | search.history.clear real or unavailable | hidden by action capability registry; history is not persisted | action-registry.test + current registry code | VERIFIED | not exposed as an enabled no-op |
+| S6-ACT-META | Stage5 | object/category update-metadata real fields or hide | object: typed description/tags, revision CAS and persistent update; category: hidden because the model has no description/icon fields; cover has separate action | F07 behavior tests + metadata editor + action-registry.test | VERIFIED for the named paths | full all-action UI/use-case/persistence trace remains in progress |
 
 ## Host QA
 
@@ -59,7 +59,7 @@ Matrix will be expanded continuously as source intake and findings close. Do not
 | Req ID | Source | Requirement | Status | Notes |
 |--------|--------|-------------|--------|-------|
 | S1-MOD | Stage1 / AGENTS | Modular monolith, pure core, platform adapters | VERIFIED | architecture overview + import graph |
-| S1-CI | package scripts | typecheck/lint/format/test/build/validate | VERIFIED | exact HEAD `46f4092`: CI 48276095442, all steps PASS, 96 files / 909 tests; Package 48276103300 all steps PASS |
+| S1-CI | package scripts | typecheck/lint/format/test/build/validate | VERIFIED | exact HEAD `eb0984b`: CI 48279451714, all steps PASS, 96 files / 914 tests; Package 48279465769 all steps PASS |
 | S1-HOST | Task §10 | Android/Desktop host QA | OWNER-WAIVED | non-blocking |
 
 ## Stage 2 Semantic (sample)
@@ -104,7 +104,7 @@ Full 121-ID per-action table: [CYCLE_04_ACTION_REGISTRY_TRACE_F07.md](./CYCLE_04
 | C4-S3-CALLOUT-CSS-LOGICAL | Callout v1.2 §§4–8 | CSS assertions cover logical inline/block padding and responsive layout, not obsolete physical shorthand | `tests/unit/visualization/callout-v12-contract.test.ts` | CI 48276095442 | VERIFIED | Full end-to-end Callout source/schema/parser/renderer/contrast mapping remains part of F01/F02 audit |
 | C4-S1-QUALITY-GATE | Cycle04 task §7.5 | Exact final SHA passes full quality gate with no skipped required step | CI job 148206181777; 96 files / 909 tests | [48276095442](https://github.com/MyFajr/2esds/actions/runs/48276095442) | VERIFIED | Performance and host measurements are not implied |
 | C4-S7-PACKAGE-REPRO | Cycle04 task §7.4–7.5 | Production dist matches fresh source build; manifest/version, four-file install payload, SHA-256 and six-entry ZIP integrity verified | Package job 148206220663; `dist/SHA256SUMS.txt`; install ZIP blob `02fa3fcd327fa0d6f74dab909a5b1c0893da2102` | [48276103300](https://github.com/MyFajr/2esds/actions/runs/48276103300) | VERIFIED | Archive verification does not establish physical Android runtime behavior |
-| C4-F06-SCHEMA-CONFORMANCE | Cycle04 F06 / ADR-014 | Real Draft 2020-12 meta-schema validation and shared valid/invalid conformance corpus between schema and runtime validator | `schemas/palette-v2.schema.json`, `background-v1.schema.json`, `callout-v12-contract.schema.json`; `tests/unit/schema-documents.test.ts` | CI 48276095442 (structural checks only) | PARTIAL | Current test verifies dialect IDs, known structure and local refs only; it does not run the Draft 2020-12 meta-schema or shared runtime/schema corpus |
+| C4-F06-SCHEMA-CONFORMANCE | Cycle04 F06 / ADR-014 | Real Draft 2020-12 meta-schema validation, schema compile and selected valid/invalid parity with runtime | Ajv2020 8.20.0 devDependency; three canonical schemas + shared fixture tests | CI 48279451714 / Package 48279465769 | PARTIAL | Three visual schemas verified; package-manifest/library-storage schemas and exhaustive accepted/invalid field corpus still need source-to-schema mapping |
 
 ### Coverage boundary
 
@@ -115,6 +115,49 @@ This addendum records only behaviors and CI/package evidence actually checked at
 - CI: VERIFIED / PASS on exact `46f4092`.
 - Package and Android ZIP: VERIFIED / PASS on exact `46f4092`.
 - F06 schema conformance: PARTIAL.
+- Full Stage 1–7 atomic matrix: IN PROGRESS / NOT COMPLETE.
+- PR #28: OPEN / NOT MERGED.
+- Android/Desktop host QA: OWNER-WAIVED / NOT VERIFIED / NON-BLOCKING.
+- No merge, release, tag or Stage 8 work.
+
+
+---
+
+## Final clean Cycle 04 checkpoint — 2026-12-09
+
+**Exact product state:** `MyFajr/2esds` `feature/android-gallery-ux` @ `eb0984b16a613715fbd8eb718aafdc4d96bc9721`. No temporary one-shot workflows remain in the product tree.
+
+- CI [48279451714](https://github.com/MyFajr/2esds/actions/runs/48279451714): SUCCESS — Typecheck, Lint, Format, Test, Build, Validate all completed; raw log: **96/96 files, 914/914 tests**.
+- Package [48279465769](https://github.com/MyFajr/2esds/actions/runs/48279465769): SUCCESS on the same SHA — fresh build, quality gate, manifest/version, exact inventory, source reproducibility, SHA-256 and six-entry ZIP integrity all passed.
+- Android installable 0.1.3 ZIP blob: `02fa3fcd327fa0d6f74dab909a5b1c0893da2102`.
+- Production `main.js` blob: `72f2e17c9e9ea40312e0f4fbc9ece5b02d99176f`; no Ajv reference; Ajv 8.20.0 exists only in devDependencies.
+- PR #28: OPEN / NOT MERGED, base `delivery/android-installable`, current head matches above; GitHub mergeability metadata is `clean`. This does not imply merge approval.
+
+### Additional targeted audit results on current code
+
+| Req ID | Source | Current behavior verified | Evidence | Status | Residual |
+|--------|--------|---------------------------|----------|--------|----------|
+| C4-F03-NINE-SORTS | Stage5 §9 / Stage6 catalog | UI exposes all nine specified sort values; “used” uses `lastUsedAt`; exact sort key persists and is rehydrated after redraw | `main-view-renderer.ts`, `memory-catalog-repository.ts`, `albums-and-selection.test.ts`; CI 48279451714 | VERIFIED for the nine sort choices | Exhaustive source atom/tie-break/filter row trace still required |
+| C4-F03-CURSOR | Stage6 6.3 | Catalog cursor continuation has 50-item pages; tests assert no gaps/duplicates and safe insertion between pages | `catalog-cursor-continuation.test.ts`, `catalog-query-seam.test.ts`; CI 48279451714 | VERIFIED for tested cases | Full cancellation/stale-response/cache-invalidation trace remains part of Stage6 audit |
+| C4-F04-REFRESH | Stage5 action record / F04 | Refresh performs authoritative `reloadFromHost()`, then catalog sync; unavailable host/failure returns warning | `register-actions.ts`, LibrarySession; CI 48279451714 | VERIFIED | Broad remaining 121 action audit continues |
+| C4-F04-OBJECT-META | Stage5 action record / F04 | Object metadata editor writes description/tags with validation and revision compare-and-set | `main-view-renderer.ts`, `register-actions.ts`, F07 behavioral tests; CI 48279451714 | VERIFIED for object description/tags flow | Full per-action trace continues |
+| C4-F04-UNSUPPORTED-META | Stage5 action record / F04 | Category metadata and search-history-clear actions are hidden because the required model/history does not exist; not exposed as enabled no-ops | `actions/registry.ts`, `action-registry.test.ts`; CI 48279451714 | VERIFIED for availability disposition | Reconcile every remaining action capability and visible entrypoint |
+| C4-F05-ICON-RENDER | Stage6 6.4 / F05 | Shared buttons render icon span; host adapter delegates to Obsidian `setIcon`; text/accessible name remain on fallback | `shared-ui/components.ts`, `esds-main-view.ts`, `button-icon.test.ts`; CI 48279451714 | VERIFIED for render path | Exhaustive icon key ↔ minimum supported Obsidian version matrix still open |
+| C4-F06-SCHEMA | Cycle04 F06 / ADR-014 | Palette v2, Background v1 and Callout v1.2 schemas pass actual Draft 2020-12 meta-schema validation and compilation; selected valid/invalid schema/runtime fixtures agree; Palette external Callout ref compiles | Ajv 8.20.0 dev-only; `schema-documents.test.ts`; ADR-014 addendum; CI 48279451714 | VERIFIED for the three visual schemas and tested corpus | Overall F06 remains PARTIAL until package-manifest/library-storage source-to-schema coverage and exhaustive corpus are accounted for |
+| C4-S1-PACKAGE | Cycle04 §7.5 | Exact-SHA production build and install archive are reproducible, checksummed and structurally verified | Package 48279465769 | VERIFIED | No physical host behavior implied |
+
+### Coverage boundary
+
+This matrix is still **IN PROGRESS / NOT COMPLETE**. It is not yet a full row-per-paragraph/bullet/table/action/acceptance-criterion trace for every Stage 1–7 primary source. The Action Registry trace linked below was last generated at an earlier SHA and must be rebound/re-audited at `eb0984b`. Do not claim all Stage1–7 findings or all 121 action behaviors are closed from the sampled evidence above.
+
+### Current global state
+
+- Exact-SHA CI: PASS, 96 files / 914 tests.
+- Exact-SHA Package and installable ZIP: PASS.
+- F03 nine-sort behavior: VERIFIED for implemented choices.
+- F04 named refresh/object metadata/unavailable-command paths: VERIFIED.
+- F05 icon render path: VERIFIED; exhaustive host-version matrix PARTIAL.
+- F06 three visual schema documents: VERIFIED for meta-schema/compile and selected parity; broader F06 PARTIAL.
 - Full Stage 1–7 atomic matrix: IN PROGRESS / NOT COMPLETE.
 - PR #28: OPEN / NOT MERGED.
 - Android/Desktop host QA: OWNER-WAIVED / NOT VERIFIED / NON-BLOCKING.
