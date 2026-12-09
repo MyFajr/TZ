@@ -866,3 +866,56 @@ All of these were updated append-only; earlier history/snapshots remain in place
 - PR #28: OPEN / NOT MERGED.
 - Android/Desktop host QA: OWNER-WAIVED / NOT VERIFIED.
 - Merge / release / tag: NOT PERFORMED.
+
+
+---
+
+# LIVE REVALIDATION ADDENDUM — 2026-12-09
+
+This is an append-only revalidation of the final checkpoint above. It was added after the owner requested that the latest work be fixed in this HANDOFF. The live GitHub branch was fetched again before recording; this section is authoritative if any earlier snapshot differs.
+
+## 1. Live product state
+
+- Repository: [MyFajr/2esds](https://github.com/MyFajr/2esds)
+- Branch: `feature/android-gallery-ux`
+- Live HEAD: [`5d900e67b475e5b6ae44607b677653cd153249ca`](https://github.com/MyFajr/2esds/commit/5d900e67b475e5b6ae44607b677653cd153249ca)
+- Base: `delivery/android-installable` @ `ea672539fa6c3fe5b19bf9bac6d89c7493fc35ca`
+- PR [#28](https://github.com/MyFajr/2esds/pull/28): OPEN / NOT MERGED; live PR head matches the branch HEAD; GitHub reports mergeable / clean. This is not permission to merge.
+- No merge, release, tag or Stage 8 action was performed.
+
+## 2. Exact-SHA gates rechecked
+
+Both latest required workflows are completed successfully on the same live HEAD:
+
+- [CI run 48282341021](https://github.com/MyFajr/2esds/actions/runs/48282341021): SUCCESS — 96/96 test files and 916/916 tests passed; typecheck, lint, format, test, production build and package validation completed.
+- [Package run 48282355815](https://github.com/MyFajr/2esds/actions/runs/48282355815): SUCCESS — clean source rebuild, quality gate, manifest/version, exact dist inventory, source reproducibility, SHA-256, ZIP structure and entry integrity all passed.
+
+The installable Android 0.1.3 artifact remains:
+- [ZIP](https://github.com/MyFajr/2esds/raw/feature/android-gallery-ux/dist/2ESDS-Android-install-0.1.3.zip)
+- Git blob SHA: `11874e33ba446e9e1f94c15e5278aefd4f0c0a4f`
+- `main.js` blob: `0d59571919fdf900a9e4d2708b871c3b6ee2bdf7`
+- `styles.css` blob: `77a4e5ae5091ed51b3e1f4391f2444704cda5c04`
+- `SHA256SUMS.txt` blob: `d21e4f8b8cc6a8c37c5a5ed9aa32189fdf08ad4e`
+
+## 3. Last technical work confirmed in the live branch
+
+- Ajv 8.20.0 is a development-only dependency; it is not included in the production runtime bundle.
+- Palette v2, Background v1 and Callout v1.2 schemas pass Draft 2020-12 meta-schema validation and compilation.
+- Selected valid/invalid fixtures verify schema/runtime parity. The Palette font-family pattern was corrected to valid ECMAScript regular-expression syntax.
+- Stage 5 action feedback-profile and message-outcome parity is verified for all 121 action IDs with zero mismatches and regression tests.
+- Six previous test failures were repaired without weakening fail-closed persistence behavior; final CI is green.
+- The package workflow proves the install ZIP is reproducible and internally consistent. This is not physical Android installation/runtime evidence.
+
+## 4. Remaining work is unchanged
+
+- Full atomic Stage 1–7 requirement-by-requirement matrix: NOT COMPLETE.
+- F07 full per-action UI/handler/persistence/translation/undo/cancel/host-feedback audit: PARTIAL.
+- F06 global schema coverage: PARTIAL; package-manifest and library-storage schema mapping plus exhaustive all-field parity corpus remain.
+- F05 exhaustive icon-to-minimum-host-version compatibility matrix: PARTIAL.
+- Remaining F01–F13 source-to-code-to-test reconciliation and host QA remain open.
+- Android physical runtime and manual Desktop Obsidian acceptance: NOT VERIFIED / OWNER-WAIVED / NON-BLOCKING.
+- PR #28 remains OPEN / NOT MERGED. No release or tag.
+
+## 5. Resume point
+
+Start from live HEAD `5d900e67b475e5b6ae44607b677653cd153249ca`. Do not reapply the completed schema/F07/test fixes. Continue the incomplete atomic Stage 1–7 matrix and residual F01–F13 audit, updating this HANDOFF again only with new exact-SHA evidence. For every future code change, require CI and Package PASS on one identical SHA.
