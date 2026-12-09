@@ -220,3 +220,23 @@ PR #28 OPEN / NOT MERGED.
 - `action.selection.duplicate` increases palette count by 1
 
 Gallery bulk + album management durable boundary coverage expanded. PR #28 OPEN.
+
+---
+
+## Follow-on — 2026-12-09 (HEAD 6693300)
+
+**HEAD:** [`66933005`](https://github.com/MyFajr/2esds/commit/66933005)
+
+| Gate | Run | Conclusion |
+|------|-----|------------|
+| CI | [48333875830](https://github.com/MyFajr/2esds/actions/runs/48333875830) | **SUCCESS** |
+| Package | [48333881181](https://github.com/MyFajr/2esds/actions/runs/48333881181) | **SUCCESS** |
+
+### Tests added
+
+- `category.rename` input gate + durable rename
+- `object.trash` confirmation gate + confirmed trash
+- `selection.clear` empties model
+- `selection.invert` after full select-all → empty selection (model semantics)
+
+PR #28 OPEN / NOT MERGED.
