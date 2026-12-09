@@ -366,3 +366,26 @@ PR #28 OPEN / NOT MERGED.
 - command.availability.explain success
 
 PR #28 OPEN / NOT MERGED.
+
+---
+
+## Follow-on — 2026-12-09 (HEAD d17863d)
+
+**HEAD:** [`d17863d1`](https://github.com/MyFajr/2esds/commit/d17863d1)
+
+| Gate | Run | Conclusion |
+|------|-----|------------|
+| CI | [48346035062](https://github.com/MyFajr/2esds/actions/runs/48346035062) | **SUCCESS** |
+| Package | [48346040094](https://github.com/MyFajr/2esds/actions/runs/48346040094) | **SUCCESS** |
+
+### Tests
+
+- category.open → category
+- category.update-metadata schema-gap warning (honest)
+- object.copy-id clipboard-unavailable warning
+- object.inspect-json snippet
+- editor.validate / discard
+- diagnostics.copy-report clipboard shield
+- activity-log.filter result=success
+
+PR #28 OPEN / NOT MERGED.
