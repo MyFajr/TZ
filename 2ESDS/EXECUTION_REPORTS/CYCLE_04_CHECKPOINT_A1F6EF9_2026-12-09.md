@@ -260,3 +260,23 @@ PR #28 OPEN / NOT MERGED.
 - `library.open.categories` → destination `category`
 
 Gallery album/selection durable boundary further expanded. PR #28 OPEN.
+
+---
+
+## Follow-on — 2026-12-09 (HEAD ec4314e)
+
+**HEAD:** [`ec4314e9`](https://github.com/MyFajr/2esds/commit/ec4314e9)
+
+| Gate | Run | Conclusion |
+|------|-----|------------|
+| CI | [48337380467](https://github.com/MyFajr/2esds/actions/runs/48337380467) | **SUCCESS** |
+| Package | [48337385275](https://github.com/MyFajr/2esds/actions/runs/48337385275) | **SUCCESS** |
+
+### Tests added (graceful durable slice)
+
+- `object.trash` → `trash.restore` round-trip for focused palette
+- `trash.empty` confirmation gate + permanent clear when confirmed
+- `library.open.palette` / `favorites` / `recents` destinations
+- list layout chip → storage `density: "list"` → rehydrate layout list + density comfortable
+
+PR #28 remains OPEN / NOT MERGED.
