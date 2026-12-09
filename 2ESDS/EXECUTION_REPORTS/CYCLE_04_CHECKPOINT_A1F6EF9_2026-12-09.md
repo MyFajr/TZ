@@ -156,3 +156,25 @@ PR #28 remains OPEN / NOT MERGED.
 F06 global remains PARTIAL (full library-storage record envelopes / exhaustive field corpora still open), but package-manifest and preferences structural contracts are now schema-backed.
 
 PR #28 remains OPEN / NOT MERGED.
+
+---
+
+## Follow-on — 2026-12-09 (HEAD 224960e)
+
+**HEAD:** [`224960e5`](https://github.com/MyFajr/2esds/commit/224960e5)
+
+| Gate | Run | Conclusion |
+|------|-----|------------|
+| CI | [48329410186](https://github.com/MyFajr/2esds/actions/runs/48329410186) | **SUCCESS** |
+| Package | [48329415205](https://github.com/MyFajr/2esds/actions/runs/48329415205) | **SUCCESS** |
+
+### Added
+
+- `schemas/activity-event.schema.json` + `schemas/recent-event.schema.json` (Draft 2020-12)
+- Schema tests for activity/recent valid+invalid
+- `selection.favorite.add` durable bulk path test
+- `action.selection.select-all-results` completeScope / invert-ready test
+
+F06 library-storage structural slice advanced (manifest, preferences, activity, recent). Full LibraryRecord JSON Schema still residual (domain validators remain typed runtime).
+
+PR #28 OPEN / NOT MERGED.
