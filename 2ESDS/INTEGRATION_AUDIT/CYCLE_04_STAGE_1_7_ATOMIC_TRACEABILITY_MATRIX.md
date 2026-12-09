@@ -231,3 +231,14 @@ The prior F07 detailed trace at `f83e020` is a historical snapshot; use the date
 This addendum only records behaviors and CI/Package evidence checked at exact `a1f6ef9`. The matrix remains **NOT COMPLETE** as a full paragraph-by-paragraph Stage 1–7 trace. Do not treat PARTIAL/MISSING rows as closed.
 
 **Global state at this checkpoint:** CI PASS; Package PASS; F07 profile/outcome 121/121 PASS; Gallery core albums/selection/density VERIFIED or PARTIAL as tabled; full Stage 1–7 matrix NOT COMPLETE; PR #28 OPEN / NOT MERGED; host QA OWNER-WAIVED.
+
+### Gallery / F07 continuation — HEAD 860fc3e
+
+| Req ID | Source | Requirement | Evidence | Status | Residual |
+|--------|--------|-------------|----------|--------|----------|
+| GAL-PREF-DENSITY | Gallery / Stage 6 | Density chip → storage density → rehydrate | albums-and-selection density round-trip test; CI 48322339086 | VERIFIED | |
+| GAL-SEL-TRASH-CONFIRM | Stage 5/7 bulk | selection.trash requires explicit confirmed | unconfirmed rejected test; CI 48323138681 | VERIFIED | |
+| GAL-SEL-TRASH-DURABLE | Stage 7 | confirmed selection.trash trashes + clears selection | confirmed path test; CI 48323138681 | VERIFIED | multi-page select-all under load residual |
+| F07-ALIAS-TRASH | Stage 5 | library.open.trash alias → trash.open | action-registry resolveActionId + availability hidden | VERIFIED | |
+
+**HEAD 860fc3e:** CI PASS, Package PASS.

@@ -101,3 +101,30 @@ Recursive cycle continues: audit → decide → implement → test → review �
 Added gallery unit test covering density UI (`large`/`comfortable`/`compact`) → storage (`large`/`medium`/`compact`) → rehydrate path. No product source change; regression coverage only.
 
 PR #28 remains OPEN / NOT MERGED.
+
+---
+
+## Follow-on — 2026-12-09 (HEAD 860fc3e)
+
+**New HEAD:** [`860fc3ec`](https://github.com/MyFajr/2esds/commit/860fc3ec) — `test(gallery): selection.trash confirmation gate and durable path`
+
+| Gate | Run | Conclusion |
+|------|-----|------------|
+| CI | [48323138681](https://github.com/MyFajr/2esds/actions/runs/48323138681) | **SUCCESS** |
+| Package | [48323143434](https://github.com/MyFajr/2esds/actions/runs/48323143434) | **SUCCESS** |
+
+### Tests added in this continuation
+
+1. Density UI↔storage↔rehydrate round-trip (`fb7e61b`).
+2. `action.selection.trash` without `confirmed` → warning, records intact, selection retained.
+3. `action.selection.trash` with `confirmed: true` → items trashed, selection cleared.
+
+### F07 scan notes (static)
+
+- 121 fixture Action IDs; 120 direct handlers; `action.library.open.trash` is `deprecatedAliasOf` → `action.trash.open` (already policy-tested).
+- Bulk selection handlers (favorite/unfavorite/tags/duplicate/trash/move) are real Stage-7 durable paths, not stubs.
+- `action.selection.toggle-item` intentionally delegates to catalog UI.
+- `action.category.update-metadata` correctly warns that description/icon are not in schema (cover uses separate action).
+- Remaining F07 work is exhaustive per-action UI placement / translation / confirm-key coverage, not missing handlers for the Gallery bulk set.
+
+PR #28 remains OPEN / NOT MERGED.
