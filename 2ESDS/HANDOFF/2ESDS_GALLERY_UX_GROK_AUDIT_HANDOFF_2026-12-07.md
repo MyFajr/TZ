@@ -919,3 +919,37 @@ The installable Android 0.1.3 artifact remains:
 ## 5. Resume point
 
 Start from live HEAD `5d900e67b475e5b6ae44607b677653cd153249ca`. Do not reapply the completed schema/F07/test fixes. Continue the incomplete atomic Stage 1–7 matrix and residual F01–F13 audit, updating this HANDOFF again only with new exact-SHA evidence. For every future code change, require CI and Package PASS on one identical SHA.
+
+
+---
+
+# OWNER-AUTHORIZED STAGE 1–7 RECURSIVE COMPLETION TASK — 2026-12-09
+
+The owner explicitly delegated technical decisions, implementation, testing, GitHub workflow and safe integration/merge decisions to the executor. The new authoritative task is:
+
+- [2ESDS Stage 1–7 Gallery Audit and Recursive Completion](../EXECUTION_TASKS/2ESDS_STAGE_1_7_GALLERY_AUDIT_AND_RECURSIVE_COMPLETION_2026-12-09.md)
+- Task publication commit in MyFajr/TZ: `cae8c60b63a7069f495de4381f514a20143d04ac`
+- Verified task blob SHA after GitHub readback: `f39b54ef76903cca0e28310f8a71798e537b2042`
+
+## Live product state at task creation
+
+Re-fetched through the connected GitHub App:
+
+- Product branch: `feature/android-gallery-ux`
+- Live HEAD: `a8ac95a76a5520043910990650fc561533bfa192`
+- Latest commit changes only `dist/2ESDS-Android-install-0.1.3.zip`.
+- PR #28: OPEN / NOT MERGED; base `delivery/android-installable`; GitHub mergeability reported true.
+- CI run `48310213817`: SUCCESS on `5bb0be1081480a2bde2dc6672138306d419bf675`.
+- Package run `48310227367`: SUCCESS on the same `5bb0be...`.
+- Package run `48310305791`: `action_required` on live HEAD `a8ac95a...`, not SUCCESS.
+- Therefore current live HEAD has no confirmed matching green CI + Package pair yet. Revalidate exact runs and resolve the action_required condition before claiming package verification.
+
+## New owner scope clarification
+
+- The executor must perform the complete atomic Stage 1–7 audit, not merely continue the sampled Cycle 04 matrix.
+- The executor is authorized to fix confirmed in-scope defects across the stages, preserve approved contracts, update tests/docs and decide whether/when PR #28 can safely be merged into the delivery branch.
+- Physical installation/runtime checks on Obsidian Android or Desktop are explicitly excluded from this task. Do not schedule them or treat their absence as a blocker. Do not claim they were performed.
+- Continue all available automated checks, exact-SHA CI/Package validation, source-to-test tracing and package integrity verification.
+- In the owner-facing Grok chat, provide only GitHub links; put detailed findings and evidence in the published reports.
+
+This addendum supersedes the older operational resume point above wherever it conflicts with the live HEAD or the new task. Historical records remain unchanged.
