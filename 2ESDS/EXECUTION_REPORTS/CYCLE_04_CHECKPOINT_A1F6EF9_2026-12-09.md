@@ -436,3 +436,41 @@ PR #28 OPEN / NOT MERGED.
 - activity-log.event.open requires eventId
 
 PR #28 OPEN / NOT MERGED.
+
+---
+
+## Follow-on — 2026-12-09 (HEAD 1a2d9e9) — EPIC+SAGA
+
+**HEADs:** [`3e20ce64`](https://github.com/MyFajr/2esds/commit/3e20ce64) → [`1a2d9e9f`](https://github.com/MyFajr/2esds/commit/1a2d9e9f)
+
+| Gate | Run | Conclusion |
+|------|-----|------------|
+| CI (epic) | [48387320952](https://github.com/MyFajr/2esds/actions/runs/48387320952) | **SUCCESS** |
+| Package (epic) | [48387325790](https://github.com/MyFajr/2esds/actions/runs/48387325790) | **SUCCESS** |
+| CI (saga) | [48387846708](https://github.com/MyFajr/2esds/actions/runs/48387846708) | **SUCCESS** |
+| Package (saga) | [48387851585](https://github.com/MyFajr/2esds/actions/runs/48387851585) | **SUCCESS** |
+
+### Epic
+
+- rename → versions.open → undo → redo
+- version.restore by versionId
+- background create/favorite/export/import
+- density matrix large/medium/compact/list
+- reorder chain + invert cycle
+- backup replace identity after multi-mutate
+- settings.reset preserves records
+- cross-kind selection isolation
+- category.sort after chaos
+
+### Saga
+
+- dirty editor exit blocked → discard → clean exit
+- merge + optional source restore
+- bulk favorite/unfavorite/tags/move/clear
+- permanent delete irreversibility
+- activity filter + event.open
+- category.export → import rehydrate
+- migration after backup
+- preview scale tour + example cycle
+
+PR #28 OPEN / NOT MERGED.
