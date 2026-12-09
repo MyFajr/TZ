@@ -859,3 +859,46 @@ If one item is blocked, do not stop independent work. Record exact blocker, proo
 Основной index должен содержать все остальные ссылки; владелец открывает его и сразу видит полный результат. Если платформа Grok поддерживает copy-link action/button — дать кнопку копирования ссылки на index. Если не поддерживает, выдать саму прямую ссылку отдельной строкой. Не имитировать кнопку, если платформы её нет.
 
 **Не писать «готово», пока gate §16 не выполнен.** Если лимит прерывает работу, ответ должен содержать ссылку на checkpoint и ссылку на текущий READY backlog; не выдавать незавершённое за финальную приёмку.
+
+
+---
+
+## 19. Проверенные официальные research references — preflight 2026-12-10
+
+Эти источники были открыты/проверены при подготовке задания. Исполнитель должен повторно проверить актуальность на дату своего исследования, прочитать нужные разделы полностью и записать применённые критерии в Decision Research Log. Ссылка сама по себе не доказывает соответствие плагина.
+
+### W3C / WCAG 2.2 / WAI-ARIA
+
+- [WCAG 2.2 Recommendation](https://www.w3.org/TR/WCAG22/) — нормативная основа, уровни A/AA/AAA и success criteria.
+- [SC 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum) — минимум 24×24 CSS px либо выполнение одной из конкретных spacing/equivalent/inline/user-agent/essential exceptions. Это не требование Android dp. Проверять геометрию реальных hit targets и расстояние между соседними элементами.
+- [SC 2.4.11 Focus Not Obscured (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum) — focused control не должен быть полностью скрыт контентом, созданным автором.
+- [SC 4.1.3 Status Messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) — результат действия, waiting/progress/error должен быть программно определяемым и объявляться assistive technology без принудительного переноса focus.
+- [WAI-ARIA Dialog (Modal) Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) — focus enters dialog, Tab/Shift+Tab stay inside, Escape closes as appropriate, focus returns to invoker/logical target; aria-modal only where background is actually inert.
+- [WAI-ARIA Button Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/button/), [Menu Button Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/), [Toolbar Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/), [Alert Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/alert/).
+
+### Android touch and accessibility
+
+- [Android Developers — Make apps more accessible](https://developer.android.com/guide/topics/ui/accessibility/apps) — Android guidance recommends touch targets at least 48×48 dp.
+- Treat 48 dp as Android touch-target design guidance and WCAG 24 CSS px as a separate conformance threshold. Do not compare raw numbers or units. A CSS pixel is not a hardware pixel and dp is density-independent platform sizing. Evaluate actual target bounding boxes and spacing in the Obsidian mobile webview context.
+
+### Obsidian plugin resource lifecycle
+
+- [Obsidian Developer Documentation — Manage plugin lifecycle](https://docs.obsidian.md/plugins/guides/lifecycle-management) — use Component/Plugin lifecycle ownership; register Obsidian events, DOM events and intervals through lifecycle-aware APIs; explicitly clean up global listeners and resources which are not auto-managed. Verify every resource created by the plugin has a disposal owner.
+- [Obsidian Plugin Guidelines](https://docs.obsidian.md/plugins/releasing/guidelines) — recheck current compatibility/release constraints, without starting a release unless separately authorized.
+
+### User-centric testing / browser verification
+
+- [Testing Library — About Queries](https://testing-library.com/docs/queries/about/) — prefer queries users/assistive technology can perceive; getByRole with accessible name is the primary query preference, getByLabelText for form fields. CSS selectors/test IDs are secondary when role/name cannot represent the target.
+- [Testing Library — Guiding Principles](https://testing-library.com/docs/guiding-principles/) — tests should resemble how software is used.
+- [Vitest — Browser Mode](https://vitest.dev/guide/browser/) and [Browser Component Testing](https://main.vitest.dev/guide/browser/component-testing) — real browser execution can test actual DOM APIs, event handling, layout, focus and browser behavior that jsdom-like DOM simulations do not prove. This is a candidate evaluation, **not an instruction to add Playwright/Vitest Browser Mode blindly**. First measure which critical gaps remain with the current harness, inspect CI/browser installation constraints, then compare the smallest supported setup against existing tests. Add a browser runner only if it materially increases evidence quality without disproportionate maintenance/dependency cost.
+
+### Applied implications for this project
+
+1. Test visible controls with role/name/label queries wherever semantically valid; avoid relying exclusively on text snippets, CSS selectors, or dispatcher invocation.
+2. Dialog tests must include focus placement/trap/restore and truthful cancellation; only mark a dialog modal if background interaction is actually blocked.
+3. Notices/toasts/progress/error messages must be user-visible and programmatically announced without stealing focus; test content, severity, timing and state transition.
+4. Plugin lifecycle tests must include repeated mount/open/close/disable/re-enable and assert there are no remaining global listeners, timers, event subscriptions, stale callbacks or duplicate registrations.
+5. Keep jsdom unit tests for fast state/logic checks, then add a browser-level layer only for the gaps that require real layout, focus or browser event behavior. Browser-mode tests still do not replace Obsidian host runtime tests.
+6. Maintain explicit status boundaries: source proof, DOM simulation, real browser rendering, Obsidian Desktop host, and Obsidian Android host are different evidence levels. Never promote one to another.
+
+These references were verified during task preparation on 2026-12-10; research timestamps and findings must be revalidated by the executor before adoption in code.
