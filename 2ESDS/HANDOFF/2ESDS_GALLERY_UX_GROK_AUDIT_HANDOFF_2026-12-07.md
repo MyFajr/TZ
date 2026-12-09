@@ -953,3 +953,127 @@ Re-fetched through the connected GitHub App:
 - In the owner-facing Grok chat, provide only GitHub links; put detailed findings and evidence in the published reports.
 
 This addendum supersedes the older operational resume point above wherever it conflicts with the live HEAD or the new task. Historical records remain unchanged.
+
+
+---
+
+# LIVE REVALIDATION + NEW FULL UI AUDIT TASK — 2026-12-10
+
+**Этот addendum новее всех предыдущих разделов HANDOFF.** Он сохраняет всю историю выше, но заменяет старые operational resume points и старые SHA там, где они расходятся с live GitHub на 2026-12-10.
+
+## 1. Live product state — independently re-fetched
+
+- Product repository: [MyFajr/2esds](https://github.com/MyFajr/2esds)
+- Branch: `feature/android-gallery-ux`
+- Live HEAD: [`179475398da4fa8141d4f8ce69e860f9bc78f1d5`](https://github.com/MyFajr/2esds/commit/179475398da4fa8141d4f8ce69e860f9bc78f1d5)
+- Last commit: `fix(test): assert last-change undo/redo after triple rename`
+- Manifest version: `0.1.3`
+- PR [#28](https://github.com/MyFajr/2esds/pull/28): OPEN / NOT MERGED; base `delivery/android-installable`; PR head matched live HEAD at revalidation.
+- PR description was still stale at revalidation: it referred to older HEAD `5d900e6...` and 916 tests. New task requires updating the PR body to current exact evidence.
+- No merge, release, tag, or Stage 8 action was performed.
+
+## 2. Exact-SHA CI and Package evidence
+
+Both required gates completed successfully on the **same exact live product SHA**:
+
+- [CI run 48389466766 — SUCCESS](https://github.com/MyFajr/2esds/actions/runs/48389466766), HEAD `179475398da4fa8141d4f8ce69e860f9bc78f1d5`.
+  - Raw job log: **96/96 test files passed; 1076/1076 tests passed**.
+  - Typecheck, lint, format check, test, production build and package validation all SUCCESS.
+- [Package run 48389471709 — SUCCESS](https://github.com/MyFajr/2esds/actions/runs/48389471709), same exact HEAD.
+  - Rebuild from source, exact-SHA quality gate, manifest/version consistency, exact dist inventory, source reproducibility, SHA-256, ZIP structure/entry integrity and artifact upload all SUCCESS.
+- Additional [Package run 48389468255 — SUCCESS](https://github.com/MyFajr/2esds/actions/runs/48389468255) on the same HEAD.
+- Uploaded Actions artifact ID: `16328412062`.
+- Artifact digest: `9a2b87bbfe6758254408e9c48e6bd1aadd3834e40d124a559e0b624518a325ff`.
+- Installable ZIP: [`dist/2ESDS-Android-install-0.1.3.zip`](https://github.com/MyFajr/2esds/raw/feature/android-gallery-ux/dist/2ESDS-Android-install-0.1.3.zip).
+- ZIP Git blob SHA: `a22ad8968a1408827d2207b2cde408a2d659eae4`.
+
+Do not carry these PASS values to a later SHA; repeat both gates after the next product-code change.
+
+## 3. Work added after the prior checkpoint
+
+The product compare from `5d900e67b475e5b6ae44607b677653cd153249ca` to live HEAD `179475398da4fa8141d4f8ce69e860f9bc78f1d5` returned **63 commits ahead, 0 behind**.
+
+Newer work includes:
+- expanded Stage 5 action feedback/interaction policy and canonical registry;
+- durable-write capability gating and Stage 6 persistence path fixes;
+- new schemas for package manifest, library preferences, activity events and recent events;
+- broader Gallery multi-step scenarios for category/album lifecycle, covers, pin/hide/show/reorder/delete;
+- selection, bulk favorite/tags/move/trash/duplicate flows;
+- import/export review, merge and re-import scenarios;
+- editor save/save-copy, dirty-exit, undo/redo and version scenarios;
+- preference round-trip, conflict, isolation and recovery scenarios;
+- test harness and package pipeline improvements.
+
+The new workflow log reports 1076 passing tests; this is a test count, not proof that every user-visible control is functionally complete.
+
+## 4. Correct interpretation of action-handler status
+
+Previous Grok messages reported an intermediate `104/120 handlers`. **This is no longer a safe current residual count.**
+
+On live HEAD, `tests/unit/actions/f07-registry-behavioral.test.ts` asserts that all 121 canonical Action IDs have live dispatcher handlers. This proves handler presence for 121 IDs in that test runtime; it does **not** prove that every button is reachable, correctly wired, available under the right capability, validates input, invokes the right use case, persists correctly, shows accurate localized feedback, or has tested confirmation/undo/retry/cancel behavior.
+
+The new task must keep these levels separate:
+1. canonical registry entry exists;
+2. dispatcher handler exists;
+3. handler has meaningful behavior or a truthful unsupported-state result;
+4. visible UI entrypoint is correct and reachable;
+5. data/persistence effect and authoritative reload are correct;
+6. feedback/dialog/notification/accessibility behavior is correct;
+7. full user workflow is directly tested.
+
+The old 104/120 number and older 22-action Stage 7 gap must be revalidated, not copied forward as current facts. The interaction policy also needs per-action review; broad `retry: not-declared` and prompt-key metadata are not proof of actual retry/confirmation semantics.
+
+## 5. Remaining audit boundaries and known residual categories
+
+Previous current-cycle reports still identified incomplete evidence in these areas; each must be freshly revalidated on live HEAD:
+- complete atomic Stage 1–7 source-to-code-to-user-path-to-test matrix;
+- full per-action UI/handler/persistence/feedback audit for all canonical actions;
+- full schema-to-source mapping and exhaustive field/negative corpora, including package manifest and library-storage envelopes;
+- exhaustive icon-key to minimum supported Obsidian host version compatibility;
+- full Gallery/Preview parity, category/selection/bulk behavior and wireframe conformance;
+- shared UI lifecycle/accessibility, focus, keyboard/touch, localization and responsive behavior;
+- Reading View and Live Preview adapter conformance;
+- persistence/import/export/backup/restore/ZIP fault, security, cancellation and interoperability cases;
+- durable Activity Log and user-facing Undo/Redo/version restore semantics;
+- ADR, documentation, worklog and evidence drift.
+
+Do not assume the old AUD-006/AUD-008/AUD-009 or old residual counts are still open or closed. Re-read the current code/tests and verify each one.
+
+## 6. New authoritative task — 2026-12-10
+
+The owner requested a more comprehensive continuation task covering **all Stage 1–7 requirements, every visible control and action, every dialog/menu/notice/inline message/progress state, accessibility, persistence, end-to-end testing, current official web research, technical options and autonomous recursive completion**.
+
+Published task:
+- [2ESDS — Full Stage 1–7 UI Interaction Audit and Recursive Completion](../EXECUTION_TASKS/2ESDS_STAGE_1_7_FULL_UI_INTERACTION_AUDIT_AND_RECURSIVE_COMPLETION_2026-12-10.md)
+- Direct URL: https://github.com/MyFajr/TZ/blob/main/2ESDS/EXECUTION_TASKS/2ESDS_STAGE_1_7_FULL_UI_INTERACTION_AUDIT_AND_RECURSIVE_COMPLETION_2026-12-10.md
+- Publication commit: `3450ac7542aa31344bdb398127cc614b7d29c61e`.
+- GitHub readback verified; task blob SHA: `da514bd796be7ce1aa8d22a2ca50a44966a1e6ab`.
+- Readback size: 57,467 characters.
+
+Task requirements include:
+- read all primary source docs, Stage 1–7 specs, ADRs, owner decisions and historic reports;
+- create a truly atomic requirement matrix and stage-by-stage verdict;
+- inventory every visible button/control, action, dialog, menu, notice, toast, progress and empty/error state;
+- trace all 121 canonical actions through UI → handler → use case → repository/persistence → feedback, distinguishing handler presence from completion;
+- directly exercise real user interactions, not just dispatcher calls or DOM label existence;
+- verify messages, confirmations, cancel, undo, retry, accessibility, localization, focus and lifecycle;
+- audit JSON/ZIP import/export, backups, restore, rollback, migrations and fault recovery;
+- research current W3C WCAG/WAI-ARIA, Android and Obsidian guidance before selecting modern extensible patterns;
+- implement confirmed defects, add meaningful regression/integration/scenario tests, run CI and Package on the same exact SHA;
+- publish a full report, matrices, findings, research log, progress checkpoint and index to GitHub;
+- update the PR description and this HANDOFF;
+- recurse into the next READY task without waiting for another owner prompt; if the session limit interrupts, publish a precise checkpoint and next step.
+
+## 7. Current boundaries
+
+- Physical Obsidian Android/Desktop runtime is still **NOT VERIFIED / OWNER-WAIVED / NON-BLOCKING** under the current scope. Do not claim it was tested.
+- Continue all source-level, DOM, integration, contract, accessibility-structure, security, persistence, build and package tests that can run in CI.
+- Do not modify real vaults, notes, frontmatter/Properties, Obsidian settings or user's live `data.json`.
+- Do not start Stage 8.
+- Keep PR #28 OPEN until all merge gates in the new task are satisfied.
+- No release/tag by default.
+- If any one task is blocked, continue independent READY work.
+
+## 8. Exact resume point
+
+Start by fetching live branch, PR #28 and recent CI/Package once more. If unchanged, resume from product HEAD `179475398da4fa8141d4f8ce69e860f9bc78f1d5`. Do not repeat completed commits/tests blindly; inspect the 63-commit delta and new test cases, then run the new full source/UI audit. The 2026-12-10 task above is the current authoritative execution instruction.
