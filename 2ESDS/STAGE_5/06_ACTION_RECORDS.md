@@ -157,3 +157,33 @@
 В каноническом реестре встречаются два уникальных строковых ID с одной семантикой: `action.trash.open` и `action.library.open.trash` («Открыть Trash»). Обе записи сохранены для трассировки исходного предложения; это не означает, что должны существовать две независимые команды или два обработчика.
 
 **Решение владельца принято:** `action.trash.open` — canonical runtime ID; `action.library.open.trash` — deprecated compatibility alias, разрешаемый до dispatch. Один command registration и один handler. Alias не создаёт отдельный UI placement, telemetry event или capability. Оба ID сохранены без переименования и удаления; mapping тестируется на циклы, конфликты и single-dispatch.
+
+
+## Cycle 04 implementation reconciliation — 2026-12-09
+
+The earlier statement that product-wide icon names were verified in the Stage 6
+UI foundation spike is incorrect and is superseded here. G-04 explicitly says
+the spike used a temporary view icon and that G-07 product-wide icon review
+remains open. The 121 action records currently retain `iconSource:
+stage5-proposal`; the icon keys are present, but runtime validation against the
+exact Obsidian icon catalog is NOT VERIFIED.
+
+The current implementation now has a typed per-action interaction policy:
+availability rule, confirmation status, undo/redo control status, retry status,
+cancel status and generated message keys. This policy covers all 121 records.
+It does not fabricate missing behavior:
+- 8 actions have an explicit handler confirmation gate;
+- 14 more have a `confirm-title` message key but no matching handler gate;
+- undo/redo controls are explicit for editor undo, operation undo and operation
+  redo; other per-action undoability is NOT DECLARED;
+- retry policy is NOT DECLARED for every action;
+- import/export cancel is active-operation-only; backup cancel is hidden because
+  backup creation is synchronous and no cancellable backup operation exists;
+- generated message keys are metadata only. The current Russian UI dictionary
+  has no matching `ui.message.*` entries, and handler feedback still uses
+  inline strings.
+
+The deprecated `action.library.open.trash` alias is hidden from availability
+and resolves to canonical `action.trash.open`; it has no independent handler
+or UI placement. These gaps keep F07 PARTIAL pending message localization,
+confirmation reconciliation, per-action undo/retry policy and icon review.
