@@ -421,3 +421,49 @@ per-action undo/retry declarations, and icon-catalog verification.
 | action.activity-log.rotate | confirm-title | ui.message.activity-log.rotate.confirm-title | MISSING (0/1) | prompt key declared; handler gate not found | not declared per action | not declared | not applicable / no per-action cancel rule |
 | action.object.versions.open | failed | ui.message.object.versions.open.failed | MISSING (0/1) | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
 | action.object.version.restore | — | — | N/A | not declared | not declared per action | not declared | not applicable / no per-action cancel rule |
+
+
+---
+
+## Superseding Stage 5 profile/outcome parity checkpoint — 2026-12-09
+
+The table above is a historical handler/visual-policy snapshot generated at code HEAD `f83e020`. Its Profile/Outcome columns must **not** be treated as current implementation evidence after the subsequent Stage 5 contract reconciliation. The detailed runtime handler evidence in this file remains useful as a dated snapshot but requires a full rebinding to the current source HEAD.
+
+### Current source of truth
+
+- Product repository: `MyFajr/2esds`.
+- Exact product HEAD: [`5d900e67b475e5b6ae44607b677653cd153249ca`](https://github.com/MyFajr/2esds/commit/5d900e67b475e5b6ae44607b677653cd153249ca).
+- Canonical Stage 5 source: `MyFajr/TZ/2ESDS/STAGE_5/06_ACTION_RECORDS.md` on `main`.
+- Exact checked-in snapshot fixture: `tests/fixtures/actions/stage5-action-contracts.json`.
+
+### Exhaustive profile/outcome parity results
+
+The Stage 5 source has 121 unique Action IDs and 13 distinct feedback profiles. The final feature-branch reconciliation:
+- corrected **56** stale values in `ACTION_RECORDS.feedbackProfile`;
+- aligned all 121 visual metadata `feedbackProfile` values to the same Stage 5 source;
+- aligned all 121 visual `messageOutcomes` arrays exactly to Stage 5;
+- declared all **16** source message outcome keys in the `MessageOutcome` type;
+- added fixture-backed regression checks for all 121 canonical profiles, all 121 visual profiles and all 121 outcome arrays.
+
+Readback comparison after publication:
+- Stage 5 fixture actions: 121;
+- canonical ActionRecords: 121;
+- visual metadata rows: 121;
+- profile/outcome parity differences: **0**.
+
+The tests are in `tests/unit/action-registry.test.ts` and `tests/unit/action-visual-metadata.test.ts`; the fixture is `tests/fixtures/actions/stage5-action-contracts.json`. All passed in exact-SHA CI [48282341021](https://github.com/MyFajr/2esds/actions/runs/48282341021), 96 files / 916 tests. Package [48282355815](https://github.com/MyFajr/2esds/actions/runs/48282355815) passed on the same SHA.
+
+### What this does and does not close
+
+**VERIFIED:** parity for the source-defined feedback profile and message-outcome fields over the full set of 121 Stage 5 action records.
+
+**STILL PARTIAL:** the complete F07 per-action UX/runtime contract. Remaining rows must verify, for each Action ID, actual UI entrypoints/placements, capability and enabled reason by context/platform/stage, handler registration/dispatch semantics, typed input, persistence side effect, real result, translated message-key coverage, confirmation gates, undo/retry/cancel semantics and accessible host feedback. A registry row, metadata row or dispatcher test alone is insufficient proof of all those behaviors.
+
+The product's canonical ID count and deprecated alias behavior remain 121 records with the trash alias resolving once to the canonical trash handler. Do not treat the alias as a duplicate active handler or expose it as a second command.
+
+### Exact final installable package and gates
+
+- CI: [48282341021](https://github.com/MyFajr/2esds/actions/runs/48282341021) — SUCCESS, 96/96 test files, 916/916 tests.
+- Package: [48282355815](https://github.com/MyFajr/2esds/actions/runs/48282355815) — SUCCESS, same exact HEAD; manifest, exact inventory, reproducibility, SHA-256 and ZIP integrity all passed.
+- Installable ZIP: [`dist/2ESDS-Android-install-0.1.3.zip`](https://github.com/MyFajr/2esds/raw/feature/android-gallery-ux/dist/2ESDS-Android-install-0.1.3.zip), Git blob `11874e33ba446e9e1f94c15e5278aefd4f0c0a4f`.
+
