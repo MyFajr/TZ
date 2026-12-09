@@ -240,3 +240,23 @@ Gallery bulk + album management durable boundary coverage expanded. PR #28 OPEN.
 - `selection.invert` after full select-all → empty selection (model semantics)
 
 PR #28 OPEN / NOT MERGED.
+
+---
+
+## Follow-on — 2026-12-09 (HEAD f8dc0cc)
+
+**HEAD:** [`f8dc0cc8`](https://github.com/MyFajr/2esds/commit/f8dc0cc8)
+
+| Gate | Run | Conclusion |
+|------|-----|------------|
+| CI | [48336396591](https://github.com/MyFajr/2esds/actions/runs/48336396591) | **SUCCESS** |
+| Package | [48336400959](https://github.com/MyFajr/2esds/actions/runs/48336400959) | **SUCCESS** |
+
+### Tests added
+
+- `category.create.palette` name gate + durable create
+- `category.merge` confirmation gate + items move to target
+- `selection.enter` / `exit` navigation
+- `library.open.categories` → destination `category`
+
+Gallery album/selection durable boundary further expanded. PR #28 OPEN.
