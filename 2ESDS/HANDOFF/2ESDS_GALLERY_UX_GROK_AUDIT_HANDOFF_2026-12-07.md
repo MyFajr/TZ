@@ -703,3 +703,166 @@ Package run `48271091196`, job `148188865821`:
 - PR #28 merged: NO.
 - Android device acceptance: NOT VERIFIED.
 - Next-chat resume point: diagnose and fix the six failing tests first, then rerun both workflows on one exact HEAD and continue the full audit.
+
+
+---
+
+# FINAL SUPERSEDING CHECKPOINT — 2026-12-09
+
+**This is the newest source-of-truth section of this handoff.** It supersedes every older pending/failed CI, queued Package, 909/914-test, old ZIP and old HEAD status recorded above. Historical sections are intentionally retained as snapshots; do not use their old operational statuses to resume work.
+
+## 1. Exact current GitHub state
+
+- Product repository: https://github.com/MyFajr/2esds
+- Working branch: `feature/android-gallery-ux`
+- **Exact final HEAD:** [`5d900e67b475e5b6ae44607b677653cd153249ca`](https://github.com/MyFajr/2esds/commit/5d900e67b475e5b6ae44607b677653cd153249ca)
+- Base/delivery branch: `delivery/android-installable` @ `ea672539fa6c3fe5b19bf9bac6d89c7493fc35ca`
+- **PR #28:** https://github.com/MyFajr/2esds/pull/28
+- PR state: **OPEN / NOT MERGED**; head matches `5d900e67b475e5b6ae44607b677653cd153249ca`; GitHub mergeability state was `clean` at final check. This is not authorization to merge.
+- No merge, release, tag or Stage 8 work was performed.
+- Temporary one-shot CI workflows used for formatter/schema/package artifact production were deleted. A recursive branch-tree check confirmed no temporary formatter, Ajv setup or package-refresh workflow remains.
+
+## 2. Final CI — PASS
+
+[CI run 48282341021](https://github.com/MyFajr/2esds/actions/runs/48282341021), exact HEAD `5d900e67b475e5b6ae44607b677653cd153249ca`, job `148227957797`:
+
+| Step | Result |
+|------|--------|
+| Checkout / Node setup / install | PASS |
+| TypeScript typecheck | PASS |
+| ESLint | PASS |
+| Prettier | PASS |
+| Vitest | PASS |
+| Production build | PASS |
+| Package validation | PASS |
+
+**Raw test count: 96/96 test files passed; 916/916 tests passed.**
+
+This run includes the new Stage 5 F07 registry fixture/parity tests, not just the earlier 909/914-test suites.
+
+## 3. Final Package — PASS on the same exact SHA
+
+[Package run 48282355815](https://github.com/MyFajr/2esds/actions/runs/48282355815), exact HEAD `5d900e67b475e5b6ae44607b677653cd153249ca`, job `148228015180`:
+
+| Step | Result |
+|------|--------|
+| Clean production rebuild from source | PASS |
+| Quality gate on exact source commit | PASS |
+| Manifest/version consistency | PASS |
+| Exact installable dist inventory | PASS |
+| Committed build reproducibility | PASS |
+| SHA-256 checksums | PASS |
+| ZIP structure / six-entry inventory / entry integrity | PASS |
+
+The previous F07 code changes made the committed `dist/2esds/main.js` stale. It was rebuilt from the corrected source; matching styles, checksums and install ZIP were regenerated and published through the connected GitHub App. The new artifacts were read back from GitHub by exact blob SHA.
+
+### Current Android installable artifact (0.1.3)
+
+- ZIP: https://github.com/MyFajr/2esds/raw/feature/android-gallery-ux/dist/2ESDS-Android-install-0.1.3.zip
+- ZIP Git blob SHA: `11874e33ba446e9e1f94c15e5278aefd4f0c0a4f`
+- `dist/2esds/main.js` blob: `0d59571919fdf900a9e4d2708b871c3b6ee2bdf7` (547,600 characters; no Ajv reference)
+- `dist/2esds/styles.css` blob: `77a4e5ae5091ed51b3e1f4391f2444704cda5c04`
+- `dist/SHA256SUMS.txt` blob: `d21e4f8b8cc6a8c37c5a5ed9aa32189fdf08ad4e`
+
+Final SHA-256 manifest:
+```
+f5add501165829f64a0409bb22977113dd6b06e8bc8576e2b95f69ff24343d60  2esds/main.js
+a2f404f662d61f802bc394ffda1e183f0d32a45562e84a6c38e0feb4d1a4c189  2esds/manifest.json
+524d99f2eb41ef6a728b833fae5f3dbc5e7b15059987779dc9b15f811761501a  2esds/styles.css
+6574632dbe3c70dcd2a43d28ff0ecfde731806f931e5acf5882029481aad4108  2esds/versions.json
+1ce9f29fcaf5b671822eb449638e0630acbd5065f66df76e310eb336b48e1ea0  INSTALL-ANDROID.txt
+```
+
+Package verification confirms archive consistency and reproducibility. It does **not** substitute for installing/running the plugin on a physical Android device.
+
+## 4. F07 — 121-action Stage 5 contract mismatch fixed and regression-tested
+
+Primary source:
+`MyFajr/TZ/2ESDS/STAGE_5/06_ACTION_RECORDS.md` on `main`.
+
+Source audit:
+- 121 unique Action IDs;
+- 13 distinct feedback profiles;
+- 16 distinct message-outcome keys.
+
+The code reconciliation found:
+- 56 stale `feedbackProfile` values in canonical `ACTION_RECORDS` versus the primary Stage 5 source;
+- visual metadata profiles already matched the Stage 5 source;
+- 21 visual metadata outcome arrays were incomplete relative to the Stage 5 action records.
+
+Changes published:
+1. Updated all 121 canonical `ACTION_RECORDS.feedbackProfile` values from the Stage 5 source.
+2. Expanded the `MessageOutcome` type to the 16 outcome keys defined by the source.
+3. Aligned every one of the 121 visual metadata `messageOutcomes` arrays to the exact source record.
+4. Added checked-in snapshot fixture: `tests/fixtures/actions/stage5-action-contracts.json`.
+5. Added all-121 parity regression test in `tests/unit/action-registry.test.ts`: Stage 5 source fixture ↔ canonical profile ↔ visual metadata profile.
+6. Added all-121 parity regression test in `tests/unit/action-visual-metadata.test.ts`: Stage 5 profile and exact message outcomes ↔ visual metadata.
+
+Post-publication file readback compared:
+- Stage 5 fixture: 121 actions;
+- canonical records: 121;
+- visual metadata records: 121;
+- profile/outcome differences: **0**.
+
+The new checks passed in final CI run 48282341021 (916 tests).
+
+**Important status distinction:** Stage 5 feedback-profile/message-outcome parity is now VERIFIED across all 121 IDs. The full F07 implementation audit is still PARTIAL. Still required per action: exact UI entrypoint/placement, capability and enabled reason by context/platform/stage, handler/dispatch semantics, typed input, persistence side effect, real result, translated message-key coverage, confirmation gate, undo/retry/cancel and accessible host feedback. Do not mark all 121 behaviors VERIFIED merely because their profile/outcome metadata now matches.
+
+The previous detailed file `2ESDS/INTEGRATION_AUDIT/CYCLE_04_ACTION_REGISTRY_TRACE_F07.md` contains an older handler/visual snapshot at `f83e020`. Its new dated addendum records the Stage 5 parity correction. Rebind the detailed handler and per-action test columns to current HEAD before relying on them as current evidence.
+
+## 5. Other verified changes in this continuation
+
+- Six earlier failing tests were investigated and repaired without weakening fail-closed persistence. Restore keeps the rolled-back journal record; persistence failure tests exercise write + authoritative readback failure and blocked follow-up edits.
+- Fake DOM harness supports `childElementCount` and attribute selectors needed by the Gallery renderer tests.
+- Filter-chip UI tests query the accessible label, wait for async redraw after Reset and verify the search query remains unchanged.
+- Sort tests reacquire controls after re-render. Existing tests verify all nine sort choices, `lastUsedAt` usage semantics and preference rehydration.
+- Cursor continuation uses 50-item pages; tests cover gaps/duplicates and safe insertion between pages.
+- `action.library.refresh` performs authoritative `LibrarySession.reloadFromHost()`.
+- `action.object.update-metadata` has typed description/tags editing, validation, revision compare-and-set and persistent update.
+- `action.category.update-metadata` and `action.search.history.clear` are hidden when their backing model/history is unsupported; they are not exposed as enabled fake-success buttons.
+- Shared button icon rendering delegates via the Obsidian host `setIcon` adapter while preserving visible/accessibility labels. The stale comment claiming iconKey was metadata-only was corrected. The exhaustive icon-to-minimum-host-version compatibility matrix remains open.
+- Callout tests assert the logical inline/block padding contract.
+- Ajv **8.20.0** is devDependency-only; it is absent from runtime dependencies and production bundle. The three visual schemas Palette v2, Background v1 and Callout v1.2 pass actual Draft 2020-12 meta-schema validation and compilation, with selected valid/invalid schema/runtime fixture parity. Palette font-family regex was corrected to valid ECMAScript syntax. Package-manifest/library-storage schema mapping and exhaustive all-field parity remain outstanding.
+
+## 6. Canonical evidence documents updated
+
+All of these were updated append-only; earlier history/snapshots remain in place.
+
+1. [Cycle 04 schema/UI audit and final package report](https://github.com/MyFajr/TZ/blob/main/2ESDS/EXECUTION_REPORTS/CYCLE_04_SCHEMA_UI_AUDIT_AND_CLEAN_PACKAGE_2026-12-09.md) — contains superseding exact-SHA final status, 916 tests, F07 parity and refreshed ZIP hashes.
+2. [Cycle 04 Stage 1–7 atomic traceability matrix](https://github.com/MyFajr/TZ/blob/main/2ESDS/INTEGRATION_AUDIT/CYCLE_04_STAGE_1_7_ATOMIC_TRACEABILITY_MATRIX.md) — exact current HEAD and PASS evidence, F07 all-121 parity rows, explicit incomplete coverage boundary.
+3. [Cycle 04 F07 action registry trace](https://github.com/MyFajr/TZ/blob/main/2ESDS/INTEGRATION_AUDIT/CYCLE_04_ACTION_REGISTRY_TRACE_F07.md) — dated addendum corrects Stage 5 profile/outcome truth and states remaining per-action audit.
+4. [PR #28](https://github.com/MyFajr/2esds/pull/28) — updated description has exact CI/Package runs, final HEAD, package link and remaining work.
+
+## 7. Still open — do not report the master task complete
+
+1. **Full atomic Stage 1–7 matrix: NOT COMPLETE.** Existing matrix has targeted, evidence-backed rows, but not one row for every paragraph, nested bullet, table row, action, command, decision and acceptance criterion in all primary sources.
+2. **F07 full per-action UX/runtime audit: PARTIAL.** Profile/outcome parity is all 121, but handler behavior, placements, availability, persistence, translation coverage, direct tests, confirmation/undo/cancel and host feedback remain.
+3. **F06 global schema coverage: PARTIAL.** Palette v2, Background v1 and Callout v1.2 pass true Draft 2020-12 meta-schema/compile with selected runtime parity. Package-manifest/library-storage schema mapping and exhaustive field corpora remain.
+4. **F05 host icon coverage: PARTIAL.** Render path passes; exhaustive icon key ↔ minimum supported Obsidian version compatibility mapping remains.
+5. Continue F01–F13, including exhaustive Callout v1.2/contrast mapping, Gallery/Preview parity, shared UI lifecycle/accessibility, visual corpus, Reading View and Live Preview adapters, persistence/backup/restore/ZIP fault-security and interoperability, docs/ADR/worklog drift.
+6. **Host acceptance:** physical Android runtime and manual Desktop Obsidian QA remain **NOT VERIFIED / OWNER-WAIVED / NON-BLOCKING**. CI and ZIP inspection are not device-runtime evidence.
+
+## 8. Required resume procedure for the next continuation
+
+1. Read this newest final checkpoint and the linked matrix/report first; do not restart already completed tests or reapply the same code changes.
+2. Re-fetch the live feature branch head, PR #28 and latest CI/Package runs before editing. The final verified starting SHA recorded here is `5d900e67b475e5b6ae44607b677653cd153249ca`; later live commits, if any, supersede it.
+3. Continue the full source-by-source Stage 1–7 atomic matrix and F01–F13 reconciliation, with source requirement → implementation symbol → visible UI entrypoint → schema/model → behavioral test → exact-SHA CI/Package evidence.
+4. Rebind the 121-action trace to current code and trace every action end to end; retain the new Stage 5 fixture parity tests.
+5. For every code/package change, rerun CI and Package on one identical exact HEAD; do not carry green status from an earlier SHA.
+6. Keep PR #28 OPEN / NOT MERGED until every required acceptance gate and remaining blocker is actually resolved. Do not create a release/tag or start Stage 8 without authorization.
+7. Update this HANDOFF again at the end of the next work cycle with the newest exact SHA, CI/Package run IDs, test totals, installable artifact blob/checksums, new audit rows and truthful residuals.
+
+### Final status snapshot
+
+- Final verified product SHA: `5d900e67b475e5b6ae44607b677653cd153249ca`.
+- CI: PASS — 96/96 files, 916/916 tests.
+- Package: PASS — same exact SHA; reproducible bundle; checksums and Android ZIP integrity passed.
+- Current installable ZIP blob: `11874e33ba446e9e1f94c15e5278aefd4f0c0a4f`.
+- F07 Stage 5 profile/outcome parity: VERIFIED 121/121, zero mismatches.
+- F07 full handler/UX audit: PARTIAL.
+- F06 global schema coverage: PARTIAL.
+- F05 full host-version icon matrix: PARTIAL.
+- Full Stage 1–7 atomic matrix: NOT COMPLETE.
+- PR #28: OPEN / NOT MERGED.
+- Android/Desktop host QA: OWNER-WAIVED / NOT VERIFIED.
+- Merge / release / tag: NOT PERFORMED.
