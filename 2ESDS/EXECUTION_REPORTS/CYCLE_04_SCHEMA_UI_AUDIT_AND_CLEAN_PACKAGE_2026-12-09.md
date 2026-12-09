@@ -114,3 +114,72 @@ Remaining work:
 Android physical runtime and manual Desktop Obsidian QA remain **NOT VERIFIED / OWNER-WAIVED / NON-BLOCKING**. Automated CI is not host-runtime evidence.
 
 **Checkpoint status:** exact HEAD `eb0984b`; CI PASS; Package PASS; 96 files / 914 tests PASS; three visual JSON Schemas meta-validated and compiled with selected schema/runtime parity tests; F06 global PARTIAL; atomic Stage 1–7 matrix NOT COMPLETE; PR #28 OPEN / NOT MERGED; no merge/release/tag.
+
+
+---
+
+## Superseding final checkpoint — 2026-12-09 (F07 registry parity + refreshed artifact)
+
+This final section supersedes the earlier `eb0984b` checkpoint in this report.
+
+**Exact product HEAD:** [`5d900e67b475e5b6ae44607b677653cd153249ca`](https://github.com/MyFajr/2esds/commit/5d900e67b475e5b6ae44607b677653cd153249ca) on `feature/android-gallery-ux`.
+
+### Exact-SHA gates
+
+- CI [run 48282341021](https://github.com/MyFajr/2esds/actions/runs/48282341021), job `148227957797`: SUCCESS; all quality steps completed. Raw test summary: **96/96 test files passed; 916/916 tests passed**.
+- Package [run 48282355815](https://github.com/MyFajr/2esds/actions/runs/48282355815), job `148228015180`: SUCCESS on the same SHA. Fresh build, quality gate, manifest/version, exact inventory, source reproducibility, SHA-256, ZIP structure and entry integrity all completed successfully.
+- Branch tree was checked after cleanup; no temporary one-shot formatter/schema/package workflows remain.
+
+### F07 Stage 5 feedback registry reconciliation
+
+Primary source: `MyFajr/TZ/2ESDS/STAGE_5/06_ACTION_RECORDS.md`, 121 unique action rows and 13 distinct profiles.
+
+The implementation had drift:
+- 56 canonical `ACTION_RECORDS.feedbackProfile` values disagreed with the Stage 5 source.
+- 21 visual metadata `messageOutcomes` arrays were incomplete relative to the Stage 5 record.
+- visual metadata feedback profiles already matched the Stage 5 profile values.
+
+The following were corrected on the feature branch:
+- canonical `ACTION_RECORDS` profiles updated to the 121 Stage 5 values;
+- visual metadata outcome type expanded to the 16 distinct source outcomes;
+- every one of the 121 visual records now carries exactly the Stage 5 outcomes for its Action ID;
+- a checked-in fixture at `tests/fixtures/actions/stage5-action-contracts.json` captures the primary-source contract;
+- `tests/unit/action-registry.test.ts` checks canonical profile equality and canonical/visual profile equality for all 121 records;
+- `tests/unit/action-visual-metadata.test.ts` checks the profile and exact outcomes for all 121 visual records.
+
+A post-publication readback compared 121 fixture actions, 121 canonical records and 121 visual records: **0 parity differences**. All changed source/test/fixture blobs were read back from GitHub by exact blob SHA. The full CI passed with these new regression assertions enabled.
+
+This closes the previously found Stage 5 profile/outcome mismatch for all 121 IDs. It does **not** close the entire F07 audit: exact per-action UI placement, runtime capability in every context, direct handler semantics, persistence effect, translated message-key coverage, confirmation/undo/retry/cancel and host feedback still require complete source-to-code-to-test tracing. The detailed F07 table below is an earlier snapshot at `f83e020`; its new dated addendum must be used for Stage 5 profile/outcome truth.
+
+### Final installable 0.1.3 artifact
+
+The stale `dist/2esds/main.js` was rebuilt from the corrected sources and the Android ZIP was assembled from that exact production output. Package independently verified it on the final exact HEAD.
+
+- ZIP: [`dist/2ESDS-Android-install-0.1.3.zip`](https://github.com/MyFajr/2esds/raw/feature/android-gallery-ux/dist/2ESDS-Android-install-0.1.3.zip)
+- ZIP Git blob: `11874e33ba446e9e1f94c15e5278aefd4f0c0a4f`
+- `dist/2esds/main.js` Git blob: `0d59571919fdf900a9e4d2708b871c3b6ee2bdf7` (547,600 characters; contains no Ajv reference)
+- `dist/2esds/styles.css` blob: `77a4e5ae5091ed51b3e1f4391f2444704cda5c04`
+- `dist/SHA256SUMS.txt` blob: `d21e4f8b8cc6a8c37c5a5ed9aa32189fdf08ad4e`
+
+Final SHA-256 manifest:
+```
+f5add501165829f64a0409bb22977113dd6b06e8bc8576e2b95f69ff24343d60  2esds/main.js
+a2f404f662d61f802bc394ffda1e183f0d32a45562e84a6c38e0feb4d1a4c189  2esds/manifest.json
+524d99f2eb41ef6a728b833fae5f3dbc5e7b15059987779dc9b15f811761501a  2esds/styles.css
+6574632dbe3c70dcd2a43d28ff0ecfde731806f931e5acf5882029481aad4108  2esds/versions.json
+1ce9f29fcaf5b671822eb449638e0630acbd5065f66df76e310eb336b48e1ea0  INSTALL-ANDROID.txt
+```
+
+All four generated artifacts were read back from GitHub and their blob SHAs matched the GitHub App blob creation results. Ajv 8.20.0 remains an exact devDependency only; it is absent from runtime dependencies and the final production bundle.
+
+### Current boundary
+
+- CI: PASS, 96 files / 916 tests, exact SHA above.
+- Package + installable ZIP: PASS, exact same SHA above.
+- Stage 5 F07 profile/outcome parity: VERIFIED for all 121 action records.
+- Full F07 behavior/placement/feedback audit: PARTIAL.
+- F06 global schema coverage: PARTIAL (three visual schemas pass Draft 2020-12 meta-schema/compile and selected parity corpora; broader package-manifest/library-storage and exhaustive field corpora remain).
+- Full Stage 1–7 atomic matrix: NOT COMPLETE.
+- PR #28: OPEN / NOT MERGED.
+- Android/Desktop host QA: NOT VERIFIED / OWNER-WAIVED / NON-BLOCKING.
+- No merge, release or tag occurred.
