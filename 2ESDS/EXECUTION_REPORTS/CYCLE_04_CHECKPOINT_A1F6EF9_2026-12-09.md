@@ -389,3 +389,27 @@ PR #28 OPEN / NOT MERGED.
 - activity-log.filter result=success
 
 PR #28 OPEN / NOT MERGED.
+
+---
+
+## Follow-on — 2026-12-09 (HEAD 113bf06)
+
+**HEAD:** [`113bf060`](https://github.com/MyFajr/2esds/commit/113bf060)
+
+| Gate | Run | Conclusion |
+|------|-----|------------|
+| CI | [48347549654](https://github.com/MyFajr/2esds/actions/runs/48347549654) | **SUCCESS** |
+| Package | [48347554150](https://github.com/MyFajr/2esds/actions/runs/48347554150) | **SUCCESS** |
+
+### Tests
+
+- editor.exit dirty stay / clean close
+- editor.preview, undo/redo tones
+- search.open focus revision
+- migration.run already-current schema
+- settings.hotkey.configure host honesty (warning)
+- backup.create
+- activity-log.clear confirm gate
+- activity-log.rotate limit validation
+
+PR #28 OPEN / NOT MERGED.
