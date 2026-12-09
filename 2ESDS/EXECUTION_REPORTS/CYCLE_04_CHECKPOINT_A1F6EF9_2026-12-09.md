@@ -280,3 +280,24 @@ Gallery album/selection durable boundary further expanded. PR #28 OPEN.
 - list layout chip → storage `density: "list"` → rehydrate layout list + density comfortable
 
 PR #28 remains OPEN / NOT MERGED.
+
+---
+
+## Follow-on — 2026-12-09 (HEAD c52610a)
+
+**HEAD:** [`c52610a3`](https://github.com/MyFajr/2esds/commit/c52610a3)
+
+| Gate | Run | Conclusion |
+|------|-----|------------|
+| CI | [48340982213](https://github.com/MyFajr/2esds/actions/runs/48340982213) | **SUCCESS** |
+| Package | [48340987602](https://github.com/MyFajr/2esds/actions/runs/48340987602) | **SUCCESS** |
+
+### Chef's course (durable / nav)
+
+- `object.favorite.add` / `remove` on focused item
+- `filter.set` (favoritesOnly) + `filter.reset` with invalid-field gate
+- `category.reorder` by delta with distinct orders (swap observable)
+- `trash.open` inventory message for active kind
+- `library.refresh` from persistence host
+
+PR #28 OPEN / NOT MERGED.
