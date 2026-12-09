@@ -86,3 +86,18 @@ Host QA remains waived for this assignment.
 Recursive cycle continues: audit → decide → implement → test → review → fix → retest → publish → re-audit.
 
 **Owner intent preserved:** complete, coherent, maintainable product; GitHub as source of truth; no false closure.
+
+---
+
+## Follow-on — 2026-12-09 (HEAD fb7e61b)
+
+**New HEAD:** [`fb7e61be`](https://github.com/MyFajr/2esds/commit/fb7e61be) — `test(gallery): density preference UI-storage-rehydrate round-trip`
+
+| Gate | Run | Conclusion |
+|------|-----|------------|
+| CI | [48322339086](https://github.com/MyFajr/2esds/actions/runs/48322339086) | **SUCCESS** |
+| Package | [48322343841](https://github.com/MyFajr/2esds/actions/runs/48322343841) | **SUCCESS** |
+
+Added gallery unit test covering density UI (`large`/`comfortable`/`compact`) → storage (`large`/`medium`/`compact`) → rehydrate path. No product source change; regression coverage only.
+
+PR #28 remains OPEN / NOT MERGED.
