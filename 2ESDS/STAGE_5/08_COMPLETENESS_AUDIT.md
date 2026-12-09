@@ -182,3 +182,42 @@ Preserve G-01 independent Palette/Background behavior, G-09 canonical Trash ID +
 - Stage 6 remains **NOT STARTED / NOT AUTHORIZED**. It requires separate explicit owner authorization; when authorized, proceed with independent ready work and do not let final device QA or non-critical polish stall unrelated tasks.
 - Stage 7 remains **NOT STARTED**; it depends on stable Stage 6 interfaces and an approved Stage7.1 storage/schema ADR.
 - ADR-002 remains PROPOSED; production parser and new note syntax remain prohibited.
+
+
+## Cycle 04 implementation reconciliation — 2026-12-09
+
+The earlier "Stage 6 not started/authorized" and "Stage 7 not started" statements
+are historical snapshots and are superseded by later owner-authorized Stage 6
+and Stage 7 execution tasks. They are not current project status.
+
+### F03 catalog implementation
+
+The current 2ESDS branch implements all nine canonical sort choices, persists
+canonical keys while accepting legacy preference values, and uses
+`updatedAt` descending as the default with normalized-name/stable-ID ties.
+Unknown `lastUsedAt` values remain a separate bucket. Recents use
+`lastOpenedAt`; opening an item does not update `lastUsedAt`, while a
+successful saved-object apply/use does.
+
+Gallery rendering uses cursor continuation with a 50-item maximum, query-bound
+cursor tokens, a bounded sorted-query cache, cached category summaries and
+binary-search continuation. The library bridge indexes open events in one
+pass. Search relevance is ordered by exact name, exact category, exact tag,
+word prefix, partial name and payload description; user-selected sort is the
+tie-break. Filter chips are removable, Reset preserves the query, and custom
+date bounds are supported.
+
+**F03 remains PARTIAL** for two evidence-backed reasons: the durable
+`LibraryRecord` has tags and payload description but no separate keyword
+field, so exact keyword matching is not yet a persisted search dimension; and
+large-library Android memory/frame-time measurements have not been performed.
+The optional `CatalogItem.keywords` projection is supported, but the current
+Library bridge does not fabricate keywords from unrelated fields. Virtualization
+remains deferred until measured evidence justifies it.
+
+### Current gate status
+
+Automated CI for the exact Cycle 04 head is pending. Source-level changes are
+not called verified until typecheck, lint, formatting, unit tests and production
+build pass on that exact head. Desktop/Android host QA and large-library
+performance remain NOT VERIFIED; owner-waived host checks do not become PASS.
