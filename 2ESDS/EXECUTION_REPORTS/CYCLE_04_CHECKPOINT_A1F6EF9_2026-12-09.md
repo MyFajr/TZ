@@ -413,3 +413,26 @@ PR #28 OPEN / NOT MERGED.
 - activity-log.rotate limit validation
 
 PR #28 OPEN / NOT MERGED.
+
+---
+
+## Follow-on — 2026-12-09 (HEAD bf357ec)
+
+**HEAD:** [`bf357ec0`](https://github.com/MyFajr/2esds/commit/bf357ec0)
+
+| Gate | Run | Conclusion |
+|------|-----|------------|
+| CI | [48350030216](https://github.com/MyFajr/2esds/actions/runs/48350030216) | **SUCCESS** |
+| Package | [48350034233](https://github.com/MyFajr/2esds/actions/runs/48350034233) | **SUCCESS** |
+
+### Tests
+
+- selection.tags.remove gate + remove
+- selection.toggle-item catalog UI ack
+- editor.reset / save-without-draft / validation.toggle-details
+- preview.scale.set + next/previous cycle
+- backup.cancel no-active-run
+- operation.undo empty stack
+- activity-log.event.open requires eventId
+
+PR #28 OPEN / NOT MERGED.
