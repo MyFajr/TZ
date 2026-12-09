@@ -322,3 +322,25 @@ PR #28 OPEN / NOT MERGED.
 - library.open.background
 
 PR #28 OPEN / NOT MERGED.
+
+---
+
+## Follow-on — 2026-12-09 (HEAD edd240d) — SHIELDS
+
+**HEAD:** [`edd240d3`](https://github.com/MyFajr/2esds/commit/edd240d3)
+
+| Gate | Run | Conclusion |
+|------|-----|------------|
+| CI | [48343259958](https://github.com/MyFajr/2esds/actions/runs/48343259958) | **SUCCESS** |
+| Package | [48343264623](https://github.com/MyFajr/2esds/actions/runs/48343264623) | **SUCCESS** |
+
+### Shield bank
+
+- filter.open toggle · view.toggle-metadata · sort.set cycle
+- library.open.settings / help → settings-help
+- object.move-category into nav category
+- object.create-from + focus on copy
+- category.sort order normalize
+- search.history.clear honest warning
+
+PR #28 OPEN / NOT MERGED.
