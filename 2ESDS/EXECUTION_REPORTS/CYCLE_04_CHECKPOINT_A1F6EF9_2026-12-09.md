@@ -301,3 +301,24 @@ PR #28 remains OPEN / NOT MERGED.
 - `library.refresh` from persistence host
 
 PR #28 OPEN / NOT MERGED.
+
+---
+
+## Follow-on — 2026-12-09 (HEAD 8659e1e) — KRAKEN
+
+**HEAD:** [`8659e1e2`](https://github.com/MyFajr/2esds/commit/8659e1e2)
+
+| Gate | Run | Conclusion |
+|------|-----|------------|
+| CI | [48342146600](https://github.com/MyFajr/2esds/actions/runs/48342146600) | **SUCCESS** |
+| Package | [48342151181](https://github.com/MyFajr/2esds/actions/runs/48342151181) | **SUCCESS** |
+
+### Kraken wave tests
+
+- search.query / search.clear
+- view.set-list / set-grid / set-density
+- object.open-details / rename / duplicate
+- category.create.background
+- library.open.background
+
+PR #28 OPEN / NOT MERGED.
