@@ -2,8 +2,8 @@
 
 **Status:** IN PROGRESS — partial checkpoint only; exhaustive Stage 1–7 atomic coverage NOT COMPLETE  
 **Baseline HEAD at matrix start:** `4bba290`  
-**Current HEAD:** [`eb0984b`](https://github.com/MyFajr/2esds/commit/eb0984b16a613715fbd8eb718aafdc4d96bc9721) on `feature/android-gallery-ux` (CI + Package SUCCESS on exact SHA; 96 files / 914 tests) 
-**Last pushed/CI-verified HEAD:** [`eb0984b16a613715fbd8eb718aafdc4d96bc9721`](https://github.com/MyFajr/2esds/commit/eb0984b16a613715fbd8eb718aafdc4d96bc9721) ([CI](https://github.com/MyFajr/2esds/actions/runs/48279451714) / [Package](https://github.com/MyFajr/2esds/actions/runs/48279465769) SUCCESS; raw log 96 files / 914 tests)  
+**Current HEAD:** [`5d900e6`](https://github.com/MyFajr/2esds/commit/5d900e67b475e5b6ae44607b677653cd153249ca) on `feature/android-gallery-ux` (CI + Package SUCCESS on exact SHA; 96 files / 916 tests) 
+**Last pushed/CI-verified HEAD:** [`5d900e67b475e5b6ae44607b677653cd153249ca`](https://github.com/MyFajr/2esds/commit/5d900e67b475e5b6ae44607b677653cd153249ca) ([CI](https://github.com/MyFajr/2esds/actions/runs/48282341021) / [Package](https://github.com/MyFajr/2esds/actions/runs/48282355815) SUCCESS; raw log 96 files / 916 tests)  
 **Date opened:** 2026-12-08
 
 One row = one atomic requirement from primary sources. Statuses only:
@@ -162,3 +162,41 @@ This matrix is still **IN PROGRESS / NOT COMPLETE**. It is not yet a full row-pe
 - PR #28: OPEN / NOT MERGED.
 - Android/Desktop host QA: OWNER-WAIVED / NOT VERIFIED / NON-BLOCKING.
 - No merge, release, tag or Stage 8 work.
+
+
+---
+
+## Superseding final checkpoint — exact HEAD 5d900e6 (2026-12-09)
+
+**Product state:** `MyFajr/2esds` `feature/android-gallery-ux` @ [`5d900e67b475e5b6ae44607b677653cd153249ca`](https://github.com/MyFajr/2esds/commit/5d900e67b475e5b6ae44607b677653cd153249ca).
+
+- CI [48282341021](https://github.com/MyFajr/2esds/actions/runs/48282341021): SUCCESS; Typecheck, Lint, Format, Test, Build, Validate all passed; raw Vitest **96/96 files, 916/916 tests**.
+- Package [48282355815](https://github.com/MyFajr/2esds/actions/runs/48282355815): SUCCESS on same SHA; source rebuild, quality gate, manifest/version, exact inventory, reproducibility, SHA-256, ZIP structure and entry integrity all passed.
+- Final Android ZIP blob: `11874e33ba446e9e1f94c15e5278aefd4f0c0a4f`.
+- Final production bundle blob: `0d59571919fdf900a9e4d2708b871c3b6ee2bdf7`; SHA256 manifest blob: `d21e4f8b8cc6a8c37c5a5ed9aa32189fdf08ad4e`.
+- PR #28 remains OPEN / NOT MERGED; no merge/release/tag. Android/Desktop host QA remains OWNER-WAIVED / NOT VERIFIED.
+
+### F07 Stage 5 action contract — exact 121-row parity
+
+The primary source `2ESDS/STAGE_5/06_ACTION_RECORDS.md` has 121 unique action rows and 13 distinct feedback profiles. Final feature-branch reconciliation corrected 56 stale canonical `feedbackProfile` values and completed all 121 visual `messageOutcomes` arrays. A checked-in Stage 5 fixture is now the regression source for:
+- all 121 `ACTION_RECORDS.feedbackProfile` values;
+- all 121 visual metadata `feedbackProfile` values;
+- all 121 visual metadata `messageOutcomes` arrays;
+- equality between canonical and visual profile fields.
+
+Post-publication parity audit: **121 Stage 5 rows / 121 canonical records / 121 visual records / 0 mismatches**. Regression tests `tests/unit/action-registry.test.ts` and `tests/unit/action-visual-metadata.test.ts` pass in CI 48282341021.
+
+| Req ID | Source | Requirement / behavior verified | Implementation / test evidence | Exact run | Status | Residual |
+|--------|--------|-------------------------------|---------------------------------|-----------|--------|----------|
+| C4-F07-PROFILE-PARITY | Stage5 §25.1.3 + `06_ACTION_RECORDS.md` | All 121 canonical ActionRecord profiles match the Stage5 primary source and visual metadata | `tests/fixtures/actions/stage5-action-contracts.json`; `canonical-registry.ts`; `action-registry.test.ts` | CI 48282341021 | VERIFIED | Per-action handler/UI/persistence/feedback audit remains partial |
+| C4-F07-OUTCOME-PARITY | Stage5 `06_ACTION_RECORDS.md` | All 121 visual message-outcome arrays exactly match the source, using the 16 declared outcome keys | Stage5 fixture; `action-visual-metadata.ts`; `action-visual-metadata.test.ts` | CI 48282341021 | VERIFIED | Translation catalog completeness and actual rendered outcome behavior remain to be traced per action |
+| C4-S1-CI-FINAL | Cycle04 §7.5 | Final exact SHA passes every required quality step | CI job 148227957797; 96 files / 916 tests | [48282341021](https://github.com/MyFajr/2esds/actions/runs/48282341021) | VERIFIED | No physical-host behavior implied |
+| C4-S7-PACKAGE-FINAL | Cycle04 §7.4–7.5 | Final bundle is reproducible and exact install ZIP passes manifest, inventory, SHA256 and entry integrity | Package job 148228015180; ZIP blob `11874e33ba446e9e1f94c15e5278aefd4f0c0a4f` | [48282355815](https://github.com/MyFajr/2esds/actions/runs/48282355815) | VERIFIED | Android device installation/operation remains not verified |
+
+### Final residual boundary
+
+This superseding checkpoint does **not** close the full Stage 1–7 audit. The matrix remains **IN PROGRESS / NOT COMPLETE**. F07 profile/outcome parity is now verified for all 121 IDs, but per-action placement, availability/enabled reason, handler behavior, persistence, real feedback rendering, translation-key coverage, confirmation, undo, retry/cancel and accessibility still need exhaustive row-level audit. F06 remains PARTIAL globally; F05 still lacks the exhaustive minimum-host-version icon matrix. F01–F13 and every Stage 1–7 primary-source paragraph/bullet/table/action/acceptance criterion still require full traceability.
+
+The prior F07 detailed trace at `f83e020` is a historical snapshot; use the dated parity addendum in `CYCLE_04_ACTION_REGISTRY_TRACE_F07.md` for current profile/outcome truth. The current trace must be fully rebound to the exact HEAD before treating its per-action handler/test columns as current.
+
+**Global state:** CI PASS; Package PASS; 96 files / 916 tests PASS; Stage 5 profile/outcome parity 121/121 PASS; full F07 behavior audit PARTIAL; F06 global PARTIAL; full Stage 1–7 matrix NOT COMPLETE; PR #28 OPEN / NOT MERGED; host QA OWNER-WAIVED / NOT VERIFIED; no merge/release/tag.
