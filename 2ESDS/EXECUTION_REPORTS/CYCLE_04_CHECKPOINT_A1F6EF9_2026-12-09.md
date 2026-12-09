@@ -128,3 +128,31 @@ PR #28 remains OPEN / NOT MERGED.
 - Remaining F07 work is exhaustive per-action UI placement / translation / confirm-key coverage, not missing handlers for the Gallery bulk set.
 
 PR #28 remains OPEN / NOT MERGED.
+
+---
+
+## Follow-on — 2026-12-09 (HEAD e819abe)
+
+**HEAD:** [`e819abe7`](https://github.com/MyFajr/2esds/commit/e819abe7)
+
+| Gate | Run | Conclusion |
+|------|-----|------------|
+| CI | [48326211347](https://github.com/MyFajr/2esds/actions/runs/48326211347) | **SUCCESS** |
+| Package | [48326216158](https://github.com/MyFajr/2esds/actions/runs/48326216158) | **SUCCESS** |
+
+### Product changes in this wave
+
+1. **F06 schemas (new files)**
+   - `schemas/package-manifest.schema.json` — Draft 2020-12 PackageManifest
+   - `schemas/library-preferences.schema.json` — Draft 2020-12 LibraryPreferences
+   - Ajv meta-schema + valid/invalid fixture tests in `schema-documents.test.ts` (15 schema tests total)
+
+2. **Gallery Background large-preview**
+   - Unit test: details-preview for background shows `data-esds-large-preview` and layer count text
+   - `FakeEl.style.setProperty` in test harness so background engine CSS vars can apply in DOM mocks
+
+3. Prior tests retained: density preference round-trip, selection.trash confirm gate
+
+F06 global remains PARTIAL (full library-storage record envelopes / exhaustive field corpora still open), but package-manifest and preferences structural contracts are now schema-backed.
+
+PR #28 remains OPEN / NOT MERGED.

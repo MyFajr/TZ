@@ -242,3 +242,14 @@ This addendum only records behaviors and CI/Package evidence checked at exact `a
 | F07-ALIAS-TRASH | Stage 5 | library.open.trash alias → trash.open | action-registry resolveActionId + availability hidden | VERIFIED | |
 
 **HEAD 860fc3e:** CI PASS, Package PASS.
+
+### F06 / Gallery continuation — HEAD e819abe
+
+| Req ID | Source | Requirement | Evidence | Status | Residual |
+|--------|--------|-------------|----------|--------|----------|
+| F06-MANIFEST-SCHEMA | F06 / package-format | PackageManifest Draft 2020-12 schema | schemas/package-manifest.schema.json + schema-documents tests | VERIFIED | full EsdsLibraryPackage envelope residual |
+| F06-PREFS-SCHEMA | F06 / LibraryPreferences | preferences structural schema | schemas/library-preferences.schema.json + tests | VERIFIED | |
+| GAL-BG-PREVIEW-01 | Gallery UX | Background large-preview + layer count | albums-and-selection bg details-preview test | VERIFIED | multi-layer payload geometry residual |
+| C4-LIVE-e819abe | quality gate | CI+Package on e819abe | 48326211347 / 48326216158 | VERIFIED | |
+
+**HEAD e819abe:** CI PASS, Package PASS.
