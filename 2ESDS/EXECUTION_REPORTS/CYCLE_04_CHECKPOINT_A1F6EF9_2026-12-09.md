@@ -178,3 +178,24 @@ PR #28 remains OPEN / NOT MERGED.
 F06 library-storage structural slice advanced (manifest, preferences, activity, recent). Full LibraryRecord JSON Schema still residual (domain validators remain typed runtime).
 
 PR #28 OPEN / NOT MERGED.
+
+---
+
+## Follow-on — 2026-12-09 (HEAD aada607)
+
+**HEAD:** [`aada607d`](https://github.com/MyFajr/2esds/commit/aada607d)
+
+| Gate | Run | Conclusion |
+|------|-----|------------|
+| CI | [48330822737](https://github.com/MyFajr/2esds/actions/runs/48330822737) | **SUCCESS** |
+| Package | [48330826879](https://github.com/MyFajr/2esds/actions/runs/48330826879) | **SUCCESS** |
+
+### Tests added
+
+- `action.category.cover.set` / `cover.remove` durable `coverItemId` round-trip
+- `action.selection.move-category` moves selected items to target category
+- cross-kind selection move rejected (assertMoveKind), source category unchanged
+
+No product behavior regression; coverage only forward.
+
+PR #28 OPEN / NOT MERGED.
