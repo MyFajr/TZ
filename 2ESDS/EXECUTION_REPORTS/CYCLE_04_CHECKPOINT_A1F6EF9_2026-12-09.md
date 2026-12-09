@@ -344,3 +344,25 @@ PR #28 OPEN / NOT MERGED.
 - search.history.clear honest warning
 
 PR #28 OPEN / NOT MERGED.
+
+---
+
+## Follow-on — 2026-12-09 (HEAD 47d2719)
+
+**HEAD:** [`47d2719f`](https://github.com/MyFajr/2esds/commit/47d2719f)
+
+| Gate | Run | Conclusion |
+|------|-----|------------|
+| CI | [48345071355](https://github.com/MyFajr/2esds/actions/runs/48345071355) | **SUCCESS** |
+| Package | [48345075895](https://github.com/MyFajr/2esds/actions/runs/48345075895) | **SUCCESS** |
+
+### Tests
+
+- object.create → durable + palette-editor
+- object.edit → draft loaded
+- object.open / preview → details-preview
+- category.move-items focused → target category
+- library.open.activity-log → activity-history
+- command.availability.explain success
+
+PR #28 OPEN / NOT MERGED.
