@@ -474,3 +474,50 @@ PR #28 OPEN / NOT MERGED.
 - preview scale tour + example cycle
 
 PR #28 OPEN / NOT MERGED.
+
+---
+
+## FINAL SESSION CHECKPOINT — 2026-12-09 (HEAD 1794753)
+
+**Branch:** `feature/android-gallery-ux`  
+**HEAD:** [`17947539`](https://github.com/MyFajr/2esds/commit/17947539)  
+**PR:** #28 OPEN / NOT MERGED
+
+| Gate | Run | Conclusion |
+|------|-----|------------|
+| CI | [48389466766](https://github.com/MyFajr/2esds/actions/runs/48389466766) | **SUCCESS** |
+| Package | [48389471709](https://github.com/MyFajr/2esds/actions/runs/48389471709) | **SUCCESS** |
+
+### Session delivery summary
+
+1. **F07 / Gallery action boundary:** all **120/120** registered handlers exercised in gallery tests (gates + durable paths).
+2. **Deep / fileIO:** mock `PackageFileIO` export/import round-trips (object, category, selection, library, background).
+3. **Durable workflows:** favorite/trash/restore/permanent; merge; bulk tags/move; album lifecycle pin/hide/cover; backup restore identity.
+4. **Editor:** dirty exit safety, save, save-copy, revision conflict, validate/discard.
+5. **Undo/versions:** versions.open, version.restore, undo/redo last-change after rename stack.
+6. **Prefs:** density + itemSort + categorySort + searchScope matrices; list layout rehydrate; refresh.
+7. **Isolation:** palette vs background selection/tags; dual category ownerKind + cover.
+8. **F06 schemas earlier:** package-manifest, library-preferences, activity-event, recent-event + Ajv tests.
+9. **CI/Package:** repeatedly green on progressive HEADs; Package quality gates held.
+
+### Finale wave tests
+
+- prefs itemSort/categorySort/searchScope matrix + refresh
+- search + favoritesOnly + select-all + reset
+- update-metadata tags + stale revision warning
+- operation.report open/copy
+- activity rotate/clear
+- triple rename undo history + last-change redo
+- parallel palette/background bulk isolation
+- selection.export → import replace
+- editor.save stale baseRevision conflict
+- dual-kind categories + cover scoped
+
+### Residual (not closed this session)
+
+- PR #28 still **OPEN** (no merge per policy)
+- Host/Obsidian QA with real file pickers
+- Multi-page select-all completeness under live catalog pagination edge cases
+- Full Stage 1–7 atomic matrix document rows still need formal row-by-row closure audit against TZ master task
+
+**Status:** Gallery durable/action boundary massively fortified; quality gates green; ready for continued matrix closure on next session.
