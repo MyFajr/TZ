@@ -576,3 +576,59 @@ Next safe sequence:
 6. Re-check PR #28 head, base, mergeability, and all required checks. Merge only if the findings above are closed and the evidence is green.
 
 No merge, release, tag, or force-push was performed in this review.
+
+
+---
+
+## Owner-directed continuation status — 2026-12-09 (Cycle 04 resumed)
+
+### Latest verified repository state
+
+- Product repository: `MyFajr/2esds`.
+- Working branch: `feature/android-gallery-ux`.
+- Latest published HEAD at this update: `79c89f55c3a8b30329362f8e3663b5d516e3573c`.
+- PR #28 remains OPEN / NOT MERGED; base: `delivery/android-installable`; head matches the latest branch HEAD.
+- PR URL: https://github.com/MyFajr/2esds/pull/28
+- Delivery branch HEAD: `ea672539fa6c3fe5b19bf9bac6d89c7493fc35ca`.
+- Compare reports feature branch ahead by 251 commits, behind by 0. This large delta is intentional historical integration; do not merge based on commit count alone.
+- PR is mergeable at GitHub metadata level, but `mergeable_state=unstable`; required checks are not yet green.
+
+### Cycle 04 changes published in this continuation
+
+The following source/test areas were changed on the feature branch:
+- persistence session reconciliation now compares the complete persistence envelope, cleans up the pending promise reference, and distinguishes confirmed-not-committed from uncertain outcomes;
+- restore action captures the pre-restore recovery point and attempts rollback if the commit marker cannot be persisted;
+- metadata update revalidates Palette V2 / Background V1 payloads;
+- deprecated action aliases are hidden by their direct registry record;
+- Callout border diagnostics point to the exact nested color path; Callout CSS padding emits axis-specific declarations and mobile padding;
+- catalog cursor/sort/filter tests and canonical preference assertions were corrected;
+- activity/persistence failure tests were aligned to durable-state behavior;
+- temporary one-shot formatter workflow and its ignore entry were removed after use.
+
+These are implementation changes, not proof that all Stage 1–7 requirements are closed.
+
+### CI and package evidence on latest HEAD
+
+- CI run `48271086043` is PENDING/queued on exact HEAD `79c89f55c3a8b30329362f8e3663b5d516e3573c`: https://github.com/MyFajr/2esds/actions/runs/48271086043
+- Package run `48271091196` is QUEUED on the same exact HEAD: https://github.com/MyFajr/2esds/actions/runs/48271091196
+- The earlier package run on `463aab8e0ecefd0f622516d80614c2a80e862237` ended `action_required`, not PASS.
+- Earlier CI runs on older intermediate SHAs failed while the above fixes were being applied. Do not reuse those failures as the status of the latest HEAD.
+- TypeScript and ESLint passed in the last inspected CI attempt before the Prettier repair. Prettier then completed successfully via the one-shot formatter. The full CI and Package result on the current HEAD remains NOT VERIFIED until runs 48271086043 and 48271091196 finish successfully.
+- The branch contains `dist/2ESDS-Android-install-0.1.3.zip`, but its rebuild/reproducibility/checksum/ZIP validation on the latest HEAD is NOT VERIFIED. Do not present an old ZIP as the freshly verified package for this HEAD.
+
+### Merge decision
+
+The owner authorized merging if safe and adequately verified. **Do not merge yet.** The current exact HEAD has pending CI and Package checks, and the full atomic Stage 1–7 audit/traceability matrix required by Cycle 04 has not been completed in this continuation. Physical Android runtime acceptance also remains NOT VERIFIED unless the owner supplies device evidence.
+
+### Remaining required work
+
+1. Wait for CI run 48271086043 and Package run 48271091196; inspect job steps and raw logs on the exact HEAD.
+2. Fix any new failures, commit/push, and repeat both workflows until green on one identical HEAD.
+3. Independently validate the generated 0.1.3 ZIP, SHA-256, manifest/version, archive inventory, and reproducibility on that same HEAD.
+4. Complete the Cycle 04 atomic Stage 1–7 traceability matrix against all canonical source documents. Do not mark requirements VERIFIED merely because a file, UI label, handler, or test name exists.
+5. Reconcile all P0 findings and update the PR body with verified evidence and residuals.
+6. Re-check PR #28 checks, base/head SHA, and mergeability. Merge only when all required gates are green and no unresolved P0 blocks remain. No release/tag is implied.
+
+### Explicit status boundary
+
+At this point: source fixes published = YES; latest CI = PENDING; latest Package = QUEUED; PR merged = NO; latest ZIP independently verified = NO; full Stage 1–7 atomic audit = NOT COMPLETE; Android device acceptance = NOT VERIFIED.
