@@ -632,3 +632,74 @@ The owner authorized merging if safe and adequately verified. **Do not merge yet
 ### Explicit status boundary
 
 At this point: source fixes published = YES; latest CI = PENDING; latest Package = QUEUED; PR merged = NO; latest ZIP independently verified = NO; full Stage 1–7 atomic audit = NOT COMPLETE; Android device acceptance = NOT VERIFIED.
+
+
+---
+
+## Continuation checkpoint — 2026-12-09 (after session interruption)
+
+This section supersedes the pending CI/Package status recorded in the previous addendum above. It is the resume point for the NEXT CHAT. The owner clarified that continuation should happen in a separate chat; therefore this handoff is the cross-chat source of truth. In the next chat, read this file first and continue from the exact state below. Do not restart the audit or repeat already completed source edits.
+
+### Exact product GitHub state rechecked
+
+- Product repository: `MyFajr/2esds`.
+- Working branch: `feature/android-gallery-ux`.
+- Exact branch HEAD: `79c89f55c3a8b30329362f8e3663b5d516e3573c`.
+- PR #28: OPEN / NOT MERGED; base `delivery/android-installable`; head is the feature branch at the SHA above.
+- PR URL: https://github.com/MyFajr/2esds/pull/28
+- CI run: https://github.com/MyFajr/2esds/actions/runs/48271086043
+- Package run: https://github.com/MyFajr/2esds/actions/runs/48271091196
+- Both runs were executed against exact SHA `79c89f55c3a8b30329362f8e3663b5d516e3573c`.
+
+### Final CI result — FAILED (not pending)
+
+CI run `48271086043`, job `148188884175` (“Quality gate”):
+- Checkout, Node setup, dependency install: SUCCESS.
+- Typecheck: SUCCESS.
+- Lint: SUCCESS.
+- Format check: SUCCESS.
+- Test: FAILURE.
+- Build and package validation: SKIPPED because tests failed.
+- Test totals from the raw log: **96 test files; 91 passed, 5 failed; 909 tests; 903 passed, 6 failed.**
+
+Six failing tests, across five files:
+1. `tests/integration/stage7-package-actions.test.ts` — “rolls back a restore when its durable commit marker cannot be saved”; expected no remaining item, received one.
+2. `tests/integration/stage7-persistence-faults.test.ts` — “marks the session unhealthy when the rollback itself cannot be persisted”; expected rollback-unverified error text, received “The pre-action snapshot was restored and persisted.”
+3. `tests/unit/catalog-query-seam.test.ts` — “renders removable active-filter chips without clearing the search query”; expected non-null element, received null.
+4. `tests/unit/gallery/albums-and-selection.test.ts` — “sort selection round-trips through persisted view preferences”; expected sort key `name`, received `lastUsedAt`.
+5. `tests/unit/visualization/callout-v12-contract.test.ts` — “emits title weight/size, body size, padding and gaps”; test expects shorthand `padding:18px 24px;`, implementation emits equivalent axis-specific `padding-inline:24px;padding-block:18px;`.
+6. `tests/unit/visualization/callout-v12-contract.test.ts` — “narrow width media query and wrapping are handled”; test expects shorthand `padding:0.5rem 0.75rem;`, implementation emits axis-specific `padding-inline` / `padding-block` declarations.
+
+The last two appear to be stale test expectations relative to the deliberate axis-specific CSS output; confirm against the Callout v1.2 source and actual CSS contract before changing implementation or tests. Do not blindly revert the CSS change. The first four require investigation to distinguish implementation regressions from incorrect fixtures/expectations; fix the behavior or test only after tracing the relevant contract.
+
+### Package result — FAILED at quality gate; archive checks did not run
+
+Package run `48271091196`, job `148188865821`:
+- Checkout, Node setup, dependency install: SUCCESS.
+- Rebuild production bundle from sources: SUCCESS.
+- Quality gate on exact source commit: FAILURE (same six failing tests above).
+- Manifest/version consistency, exact four-file dist inventory, reproducible build, SHA-256, ZIP structure/integrity: SKIPPED.
+- Therefore the ZIP on this HEAD is **NOT VERIFIED**. Do not state that the current ZIP is installable/validated based on older runs.
+
+### Immediate next actions in the next chat
+
+1. Re-fetch branch HEAD, PR #28, and current checks before editing; confirm no later commits or runs supersede this checkpoint.
+2. Inspect the exact source and tests for the four behavior/persistence/catalog/gallery failures. Determine whether each is a real regression, a test fixture mismatch, or an outdated assertion. Preserve fail-closed persistence guarantees; do not weaken safety semantics to make tests pass.
+3. For the two Callout CSS failures, compare emitted CSS with the owner’s Callout v1.2 specification and existing intended axis-specific implementation. Update tests only if the implementation satisfies the normative contract; otherwise fix implementation.
+4. Make minimal targeted changes on the authorized feature branch; commit/push through GitHub App/API workflow, not an improvised external file transfer.
+5. Re-run CI and Package. Require both SUCCESS on the same exact new HEAD. Inspect raw logs and ensure build, manifest/version, dist inventory, reproducibility, SHA-256 and ZIP integrity stages actually execute and pass.
+6. Continue the still-incomplete Cycle 04 full atomic Stage 1–7 audit and create/update `2ESDS/INTEGRATION_AUDIT/CYCLE_04_STAGE_1_7_ATOMIC_TRACEABILITY_MATRIX.md` per the canonical task. The prior source edits and passing subsets do not constitute a completed audit.
+7. Update PR #28 with evidence and residuals. Do not merge until the audit findings and required gates are closed. No release/tag.
+8. Update this handoff again with exact new SHA, commit(s), CI/Package run IDs, test totals, ZIP verification evidence, audit coverage, and residuals.
+
+### Explicit status at this checkpoint
+
+- Previous Cycle 04 source/test changes published on feature branch: YES.
+- Typecheck / Lint / Format on SHA `79c89f5`: PASS.
+- CI on SHA `79c89f5`: FAIL (6 tests).
+- Package rebuild on SHA `79c89f5`: bundle build passed; quality gate failed; archive verification skipped.
+- Current ZIP independently verified on SHA `79c89f5`: NO.
+- Full atomic Stage 1–7 audit/matrix: NOT COMPLETE.
+- PR #28 merged: NO.
+- Android device acceptance: NOT VERIFIED.
+- Next-chat resume point: diagnose and fix the six failing tests first, then rerun both workflows on one exact HEAD and continue the full audit.
