@@ -1,0 +1,88 @@
+# Cycle 04 — Live checkpoint on exact HEAD a1f6ef9 (2026-12-09)
+
+**Task:** 2ESDS-STAGE-1-7-GALLERY-RECURSIVE-COMPLETION-2026-12-09  
+**Product:** MyFajr/2esds  
+**Branch:** `feature/android-gallery-ux`  
+**Exact HEAD:** [`a1f6ef9d6f5498e2c1c6d84e15c6f4893b8e45d9`](https://github.com/MyFajr/2esds/commit/a1f6ef9d6f5498e2c1c6d84e15c6f4893b8e45d9)  
+**PR:** [#28](https://github.com/MyFajr/2esds/pull/28) — OPEN / NOT MERGED, base `delivery/android-installable` @ `ea672539fa6c3fe5b19bf9bac6d89c7493fc35ca`  
+**Date:** 2026-12-09  
+
+This supersedes earlier Cycle 04 package/CI claims that were bound to older SHAs (`5d900e6`, `eb0984b`, `a8ac95a`). Historical records remain unchanged.
+
+## 1. Exact-SHA gates (live revalidation)
+
+| Gate | Run | Conclusion | Notes |
+|------|-----|------------|-------|
+| **CI** | [48320328053](https://github.com/MyFajr/2esds/actions/runs/48320328053) | **SUCCESS** | workflow_dispatch on exact a1f6ef9 |
+| Typecheck | same | PASS | |
+| Lint | same | PASS | |
+| Format check | same | PASS | |
+| Test | same | PASS | |
+| Build | same | PASS | |
+| Validate package | same | PASS | |
+| **Package** | [48320303984](https://github.com/MyFajr/2esds/actions/runs/48320303984) | **SUCCESS** | workflow_dispatch on exact a1f6ef9 |
+| Rebuild production bundle | same | PASS | |
+| Quality gate on exact source | same | PASS | |
+| Manifest / version consistency | same | PASS | |
+| Dist inventory (four installable files) | same | PASS | |
+| Committed build reproducible from sources | same | PASS | |
+| SHA-256 checksums | same | PASS | |
+| ZIP structure and entry integrity | same | PASS | |
+
+Previous Package conclusion `action_required` on the same SHA (run 48313093106, pull_request event) is superseded by the successful workflow_dispatch run above. Do not transfer PASS status from older SHAs; this table is the live truth for `a1f6ef9`.
+
+## 2. Commit range since last fully documented green (`5d900e6`)
+
+```
+a1f6ef9 build: refresh reproducible installable package
+2f21da6 ci(package): normalize action policy source formatting
+bdd9648 style(actions): format durable storage capability policy
+```
+
+Changes are formatting / package-workflow normalization and the resulting bot refresh of the installable artifact. No product-behavior commits in this narrow range.
+
+## 3. Known verified slices (carried forward, re-bound to live HEAD)
+
+- Stage 5 action feedback-profile / message-outcome parity: 121/121 Action IDs, 13 profiles, 16 outcome keys, 0 differences (fixture + registry tests). Full per-action UI/handler/persistence/translation/confirmation audit remains **PARTIAL**.
+- F06: Palette v2, Background v1, Callout v1.2 pass Draft 2020-12 meta-schema validation/compile and selected schema/runtime fixtures. Package-manifest / library-storage envelopes and exhaustive field corpora remain **PARTIAL**.
+- F05: shared icon render path via Obsidian host adapter verified; exhaustive icon → minimum host version matrix remains **PARTIAL**.
+- F03: nine sort keys + category/favorites/recents/date filters verified in catalog path; full Stage 5/6 atomic source-to-code matrix remains incomplete.
+- Gallery (static + unit evidence):
+  - Albums destination with covers (`renderCategoryCover` / `resolveCoverItemId`), item counts, create category, pin/hide/delete labels, disposition panel.
+  - Selection mode + bulk bar (select-all, invert, clear, favorite, unfavorite, trash, exit, move-to-category).
+  - Density values: `large` | `comfortable` | `compact` + layout `grid` | `list`.
+  - Large preview path (`details-preview`, `data-esds-large-preview`).
+  - Category chip strip without hard 12-chip cap.
+- Host Android / Desktop runtime QA: **OWNER-WAIVED / NOT VERIFIED / NON-BLOCKING** (this task is not Stage 8).
+
+## 4. Explicitly NOT closed
+
+1. Full atomic Stage 1–7 traceability matrix still sample-based / NOT COMPLETE.
+2. F07 full 121-action behavior (placement, capability context, handler semantics, persistence, feedback, i18n, confirm/undo/retry/cancel) — PARTIAL.
+3. F06 global schema coverage beyond the three visual payloads — PARTIAL.
+4. F05 exhaustive icon compatibility matrix — open.
+5. Gallery end-to-end residual items still requiring source-to-test binding:
+   - preference persistence round-trip for every sort/filter/density/layout combination;
+   - bulk move/trash/restore with durable storage fault paths;
+   - Background layers full preview parity vs Palette;
+   - complete covers/counts under empty, hidden, pinned, and multi-page catalog states.
+6. F01/F02 residual Callout contract completeness (if any property still unmapped).
+7. F08–F13 residuals as listed in prior Cycle 04 reports.
+8. No merge, release, tag, or Stage 8 work.
+
+## 5. Next READY queue (ordered)
+
+1. Expand Cycle 04 matrix with rows bound to `a1f6ef9` for Gallery albums/covers/selection/bulk and density.
+2. Continue F07 per-action source → registry → visual → handler → test scan; close or mark residual one-by-one.
+3. F06: map package-manifest and library-storage schemas; add missing fixture corpora where source contracts exist.
+4. Gallery preference persistence + bulk durable paths: add/strengthen tests where gaps are confirmed against Stage 5/6 primary sources.
+5. Re-publish matrix + findings after each closed block; keep PR #28 OPEN.
+
+## 6. Decision
+
+PR #28 remains **OPEN / NOT MERGED**.  
+No merge authorization is implied by green CI/Package.  
+Host QA remains waived for this assignment.  
+Recursive cycle continues: audit → decide → implement → test → review → fix → retest → publish → re-audit.
+
+**Owner intent preserved:** complete, coherent, maintainable product; GitHub as source of truth; no false closure.
