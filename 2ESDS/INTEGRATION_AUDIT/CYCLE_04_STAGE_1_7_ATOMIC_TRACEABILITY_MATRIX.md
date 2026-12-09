@@ -200,3 +200,34 @@ This superseding checkpoint does **not** close the full Stage 1–7 audit. The m
 The prior F07 detailed trace at `f83e020` is a historical snapshot; use the dated parity addendum in `CYCLE_04_ACTION_REGISTRY_TRACE_F07.md` for current profile/outcome truth. The current trace must be fully rebound to the exact HEAD before treating its per-action handler/test columns as current.
 
 **Global state:** CI PASS; Package PASS; 96 files / 916 tests PASS; Stage 5 profile/outcome parity 121/121 PASS; full F07 behavior audit PARTIAL; F06 global PARTIAL; full Stage 1–7 matrix NOT COMPLETE; PR #28 OPEN / NOT MERGED; host QA OWNER-WAIVED / NOT VERIFIED; no merge/release/tag.
+
+---
+
+## Live revalidation checkpoint — 2026-12-09 (HEAD a1f6ef9)
+
+**Exact product HEAD:** [`a1f6ef9d6f5498e2c1c6d84e15c6f4893b8e45d9`](https://github.com/MyFajr/2esds/commit/a1f6ef9d6f5498e2c1c6d84e15c6f4893b8e45d9) on `feature/android-gallery-ux`.
+
+- CI [48320328053](https://github.com/MyFajr/2esds/actions/runs/48320328053): SUCCESS (workflow_dispatch). Typecheck, Lint, Format, Test, Build, Validate all completed.
+- Package [48320303984](https://github.com/MyFajr/2esds/actions/runs/48320303984): SUCCESS (workflow_dispatch). Rebuild, quality gate, manifest, inventory, reproducibility, SHA-256, ZIP integrity all completed.
+- Evidence report: [CYCLE_04_CHECKPOINT_A1F6EF9_2026-12-09.md](../EXECUTION_REPORTS/CYCLE_04_CHECKPOINT_A1F6EF9_2026-12-09.md)
+
+| Req ID | Source | Requirement / behavior | Implementation / test evidence | Exact run | Status | Residual |
+|--------|--------|------------------------|--------------------------------|-----------|--------|----------|
+| C4-LIVE-CI | Task §1.3 / quality gate | Exact HEAD passes full CI quality gate | CI job on a1f6ef9 | 48320328053 | VERIFIED | |
+| C4-LIVE-PKG | Task §1.3 / package | Exact HEAD passes Package verification | Package job on a1f6ef9 | 48320303984 | VERIFIED | |
+| GAL-ALBUMS-01 | Gallery UX / Stage 6 | Albums destination with category cards | `main-view-renderer` category destination + `data-esds-albums` | albums-and-selection.test | VERIFIED | full cover/count edge states still expand |
+| GAL-ALBUMS-02 | Gallery UX | Category covers from real content | `category-cover.ts` resolveCoverItemId + renderCategoryCover (palette canvas / background preview) | category-cover path + albums test | VERIFIED | empty/hidden/multi-page residual |
+| GAL-ALBUMS-03 | Gallery UX | Create category from albums screen | createTextInput + `action.category.create.palette/background` | albums-and-selection.test | VERIFIED | |
+| GAL-ALBUMS-04 | Gallery UX | Pin / hide / show / rename / delete controls on album card | album actions + disposition panel | albums-and-selection.test | PARTIAL | delete disposition three choices asserted partially; full durable path residual |
+| GAL-SEL-01 | Gallery UX / Stage 5–6 | Selection mode + bulk toolbar | `renderSelectionMode` + SelectionModel | albums-and-selection.test | VERIFIED | |
+| GAL-SEL-02 | Gallery UX | Bulk favorite / unfavorite / trash / move-category | action.selection.* wired in bulk bar | albums-and-selection + action registry | PARTIAL | durable storage fault + multi-page select-all residual |
+| GAL-DENSITY-01 | Gallery UX | Density large / comfortable / compact + layout grid/list | CatalogDensity + NavigationController.setDensity + data-esds-density | albums-and-selection.test | VERIFIED | product uses these three names (not medium/small); confirm against primary wireframe wording |
+| GAL-PREVIEW-01 | Gallery UX | Large details preview | details-preview destination + data-esds-large-preview | albums-and-selection.test | PARTIAL | Background multi-layer full parity residual |
+| GAL-STRIP-01 | Gallery UX | Category chip strip not hard-capped at 12 | chip strip render from summaries | albums-and-selection.test | VERIFIED | |
+| F07-PARITY | Stage 5 06_ACTION_RECORDS | 121 profile + outcome parity | fixture + action-registry + action-visual-metadata tests | carried | VERIFIED | full per-action behavior still PARTIAL |
+
+### Coverage boundary (unchanged rule)
+
+This addendum only records behaviors and CI/Package evidence checked at exact `a1f6ef9`. The matrix remains **NOT COMPLETE** as a full paragraph-by-paragraph Stage 1–7 trace. Do not treat PARTIAL/MISSING rows as closed.
+
+**Global state at this checkpoint:** CI PASS; Package PASS; F07 profile/outcome 121/121 PASS; Gallery core albums/selection/density VERIFIED or PARTIAL as tabled; full Stage 1–7 matrix NOT COMPLETE; PR #28 OPEN / NOT MERGED; host QA OWNER-WAIVED.
