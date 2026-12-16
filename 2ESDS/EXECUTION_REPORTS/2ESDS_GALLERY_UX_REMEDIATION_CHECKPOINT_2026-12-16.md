@@ -157,3 +157,33 @@ No personal vault, real notes, Properties/frontmatter, Obsidian profile, install
 - Android/Appium run [49812981776](https://github.com/MyFajr/2esds/actions/runs/49812981776) has installed the pinned Appium/UiAutomator2 pair, but the emulator boot/Appium-session step was still IN PROGRESS at the last observation. Android session evidence is not yet available.
 - PR #64 remains OPEN / DRAFT / NOT MERGED, base `delivery/android-installable`; latest source SHA remains `4e756f4`; canonical branch unchanged and version 0.1.3 unchanged.
 - Stage 1–7 remains NOT CERTIFIED. Remaining work includes native Obsidian Desktop validation, Android emulator/device E2E, full Preview Apply/Unapply against real notes, complete Favorites/Recents filters and any category bulk actions (which remain intentionally unavailable pending a canonical typed action/transaction contract).
+
+
+## Block 49 — Favorites/Recents typed scopes (2026-12-16)
+
+### Implemented on PR #64 work branch
+
+- Added an explicit type filter to Favorites and Recents: All, Palettes, Backgrounds.
+- All mode renders separate Palette and Background sections, preserving the type identity of every item.
+- Each typed section has independent cursor/page state keyed by destination, type and active query/filter context. Pagination in one section no longer reuses the other section's cursor.
+- Select All in a typed section passes the exact library kind and Favorites/Recents filter to the action handler; it does not infer type from global navigation state.
+- Favorites and Recents entry actions reset the type filter to All.
+- Added regression coverage for mixed-type Favorites/Recents, type switching and typed Select All.
+- Added dedicated responsive/accessible styling for the type filter and section containers.
+- Follow-up correctness fixes: preserve the section's explicit library kind after refreshing navigation state, and render shared navigation chrome only once in combined mode.
+
+### Current source and verification
+
+- Product branch: `work/gallery-ux-remediation-2026-12-16`.
+- Latest source SHA: `0e56927afd25ea793a15a60559d9aa628f5450e3`.
+- PR [#64](https://github.com/MyFajr/2esds/pull/64) remains OPEN / DRAFT / NOT MERGED; base remains `delivery/android-installable`.
+- The first CI attempt for the typed-scope implementation (source SHA `f9f797b`) completed Chromium Browser UI E2E successfully and passed TypeScript and ESLint, but the Quality gate failed Prettier on `main-view-renderer.ts` and `albums-and-selection.test.ts`. Package and Android jobs were cancelled/skipped after the quality failure.
+- CSS and two correctness follow-up commits were added after that CI attempt. **No CI, Package or Android result has yet been confirmed for latest SHA `0e56927`.** Do not reuse the prior Chromium result or the earlier ZIP result as latest-head evidence.
+- Android emulator/Appium remains NOT VERIFIED. No native Obsidian Desktop/Android host test or real-vault Apply/Unapply test was performed.
+- No merge, canonical branch update, version bump, release or tag. Version remains 0.1.3. Stage 1–7 remains NOT CERTIFIED.
+
+### Next actions
+
+1. Obtain fresh exact-head CI/Package runs for `0e56927`; resolve formatting or test failures before continuing.
+2. Validate combined Favorites/Recents pagination and search/filter interactions in the browser.
+3. Continue Preview Apply/Unapply and native Obsidian Desktop/Android verification; keep PR #64 draft and canonical branch untouched.
