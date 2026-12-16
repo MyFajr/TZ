@@ -374,3 +374,9 @@ No personal vault, real notes, Properties/frontmatter, Obsidian profile, install
 1. Block 59: repair Reading View/Live Preview session refresh lifecycle and add regression tests.
 2. Define additive validated Palette foreground token through schema/type/validator/RenderPlan/CSS/preview/tests.
 3. Keep Callout and Background payload/render checks as separate host-E2E acceptance gates; do not label emulator preflight as Obsidian Android E2E.
+
+
+### Block 58 evidence availability correction
+
+- The named `2ESDS_English_Galaxy_Palette_and_Background.zip` was not found among current conversation uploads, accessible Library results, or the searched product/task repositories. The actual archive payload has therefore NOT been inspected; token completeness, radial-layer values and import behavior remain BLOCKED pending the archive or exact repository path.
+- Audit correction recorded in [Render Pipeline Audit](https://github.com/MyFajr/TZ/blob/main/2ESDS/EXECUTION_REPORTS/2ESDS_RENDER_PIPELINE_AUDIT_2026-12-16.md). Do not claim the sample asset passed or failed based on its name or prior description.
