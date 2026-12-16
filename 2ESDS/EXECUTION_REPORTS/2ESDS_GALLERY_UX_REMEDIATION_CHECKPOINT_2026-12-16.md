@@ -187,3 +187,13 @@ No personal vault, real notes, Properties/frontmatter, Obsidian profile, install
 1. Obtain fresh exact-head CI/Package runs for `0e56927`; resolve formatting or test failures before continuing.
 2. Validate combined Favorites/Recents pagination and search/filter interactions in the browser.
 3. Continue Preview Apply/Unapply and native Obsidian Desktop/Android verification; keep PR #64 draft and canonical branch untouched.
+
+
+## Block 50 — Regression correction and exact-head rerun (2026-12-16)
+
+- Exact source SHA: `9c3bd41e9b3d549fed11564e6ffd32e9e2ae4103` (includes filter-ID correction and a CI-only follow-up commit).
+- The first CI run on `0e56927` passed TypeScript, ESLint, Prettier and Chromium Browser UI E2E, but failed 4 unit tests across 2 existing test files. Three filter-panel tests and the custom-date-bound redraw test relied on stable legacy DOM IDs; the new type-suffixed IDs had inadvertently changed those IDs even in ordinary single-library views.
+- Corrected the renderer so normal single-kind views keep the original stable IDs, while only combined Favorites/Recents sections use kind-suffixed IDs to avoid collisions.
+- The new Favorites/Recents regression suite itself passed in the failed run: 182 tests in `albums-and-selection.test.ts` passed, including the new mixed-type cases.
+- Fresh CI, Package and Android/Appium workflows have been queued/restarted for exact SHA `9c3bd41`. At this checkpoint they are still running; no pass/fail conclusion is claimed.
+- PR #64 remains OPEN / DRAFT / NOT MERGED. Canonical `delivery/android-installable` unchanged; version 0.1.3 unchanged. No release/tag/merge. Stage 1–7 NOT CERTIFIED.
