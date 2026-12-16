@@ -146,3 +146,14 @@ No personal vault, real notes, Properties/frontmatter, Obsidian profile, install
 2. Continue Category Contents and category actions only after defining canonical action/transaction semantics.
 3. Complete Favorites/Recents and Preview navigation/apply behavior with tests.
 4. Obtain independent Obsidian Desktop and Android evidence; keep PR #64 draft and canonical delivery branch untouched until all gates pass.
+
+
+## Exact-head CI + Package result — 2026-12-16
+
+- Exact product source SHA: `4e756f488b61e21398e987db34f9578ceafe3e81`.
+- CI run [49812981850](https://github.com/MyFajr/2esds/actions/runs/49812981850) completed SUCCESS on this exact SHA: TypeScript, ESLint, Prettier, full unit test command, production build and package validation all completed successfully. Chromium Browser UI E2E also completed SUCCESS in the same workflow.
+- Package run [49812981795](https://github.com/MyFajr/2esds/actions/runs/49812981795) completed SUCCESS on the same exact SHA. Exact-source quality gate, manifest/version consistency, four-file dist inventory, source/build reproducibility, SHA-256 checksums, ZIP structure/entry integrity and artifact upload all completed successfully.
+- Therefore the installable ZIP is now VERIFIED for exact SHA `4e756f4`. This does not certify native Obsidian Desktop/Android functionality or the full plugin acceptance criteria.
+- Android/Appium run [49812981776](https://github.com/MyFajr/2esds/actions/runs/49812981776) has installed the pinned Appium/UiAutomator2 pair, but the emulator boot/Appium-session step was still IN PROGRESS at the last observation. Android session evidence is not yet available.
+- PR #64 remains OPEN / DRAFT / NOT MERGED, base `delivery/android-installable`; latest source SHA remains `4e756f4`; canonical branch unchanged and version 0.1.3 unchanged.
+- Stage 1–7 remains NOT CERTIFIED. Remaining work includes native Obsidian Desktop validation, Android emulator/device E2E, full Preview Apply/Unapply against real notes, complete Favorites/Recents filters and any category bulk actions (which remain intentionally unavailable pending a canonical typed action/transaction contract).
