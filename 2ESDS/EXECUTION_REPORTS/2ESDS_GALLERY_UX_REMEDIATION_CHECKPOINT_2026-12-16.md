@@ -99,3 +99,13 @@ No personal vault, real notes, Properties/frontmatter, Obsidian profile, install
 2. Fix any exact-head failures, then rebuild generated package outputs and verify ZIP inventory, reproducibility, manifest and checksums.
 3. Continue P0 Category/Favorites/Recents and real Preview/apply flows only through typed models and canonical action contracts.
 4. Obtain separate Obsidian Desktop and Android emulator evidence. Keep PR draft and canonical delivery branch untouched until all gates are satisfied.
+
+
+## Exact-head package/CI run update — 2026-12-16
+
+- Package workflow refreshed generated outputs from source commit `6f965a9419e176ea3b30ad820fd87af08393f781` and created reproducible package commit `adb7a37782bcecbfc32c126da1e46ffcc8522202` (message: `build: refresh reproducible installable package`). This updated only `main.js`, `dist/2esds/main.js`, `dist/SHA256SUMS.txt` and `dist/2ESDS-Android-install-0.1.3.zip`.
+- Current PR head is therefore `adb7a37782bcecbfc32c126da1e46ffcc8522202`, not the source parent SHA. PR remains open/draft/unmerged.
+- On source parent `6f965a9`: Chromium Browser UI E2E PASS. CI had TypeScript, ESLint and Prettier PASS and unit tests still running at last observation. Package had formatted workflow, rebuilt bundle and refreshed outputs successfully; exact-source quality gate still running, so manifest, inventory, reproducibility, checksum and ZIP checks had not yet reported completion.
+- Android/Appium run had successfully installed the pinned Appium/UiAutomator2 pair and was still in emulator boot/session verification. No final emulator-session result or evidence artifact yet.
+- A subsequent run for generated package commit `adb7a377` showed Android workflow as `action_required`; CI/Package runs remained associated with source parent `6f965a9`. Recheck exact current PR head and associated runs before claiming final gates.
+- Package generation itself is not equivalent to a verified installable ZIP. Until the package workflow completes all exact-source checks and uploads its verified artifact, package status remains **NOT VERIFIED**.
