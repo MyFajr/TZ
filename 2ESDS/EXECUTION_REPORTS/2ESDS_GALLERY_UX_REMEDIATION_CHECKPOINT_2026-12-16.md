@@ -309,3 +309,25 @@ No personal vault, real notes, Properties/frontmatter, Obsidian profile, install
 - Corrected both new test fixture category IDs to the valid `"uncategorized"` value in commit [71856ee](https://github.com/MyFajr/2esds/commit/71856ee5a09035928dc0dd5e903e5486d4f9ae2f). No production behavior change in this correction.
 - Latest PR HEAD is now `71856ee5a09035928dc0dd5e903e5486d4f9ae2f`. Fresh exact-head CI/Package results were not yet visible at the time of this addendum; do not claim a pass until they complete.
 - Android run [49823626039](https://github.com/MyFajr/2esds/actions/runs/49823626039) remained active in emulator boot/session on superseded source `6aee367`. The queued run for `8613539` was cancelled while pending after the branch advanced; the newest exact-head Android run must be checked separately. No Android PASS.
+
+
+## 56. Exact-head CI/Package PASS, fresh workspace ZIP, Android Appium script repair — 2026-12-16
+
+**Status: CI/PACKAGE PASS; Android preflight IN PROGRESS; native Obsidian E2E NOT VERIFIED.**
+
+- Product PR [#64](https://github.com/MyFajr/2esds/pull/64) remains OPEN / DRAFT / NOT MERGED. Exact PR head: `5bf0c170b0ead8aadeec240949c1e4b5c3c0b887`; branch `work/gallery-ux-remediation-2026-12-16`; canonical base `delivery/android-installable` unchanged.
+- Exact-head CI [49832382169](https://github.com/MyFajr/2esds/actions/runs/49832382169) **SUCCESS**: TypeScript, ESLint, Prettier, unit tests, build, package validation and Chromium Browser UI E2E all PASS.
+- Exact-head Package [49832382476](https://github.com/MyFajr/2esds/actions/runs/49832382476) **SUCCESS**: fresh source rebuild; generated package outputs assembled in CI workspace for `work/**` without bot commit; manifest/version consistency; exactly four installable dist files; reproducibility; SHA-256; ZIP structure and entry integrity; artifact upload all PASS.
+- Verified artifact [2ESDS-Android-install-5bf0c170b0ead8aadeec240949c1e4b5c3c0b887](https://github.com/MyFajr/2esds/actions/runs/49832382476/artifacts/17016286691): 474,494 bytes; SHA-256 `83b40eb8cd8f50dbfa602cd9bec86cf52f905cbfaeb8d98518083375786949a3`; expires 2026-12-23.
+- Package workflow now assembles fresh generated files in the CI workspace on remediation branches, then runs the full source reproducibility and ZIP integrity gates. It does not push generated bot commits into the work branch. Canonical generated files are not changed.
+- Android workflow now enables KVM group permissions where available, allows the documented TCG fallback, and uses a 35-minute job timeout with 1200-second emulator boot timeout. Appium preflight logic moved into `scripts/android-appium-preflight.sh`, invoked as one Bash script; this fixes the emulator action splitting multiline shell loops and JSON payloads into separate shell commands.
+- Exact-head Android preflight [49832382497](https://github.com/MyFajr/2esds/actions/runs/49832382497) is IN PROGRESS at checkpoint: Appium 2.19.0 and UiAutomator2 4.2.9 installation PASS; KVM setup PASS; emulator boot and actual UiAutomator2 session create/close still running. No Android PASS claimed until the session completes and evidence is uploaded.
+- Earlier Android run [49832027394](https://github.com/MyFajr/2esds/actions/runs/49832027394) booted Android 15/API 35 but failed at the old multiline script; this is not the latest implementation.
+- Preview neighbor query fidelity remains fixed: library-wide search clears category constraint; Favorites-only/Recents-only filters remain enforced. Category UI tests exercise pin persistence, real delete disposition options and cancellation without trashing.
+- Remaining NOT VERIFIED: category overflow menu, complete Category Index/Contents acceptance, real-note Apply/Unapply, native Obsidian Desktop/Android plugin journeys and physical Android testing. Appium preflight is not 2ESDS host E2E.
+- Canonical `delivery/android-installable` untouched; version 0.1.3 unchanged; no merge/release/tag/force-push; Stage 1–7 NOT CERTIFIED.
+
+### Next READY steps
+1. Finish Android preflight [49832382497](https://github.com/MyFajr/2esds/actions/runs/49832382497); confirm the standalone script creates and closes UiAutomator2 session and evidence upload succeeds.
+2. Use the verified ZIP only for disposable test-vault installation, then exercise actual Obsidian Android/Desktop host journeys.
+3. Continue category overflow, Category Index/Contents, Preview Apply/Unapply and full P0 acceptance; do not certify Stage 1–7 yet.
