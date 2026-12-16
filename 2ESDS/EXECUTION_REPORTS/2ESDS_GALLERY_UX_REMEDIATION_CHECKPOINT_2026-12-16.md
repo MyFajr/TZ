@@ -280,3 +280,23 @@ No personal vault, real notes, Properties/frontmatter, Obsidian profile, install
 - Installable artifact: [2ESDS-Android-install-2fd3858578e3e3e3abeb5843237def32797b9679](https://github.com/MyFajr/2esds/actions/runs/49821904572/artifacts/17012815031), size 474,310 bytes, SHA-256 digest `af48a0d909466e8613f7ef8fd45df787384468619a569b838caa5224edda1690`, expires 2026-12-23. This is the verified installable ZIP artifact for PR head `2fd3858`; the workflow deliberately did not commit generated outputs onto the work branch.
 - CI [49821904551](https://github.com/MyFajr/2esds/actions/runs/49821904551) completed **SUCCESS** (all quality checks and Chromium Browser UI E2E).
 - Android preflight [49821905382](https://github.com/MyFajr/2esds/actions/runs/49821905382) remained **IN_PROGRESS** in the emulator boot/Appium-session step at last check. Appium/UiAutomator2 installation is successful; emulator/session result is not yet known and is not claimed as PASS.
+
+
+## 54. Preview neighbor query fidelity and Android preflight concurrency — 2026-12-16
+
+**Status: IMPLEMENTED / VALIDATION PENDING.** This block fixes a concrete mismatch between the catalog query and Preview Previous/Next; it does not certify native Obsidian behavior.
+
+- Product branch: `work/gallery-ux-remediation-2026-12-16`; PR [#64](https://github.com/MyFajr/2esds/pull/64) remains OPEN / DRAFT / NOT MERGED.
+- Base remains canonical `delivery/android-installable` at `12120e727fcab1af2d1f35048552eb8e05a7dab5`; canonical branch untouched; plugin version remains 0.1.3.
+- Fix commit [6aee367](https://github.com/MyFajr/2esds/commit/6aee36744cbf1acc6e0415de207ec001a7a53686): Preview neighbor lookup now mirrors the effective catalog category scope. A library-wide search originating inside a category no longer incorrectly restricts Previous/Next to the original category.
+- The same fix preserves active Favorites-only and Recents-only filters when navigating from a normal Palette/Background catalog. Preview neighbors now remain inside the exact filtered query rather than crossing into excluded records.
+- Regression commit [ecd19c7](https://github.com/MyFajr/2esds/commit/ecd19c70baa1626643c6aa881d79c1e1128f6ce4) adds tests for Favorites-filter boundary isolation and library-wide search across category boundaries.
+- Workflow commit [8613539](https://github.com/MyFajr/2esds/commit/86135392a5d651fde0afc56813b9d11987e1a28b) changes Android preflight concurrency to queue newer runs instead of cancelling an active emulator boot. The earlier run [49821905382](https://github.com/MyFajr/2esds/actions/runs/49821905382) was cancelled by the subsequent PR update while its emulator boot/session step was still running; this is not an Android failure or PASS.
+- Validation for exact PR HEAD `86135392a5d651fde0afc56813b9d11987e1a28b` is pending: CI [49823678072](https://github.com/MyFajr/2esds/actions/runs/49823678072), Package [49823677886](https://github.com/MyFajr/2esds/actions/runs/49823677886), Android preflight [49823678104](https://github.com/MyFajr/2esds/actions/runs/49823678104). A superseded CI/Package attempt on source parent `6aee367` was cancelled when the head advanced; Android attempt [49823626039](https://github.com/MyFajr/2esds/actions/runs/49823626039) was still booting at this checkpoint, with the exact-head run queued behind it.
+- Earlier successful CI/Package and verified ZIP at `2fd3858` do not validate the new code in this block. Do not reuse the previous artifact as a package for `8613539`.
+- Native Obsidian Desktop/Android user journeys and real-note Apply/Unapply remain NOT VERIFIED. Stage 1–7 remains NOT CERTIFIED.
+
+### Next READY steps
+1. Wait for CI and Package on exact HEAD `8613539`; inspect unit tests, formatting, build, package integrity and artifact digest.
+2. Allow the active Android preflight to finish; then verify the queued exact-head run. Appium session readiness remains distinct from Obsidian Android E2E.
+3. Continue the P0 acceptance matrix: Category Index/Contents, item/category actions, preview surface and real host Apply/Unapply; obtain disposable Obsidian Desktop and Android evidence.
