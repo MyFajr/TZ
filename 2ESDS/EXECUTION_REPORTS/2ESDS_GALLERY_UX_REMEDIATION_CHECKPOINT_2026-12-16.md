@@ -207,3 +207,33 @@ No personal vault, real notes, Properties/frontmatter, Obsidian profile, install
 - Fresh CI, Package and Android/Appium workflows are now running for exact latest SHA `3b7e346`. Chromium Browser UI E2E and quality gate are not yet final; Android emulator/Appium is also in progress.
 - Earlier CI on `9c3bd41` failed its Prettier check because it raced the package workflow's formatter. TypeScript and lint had passed. Package workflow subsequently completed its own exact-source quality gate successfully after formatting. Do not mark the latest SHA fully verified until its fresh workflows finish.
 - PR #64 remains OPEN / DRAFT / NOT MERGED; canonical `delivery/android-installable` unchanged; version 0.1.3 unchanged. No release/tag/merge. Stage 1–7 NOT CERTIFIED.
+
+
+## Block 52 — Preview action safety, Unapply and durable trash (2026-12-16)
+
+### Product changes committed on PR #64
+
+- Renderer commit [5cd2aaf](https://github.com/MyFajr/2esds/commit/5cd2aaf55bebad53e58929046fa689df1c091ab6): Preview now opens an explicit inline confirmation before moving an object to Trash. Cancel leaves the library unchanged; only the second, explicit confirmation dispatches the destructive operation. Successful completion returns to the originating library.
+- Renderer Preview toolbar now exposes a type-correct independent Unapply action: Palette calls `action.palette.unapply`; Background calls `action.background.unapply`. The two domains are never inferred from one another.
+- Persistence commit [f0959ff](https://github.com/MyFajr/2esds/commit/f0959ffb164ed91db6598629c69306a271f467d4): `action.object.trash` now awaits `LibrarySession.afterMutation()`. A storage/session failure is surfaced as a warning and the persistence layer's rollback path remains authoritative; success is reported only after durable storage verification.
+- Test commit [0e55a52](https://github.com/MyFajr/2esds/commit/0e55a527d2272ffda53d09de8efd57209fb1a7de): regression covers request-without-delete, cancel-without-delete, explicit confirm, return navigation and loading the saved plugin-data envelope into a fresh repository to verify Trash survives reload. Palette and Background Preview tests assert the matching Unapply control.
+- Checked the Preview callout path against the production Callout v1.2 builder: the sample markup uses the same `.callout`, `data-callout`, `.callout-title` and `.callout-content` hooks and scoped stylesheet path as the renderer. The four examples map to the declared note/tip/important-alias/warning families and palette semantic roles; they are not hard-coded neon substitutes.
+
+### Exact-source validation
+
+- Product source SHA: `0e55a527d2272ffda53d09de8efd57209fb1a7de`.
+- CI [49818953319](https://github.com/MyFajr/2esds/actions/runs/49818953319): **SUCCESS** on this exact source SHA. TypeScript, ESLint, Prettier, unit tests, production build and package validation passed; Chromium Browser UI E2E and evidence upload passed.
+- Package [49818953222](https://github.com/MyFajr/2esds/actions/runs/49818953222): **SUCCESS** on this exact source SHA. Package formatter/refresh, exact-source quality gate, manifest/version consistency, exact four-file installable inventory, source/build reproducibility, SHA-256, ZIP structure/entry integrity and artifact upload passed.
+- Package automation then created [generated-output commit 3aadb9b](https://github.com/MyFajr/2esds/commit/3aadb9b1127529b95987f37043043590f43bbdfa), now the PR's Git HEAD. It only refreshes root/bundled `main.js`, `dist/2esds/main.js`, `dist/SHA256SUMS.txt` and `dist/2ESDS-Android-install-0.1.3.zip`; the source changes remain at parent SHA `0e55a52`. The successful Package job verified the built package against that exact source and uploaded its artifact.
+- Follow-up CI/Package/Android workflow records on generated commit `3aadb9b` ([49819066177](https://github.com/MyFajr/2esds/actions/runs/49819066177), [49819066047](https://github.com/MyFajr/2esds/actions/runs/49819066047), [49819066108](https://github.com/MyFajr/2esds/actions/runs/49819066108)) report `action_required`; they are not claimed as PASS. The PR is still Draft and no approval or merge was attempted.
+
+### Android and host boundary
+
+- Android/Appium run [49818953202](https://github.com/MyFajr/2esds/actions/runs/49818953202) for source SHA `0e55a52`: Appium 2.19.0 and UiAutomator2 4.2.9 installation passed; the hosted emulator boot/Appium-session step was still `in_progress` at this checkpoint. No Android session PASS is claimed.
+- Full-screen native Obsidian Modal/90%-viewport behavior, Preview Apply/Unapply against a real Obsidian note, Obsidian Desktop journey, Android plugin journey and physical Android remain NOT VERIFIED. Browser E2E is not host/device evidence.
+- No owner vault/device, notes, frontmatter/Properties, Obsidian profile or installed plugin data was accessed. No release, tag, version bump, force-push or merge. Version remains 0.1.3; canonical `delivery/android-installable` remains untouched; Stage 1–7 remains NOT CERTIFIED.
+
+### Current repository state
+
+- PR [#64](https://github.com/MyFajr/2esds/pull/64): OPEN / DRAFT / NOT MERGED; current PR HEAD `3aadb9b1127529b95987f37043043590f43bbdfa`; base `delivery/android-installable` at `12120e727fcab1af2d1f35048552eb8e05a7dab5`.
+- Next READY work: resolve the action-required gate for bot-generated package output through the repository's authorized workflow path; finish Android preflight if runner permits; then continue real host/viewport and Apply/Unapply validation. Do not mark Stage 1–7 accepted from source/CI evidence alone.
