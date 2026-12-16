@@ -197,3 +197,13 @@ No personal vault, real notes, Properties/frontmatter, Obsidian profile, install
 - The new Favorites/Recents regression suite itself passed in the failed run: 182 tests in `albums-and-selection.test.ts` passed, including the new mixed-type cases.
 - Fresh CI, Package and Android/Appium workflows have been queued/restarted for exact SHA `9c3bd41`. At this checkpoint they are still running; no pass/fail conclusion is claimed.
 - PR #64 remains OPEN / DRAFT / NOT MERGED. Canonical `delivery/android-installable` unchanged; version 0.1.3 unchanged. No release/tag/merge. Stage 1–7 NOT CERTIFIED.
+
+
+## Block 51 — package refresh and final exact-head validation checkpoint (2026-12-16)
+
+- Package workflow [49817465781](https://github.com/MyFajr/2esds/actions/runs/49817465781) completed SUCCESS for source SHA `9c3bd41e9b3d549fed11564e6ffd32e9e2ae4103`: quality gate, manifest/version, exactly four installable dist files, reproducibility, SHA-256, ZIP integrity and artifact upload all passed. Verified artifact: `2ESDS-Android-install-9c3bd41e9b3d549fed11564e6ffd32e9e2ae4103` (473,270 bytes).
+- Package workflow refreshed generated package outputs and Prettier-formatted `src/features/navigation/main-view-renderer.ts`, creating package commit `6f13088c7a98aa70d06be398fa43fbf7f7312ab8`. A follow-up CI commit was created so the formatted source and generated package can be validated together.
+- Latest branch/source SHA: `3b7e3463856db82232e9a51282b5ab11ffb96316`.
+- Fresh CI, Package and Android/Appium workflows are now running for exact latest SHA `3b7e346`. Chromium Browser UI E2E and quality gate are not yet final; Android emulator/Appium is also in progress.
+- Earlier CI on `9c3bd41` failed its Prettier check because it raced the package workflow's formatter. TypeScript and lint had passed. Package workflow subsequently completed its own exact-source quality gate successfully after formatting. Do not mark the latest SHA fully verified until its fresh workflows finish.
+- PR #64 remains OPEN / DRAFT / NOT MERGED; canonical `delivery/android-installable` unchanged; version 0.1.3 unchanged. No release/tag/merge. Stage 1–7 NOT CERTIFIED.
