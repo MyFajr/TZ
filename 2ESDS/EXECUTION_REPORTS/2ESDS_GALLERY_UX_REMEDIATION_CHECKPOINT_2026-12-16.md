@@ -300,3 +300,12 @@ No personal vault, real notes, Properties/frontmatter, Obsidian profile, install
 1. Wait for CI and Package on exact HEAD `8613539`; inspect unit tests, formatting, build, package integrity and artifact digest.
 2. Allow the active Android preflight to finish; then verify the queued exact-head run. Appium session readiness remains distinct from Obsidian Android E2E.
 3. Continue the P0 acceptance matrix: Category Index/Contents, item/category actions, preview surface and real host Apply/Unapply; obtain disposable Obsidian Desktop and Android evidence.
+
+
+### Block 54 validation correction — typecheck fixture failure and fix
+
+- Exact-head CI [49823678072](https://github.com/MyFajr/2esds/actions/runs/49823678072): Chromium Browser UI E2E PASS; Quality gate FAILED at TypeScript before lint/format/unit/build. The two new test fixtures used `categoryId: null`, but `CatalogItem.categoryId` is a required string.
+- Exact-head Package [49823677886](https://github.com/MyFajr/2esds/actions/runs/49823677886): production bundle rebuild succeeded; exact-source quality gate failed on the same TypeScript errors. Manifest/inventory/reproducibility/checksum/ZIP integrity gates were skipped. A raw build artifact was uploaded by the workflow's always-upload diagnostic path; it is NOT a verified package artifact.
+- Corrected both new test fixture category IDs to the valid `"uncategorized"` value in commit [71856ee](https://github.com/MyFajr/2esds/commit/71856ee5a09035928dc0dd5e903e5486d4f9ae2f). No production behavior change in this correction.
+- Latest PR HEAD is now `71856ee5a09035928dc0dd5e903e5486d4f9ae2f`. Fresh exact-head CI/Package results were not yet visible at the time of this addendum; do not claim a pass until they complete.
+- Android run [49823626039](https://github.com/MyFajr/2esds/actions/runs/49823626039) remained active in emulator boot/session on superseded source `6aee367`. The queued run for `8613539` was cancelled while pending after the branch advanced; the newest exact-head Android run must be checked separately. No Android PASS.
