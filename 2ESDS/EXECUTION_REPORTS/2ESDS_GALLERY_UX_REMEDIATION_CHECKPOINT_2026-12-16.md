@@ -60,3 +60,42 @@ No personal vault, real notes, Properties/frontmatter, Obsidian profile, install
 1. Resolve the Prettier formatting failure for `.github/workflows/android-emulator-appium-preflight.yml` and verify the Android workflow parser/trigger.
 2. Obtain CI and Package PASS on one unchanged PR SHA, including unit tests, build, validation, reproducibility, checksums and ZIP integrity.
 3. Continue P0 catalog/selection/preview workflows in the same feature branch; keep host/device evidence separate from Chromium E2E.
+
+
+## Continuation checkpoint — 2026-12-16 (after owner requested continuation)
+
+**Current product PR head:** `6f965a9419e176ea3b30ad820fd87af08393f781` on `work/gallery-ux-remediation-2026-12-16`. PR #64 remains OPEN / DRAFT / NOT MERGED. Base remains `delivery/android-installable` at `12120e727fcab1af2d1f35048552eb8e05a7dab5`. Canonical branch unchanged; version remains 0.1.3.
+
+### Additional implementation completed
+
+- Added a typed Recently Added catalog route for Palette and Background; preview query now preserves the recently-added ordering source.
+- Added explicit All / Categories / Recently Added catalog navigation entries and responsive tab styling.
+- Added a Preview action toolbar grouping Previous, Next, Apply, Favorite, Trash/Edit and Close controls; toolbar uses sticky safe-area positioning and has a stable test marker.
+- Added per-item overflow menu with Preview/Favorite/Edit/Copy ID actions, gated through the canonical Action Registry availability/handler checks (unavailable actions are disabled or omitted rather than blindly dispatched).
+- Corrected overflow visibility to use a CSS state class and accessible expanded state; added stable item menu marker for reliable tests.
+- Added a regression test for Recently Added ordering/navigation and assertions for the Preview toolbar and overflow behavior.
+- Added an explicit workspace-null guard and aligned host contract tests with main-workspace leaf creation.
+- Added a separate proposal (not product implementation) for typed CategoryRef and cross-kind selection. It documents why category checkbox/bulk actions and mixed-kind All selection cannot safely be improvised on top of the current single-kind SelectionModel. No schema or Action Registry contract was silently changed.
+
+### Validation and discovered failure
+
+- On intermediate PR head `c3aeddd04f618dc77406be26b7fa1827006e94c2`: TypeScript, ESLint, Prettier and Chromium Browser UI E2E passed; unit suite reported **106 test files passed / 1 failed, 1197 tests passed / 1 failed**. The failing test queried a class token that the FakeEl test harness does not expose through classList initialization. This was a test-harness selector defect, not evidence that the actual menu was missing. A stable data attribute was added and the test now queries that marker; brittle class assertion removed.
+- Latest PR head `6f965a9`: GitHub check suites were observed pending/in progress at checkpoint time. Exact-head CI/Package final results are **NOT YET VERIFIED**. Earlier package run failed because the exact-source quality gate inherited the unit test failure; no verified ZIP artifact exists for the latest head.
+- Android emulator/Appium attempt on an earlier superseded SHA was cancelled while booting; no usable emulator-session evidence. Latest exact-head Android result remains **NOT VERIFIED**.
+- Do not interpret the earlier intermediate failure or cancelled runs as latest-head results. Recheck exact SHA before any acceptance decision.
+
+### Remaining / blocked
+
+- Category selection/checkbox/bulk operations: BLOCKED pending typed CategoryRef + canonical action contract and transaction semantics. Proposal is documented separately; no UI-only fake selection added.
+- Favorites/Recents All cross-kind filter and mixed-kind selection remain incomplete; avoid conflating the new per-kind Recently Added route with a fully implemented mixed-kind All.
+- Category Contents and category-level overflow/bulk actions remain incomplete.
+- Preview Previous/Next and Apply/Favorite controls are present in the action toolbar, but behavior across the complete filtered query snapshot and real Obsidian note Apply/Unapply still requires end-to-end verification.
+- Full native Modal/90%-viewport behavior, Obsidian Desktop host, Android emulator end-to-end and physical Android remain NOT TESTED.
+- Generated `main.js`, `dist/` package outputs, manifest, ZIP and SHA-256 must be rebuilt/verified only after exact-head quality gates pass. Current source changes must not be described as a verified installable package.
+
+### Next READY block
+
+1. Recheck exact-head CI and Package on `6f965a9`; if the suite is still pending, wait/retrieve results rather than assuming success.
+2. Fix any exact-head failures, then rebuild generated package outputs and verify ZIP inventory, reproducibility, manifest and checksums.
+3. Continue P0 Category/Favorites/Recents and real Preview/apply flows only through typed models and canonical action contracts.
+4. Obtain separate Obsidian Desktop and Android emulator evidence. Keep PR draft and canonical delivery branch untouched until all gates are satisfied.
