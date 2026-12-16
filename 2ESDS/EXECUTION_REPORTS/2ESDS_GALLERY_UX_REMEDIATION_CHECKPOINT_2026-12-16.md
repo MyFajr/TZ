@@ -353,3 +353,24 @@ No personal vault, real notes, Properties/frontmatter, Obsidian profile, install
 1. Install the verified ZIP in a disposable Obsidian Android test profile and verify the actual plugin lifecycle and Gallery/Preview journeys.
 2. Run equivalent Obsidian Desktop host journeys; test Apply/Unapply against a disposable note.
 3. Finish category overflow, Category Index/Contents, navigation restoration and the remaining P0 acceptance matrix.
+
+
+## 58. Render pipeline and host-application source audit — 2026-12-16
+
+**Status: SOURCE AUDIT COMPLETE; IMPLEMENTATION NOT STARTED; NATIVE HOST E2E NOT TESTED.**
+
+- Product PR [#64](https://github.com/MyFajr/2esds/pull/64) remains OPEN / DRAFT / NOT MERGED at exact HEAD `f90c059ccf5057277ce46b5b48178941ac52bcad`. Base `delivery/android-installable` remains `12120e727fcab1af2d1f35048552eb8e05a7dab5`; 128 commits ahead, 0 behind.
+- Re-queried exact-head runs: CI [49833015794](https://github.com/MyFajr/2esds/actions/runs/49833015794) SUCCESS; Package [49833015925](https://github.com/MyFajr/2esds/actions/runs/49833015925) SUCCESS; Android Emulator + Appium Preflight [49833015764](https://github.com/MyFajr/2esds/actions/runs/49833015764) SUCCESS. ZIP [17016972070](https://github.com/MyFajr/2esds/actions/runs/49833015925/artifacts/17016972070): 474,494 bytes, SHA-256 `96bec1e22fe14a02368f2aca1fbed2783b3eb0b6471bda5d4c5062f996051948`.
+- Confirmed source defect AUD-01: `plugin.ts` clears all ESDS-owned roots on session change, then refreshes only active Live Preview. Existing Reading View roots are not synchronously re-applied; other open roots may be cleared too. Requires a single host-surface refresh path and regression coverage for Reading View, multiple leaves, Apply/Unapply and active-leaf changes.
+- Confirmed contract gap AUD-02: Palette engine maps semantic-role colours only to `.st-xx` elements and does not provide a global body/heading foreground token. Palette v2 has no explicit global foreground field. Ordinary note text can therefore continue inheriting the Obsidian theme. Requires an additive validated contract decision; do not overload an unrelated semantic role.
+- Corrected earlier assumption AUD-03: Callout wiring exists through RenderPlan → buildScopedStylesheet → buildCalloutStyles → renderCalloutCss. The remaining gap is validation of the supplied payload and actual Obsidian host acceptance, not proof of absent wiring.
+- AUD-04: Background engine supports radial/linear/conic gradients, opacity, blend modes, ordering, effect budget and fallback; actual viewport/surface behavior remains unverified in Obsidian.
+- AUD-05: PR #64 changes 19 files but does not modify RenderPlan, Palette/Background engines, stylesheet generation, NoteStylingService or the Obsidian styling adapters. Green PR checks therefore do not cover the newly identified render/lifecycle issues.
+- Android preflight limitation: `scripts/android-appium-preflight.sh` creates its UiAutomator2 session against Android Settings (`com.android.settings`), not Obsidian. It proves emulator/session readiness only.
+- Detailed source paths, rationale and next steps: [Render Pipeline Audit](https://github.com/MyFajr/TZ/blob/main/2ESDS/EXECUTION_REPORTS/2ESDS_RENDER_PIPELINE_AUDIT_2026-12-16.md).
+- No product source changes, merge, release, tag, force-push or canonical-branch update in this block. Stage 1–7 remains NOT CERTIFIED.
+
+### Next READY steps
+1. Block 59: repair Reading View/Live Preview session refresh lifecycle and add regression tests.
+2. Define additive validated Palette foreground token through schema/type/validator/RenderPlan/CSS/preview/tests.
+3. Keep Callout and Background payload/render checks as separate host-E2E acceptance gates; do not label emulator preflight as Obsidian Android E2E.
