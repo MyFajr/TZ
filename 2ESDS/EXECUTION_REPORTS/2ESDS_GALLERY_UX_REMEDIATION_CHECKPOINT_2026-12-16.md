@@ -272,3 +272,11 @@ No personal vault, real notes, Properties/frontmatter, Obsidian profile, install
 - Obtain final artifact-upload result and finish Android emulator/Appium preflight if runner completes.
 - If Android runner times out, inspect captured job logs and tune only evidence-backed emulator setup; do not mark it PASS based on package/CI.
 - Continue host-level validation: real Obsidian note Apply/Unapply, viewport/modal behavior, keyboard focus/escape, and mobile/desktop navigation. Keep PR Draft until evidence is complete.
+
+
+### Block 53 final package artifact addendum
+
+- Package run [49821904572](https://github.com/MyFajr/2esds/actions/runs/49821904572) completed **SUCCESS**. All package steps passed, including exact-source quality gate, manifest/version, dist inventory, build reproducibility, SHA-256, ZIP entry integrity and artifact upload.
+- Installable artifact: [2ESDS-Android-install-2fd3858578e3e3e3abeb5843237def32797b9679](https://github.com/MyFajr/2esds/actions/runs/49821904572/artifacts/17012815031), size 474,310 bytes, SHA-256 digest `af48a0d909466e8613f7ef8fd45df787384468619a569b838caa5224edda1690`, expires 2026-12-23. This is the verified installable ZIP artifact for PR head `2fd3858`; the workflow deliberately did not commit generated outputs onto the work branch.
+- CI [49821904551](https://github.com/MyFajr/2esds/actions/runs/49821904551) completed **SUCCESS** (all quality checks and Chromium Browser UI E2E).
+- Android preflight [49821905382](https://github.com/MyFajr/2esds/actions/runs/49821905382) remained **IN_PROGRESS** in the emulator boot/Appium-session step at last check. Appium/UiAutomator2 installation is successful; emulator/session result is not yet known and is not claimed as PASS.
