@@ -237,3 +237,38 @@ No personal vault, real notes, Properties/frontmatter, Obsidian profile, install
 
 - PR [#64](https://github.com/MyFajr/2esds/pull/64): OPEN / DRAFT / NOT MERGED; current PR HEAD `3aadb9b1127529b95987f37043043590f43bbdfa`; base `delivery/android-installable` at `12120e727fcab1af2d1f35048552eb8e05a7dab5`.
 - Next READY work: resolve the action-required gate for bot-generated package output through the repository's authorized workflow path; finish Android preflight if runner permits; then continue real host/viewport and Apply/Unapply validation. Do not mark Stage 1–7 accepted from source/CI evidence alone.
+
+
+## Block 53 — Saved Preview Apply isolation, Chromium startup hardening and CI workflow guard (2026-12-16)
+
+### New product defect found and fixed
+
+- Found a target-isolation defect in `action.palette.apply` / `action.background.apply`: a dirty same-kind editor draft left open from an earlier screen could be applied from Details Preview instead of the saved object currently focused in Preview.
+- Fix commit [b3bfa6c](https://github.com/MyFajr/2esds/commit/b3bfa6c2ab75fbe76b724b0850e39d76e76a388d): Details Preview now explicitly selects the saved-record Apply path. Editor screens retain their draft-preview behavior.
+- Regression commit [f06c36e](https://github.com/MyFajr/2esds/commit/f06c36ecbfa7dabfd2f78243568b4043286496ad): creates a dirty same-kind draft, focuses a different saved Palette in Details Preview, activates Apply and asserts only `applySaved(kind, focusedId)` is called; `previewDraft` must not run.
+
+### Browser E2E startup diagnostics
+
+- Initial Chromium Browser E2E on source SHA `f06c36e` failed before any UI assertions: Chromium did not create `DevToolsActivePort` within the old 10-second wait. This was an infrastructure/browser-startup failure, not a reported UI assertion failure.
+- Fix commit [f04721f](https://github.com/MyFajr/2esds/commit/f04721fc312d5d0e7ce3a8d001e32340cbbc6770): extends startup wait to 30 seconds, detects early browser exit and captures bounded stdout/stderr in the uploaded failure diagnostics.
+- Workflow guard commit [2fd3858](https://github.com/MyFajr/2esds/commit/2fd3858578e3e3e3abeb5843237def32797b9679): generated package refresh/format commits are now restricted to `delivery/**` and `mistral/**` product branches. A working PR branch such as `work/gallery-ux-remediation-2026-12-16` still rebuilds and verifies the installable ZIP but no longer pushes a generated bot commit. This avoids self-triggered `action_required` runs and prevents generated-commit concurrency from cancelling the Android preflight on a work branch.
+
+### Exact-source checks
+
+- Current PR head: `2fd3858578e3e3e3abeb5843237def32797b9679`.
+- CI run [49821904551](https://github.com/MyFajr/2esds/actions/runs/49821904551): **SUCCESS** on the source PR revision preceding the workflow-only guard commit. TypeScript, ESLint, Prettier, unit tests, build, package validation and Chromium Browser UI E2E all passed. Browser E2E now passes after the startup hardening.
+- Package run [49821904572](https://github.com/MyFajr/2esds/actions/runs/49821904572): exact-source quality gate and ZIP structure/integrity checks completed successfully; artifact upload was still in progress at the last observation (job `completed`). The generated-output refresh step was **skipped** on the work branch as intended; no bot commit was created.
+- Android preflight [49821905382](https://github.com/MyFajr/2esds/actions/runs/49821905382): pinned Appium/UiAutomator2 installation passed; emulator boot and session creation remained `in_progress` at last observation. No Android PASS claimed.
+- Previous Browser E2E failure [49821401329](https://github.com/MyFajr/2esds/actions/runs/49821401329) on `f06c36e` was the 10-second Chromium DevTools startup timeout; the later run passed after diagnostics/wait hardening.
+
+### Repository safety
+
+- PR [#64](https://github.com/MyFajr/2esds/pull/64): OPEN / DRAFT / NOT MERGED. Current HEAD `2fd3858578e3e3e3abeb5843237def32797b9679`; base `delivery/android-installable` at `12120e727fcab1af2d1f35048552eb8e05a7dab5`; 78 commits ahead, 0 behind.
+- Canonical delivery branch remains untouched; version 0.1.3 unchanged. No merge, release, tag, force-push, owner vault/device access or personal data access.
+- Native Obsidian Desktop/Android real-plugin journeys and real-note Apply/Unapply remain NOT VERIFIED. Stage 1–7 remains NOT CERTIFIED.
+
+### Next work
+
+- Obtain final artifact-upload result and finish Android emulator/Appium preflight if runner completes.
+- If Android runner times out, inspect captured job logs and tune only evidence-backed emulator setup; do not mark it PASS based on package/CI.
+- Continue host-level validation: real Obsidian note Apply/Unapply, viewport/modal behavior, keyboard focus/escape, and mobile/desktop navigation. Keep PR Draft until evidence is complete.
