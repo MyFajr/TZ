@@ -64,3 +64,8 @@ The current PR changes 19 files, chiefly Gallery/navigation, package workflow, A
 ## Next READY block
 
 Block 59: implement AUD-01 lifecycle refresh fix with host-surface regression tests, then define and implement the additive Palette foreground contract for AUD-02. Keep Callout and Background acceptance as separate host-E2E gates. Do not claim Android host PASS from the current Appium preflight.
+
+
+## Evidence availability correction
+
+The named `2ESDS_English_Galaxy_Palette_and_Background.zip` was not present among the current conversation uploads or accessible personal Library search results, and no matching copy was found in the searched product/task repositories. Therefore its actual JSON payload, token completeness, radial layer values and import behavior have NOT been inspected. This is a material external evidence blocker for AUD-03/AUD-04; do not infer payload defects or acceptance from the filename or earlier description. Re-run the payload audit when the archive is attached or its exact repository path is supplied.
