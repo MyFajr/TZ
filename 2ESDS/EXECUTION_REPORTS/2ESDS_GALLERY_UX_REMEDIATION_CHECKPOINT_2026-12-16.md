@@ -109,3 +109,40 @@ No personal vault, real notes, Properties/frontmatter, Obsidian profile, install
 - Android/Appium run had successfully installed the pinned Appium/UiAutomator2 pair and was still in emulator boot/session verification. No final emulator-session result or evidence artifact yet.
 - A subsequent run for generated package commit `adb7a377` showed Android workflow as `action_required`; CI/Package runs remained associated with source parent `6f965a9`. Recheck exact current PR head and associated runs before claiming final gates.
 - Package generation itself is not equivalent to a verified installable ZIP. Until the package workflow completes all exact-source checks and uploads its verified artifact, package status remains **NOT VERIFIED**.
+
+
+## Block 48 continuation — category selection and exact-head verification (2026-12-16)
+
+### Changes committed to product PR #64
+
+- Added a distinct `CategoryRef` type (`entityType: "category"`) so category identities cannot be confused with Palette/Background item references.
+- Added a separate, library-kind-scoped category selection snapshot and toggle/query/clear methods. Category selection does not mutate or clear the existing item selection model.
+- Added visible category checkboxes to category cards, stable data selectors, accessible labels, selected-count summary and a clear-selection control.
+- Added regression coverage for item/category selection isolation, redraw persistence and Palette-vs-Background scope.
+- Corrected overflow Favorite handlers to receive the exact typed `kind` and `id` from the originating item card; handlers no longer infer their target from whichever item currently has focus.
+- Corrected the UI test harness to allow explicit Stage 6/7 selection. The overflow UI dispatch test uses Stage 6 so it does not bypass the Stage 7 persistent-storage guard; persistent writes remain protected.
+- Simplified Fake DOM checkbox lookup in tests to avoid unsupported `querySelector("input")` behavior.
+
+### Current GitHub state
+
+- Product branch: `work/gallery-ux-remediation-2026-12-16`.
+- PR [#64](https://github.com/MyFajr/2esds/pull/64) remains OPEN / DRAFT / NOT MERGED; base remains `delivery/android-installable`. Canonical delivery branch was not changed; plugin version remains 0.1.3.
+- Latest observed source tip after the test-format cleanup: `4e756f488b61e21398e987db34f9578ceafe3e81`.
+- Package run [49810192232](https://github.com/MyFajr/2esds/actions/runs/49810192232) completed SUCCESS on preceding source/package head `9823e7fbb748aa38249bc587effbbf38ece48cb2`: exact-source quality gate, manifest/version consistency, four-file dist inventory, reproducibility, SHA-256 checksums and ZIP structure/entry integrity all passed. This is a verified package for that preceding head only, NOT for the latest source tip.
+- CI run [49810192409](https://github.com/MyFajr/2esds/actions/runs/49810192409) on `9823e7f` passed TypeScript, ESLint and Chromium Browser UI E2E, but failed Prettier on `tests/unit/gallery/albums-and-selection.test.ts`; test/build/package-validation steps were skipped. The test file was simplified in subsequent commit `4e756f4`; a fresh exact-head CI result is not yet available.
+- Android/Appium run [49810192141](https://github.com/MyFajr/2esds/actions/runs/49810192141) installed pinned Appium/UiAutomator2 successfully but failed because hosted runner could not boot/find `emulator-5554` before timeout. No valid emulator session or Android E2E evidence.
+- Chromium browser UI E2E passed on `9823e7f`. Do not generalize this to native Obsidian Desktop/Android host validation.
+
+### Remaining / acceptance status
+
+- A fresh CI + Package run on exact latest source tip `4e756f4` is still required. Do not treat the successful Package run on `9823e7f` as exact-head verification.
+- Category checkboxes currently support typed selection and clearing only. Category rename/delete/move, category contents bulk operations and multi-category transactional actions remain unimplemented; do not expose unsupported bulk actions.
+- Favorites/Recents cross-kind filters, complete Previous/Next behavior over the active filtered query, Preview Apply/Unapply against real notes, native Obsidian Modal/viewport validation, Desktop host testing and Android device/emulator E2E remain incomplete or unverified.
+- No merge, release, tag, version bump, Stage 8, force-push or personal vault/device access. Stage 1–7 remains NOT CERTIFIED.
+
+### Next block
+
+1. Obtain fresh exact-head CI and Package results for `4e756f4`; fix formatting or test failures without weakening production guards.
+2. Continue Category Contents and category actions only after defining canonical action/transaction semantics.
+3. Complete Favorites/Recents and Preview navigation/apply behavior with tests.
+4. Obtain independent Obsidian Desktop and Android evidence; keep PR #64 draft and canonical delivery branch untouched until all gates pass.
